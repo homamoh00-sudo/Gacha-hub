@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  명일방주 업데이트 대시보드 v1.1.0 (웹 배포본)
+  명일방주 업데이트 대시보드 v1.2.0 (웹 배포본)
   - 외부 요청 0 (CSS/JS/폰트/이미지 모두 내장 · assets/ 상대경로)
   - 한섭 · 글로벌(KR/GL) 기준
   - #hubLink: 종합 허브(../)로 이동하는 상대경로 링크
@@ -54,6 +54,13 @@
       overflow-wrap: break-word;
     }
     html[lang="en"], html[lang="en"] body { word-break: normal; overflow-wrap: break-word; }
+
+    /* Full-width 「」 brackets: pull the left bearing in, keep short quoted titles together */
+    .qg { white-space: nowrap; }
+    .qg.long { white-space: normal; }
+    .cq { margin-left: -0.34em; }
+    .cqr { margin-right: -0.28em; }
+    .nm { white-space: nowrap; }
 
     /* ---------- Readability: balanced titles, pretty paragraphs ---------- */
     h1, h2, h3, .b-title, .b-six, .e-title, .e-sub, .cmodal-title, .tl-title, .chk-label,
@@ -265,7 +272,8 @@
     .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
     .card-pad { padding: 12px 14px; }
     .farm-list { display: flex; flex-direction: column; gap: 9px; margin: 0; padding: 0; list-style: none; }
-    .farm-list li { display: flex; gap: 8px; font-size: 12.5px; line-height: 1.45; color: var(--ink-2); }
+    .farm-list li { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; font-size: 12.5px; line-height: 1.45; color: var(--ink-2); word-break: keep-all; text-wrap: pretty; }
+    .farm-list li > span:last-child { display: block; width: 100%; word-break: keep-all; text-wrap: balance; }
     .farm-list .fi { flex: 0 0 auto; font-family: var(--font-cond); font-weight: 800; font-size: 11px; color: var(--amber-ink); background: var(--amber-soft); border: 1px solid var(--amber-line); border-radius: 6px; padding: 0 5px; height: 20px; display: inline-flex; align-items: center; letter-spacing: .03em; }
 
     #eventsMore { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
@@ -404,9 +412,9 @@
     .nmodal-sec-title { font-size: 12.5px; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
     .nmodal-sec-title::before { content: ""; width: 6px; height: 6px; background: var(--amber); transform: rotate(45deg); }
     .nmodal-list { display: flex; flex-direction: column; gap: 6px; }
-    .nmodal-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 12px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card-2); }
+    .nmodal-row { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; font-size: 12px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card-2); }
     .nmodal-k { color: var(--muted); flex: 0 0 auto; font-weight: 700; }
-    .nmodal-v { text-align: right; font-weight: 700; color: var(--ink-2); }
+    .nmodal-v { text-align: left; width: 100%; font-weight: 700; color: var(--ink-2); word-break: keep-all; text-wrap: pretty; }
     .cmodal-note { font-size: 11.5px; color: var(--muted); line-height: 1.5; margin-top: 6px; }
     .cmodal-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .cmodal-link { display: inline-flex; align-items: center; min-height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line-2); background: #fff; font-size: 12px; font-weight: 800; text-decoration: none; color: var(--ink-2); }
@@ -494,8 +502,8 @@
     <section class="hero">
       <div class="season-pill" data-i18n="seasonPill">EP17 임계 상전이 · 한섭 · 글로벌(KR/GL)</div>
       <span class="tz-note" id="tzNote" hidden></span>
-      <div class="hero-line"><h1 id="heroTitle" data-i18n="heroTitle">헤드헌팅 · 이벤트 · 공개모집</h1></div>
-      <p class="hero-sub" data-i18n="heroSub">오늘 교체된 배너와 기간 한정 일정 한눈에 보기 (이미지를 누르면 고화질로 열려요)</p>
+      <div class="hero-line"><h1 id="heroTitle" data-i18n="heroTitle">로도스 출근부</h1></div>
+      <p class="hero-sub" data-i18n="heroSub">오늘의 배너 · 이벤트 · 공개모집 한눈에 보기</p>
       <div class="dday-strip" id="ddayStrip"></div>
     </section>
 
@@ -633,7 +641,7 @@
       </div>
       <div class="footer-row">
         <span class="footer-src" data-i18n="footerSrc">출처: 공식 카페 · 공식 X · Global 공식 뉴스 · Terra Wiki 외</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.1.0 · 공지·출처 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.2.0 · 공지·출처 ↗</button>
       </div>
       <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2026-12-29 · 한섭 · 글로벌(KR/GL) 기준</div>
       <div class="footer-ip" data-i18n="footerIp">비공식 팬 페이지 · 원작: © HYPERGRYPH © Yostar (제휴 · 후원 관계 없음)</div>
@@ -653,7 +661,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmTitle">공지 · 출처 안내</h3>
-          <p class="cmodal-sub" data-i18n="nmSub">v1.1.0 · 확인 2026-12-29</p>
+          <p class="cmodal-sub" data-i18n="nmSub">v1.2.0 · 확인 2026-12-29</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
       </div>
@@ -739,6 +747,17 @@
       var lang = readLang();
       function t(ko, en) { return lang === "en" ? en : ko; }
       function L(o) { if (!o) return ""; return (lang === "en" && o.en) ? o.en : o.ko; }
+      function pickImg(o) {
+        if (!o) return "";
+        if (lang === "en") return o.imgEn || o.img || o.imgKo || "";
+        return o.imgKo || o.img || o.imgEn || "";
+      }
+      function Q(s) {
+        return String(s == null ? "" : s).replace(/「([^」]{1,40})」/g, function (m, inner) {
+          var tight = inner.replace(/\s/g, "").length <= 8;
+          return '<span class="qg' + (tight ? "" : " long") + '"><span class="cq">「</span>' + inner + '<span class="cqr">」</span></span>';
+        });
+      }
       function esc(s) {
         return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
           return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
@@ -763,8 +782,8 @@
         nbText: "04:00 Kernel Headhunting rotation — Hellagur · Mudrock",
         nbChev: "Notice ↗",
         seasonPill: "EP17 Critical Phase Transition · KR / Global",
-        heroTitle: "Headhunting · Events · Recruitment",
-        heroSub: "Today's rotated banner and limited-time schedule at a glance (tap an image for HD)",
+        heroTitle: "Rhodes Roster",
+        heroSub: "Today's banners, events & recruitment at a glance",
         navAria: "Arknights dashboard tabs",
         tab0: "Headhunting",
         tab1: "Events",
@@ -816,13 +835,13 @@
         linksRowSub: "12 sites (KR · Global · wiki)",
         hubLink: "← Hub",
         footerSrc: "Sources: official cafe · official X · Global news · Terra Wiki, etc.",
-        footerVerBtn: "v1.1.0 · Notice & sources ↗",
+        footerVerBtn: "v1.2.0 · Notice & sources ↗",
         footerMeta: "Last updated: 2026-12-29 · KR / Global basis",
         footerIp: "Unofficial fan page · Original work: © HYPERGRYPH © Yostar (no affiliation or endorsement)",
         closeBtn: "Close",
         lbAria: "View image in HD",
         nmTitle: "Notice · sources",
-        nmSub: "v1.1.0 · checked 2026-12-29",
+        nmSub: "v1.2.0 · checked 2026-12-29",
         nmSecNotice: "Latest notice summary",
         nmRow1K: "Today",
         nmRow1V: "12/29 04:00 Kernel Headhunting rotation — Hellagur · Mudrock",
@@ -856,11 +875,16 @@
         document.querySelectorAll("[data-i18n]").forEach(function (el) { el.dataset.i18nKo = el.textContent; });
         document.querySelectorAll("[data-i18n-aria]").forEach(function (el) { el.dataset.i18nKoAria = el.getAttribute("aria-label") || ""; });
       }
+      function setI18nText(el, v) {
+        v = String(v == null ? "" : v);
+        if (v.indexOf("「") >= 0) el.innerHTML = Q(esc(v));
+        else el.textContent = v;
+      }
       function applyStaticI18n() {
         document.querySelectorAll("[data-i18n]").forEach(function (el) {
           var key = el.dataset.i18n;
-          if (lang === "en" && Object.prototype.hasOwnProperty.call(I18N_EN, key)) el.textContent = I18N_EN[key];
-          else if (el.dataset.i18nKo !== undefined) el.textContent = el.dataset.i18nKo;
+          if (lang === "en" && Object.prototype.hasOwnProperty.call(I18N_EN, key)) setI18nText(el, I18N_EN[key]);
+          else if (el.dataset.i18nKo !== undefined) setI18nText(el, el.dataset.i18nKo);
         });
         document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
           var key = el.dataset.i18nAria;
@@ -1152,7 +1176,7 @@
       var BANNERS = [
         {
           id: "kernel", img: "assets/kernel.jpg", hero: true, badge: "rotated", src: "officialCite",
-          name: { ko: "커널 헤드헌팅", en: "Kernel Headhunting" },
+          name: { ko: "커널 · 헬라그 · 머드락", en: "Kernel · Hellagur · Mudrock" },
           six: { ko: "헬라그 · 머드락", en: "Hellagur · Mudrock" },
           sixRole: { ko: "가드 · 디펜더", en: "Guard · Defender" },
           five: { ko: "안드레아나 · 이스티나 · 프틸롭시스", en: "Andreana · Istina · Ptilopsis" },
@@ -1162,8 +1186,8 @@
           ops: ["hellagur", "mudrock"]
         },
         {
-          id: "aphrissa", img: "assets/aphrissa.jpg", hero: true, src: "official",
-          name: { ko: "이벤트 헤드헌팅 「확정적 혼돈」", en: "Event Headhunting “Deterministic Chaos”" },
+          id: "aphrissa", imgKo: "assets/kr_aphrissa.jpg", imgEn: "assets/en_aphrissa.jpg", hero: true, src: "official",
+          name: { ko: "「확정적 혼돈」", en: "“Deterministic Chaos”" },
           six: { ko: "아프리사", en: "Aphrissa" },
           sixRole: { ko: "신규", en: "NEW" },
           five: { ko: "페드로 · 케언", en: "Pedro · Cairn" },
@@ -1173,8 +1197,8 @@
           ops: ["aphrissa"]
         },
         {
-          id: "tragodia", img: "assets/tragodia.jpg", extra: true, src: "official",
-          name: { ko: "재개방 이벤트 헤드헌팅 「내려지지 않는 막」", en: "Rerun Event Headhunting “Dithyramb Unending”" },
+          id: "tragodia", imgKo: "assets/kr_tragodia.jpg", imgEn: "assets/en_tragodia.jpg", extra: true, src: "official",
+          name: { ko: "「내려지지 않는 막」", en: "“Dithyramb Unending”" },
           six: { ko: "트라고디아", en: "Tragodia" },
           sixRole: { ko: "복각", en: "RERUN" },
           five: { ko: "티피 · 울페나이트", en: "Tippi · Wulfenite" },
@@ -1184,8 +1208,8 @@
           ops: ["tragodia"]
         },
         {
-          id: "standard", img: "assets/standard.jpg", extra: true, src: "official",
-          name: { ko: "일반 헤드헌팅 확률 UP", en: "Standard Headhunting Rate-Up" },
+          id: "standard", imgKo: "assets/kr_standard.jpg", imgEn: "assets/en_standard.jpg", extra: true, src: "official",
+          name: { ko: "일반 · 무에나 · 나란투야", en: "Standard · Młynar · Narantuya" },
           six: { ko: "무에나 · 나란투야", en: "Młynar · Narantuya" },
           sixRole: { ko: "★6 2종", en: "★6 ×2" },
           five: { ko: "벤델라 · 베이스라인 · 워미", en: "Vendela · Bassline · Warmy" },
@@ -1196,7 +1220,7 @@
         },
         {
           id: "tippi", upcoming: true, unconf: true, src: "tracked",
-          name: { ko: "(추정) 일반 헤드헌팅 복각 — 티티 · 리드", en: "(Est.) Standard rerun — Tippi · Reed" },
+          name: { ko: "(추정) 티티 · 리드", en: "(Est.) Tippi · Reed" },
           six: { ko: "티티 · 리드 더 플레임 섀도우", en: "Tippi · Reed the Flame Shadow" },
           sixRole: { ko: "복각 (추적)", en: "Rerun (tracked)" },
           start: "2027-01-01", end: "2027-01-15",
@@ -1205,7 +1229,7 @@
         },
         {
           id: "angelina", upcoming: true, unconf: true, src: "est",
-          name: { ko: "(추정) 커널 헤드헌팅 — 안젤리나 · 미즈키", en: "(Est.) Kernel Headhunting — Angelina · Mizuki" },
+          name: { ko: "(추정) 커널 · 안젤리나 · 미즈키", en: "(Est.) Kernel · Angelina · Mizuki" },
           six: { ko: "안젤리나 · 미즈키", en: "Angelina · Mizuki" },
           sixRole: { ko: "커널 교체 (추정)", en: "Kernel rotation (est.)" },
           five: { ko: "플래티넘 · 브로카 · 플린트", en: "Platinum · Broca · Flint" },
@@ -1226,7 +1250,7 @@
 
       var EVENTS = [
         {
-          id: "velvet", img: "assets/actoride.jpg", main: true, src: "official",
+          id: "velvet", imgKo: "assets/kr_actoride.jpg", imgEn: "assets/en_actoride.jpg", main: true, src: "official",
           title: { ko: "재개방 SideStory 「붉게 물든 벨벳」", en: "Rerun SideStory “Act or Die”" },
           sub: { ko: "Act or Die Rerun · 경량 재개방", en: "Act or Die Rerun · lightweight rerun" },
           start: "2026-12-26T04:00:00+09:00", end: "2027-01-05T03:59:00+09:00",
@@ -1244,7 +1268,7 @@
           link: "https://www.arknights.global/news/5435"
         },
         {
-          id: "wish", img: "assets/wish.jpg", main: true, src: "officialCite",
+          id: "wish", imgKo: "assets/kr_wish.jpg", imgEn: "assets/en_wish.jpg", main: true, src: "officialCite",
           title: { ko: "기간 한정 「영롱한 소원」", en: "Limited “A Wish of Delicate Grace”" },
           sub: { ko: "Amiya 생일 · A Wish of Delicate Grace", en: "Amiya birthday · A Wish of Delicate Grace" },
           start: "2026-12-23T21:30:00+09:00", end: "2027-01-02T03:59:00+09:00",
@@ -1283,7 +1307,7 @@
           srcNote: { ko: "Terra Wiki · gachacalculator (Global 기준)", en: "Terra Wiki · gachacalculator (Global basis)" }
         },
         {
-          id: "mlp", img: "assets/mlp.jpg", main: false, src: "officialCite", unconf: true,
+          id: "mlp", imgKo: "assets/kr_mlp.jpg", imgEn: "assets/en_mlp.jpg", main: false, src: "officialCite", unconf: true,
           uncLabel: { ko: "종료일 미확인", en: "End date unconfirmed" },
           title: { ko: "콜라보 「우정은 마법」", en: "Collab “Friendship Ain't Magic”" },
           sub: { ko: "Arknights × My Little Pony", en: "Arknights × My Little Pony" },
@@ -1599,7 +1623,7 @@
         if (starts[0]) rows.push({ k: t("다음 시작", "NEXT START"), x: starts[0], dd: ddOf(starts[0].at, null, false) });
         el.innerHTML = rows.map(function (r) {
           var dt = lang === "en" ? enPointShort(r.x.at) : koPointShort(r.x.at);
-          return '<button class="next-row" type="button" data-goto-tab="4"><span class="next-k">' + esc(r.k) + '</span><span class="next-t">' + esc(L(r.x.title)) + '</span><span class="next-d">' + esc(dt) + ' · ' + esc(r.dd.label) + '</span></button>';
+          return '<button class="next-row" type="button" data-goto-tab="4"><span class="next-k">' + esc(r.k) + '</span><span class="next-t">' + Q(esc(L(r.x.title))) + '</span><span class="next-d">' + esc(dt) + ' · ' + esc(r.dd.label) + '</span></button>';
         }).join("");
       }
 
@@ -1616,9 +1640,10 @@
           "</span>";
         var srcTag = '<span class="src-tag">' + esc(L(SRC[b.src])) + "</span>";
         var media;
-        if (b.img) {
-          media = '<button class="bcard-media" type="button" data-zoom="' + esc(b.img) + '" data-cap="' + esc(L(b.name)) + '" aria-label="' + esc(t("고화질로 보기: ", "View in HD: ") + L(b.name)) + '">' +
-            '<img src="' + esc(b.img) + '" alt="' + esc(L(b.name)) + '" loading="lazy" />' + bdgs + srcTag + "</button>";
+        var bImg = pickImg(b);
+        if (bImg) {
+          media = '<button class="bcard-media" type="button" data-zoom="' + esc(bImg) + '" data-cap="' + esc(L(b.name)) + '" aria-label="' + esc(t("고화질로 보기: ", "View in HD: ") + L(b.name)) + '">' +
+            '<img src="' + esc(bImg) + '" alt="' + esc(L(b.name)) + '" loading="lazy" />' + bdgs + srcTag + "</button>";
         } else {
           media = '<div class="bcard-ph">' + PH_EMBLEM + '<span class="ph-big" aria-hidden="true">★6</span>' + bdgs +
             '<div class="ph-r">' + esc(t("예고 · 추정", "UPCOMING · EST.")) + "</div>" +
@@ -1627,14 +1652,14 @@
         var cls = "bcard" + (b.extra ? " extra" : "");
         return '<article class="' + cls + '">' + media +
           '<div class="bcard-body">' +
-            '<h3 class="b-title">' + esc(L(b.name)) + "</h3>" +
-            '<div class="b-six"><span class="stars">★6</span><span>' + esc(L(b.six)) + "</span>" +
+            '<h3 class="b-title">' + Q(esc(L(b.name))) + "</h3>" +
+            '<div class="b-six"><span class="stars">★6</span><span' + (L(b.six).replace(/\s/g, "").length <= 10 ? ' class="nm"' : "") + '>' + Q(esc(L(b.six))) + "</span>" +
               (b.sixRole ? '<span class="chip amber">' + esc(L(b.sixRole)) + "</span>" : "") + "</div>" +
             (b.ops ? '<button class="op-btn" type="button" data-op-banner="' + b.id + '" aria-label="' + esc(t("오퍼레이터 설명", "Operator Info") + ": " + L(b.six)) + '"><span>' + esc(t("오퍼레이터 설명 ↗", "Operator Info ↗")) + "</span></button>" : "") +
             (b.five ? '<div class="b-five"><span class="stars">★5</span> ' + esc(L(b.five)) + "</div>" : "") +
             '<div class="b-meta">' +
               '<div class="b-period"><span class="k">' + esc(t("기간", "Period")) + "</span><span>" + rangeHTML(b.start, b.end) + "</span></div>" +
-              (b.cond ? '<div class="b-cond">' + esc(L(b.cond)) + "</div>" : "") +
+              (b.cond ? '<div class="b-cond">' + Q(esc(L(b.cond))) + "</div>" : "") +
               '<div class="b-src">' + esc(t("출처", "Source")) + ": " + esc(L(b.srcNote)) +
                 (b.link ? ' · <a href="' + esc(b.link) + '" target="_blank" rel="noopener">' + esc(t("바로가기", "open")) + " ↗</a>" : "") + "</div>" +
             "</div>" +
@@ -1685,9 +1710,10 @@
           (e.unconf ? '<span class="bdg unc">' + esc(L(e.uncLabel || { ko: "미확인", en: "Unconfirmed" })) + "</span>" : "") + "</span>";
         var srcTag = '<span class="src-tag">' + esc(L(SRC[e.src])) + "</span>";
         var media;
-        if (e.img) {
-          media = '<button class="ecard-media" type="button" data-zoom="' + esc(e.img) + '" data-cap="' + esc(L(e.title)) + '" aria-label="' + esc(t("고화질로 보기: ", "View in HD: ") + L(e.title)) + '">' +
-            '<img src="' + esc(e.img) + '" alt="' + esc(L(e.title)) + '" loading="lazy" />' + bdgs + srcTag + "</button>";
+        var eImg = pickImg(e);
+        if (eImg) {
+          media = '<button class="ecard-media" type="button" data-zoom="' + esc(eImg) + '" data-cap="' + esc(L(e.title)) + '" aria-label="' + esc(t("고화질로 보기: ", "View in HD: ") + L(e.title)) + '">' +
+            '<img src="' + esc(eImg) + '" alt="' + esc(L(e.title)) + '" loading="lazy" />' + bdgs + srcTag + "</button>";
         } else {
           media = '<div class="ecard-ph ' + esc(e.ph || "is") + '">' + PH_EMBLEM + '<span class="ph-big" aria-hidden="true">' + esc(e.phBig || "") + '</span>' + bdgs +
             '<div class="ph-k">' + esc(e.phK || "") + "</div>" +
@@ -1697,13 +1723,13 @@
         var notes = (e.notes ? (lang === "en" ? e.notes.en : e.notes.ko) : []);
         return '<article class="ecard">' + media +
           '<div class="ecard-body">' +
-            '<h3 class="e-title">' + esc(L(e.title)) + "</h3>" +
-            '<div class="e-sub">' + esc(L(e.sub)) + "</div>" +
+            '<h3 class="e-title">' + Q(esc(L(e.title))) + "</h3>" +
+            '<div class="e-sub">' + Q(esc(L(e.sub))) + "</div>" +
             '<div class="e-row"><span class="k">' + esc(t("기간", "Period")) + "</span><span>" + rangeHTML(e.start, e.end) + "</span></div>" +
-            (e.end2 ? '<div class="e-row"><span class="k">' + esc(L(e.end2Label)) + "</span><span>" + rangeHTML(null, e.end2) + "</span></div>" : "") +
-            '<ul class="e-list">' + rewards.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul>" +
-            (notes.length ? '<ul class="e-list notes">' + notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>" : "") +
-            '<div class="e-src">' + esc(t("출처", "Source")) + ": " + esc(L(e.srcNote)) +
+            (e.end2 ? '<div class="e-row"><span class="k">' + Q(esc(L(e.end2Label))) + "</span><span>" + rangeHTML(null, e.end2) + "</span></div>" : "") +
+            '<ul class="e-list">' + rewards.map(function (r) { return "<li>" + Q(esc(r)) + "</li>"; }).join("") + "</ul>" +
+            (notes.length ? '<ul class="e-list notes">' + notes.map(function (n) { return "<li>" + Q(esc(n)) + "</li>"; }).join("") + "</ul>" : "") +
+            '<div class="e-src">' + esc(t("출처", "Source")) + ": " + Q(esc(L(e.srcNote))) +
               (e.link ? ' · <a href="' + esc(e.link) + '" target="_blank" rel="noopener">' + esc(t("공지 보기", "Notice")) + " ↗</a>" : "") + "</div>" +
           "</div></article>";
       }
@@ -1715,7 +1741,7 @@
         if (mainEl) mainEl.innerHTML = EVENTS.filter(function (e) { return e.main; }).map(eventCardHTML).join("");
         if (moreEl) moreEl.innerHTML = EVENTS.filter(function (e) { return !e.main; }).map(eventCardHTML).join("");
         if (farmEl) farmEl.innerHTML = FARM_NOTES.map(function (n) {
-          return '<li><span class="fi">' + esc(L(n.tag)) + "</span><span>" + esc(L(n.text)) + "</span></li>";
+          return '<li><span class="fi">' + esc(L(n.tag)) + "</span><span>" + Q(esc(L(n.text))) + "</span></li>";
         }).join("");
       }
 
@@ -1882,7 +1908,7 @@
             var on = getFlag("ak_chk_" + it.id);
             html += '<button class="chk-item" type="button" data-chk="' + it.id + '" aria-pressed="' + (on ? "true" : "false") + '">' +
               '<span class="chk-box">' + ICON_CHECK + "</span>" +
-              '<span class="chk-txt"><span class="chk-label">' + esc(L(it.t)) + '</span><span class="chk-sub">' + esc(L(it.sub)) + "</span></span></button>";
+              '<span class="chk-txt"><span class="chk-label">' + Q(esc(L(it.t))) + '</span><span class="chk-sub">' + esc(L(it.sub)) + "</span></span></button>";
           });
           html += "</div></div>";
         });
@@ -1937,8 +1963,8 @@
           }
           return '<div class="tl-row' + (past ? " past" : "") + '">' +
             '<div class="tl-date">' + esc(dateTxt) + (timeTxt ? '<span class="tl-time">' + esc(timeTxt) + "</span>" : "") + (localTxt ? '<span class="tz-local">' + esc(localTxt) + "</span>" : "") + "</div>" +
-            '<div class="tl-body"><div class="tl-title">' + esc(L(x.title)) + "</div>" +
-              (x.note ? '<div class="tl-note">' + esc(L(x.note)) + "</div>" : "") +
+            '<div class="tl-body"><div class="tl-title">' + Q(esc(L(x.title))) + "</div>" +
+              (x.note ? '<div class="tl-note">' + Q(esc(L(x.note))) + "</div>" : "") +
               '<div class="tl-badges"><span class="tl-chip ' + (x.kind === "end" ? "end" : "start") + '">' + esc(x.kind === "end" ? t("마감", "Ends") : t("시작", "Starts")) + "</span>" +
                 (x.unc ? '<span class="tl-chip unc">' + esc(t("미확인", "Unconfirmed")) + "</span>" : "") +
                 (past ? '<span class="tl-chip">' + esc(t("지남", "Passed")) + "</span>" : "") +
