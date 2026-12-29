@@ -1,28 +1,37 @@
-# Gacha Update Hub · Arknights & Zenless Zone Zero Dashboards
+# Gacha Update Hub · 7종 완전체
 
-Unofficial fan project — a single-page hub that gathers pickup banners, maintenance, events and redemption codes for six subculture gacha games (NIKKE · Genshin Impact · Blue Archive · Zenless Zone Zero · Honkai Impact 3rd · Arknights), plus dedicated Arknights and Zenless Zone Zero dashboards.
+Unofficial fan project — a single-page hub that gathers pickup banners, maintenance, events and redemption codes for seven subculture gacha games (NIKKE · Arknights · Zenless Zone Zero · Blue Archive · Genshin Impact · Honkai: Star Rail · Wuthering Waves), plus a dedicated web dashboard for each game.
 
-비공식 팬 프로젝트입니다. 서브컬처 게임 6종(니케 · 원신 · 블루 아카이브 · 젠존제 · 붕괴3rd · 명일방주)의 픽업 · 점검 · 이벤트 · 리딤코드를 한 화면에 정리한 허브와, 명일방주 · 젠레스 존 제로 전용 대시보드를 제공합니다.
+비공식 팬 프로젝트입니다. 서브컬처 게임 7종(니케 · 명일방주 · 젠레스 존 제로 · 블루 아카이브 · 원신 · 붕괴: 스타레일 · 명조)의 픽업 · 점검 · 이벤트 · 리딤코드를 한 화면에 정리한 허브와, 게임별 전용 대시보드를 제공합니다.
 
 ## Structure
 
 | Path | Description |
 | --- | --- |
-| `index.html` | 종합 허브 (Hub) — overview, schedule, redemption codes, guides |
-| `arknights/index.html` | 명일방주 업데이트 대시보드 v1.0.0 (KR · Global) |
-| `arknights/assets/` | 명일방주 배너 · 오퍼레이터 이미지 7장 |
-| `zzz/index.html` | 젠레스 존 제로 업데이트 대시보드 v1.0.0 (Global · Asia) |
-| `zzz/assets/` | 젠존제 배너 이미지 4장 |
+| `index.html` | 종합 허브 (Hub) — 7종 배너, 픽업·일정, 통합 리딤코드, 특성·공략 |
+| `arknights/index.html` | 명일방주 업데이트 대시보드 v1.3.3 (KR · Global) |
+| `zzz/index.html` | 젠레스 존 제로 업데이트 대시보드 v1.2.3 (Global · Asia) |
+| `blue-archive/index.html` | 블루 아카이브 업데이트 대시보드 v1.2.4 (KR/GL · JP) |
+| `genshin/index.html` | 원신 업데이트 대시보드 v1.0.2 (KR · Asia) |
+| `hsr/index.html` | 붕괴: 스타레일 업데이트 대시보드 v1.0.2 (KR · Asia) |
+| `wuwa/index.html` | 명조 업데이트 대시보드 v1.0.2 (KR/GL · Asia) |
+| `assets/`, `*/assets/` | 허브 · 게임별 배너와 캐릭터 이미지 |
 | `wrangler.jsonc` | Cloudflare Workers Static Assets 설정 |
 
-## Deploy
+## Live URLs
 
-Static site — no build step. Served with Cloudflare Workers Static Assets at
-`https://gacha-hub.kimhoma.workers.dev/`.
+Static site — no build step. Served with Cloudflare Workers Static Assets.
 
-```bash
-wrangler deploy
-```
+| Game | URL |
+| --- | --- |
+| 종합 허브 (Hub) | https://gacha-hub.kimhoma.workers.dev/ |
+| 명일방주 | https://gacha-hub.kimhoma.workers.dev/arknights/ |
+| 젠레스 존 제로 | https://gacha-hub.kimhoma.workers.dev/zzz/ |
+| 블루 아카이브 | https://gacha-hub.kimhoma.workers.dev/blue-archive/ |
+| 원신 | https://gacha-hub.kimhoma.workers.dev/genshin/ |
+| 붕괴: 스타레일 | https://gacha-hub.kimhoma.workers.dev/hsr/ |
+| 명조 | https://gacha-hub.kimhoma.workers.dev/wuwa/ |
+| 니케 (전용 대시보드) | https://nikke-dashboard.kimhoma.workers.dev/ |
 
 ## Notes
 

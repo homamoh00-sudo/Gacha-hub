@@ -42,6 +42,9 @@ html[lang="en"] body{word-break:normal}
 html[lang="en"] .ttl-br{margin-left:-.14em}
 .nb.bq{margin-right:-.28em}
 .nb.bq.bq-p{margin-right:0}
+.nb.bq.jo-in{margin-right:0}
+.nb.bq.jo-in > .jo-nb{margin-left:-.28em}
+.jo-nb{white-space:nowrap}
 /* Full-width (...) groups: the whole parenthesis drops to the next line as one unit */
 .paren-nb{display:inline-block;max-width:100%;word-break:keep-all;overflow-wrap:break-word}
 .paren-nb .pt{white-space:nowrap}
@@ -161,7 +164,7 @@ nav.tabs button[aria-selected="true"]::after{content:"";position:absolute;left:1
 .bn-brand{display:inline-flex;align-items:center;gap:5px;background:var(--bn-accent);color:var(--bn-ink);font-size:11.5px;font-weight:800;letter-spacing:.01em;border-radius:999px;padding:3px 10px 3px 8px;line-height:1.5;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.28)}
 .bn-brand .emblem{width:14px;height:14px;color:inherit}
 .bn-pill{display:inline-flex;align-items:center;background:rgba(9,11,15,.72);color:#fff;border:1px solid rgba(255,255,255,.24);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 10px;line-height:1.5;white-space:nowrap}
-.bn-title{flex:1;min-width:0;font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.bn-title{flex:1;min-width:0;font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1.28;text-wrap:balance;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 10px rgba(0,0,0,.7)}
 .bn-cta{flex-shrink:0;display:inline-flex;align-items:center;gap:3px;background:rgba(255,255,255,.95);color:#111315;font-size:12px;font-weight:800;border-radius:999px;padding:5px 10px 5px 11px;line-height:1.4;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.3)}
 .bn-cta svg{width:12px;height:12px}
 .bn-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px;font-size:12px;color:var(--quiet);line-height:1.3;min-height:24px}
@@ -350,34 +353,47 @@ const GAMES = [
 {
   id:'nikke',
   name:{ko:'니케', en:'NIKKE'},
-  version:{ko:'v1.2.21', en:'v1.2.21'},
-  pubLine:{ko:'승리의 여신: 니케 · SHIFT UP · 대시보드 v1.2.21', en:'GODDESS OF VICTORY: NIKKE · SHIFT UP'}, 
+  version:{ko:'v1.2.26', en:'v1.2.26'},
+  pubLine:{ko:'승리의 여신: 니케 · SHIFT UP · 콘텐츠 v33 · 에셋 44장', en:'GODDESS OF VICTORY: NIKKE · SHIFT UP · content v33 · 44 assets'},
   gc:'#FF4D6D', grgb:'255,77,109', ink:'#BE123C', inkD:'#FF8FA3',
   dna:{ko:'버스트 · 속성 · 레이드 10% 컷', en:'Burst · Element · Raid 10% cut'},
   pickups:[
-    {name:'키리 : 블라인드 루돌프', detail:{ko:'현재 픽업', en:'Current pickup'},
-      start:'2026-12-10T05:00:00+09:00', end:'2026-12-31T23:59:00+09:00', src:'tracked'},
-    {name:{ko:'도로시 : 갓데스 (신규) · 스노우 화이트 : 헤비암즈 (복각)', en:'도로시 : 갓데스 (new) · 스노우 화이트 : 헤비암즈 (rerun)'},
-      detail:{ko:'신년 픽업', en:'New Year pickup'},
-      start:'2027-01-01T00:00:00+09:00', end:'2027-01-22T04:59:00+09:00', src:'tracked'}
+    {name:{ko:'도로시 : 갓데스 (신규) · 스노우 화이트 : 헤비암즈 (복각)', en:'Dorothy: Goddess (new) · Snow White: Heavy Arms (rerun)'},
+      detail:{ko:'신년 픽업 · 도로시(수냉 · 2버스트 지원) 신규 · 스노우 화이트 신년 스페셜 재등장', en:'New Year pickup · Dorothy (Water Cooling · Burst II Support) new · Snow White special return'},
+      start:'2027-01-01T00:00:00+09:00', end:'2027-01-22T04:59:00+09:00', src:'official'}
   ],
   updates:[
     {name:{ko:"정기점검 · FAIRY TALE'S END", en:"Maintenance · FAIRY TALE'S END"},
-      detail:{ko:"2026-12-31 11:00~18:00 KST · 권장 용량 18GB+ → 신규 25GB+ · FAIRY TALE'S END 스토리, RAID RUSH, BONUS RECRUIT 개선",
-              en:"Dec 31 11:00–18:00 KST · required 18GB+ → new 25GB+ · FAIRY TALE'S END story, RAID RUSH, BONUS RECRUIT improvements"},
+      detail:{ko:"2026-12-31 11:00~18:00 KST · 권장 여유 용량 18GB+ → 신규 25GB+ · FAIRY TALE'S END 스토리, RAID RUSH, BONUS RECRUIT 개선",
+              en:"Dec 31 11:00–18:00 UTC+9 · recommended free space 18GB+ → new 25GB+ · FAIRY TALE'S END story, Raid Rush, BONUS RECRUIT update"},
       kind:'maintenance', start:'2026-12-31T11:00:00+09:00', end:'2026-12-31T18:00:00+09:00', src:'official'}
   ],
-  events:[],
+  events:[
+    {name:{ko:'신년 무료 모집 115회+', en:'New Year free pulls 115+'},
+      detail:{ko:'12/28~1/3 메일 35회+ · 12/31~ 이벤트 55회+ · 1/1 고급 티켓 10장 · 추가 25회+는 추후 공지', en:'Dec 28–Jan 3 mail 35+ · from Dec 31 event 55+ · Jan 1 Advanced Recruit Vouchers ×10 · another 25+ to be announced'},
+      start:'2026-12-28', end:'2027-01-03', src:'official'},
+    {name:{ko:'협동작전 · 토커티브 (Chatterbox)', en:'Co-op Operation · Chatterbox'},
+      detail:{ko:'타일런트 · 약점 수냉 · 도로시 : 갓데스 1/1 신규 합류', en:'Tyrant · Water Cooling weakness · Dorothy: Goddess joins Jan 1'},
+      start:'2027-01-01T12:00:00+09:00', end:'2027-01-03T23:59:00+09:00', src:'official'},
+    {name:{ko:'레이드 러시 · 2026 보스 12종', en:'Raid Rush · 12 bosses of 2026'},
+      detail:{ko:'2026-12-31 18:00 ~ 2027-01-28 04:59 · 보스 · 약점 속성 로테이션', en:'Dec 31 18:00 – Jan 28 04:59 · boss and weakness rotation'},
+      start:'2026-12-31T18:00:00+09:00', end:'2027-01-28T04:59:00+09:00', src:'official'}
+  ],
   codes:[
-    {code:'DOROTHY2027GIFT', reward:{ko:'신년 기념 쿠폰 보상 (상세 보상은 대시보드 참고)', en:'New Year coupon reward (see dashboard for details)'}, exp:'2027-01-27T23:59:00+09:00'},
-    {code:'MATIS2027GIFT', reward:{ko:'신년 기념 쿠폰 보상 (상세 보상은 대시보드 참고)', en:'New Year coupon reward (see dashboard for details)'}, exp:'2027-01-27T23:59:00+09:00'},
-    {code:'EDEN2027GIFT', reward:{ko:'신년 기념 쿠폰 보상 (상세 보상은 대시보드 참고)', en:'New Year coupon reward (see dashboard for details)'}, exp:'2027-01-27T23:59:00+09:00'},
-    {code:'COUNTERS2027GIFT', reward:{ko:'신년 기념 쿠폰 보상 (상세 보상은 대시보드 참고)', en:'New Year coupon reward (see dashboard for details)'}, exp:'2027-01-27T23:59:00+09:00'},
-    {code:'GODDESS2027GIFT', reward:{ko:'신년 기념 쿠폰 보상 (상세 보상은 대시보드 참고)', en:'New Year coupon reward (see dashboard for details)'}, exp:'2027-01-27T23:59:00+09:00'}
+    {code:'DOROTHY2027GIFT', reward:{ko:'고급 티켓×2 · 그로우 세트 24H×1', en:'Adv. Recruit Voucher×2 · Grow Set 24H×1'}, exp:'2027-01-27T23:59:00+09:00',
+      note:{ko:'2027 신년 방송 코드 · 확인 2026-12-29', en:'2027 New Year stream code · checked Dec 29'}},
+    {code:'MATIS2027GIFT', reward:{ko:'고급 티켓×2 · 스킬 매뉴얼 상자×2', en:'Adv. Recruit Voucher×2 · Skill Manual Box×2'}, exp:'2027-01-27T23:59:00+09:00',
+      note:{ko:'2027 신년 방송 코드 · 확인 2026-12-29', en:'2027 New Year stream code · checked Dec 29'}},
+    {code:'EDEN2027GIFT', reward:{ko:'고급 티켓×2 · 모듈 하이 부스트×50', en:'Adv. Recruit Voucher×2 · Module High Boost×50'}, exp:'2027-01-27T23:59:00+09:00',
+      note:{ko:'2027 신년 방송 코드 · 확인 2026-12-29', en:'2027 New Year stream code · checked Dec 29'}},
+    {code:'COUNTERS2027GIFT', reward:{ko:'고급 티켓×2 · 버스트 매뉴얼 상자×2', en:'Adv. Recruit Voucher×2 · Burst Manual Box×2'}, exp:'2027-01-27T23:59:00+09:00',
+      note:{ko:'2027 신년 방송 코드 · 확인 2026-12-29', en:'2027 New Year stream code · checked Dec 29'}},
+    {code:'GODDESS2027GIFT', reward:{ko:'고급 티켓×2 · 코드 매뉴얼 선택 상자×20 · 자유 이용권×3', en:'Adv. Recruit Voucher×2 · Code Manual Select Box×20 · Free Pass×3'}, exp:'2027-01-27T23:59:00+09:00',
+      note:{ko:'2027 신년 방송 코드 · 확인 2026-12-29', en:'2027 New Year stream code · checked Dec 29'}}
   ],
   codePage:{label:{ko:'니케 전용 대시보드', en:'NIKKE dashboard'}, url:'https://nikke-dashboard.kimhoma.workers.dev/'},
-  codeNote:{ko:'상시 코드는 없고, 신년 쿠폰 5종이 2027-01-27 23:59까지 활성입니다. 보상 상세·입력은 니케 전용 대시보드에서 확인하세요.',
-            en:'No always-on codes; 5 New Year coupons are active until Jan 27, 2027 23:59 KST. See the dedicated NIKKE dashboard for details.'},
+  codeNote:{ko:'상시 코드는 없고, 신년 쿠폰 5종이 2027-01-27 23:59까지 활성입니다(확인 2026-12-29). 보상 상세·입력은 니케 전용 대시보드에서 확인하세요.',
+            en:'No always-on codes; 5 New Year coupons are active until Jan 27, 2027 23:59 KST (checked Dec 29). See the dedicated NIKKE dashboard for rewards and entry.'},
   guide:{
     points:[
       {ko:'버스트 타입과 속성 상성으로 편성', en:'Build around burst types and elemental matchups'},
@@ -392,101 +408,180 @@ const GAMES = [
     ]
   }
 },
-/* ------------------------------------------------------------ 2. GENSHIN */
+/* ------------------------------------------------------------ 2. ARKNIGHTS */
 {
-  id:'genshin',
-  name:{ko:'원신', en:'Genshin Impact'},
-  version:{ko:'7.3', en:'7.3'},
-  pubLine:{ko:'HoYoverse · 7.3 「그녀가 사랑한 세상」', en:'HoYoverse · 7.3 “The World She Loves”'},
-  gc:'#C9A45C', grgb:'201,164,92', ink:'#7A5A16', inkD:'#D3BC8E',
-  dna:{ko:'나선 · 환상극 · 원소 반응', en:'Spiral Abyss · Imaginarium · Reactions'},
+  id:'ak',
+  name:{ko:'명일방주', en:'Arknights'},
+  version:{ko:'EP17', en:'EP17'},
+  pubLine:{ko:'Hypergryph / Yostar · EP17 · KR/GL', en:'Hypergryph / Yostar · EP17 · KR/GL'},
+  gc:'#FFC857', grgb:'255,200,87', ink:'#8A5A00', inkD:'#FFD166',
+  dna:{ko:'병과 · 모듈 · 통합전략 · 파밍 효율', en:'Class · Module · Integrated Strategies · Farming'},
   pickups:[
-    {name:'아나스타샤', detail:{ko:'★5 얼음·활 · 「부활한 얼음 왕관」 · 기원 「극야의 첫 여명」 · 4★ 알료샤·레일라·설탕', en:'5★ Cryo · Bow · Wish 「극야의 첫 여명」 · 4★ 알료샤 · 레일라 · 설탕'},
-      start:'2026-12-16T07:00:00+09:00', end:'2027-01-05T17:59:00+09:00', src:'official'},
-    {name:'다니카', detail:{ko:'★5 번개·양손검 · 「여왕의 그림자」 · 기원 「별을 섬기는 자」', en:'5★ Electro · Claymore · Wish 「별을 섬기는 자」'},
-      start:'2026-12-16T07:00:00+09:00', end:'2027-01-05T17:59:00+09:00', src:'official'},
-    {name:{ko:'니콜 · 바르카 (복각)', en:'니콜 · 바르카 (rerun)'}, detail:{ko:'7.3 후반 (5★ 복각)', en:'7.3 phase 2 (5★ reruns)'},
-      start:'2027-01-05', end:'2027-01-26', src:'official'}
+    {name:{ko:'커널 헤드헌팅 — 헬라그(가드) · 머드락(디펜더)', en:'Kernel Headhunting — Hellagur (Guard) · Mudrock (Defender)'},
+      detail:{ko:'★6 헬라그·머드락 / ★5 안드레아나·이스티나·프틸롭시스 · 12/29 04:00 교체', en:'6★ Hellagur · Mudrock / 5★ Andreana · Istina · Ptilopsis · switched Dec 29 04:00'},
+      start:'2026-12-29T04:00:00+09:00', end:'2027-01-12T03:59:00+09:00', src:'officialCite'},
+    {name:{ko:'「확정적 혼돈」 — 아프리사 (신규)', en:'“Deterministic Chaos” — Aphrissa (new)'},
+      detail:{ko:'★6 아프리사 / ★5 페드로·케언 · 150회 내 미획득 시 다음 6★ 확정', en:'6★ Aphrissa / 5★ Pedro · Cairn · next 6★ guaranteed within 150 pulls'},
+      start:'2026-12-17T16:00:00+09:00', end:'2026-12-31T03:59:00+09:00', src:'official'},
+    {name:{ko:'「내려지지 않는 막」 — 트라고디아 (복각)', en:'“Dithyramb Unending” — Tragodia (rerun)'},
+      detail:{ko:'★6 트라고디아 / ★5 티피·울페나이트 · 표준 헤드헌팅', en:'6★ Tragodia / 5★ Tippi · Wulfenite · standard headhunting'},
+      start:'2026-12-26T16:00:00+09:00', end:'2027-01-09T03:59:00+09:00', src:'official'},
+    {name:{ko:'일반 · 무에나 · 나란투야', en:'Standard · Młynar · Narantuya'},
+      detail:{ko:'★6 무에나·나란투야 / ★5 벤델라·베이스라인·워미', en:'6★ Młynar · Narantuya / 5★ Vendela · Bassline · Warmy'},
+      start:'2026-12-18', end:'2027-01-01T03:59:00+09:00', src:'officialCite'},
+    {name:{ko:'(예고) 일반 헤드헌팅 복각 — 티티 · 리드 더 플레임 섀도우', en:'(Upcoming) Standard rerun — Tippi · Reed the Flame Shadow'},
+      detail:{ko:'공식 공지 미확인 · 추적 사이트 기준', en:'Official notice unconfirmed · tracker only'},
+      start:'2027-01-01', end:'2027-01-15', src:'tracked'},
+    {name:{ko:'(예고) 커널 헤드헌팅 — 안젤리나 · 미즈키', en:'(Upcoming) Kernel Headhunting — Angelina · Mizuki'},
+      detail:{ko:'★6 안젤리나·미즈키 / ★5 플래티넘·브로카·플린트 · 1/5 04:00 교체 추정', en:'6★ Angelina · Mizuki / 5★ Platinum · Broca · Flint · est. rotation Jan 5 04:00'},
+      start:'2027-01-05T04:00:00+09:00', src:'est'}
   ],
   updates:[
-    {name:{ko:'7.3 「그녀가 사랑한 세상」', en:'7.3 “The World She Loves”'},
-      detail:{ko:'2026-12-16 07:00 점검 시작 (약 5시간) · 점검 보상 원석 300 + 문제 수정 보상 300 · 무기 기원 전반 「은빛 백야」(활)·「봄의 파도」(양손검)',
-              en:'Started Dec 16 07:00 (~5h maintenance) · 300 + 300 Primogem compensation · phase 1 weapon banners 「은빛 백야」 · 「봄의 파도」'},
-      start:'2026-12-16T07:00:00+09:00', end:'2027-01-27T07:00:00+09:00', src:'official'},
-    {name:{ko:'7.4 버전 (공식 미발표)', en:'Version 7.4 (not announced)'},
-      detail:{ko:'공지 만료 시각과 7.0~7.3 42일 주기로 계산 · 점검 약 5시간 · 제목·신규 캐릭터·방송일 미확인',
-              en:'Estimated from the notice end time and the 42-day cycle of 7.0–7.3 · ~5h maintenance · title, new characters, stream date unconfirmed'},
-      start:'2027-01-27T07:00:00+09:00', src:'est'}
+    {name:{ko:'EP17 「임계 상전이」 (상시)', en:'EP17 (permanent main story)'},
+      detail:{ko:'요스타 서버 2026-10-14 개방 · 상시 메인 스토리', en:'Opened on Yostar servers Oct 14, 2026 · permanent main story'},
+      start:'2026-10-14', always:true, src:'official'},
+    {name:{ko:'임시 리소스 업데이트 + 콜라보 재개방 SideStory', en:'Temporary resource update + collab rerun SideStory'},
+      detail:{ko:'달위키 예고 · 공식 공지 미확인 (12-30 예정)', en:'dal.wiki preview · official notice unconfirmed (expected Dec 30)'},
+      start:'2026-12-30', src:'unk'},
+    {name:{ko:'신규 이벤트 개방 예고 · 주간 일정', en:'New event preview · weekly schedule'},
+      detail:{ko:'2027-01-01 신규 이벤트 개방 예고 [달위키] · 01-02 새 섬멸 작전 · 01-05 커널 헤드헌팅 교체 (안젤리나·미즈키) [추적]', en:'New event expected Jan 1 [dal.wiki] · Jan 2 new Annihilation stage · Jan 5 Kernel rotation (Angelina · Mizuki) [tracker]'},
+      start:'2027-01-01', src:'tracked'},
+    {name:{ko:'Global 7주년 「Till the Lands Become an Orange」', en:'Global 7th anniversary “Till the Lands Become an Orange”'},
+      detail:{ko:'2027-01-11 ~ 02-02 · Global 기준 — KR 서버 적용일·점검 시각·공식 공지 미확인', en:'Jan 11 – Feb 2, 2027 · Global basis — KR date, maintenance time, official notice unconfirmed'},
+      start:'2027-01-11', end:'2027-02-02', src:'global'}
   ],
   events:[
-    {name:{ko:'「바람의 노래와 꽃의 이름」 (메인 이벤트)', en:'“The Wind’s Refrain, the Flower’s Name” (main event)'},
-      detail:{ko:'노엘 · 보상 원석 920 · 무료 4★ 양손검 「라이언의 열정」 및 재련 재료 · 왕관', en:'Noelle · 920 Primogems · free 4★ claymore 「라이언의 열정」 + refinement mats · crown'},
-      start:'2026-12-31T10:00:00+09:00', end:'2027-01-18T03:59:00+09:00', src:'tracked'},
-    {name:{ko:'스티지언 온슬로트 (Stygian Onslaught)', en:'Stygian Onslaught'},
-      detail:{ko:'원석 450 · 깨달음의 먼지 · 1/2 03:59까지 「폭주」 기간(비경 유물 추가 파밍)', en:'450 Primogems · Dust of Enlightenment · “frenzy” extra artifact farming until Jan 2 03:59'},
-      start:'2026-12-23T10:00:00+09:00', end:'2027-01-26T03:59:00+09:00', src:'tracked'},
-    {name:{ko:'마신 임무 제7장 제7막·제8막', en:'Archon Quest Chapter 7 Acts 7–8'},
-      detail:{ko:'「무구한 여명을 향해」·「그녀가 사랑한 세상」 영구 개방 · 기간 한정 보상 원석 620 (2027-01-26 14:59까지)', en:'Permanently open · limited 620 Primogems (to Jan 26 14:59)'},
-      start:null, end:'2027-01-26T14:59:00+09:00', src:'official'},
-    {name:{ko:'「전략 기획: 통찰의 탐구」', en:'“전략 기획: 통찰의 탐구”'},
-      detail:{ko:'원석 420', en:'420 Primogems'},
-      start:'2027-01-08', end:'2027-01-18', src:'tracked'},
-    {name:{ko:'연말 웹 이벤트 「겨울이 끝나간다」', en:'Year-end web event 「겨울이 끝나간다」'},
-      detail:{ko:'12-16 ~ 12-29 15:59 UTC (오늘 종료)', en:'Dec 16 – Dec 29 15:59 UTC (ends today)'},
-      start:'2026-12-16T00:00:00+09:00', end:'2026-12-30T00:59:00+09:00', src:'tracked'},
-    {name:{ko:'커뮤니티 이벤트 「새해의 축복」', en:'Community event 「새해의 축복」'},
-      detail:{ko:'12-28 ~ 01-04', en:'Dec 28 – Jan 4'},
-      start:'2026-12-28', end:'2027-01-04', src:'tracked'}
+    {name:{ko:'재개방 SideStory 「붉게 물든 벨벳」 (Act or Die Rerun)', en:'Rerun SideStory “Act or Die”'},
+      detail:{ko:'무료 ★5 미스 크리스틴 · 가구 「랭크우드 스튜디오」 · 모듈 재료 · 헤드헌팅 허가증 · 상점 「스튜디오 셀프바」 ~2027-01-09 03:59', en:'Free ★5 Miss Christine · furniture “Wrankwood Studio” · module materials · Headhunting Permits · shop “Studio Self-Service Bar” to Jan 9 03:59'},
+      start:'2026-12-26T04:00:00+09:00', end:'2027-01-05T03:59:00+09:00', src:'official'},
+    {name:{ko:'기간 한정 「영롱한 소원」 (Amiya 생일)', en:'Limited “A Wish of Delicate Grace” (Amiya birthday)'},
+      detail:{ko:'로그인 보상: 바니바니 무드등 가구 · 아미야의 감사 편지 · 루즈리프/오스피셔스 아워 · 전술 배틀 레코드 등', en:'Login rewards: Bunmy Projection Lamp furniture · Amiya’s thank-you letter · Looselife / Auspicious Hour · Tactical Battle Records and more'},
+      start:'2026-12-23T21:30:00+09:00', end:'2027-01-02T03:59:00+09:00', src:'officialCite'},
+    {name:{ko:'통합 전략 「침몰자의 블랙 플로우」 (상시)', en:'Integrated Strategies “Black Flow” (permanent)'},
+      detail:{ko:'12-23 21:30 개방 · 12월 레어 보상 ★6 메커니스트', en:'Opened Dec 23 21:30 · December rare reward 6★ Mechanist'},
+      start:'2026-12-23T21:30:00+09:00', always:true, src:'officialCite'},
+    {name:{ko:'콜라보 「우정은 마법」 (My Little Pony)', en:'Collab “Friendship Ain’t Magic” (My Little Pony)'},
+      detail:{ko:'12-17 16:00 개방 · 종료일 미확인 (로그인 보상 12-27 종료 · 콜라보 컬렉션 판매 ~01-07)', en:'Opened Dec 17 16:00 · end date unconfirmed (login rewards ended Dec 27 · collab collection sale to Jan 7)'},
+      start:'2026-12-17T16:00:00+09:00', src:'unk'},
+    {name:{ko:'웹 콘텐츠 · 굿즈 이벤트', en:'Web content · goods event'},
+      detail:{ko:'「블랙 플로우에 잠기다」 ~01-22 16:00 · 「별빛 다이어리」 ~01-23 03:59 (굿즈 추첨)', en:'“Black Flow” web content to Jan 22 16:00 · “Starlight Diary” to Jan 23 03:59 (goods raffle)'},
+      start:null, end:'2027-01-23T03:59:00+09:00', src:'officialCite'}
   ],
-  codes:[
-    {code:'TSARITSA', reward:{ko:'원석 30 · 모라 20,000 · 영웅의 경험×2', en:'30 Primogems · 20,000 Mora · Hero’s Wit×2'},
-      exp:null, note:{ko:'신규 (12/29) · 공식 X·추적 사이트 추가 · 만료일 미표기', en:'New (Dec 29) · added by official X and trackers · no expiry listed'}},
-    {code:'HAPPYNEWYEAR', reward:{ko:'모라 20,000 · 「영원한 겨울의 은혜」×1 · 영웅의 경험×3 · 「아침의 질서」×1 · 서리꽃 수프×1 · 무지개 아리아×1 · 「에너지 보충식」×1', en:'20,000 Mora · 「영원한 겨울의 은혜」×1 · Hero’s Wit×3 · 「아침의 질서」×1 · Frostflower Soup×1 · Rainbow Aria×1 · 「에너지 보충식」×1'},
-      exp:'2027-01-10T01:00:00+09:00', note:{ko:'신규(12-28) · 공식 X 게시 · 만료 1/10 00:00 UTC+8 = 1/10 01:00 KST (gachafeed은 1/9 표기)', en:'New (Dec 28) · official X · expires Jan 10 00:00 UTC+8 = Jan 10 01:00 KST (gachafeed shows Jan 9)'}},
-    {code:'TsaritsasCallToArms', reward:{ko:'원석 40 · 모라 20,000 · 영웅의 경험×3', en:'40 Primogems · 20,000 Mora · Hero’s Wit×3'},
-      exp:'2027-01-16T00:59:00+09:00', note:{ko:'공식 공지 「여왕의 소집령」(12-16) 유래 · 만료 2027-01-15 23:59 UTC+8 = 1/16 00:59 KST', en:'From the official notice (Dec 16) · expires Jan 15 23:59 UTC+8 = Jan 16 00:59 KST'}},
-    {code:'AMONGSNEZHNAYA', reward:{ko:'모라 20,000 · 영웅의 경험×3 · 베리 아이스크림 · 민트 젤리', en:'20,000 Mora · Hero’s Wit×3 · Berry Ice Cream · Mint Jelly'},
-      exp:null, note:{ko:'공식 X 유래 · 만료일 미표기', en:'From official X · no expiry listed'}},
-    {code:'ULBBS93Q1I7R', reward:{ko:'모라 10,000 · 모험가의 경험×10 · 정제용 광물×5 · 생선 볶음면×5 · 절운고추 치킨×5', en:'10,000 Mora · Adventurer’s Experience×10 · Fine Enhancement Ore×5 · Stir-Fried Fish Noodles×5 · Jueyun Chili Chicken×5'},
-      exp:null, status:'unconfirmed', note:{ko:'미확인 — gachafeed 활성 목록에 있으나 ‘일부 안 됨’ 신고 표시 · 보상은 확인됨 · 활성 합계 제외', en:'Unconfirmed — in gachafeed’s active list but flagged with failure reports · rewards known · excluded from the active count'}},
-    {code:'GS73XIABBB', reward:{ko:'모라 30,000 · 영웅의 경험×3 · 정제용 마법 광물×5', en:'30,000 Mora · Hero’s Wit×3 · Mystic Enhancement Ore×5'},
-      exp:null, note:{ko:'GS73XOQOTQ와 동일 보상 · 둘 중 하나만 사용 가능', en:'Same reward as GS73XOQOTQ · only one of the two works'}},
-    {code:'GS73XOQOTQ', reward:{ko:'모라 30,000 · 영웅의 경험×3 · 정제용 마법 광물×5', en:'30,000 Mora · Hero’s Wit×3 · Mystic Enhancement Ore×5'},
-      exp:null, note:{ko:'GS73XIABBB와 동일 보상 · 둘 중 하나만 사용 가능', en:'Same reward as GS73XIABBB · only one of the two works'}},
-    {code:'ANASTASYA', reward:{ko:'모라 20,000 · 영웅의 경험×2 · 정제용 마법 광물×2', en:'20,000 Mora · Hero’s Wit×2 · Mystic Enhancement Ore×2'},
-      exp:null, note:{ko:'만료일 미표기', en:'No expiry listed'}},
-    {code:'BDDXLL2RKD9S', reward:{ko:'원석 60 · 모험가의 경험×5', en:'60 Primogems · Adventurer’s Experience×5'},
-      exp:null, note:{ko:'만료일 미표기', en:'No expiry listed'}},
-    {code:'QYJWFB784MFL', reward:{ko:'원석 60 · 모험가의 경험×5', en:'60 Primogems · Adventurer’s Experience×5'},
-      exp:null, note:{ko:'만료일 미표기', en:'No expiry listed'}},
-    {code:'PJ2KEBRAYSRM', reward:{ko:'원석 60 · 모험가의 경험×5', en:'60 Primogems · Adventurer’s Experience×5'},
-      exp:'2026-12-30T00:30:00+09:00', note:{ko:'오늘(12/29) 밤 만료 예정 · 21:27 KST 기준 약 3시간 남음', en:'Ends tonight (Dec 29) · about 3 hours left at 21:27 KST'}},
-    {code:'GENSHINGIFT', reward:{ko:'원석 60 · 모험가의 경험×5', en:'60 Primogems · Adventurer’s Experience×5'},
-      exp:null, always:true, note:{ko:'상시 코드 (간헐 소진)', en:'Always-on code (periodically depleted)'}},
-    {code:'IVYY41SS212I', reward:{ko:'보상 미표기', en:'Reward not listed'},
-      exp:null, status:'unconfirmed', note:{ko:'미확인 — gachafeed 활성 목록에 있으나 보상 미확인 · ‘일부 안 됨’ 신고 · 활성 합계 제외', en:'Unconfirmed — in gachafeed’s active list but rewards unconfirmed · failure reports · excluded from the active count'}}
-  ],
-  codePage:{label:{ko:'공식 리딤 페이지', en:'Official redemption page'}, url:'https://genshin.hoyoverse.com/ko/gift'},
-  codeNote:{ko:'모험 등급 10 이상 필요 · 게임 내: 파이몬 메뉴 → 설정 → 계정 → 적립 코드 · 만료일 미표기는 조사 시점에 만료일이 공지되지 않은 코드입니다.',
-            en:'Requires Adventure Rank 10+ · In-game: Paimon Menu → Settings → Account → Redeem Code · “No expiry listed” means no expiry was published at snapshot time.'},
+  codes:[],
+  codePage:{label:{ko:'Global 공식 기프트 페이지', en:'Global official gift page'}, url:'https://www.arknights.global/gift'},
+  codeNote:{ko:'활성 코드 0건이 정상입니다 (Global 공식 채널 기준). KR 서버 전용 코드도 없음(미확인). 추적 사이트의 MARTHE · SIDESTORY는 오탐 가능성이 높아 제외했고, 별개 작품의 코드도 제외했습니다.',
+            en:'0 active codes is normal (Global official channels). No KR-only codes either (unconfirmed). MARTHE · SIDESTORY from a tracker were excluded as likely false positives, as were codes for a separate title.'},
   guide:{
     points:[
-      {ko:'나선·환상극·원소 반응 조합이 핵심', en:'Spiral Abyss, Imaginarium Theater, and elemental reactions are the core'},
-      {ko:'이벤트로 무료 4★ 양손검 「라이언의 열정」 확보 (12/31~)', en:'Grab the free 4★ claymore 「라이언의 열정」 from the event (from 12/31)'},
-      {ko:'7.4는 공식 미발표 · 1/27 07:00 KST는 추정', en:'7.4 is unannounced · Jan 27 07:00 KST is an estimate'}
+      {ko:'병과·모듈·통합전략이 육성 핵심', en:'Class, module, and Integrated Strategies are the core of progression'},
+      {ko:'이벤트 상점으로 파밍 효율 확보 (무료 ★5 미스 크리스틴)', en:'Use event shops for farming efficiency (free ★5 Miss Christine)'},
+      {ko:'커널/일반 헤드헌팅 일정과 Global 7주년 예고 확인', en:'Track Kernel/Standard headhunting and the Global 7th anniversary preview'}
     ],
     links:[
-      {label:{ko:'공식 공지 (한국)', en:'Official news (KR)'}, url:'https://genshin.hoyoverse.com/ko/news'},
-      {label:{ko:'7.3 업데이트 안내', en:'7.3 update notice'}, url:'https://genshin.hoyoverse.com/ko/news/detail/168359'},
-      {label:{ko:'공식 리딤 페이지', en:'Official redemption'}, url:'https://genshin.hoyoverse.com/ko/gift'},
-      {label:{ko:'HoYoLAB', en:'HoYoLAB'}, url:'https://www.hoyolab.com/'},
-      {label:{ko:'gacha.gg 배너', en:'gacha.gg banners'}, url:'https://www.gacha.gg/genshin-impact/banners'},
-      {label:{ko:'gachafeed 코드', en:'gachafeed codes'}, url:'https://gachafeed.moe/genshin/codes/'},
-      {label:{ko:'Genshin Wiki', en:'Genshin Wiki'}, url:'https://genshin-impact.fandom.com/wiki/Genshin_Impact_Wiki'}
+      {label:{ko:'공식 홈페이지 (한국)', en:'Official site (KR)'}, url:'https://arknights.kr/'},
+      {label:{ko:'공식 카페', en:'Official cafe'}, url:'https://cafe.naver.com/arknightskor'},
+      {label:{ko:'Global 공지', en:'Global news'}, url:'https://www.arknights.global/news'},
+      {label:{ko:'Terra Wiki 이벤트', en:'Terra Wiki events'}, url:'https://arknights.wiki.gg/wiki/Event'},
+      {label:{ko:'arknights.gg 헤드헌팅', en:'arknights.gg headhunting'}, url:'https://arknights.gg/headhunting'},
+      {label:{ko:'arknightsguide 이벤트', en:'arknightsguide events'}, url:'https://arknightsguide.com/events'},
+      {label:{ko:'gagether (한국 미러)', en:'gagether (KR mirror)'}, url:'https://gagether.wiki/ko/games/arknights'}
     ]
   }
 },
-/* ------------------------------------------------------------ 3. BLUE ARCHIVE */
+/* ------------------------------------------------------------ 3. ZZZ */
+{
+  id:'zzz',
+  name:{ko:'젠레스 존 제로', en:'Zenless Zone Zero'},
+  version:{ko:'3.4', en:'3.4'},
+  pubLine:{ko:'HoYoverse · 3.4 「긴 나날의 끝자락」', en:'HoYoverse · 3.4 “The Finality of the Day”'},
+  gc:'#D4FF00', grgb:'212,255,0', ink:'#4A5C00', inkD:'#D4FF00',
+  dna:{ko:'시유 방어전 · 강습전 · W-엔진', en:'Shiyu Defense · Deadly Assault · W-Engine'},
+  pickups:[
+    {name:{ko:'태양을 가져온 자 (S급 · 요원·단조 · 신규)', en:'Sunbringer (S-Rank · Genesis Flare · Armorer · new)'},
+      detail:{ko:'「밤을 태워 이룬 낮」 · A급 루시아나 데 몬테피오 · 벤 빅거 · W-엔진 「몽환의 흑염」', en:'“Burning Night Into Day” · A-Rank Luciana de Montefio · Ben Bigger · W-Engine “Dragonfire Mirage”'},
+      start:'2026-12-02T12:00:00+09:00', end:'2027-01-12T15:59:00+09:00', src:'official'},
+    {name:{ko:'로빈 (S급 · 에테르·방어 · 무료 배포)', en:'Robin (S-Rank · Ether · Defense · FREE)'},
+      detail:{ko:'「빛에 실린 맑은 선율」 · W-엔진 「은하의 운율」 · 「특별한 손님」 로그인으로 1명 무료 (~2027-02-24 06:59)', en:'“Radiant Timbre” · W-Engine “Iridescent Starsong” · 1 free copy via “Special Visitor” login (to Feb 24 06:59)'},
+      start:'2026-12-02T12:00:00+09:00', end:'2027-01-12T15:59:00+09:00', src:'official'},
+    {name:{ko:'카프카 (S급 · 전기·이상 · 신규 스타레일 콜라보)', en:'Kafka (S-Rank · Electric · Anomaly · new HSR collab)'},
+      detail:{ko:'스타레일 콜라보 · 「종막을 향한 야상곡」 · W-엔진 「거미가 남긴 악장」 · 1/1 13:00 오픈', en:'HSR collab · “Final Act’s Nocturne” · W-Engine “Requiem Araneae” · opens Jan 1 13:00'},
+      start:'2027-01-01T13:00:00+09:00', end:'2027-01-21T15:59:00+09:00', src:'tracked'},
+    {name:{ko:'앨리스 타임필드 (S급 · 물리·이상 · 복각)', en:'Alice Thymefield (S-Rank · Physical · Anomaly · rerun)'},
+      detail:{ko:'「고결한 백리향의 맹세」 · W-엔진 「완벽하게 단조된 별」 · 1/1 13:00 오픈 · 1/12 15:59 종료', en:'“Sworn to Noble Courage” · W-Engine “Practiced Perfection” · opens Jan 1 13:00 · ends Jan 12 15:59'},
+      start:'2027-01-01T13:00:00+09:00', end:'2027-01-12T15:59:00+09:00', src:'tracked'}
+  ],
+  updates:[
+    {name:{ko:'3.4 「긴 나날의 끝자락」', en:'3.4 “The Finality of the Day”'},
+      detail:{ko:'2026-12-02 07:00 점검 시작(약 5시간) · 총 42일 · 공식 종료 2027-01-13 07:00 · 점검 보상 폴리크롬 300 + 문제 수정 300', en:'Started Dec 2 07:00 (~5h) · 42 days · official end Jan 13 07:00 · 300 + 300 Polychrome'},
+      start:'2026-12-02T07:00:00+09:00', end:'2027-01-13T07:00:00+09:00', src:'official'},
+    {name:{ko:'3.5 전환', en:'3.5 transition'},
+      detail:{ko:'3.4 공식 종료 시각 기준 · 3.5 점검 공지·제목 미게시 · 예고 에이전트 세실리아 (S · 바람 · 지원), 휴기 (S · 얼음) [추적]', en:'Based on the official 3.4 end time · 3.5 notice & title not posted · teased agents Cecilia (S · Wind · Support), Hugie (S · Ice) [tracker]'},
+      start:'2027-01-13T07:00:00+09:00', src:'est'},
+    {name:{ko:'문제 수정 보상 로그인 수령 마감', en:'Fix compensation claim deadline'},
+      detail:{ko:'공지 표기 2027-01-01 24:59 KST (표기 그대로) · 폴리크롬 300', en:'Notice reads Jan 1, 2027 24:59 KST · 300 Polychrome'},
+      start:null, end:'2027-01-02T00:59:00+09:00', src:'official'}
+  ],
+  events:[
+    {name:{ko:'「특별한 손님」 — 한정 S급 로빈 무료', en:'“Special Visitor” — limited S-Rank Robin free'},
+      detail:{ko:'로그인하면 한정 S급 에이전트 로빈 1명 + 40레벨 육성 보급 + 디스크 2세트', en:'Log in for limited S-rank Robin ×1 + Lv.40 growth supply + 2 Drive Disc sets'},
+      start:'2026-12-02T07:00:00+09:00', end:'2027-02-24T06:59:00+09:00', src:'official'},
+    {name:{ko:'「서프라이즈 배송 중」 — 폴리크롬 1,600', en:'“Surprises Are on the Way” — 1,600 Polychrome'},
+      detail:{ko:'7일 누적 로그인 폴리크롬×1,600 · 1/1 11:00 오픈 ~ 1/12 04:59', en:'1,600 Polychrome over 7 cumulative login days · Jan 1 11:00 – Jan 12 04:59'},
+      start:'2027-01-01T11:00:00+09:00', end:'2027-01-12T04:59:00+09:00', src:'official'},
+    {name:{ko:'「별빛 여정의 약속」 — 폴리크롬 240', en:'“Starbound Rendezvous” — 240 Polychrome'},
+      detail:{ko:'7일 로그인 폴리크롬×240 + 액세서리 「납작 폼폼」', en:'7-day login: 240 Polychrome + accessory “Pom-Pom Plush”'},
+      start:'2026-12-23T11:00:00+09:00', end:'2027-01-12T04:59:00+09:00', src:'official'},
+    {name:{ko:'「연극 같은 꿈에 빠지다」 — 무료 A급 방부 「폼폼」', en:'“Lost in a Theatrical Dream” — free A-Rank Bangboo Pom-Pom'},
+      detail:{ko:'스타레일 콜라보 한정 방부 · 「햄스터 우리」 접근기 · 칭호 [리두의 신예 대스타!] · 폴리크롬', en:'HSR collab limited Bangboo · “Hamster Cage” access device · title “Ridu’s Rookie Superstar!” · Polychrome'},
+      start:'2026-12-02T07:00:00+09:00', end:'2027-01-12T04:59:00+09:00', src:'official'},
+    {name:{ko:'「기이한 미궁: 경매왕을 향해」', en:'“Enigma of the Labyrinth: Auction Tycoon”'},
+      detail:{ko:'4인 경매 · 로프꾼 액세서리 「뱀이 최고지」 · 폴리크롬', en:'4-player auction · Proxy accessory “Who Else But Snake” · Polychrome'},
+      start:'2026-12-02T07:00:00+09:00', end:'2027-01-13T06:59:00+09:00', src:'official'},
+    {name:{ko:'「개막 연출: 기사의 첫 등장」', en:'“Opening Act: A Knight’s First Appearance”'},
+      detail:{ko:'4막 구성 · 체험 에이전트 4명 · 전용 아이콘 [방부나이트 출동] · 칭호 [최우수 액션 감독]', en:'Four acts · four trial Agents · exclusive icon “Bangboo Knight Sortie” · title “Best Action Director”'},
+      start:'2026-12-02T07:00:00+09:00', end:'2027-01-13T06:59:00+09:00', src:'official'},
+    {name:{ko:'「다과회에선 마음껏 털어놓자!」', en:'“Tea Party — Feel Free to Spill!”'},
+      detail:{ko:'이벤트 의뢰 · 명함 [다과회 주최자] · 폴리크롬', en:'Event commissions · namecard “Tea Party Host” · Polychrome'},
+      start:'2026-12-09T11:00:00+09:00', end:'2027-01-04T04:59:00+09:00', src:'official'},
+    {name:{ko:'「알 수 없는 마음!」', en:'“An Unknown Heart!”'},
+      detail:{ko:'「마음 편지」 확인 보상 · 폴리크롬 · Bangboo 티켓', en:'“Heart Letters” check rewards · Polychrome · Bangboo Tickets'},
+      start:'2026-12-16T11:00:00+09:00', end:'2027-01-04T04:59:00+09:00', src:'official'},
+    {name:{ko:'「데이터 현상금-실전 시뮬레이션」 보상 2배', en:'“Data Bounty – Combat Simulation” double rewards'},
+      detail:{ko:'실전 시뮬레이션룸 도전 보상 2배 · 1/7 05:00 ~ 1/12 04:59', en:'Combat Simulation Room challenge rewards ×2 · Jan 7 05:00 – Jan 12 04:59'},
+      start:'2027-01-07T05:00:00+09:00', end:'2027-01-12T04:59:00+09:00', src:'official'}
+  ],
+  codes:[
+    {code:'SEASUNBRINGER', reward:{ko:'W-엔진 에너지 모듈×1 · 데니×20,000', en:'W-Engine Energy Module ×1 · 20,000 Dennies'}, exp:null, note:{ko:'신규(12-27) · 공식 X 게시', en:'New (Dec 27) · posted on official X'}},
+    {code:'RETURN2ZZZ', reward:{ko:'폴리크롬 60 · 데니×6,666', en:'60 Polychrome · 6,666 Dennies'}, exp:null, note:{ko:'ZZZ34SUNBRINGER와 중복 사용 불가로 보도', en:'Reported as not stackable with ZZZ34SUNBRINGER'}},
+    {code:'ZZZ34SUNBRINGER', reward:{ko:'폴리크롬 60 · 데니×6,666', en:'60 Polychrome · 6,666 Dennies'}, exp:null, note:{ko:'3.4 방송 코드', en:'3.4 stream code'}},
+    {code:'ZZZHSRCOLLAB', reward:{ko:'폴리크롬 50', en:'50 Polychrome'}, exp:null, note:{ko:'공식 X 유래 (스타레일 콜라보)', en:'From official X (HSR collab)'}},
+    {code:'HOLLOWRUN34', reward:{ko:'폴리크롬 20 · 데니×2,222', en:'20 Polychrome · 2,222 Dennies'}, exp:null, note:{ko:'만료일 미표기', en:'No expiry listed'}},
+    {code:'LEVELUP34', reward:{ko:'폴리크롬 20 · 데니×2,222', en:'20 Polychrome · 2,222 Dennies'}, exp:null, note:{ko:'만료일 미표기', en:'No expiry listed'}},
+    {code:'INKSHIFT34', reward:{ko:'폴리크롬 20 · 데니×2,222', en:'20 Polychrome · 2,222 Dennies'}, exp:null, note:{ko:'만료일 미표기', en:'No expiry listed'}},
+    {code:'ZENLESSGIFT', reward:{ko:'폴리크롬 50 · 공식 조사관 일지×2 · W-엔진 전원 공급×3 · 방부 알고리즘 모듈×1', en:'50 Polychrome · Official Investigator Log ×2 · W-Engine Power Supply ×3 · Bangboo Algorithm Module ×1'}, exp:null, note:{ko:'장기 유지 코드 (9월 등록)', en:'Long-running code (listed since September)'}},
+    {code:'AGENTVRELEASE34', reward:{ko:'폴리크롬 30', en:'30 Polychrome'}, exp:null, status:'unconfirmed', note:{ko:'미확인 — gachafeed 활성 목록엔 없음(만료 처리 안 됨) · 시도해 볼 수 있는 코드', en:'Unconfirmed — absent from the gachafeed active list (never marked expired) · try at your own risk'}}
+  ],
+  codePage:{label:{ko:'공식 리딤 페이지', en:'Official redemption page'}, url:'https://zenless.hoyoverse.com/redemption?lang=ko-kr'},
+  codeNote:{ko:'게임 내: 메뉴 → 더보기 → 리딤 코드 · 활성 8종 (모두 만료일 미표기) · AGENTVRELEASE34는 미확인으로 분리 · 이미 만료: 3BRINGER1202, SUNCHASER, SUNBRINGERBANGBOO34 등',
+            en:'In-game: Menu → More → Redeem code · 8 active (no expiry listed) · AGENTVRELEASE34 separated as unconfirmed · already expired: 3BRINGER1202, SUNCHASER, SUNBRINGERBANGBOO34, etc.'},
+  guide:{
+    points:[
+      {ko:'시유 방어전·강습전이 핵심 콘텐츠', en:'Shiyu Defense and Deadly Assault are the core modes'},
+      {ko:'에이전트별 W-엔진·디스크 세팅', en:'W-Engine and Drive Disc setup per agent'},
+      {ko:'3.4 로그인 무료 S급 로빈 (~2/24 06:59)', en:'Free S-rank Robin from the 3.4 login event (to Feb 24 06:59)'}
+    ],
+    links:[
+      {label:{ko:'공식 공지 (한국)', en:'Official news (KR)'}, url:'https://zenless.hoyoverse.com/ko-kr/news'},
+      {label:{ko:'3.4 업데이트 공지', en:'3.4 update notice'}, url:'https://zenless.hoyoverse.com/ko-kr/news/167559'},
+      {label:{ko:'공식 리딤 페이지', en:'Official redemption'}, url:'https://zenless.hoyoverse.com/redemption?lang=ko-kr'},
+      {label:{ko:'zenlesscodes 3.4', en:'zenlesscodes 3.4'}, url:'https://zenlesscodes.com/versions/3-4/'},
+      {label:{ko:'gacha.gg 배너', en:'gacha.gg banners'}, url:'https://www.gacha.gg/zenless-zone-zero/banners'},
+      {label:{ko:'bannerhistory 픽업', en:'bannerhistory pickups'}, url:'https://bannerhistory.app/ko/zzz-pickup-history'},
+      {label:{ko:'gachafeed 코드', en:'gachafeed codes'}, url:'https://gachafeed.moe/zzz/codes/'}
+    ]
+  }
+},
+/* ------------------------------------------------------------ 4. BLUE ARCHIVE */
 {
   id:'ba',
   name:{ko:'블루 아카이브', en:'Blue Archive'},
@@ -495,38 +590,46 @@ const GAMES = [
   gc:'#4CA6F2', grgb:'76,166,242', ink:'#0B63B0', inkD:'#7CC4FA',
   dna:{ko:'총력전 · 대결전 · 방어타입', en:'Total Assault · Grand Assault · Defense type'},
   pickups:[
-    {name:{ko:'카스미 (수영복) ★3', en:'카스미 (수영복) ★3'}, detail:{ko:'신규 · 관통·스트라이커', en:'New · Piercing · Striker'},
-      start:'2026-12-22', end:'2027-01-05T10:59:00+09:00', src:'official'},
-    {name:{ko:'모에 (수영복) · 후부키 (수영복) · 세이아 (수영복) · 하스미 (수영복) ★3', en:'모에 (수영복) · 후부키 (수영복) · 세이아 (수영복) · 하스미 (수영복) ★3'},
-      detail:{ko:'복각 4종 (세이아·하스미는 한정 · 스택 별도)', en:'4 reruns (세이아 · 하스미 limited · separate stack)'},
-      start:'2026-12-22', end:'2027-01-05T10:59:00+09:00', src:'official'},
-    {name:{ko:'안나 · 에리나 (신규)', en:'안나 · 에리나 (new)'}, detail:{ko:'신규 픽업 · 1/5 정기점검 후 · 2027-01-05 11:00 ~ 2027-01-19 10:59', en:'New pickup · after Jan 5 maintenance · Jan 5 11:00 – Jan 19 10:59'},
+    {name:{ko:'카스미 (수영복) ★3 — 신규 픽업', en:'Kasumi (Swimsuit) ★3 — new pickup'},
+      detail:{ko:'신규 · 관통·스트라이커 · 통상 (12/22 15:00 ~ 1/5 10:59)', en:'New · Piercing · Striker · permanent (Dec 22 15:00 – Jan 5 10:59)'},
+      start:'2026-12-22T15:00:00+09:00', end:'2027-01-05T10:59:00+09:00', src:'official'},
+    {name:{ko:'세이아 (수영복) · 하스미 (수영복) ★3 — 특별 픽업 복각 (한정)', en:'Seia (Swimsuit) · Hasumi (Swimsuit) ★3 — Unique Pick-Up rerun (limited)'},
+      detail:{ko:'한정 · 특별 픽업 모집에서만 획득 · 특별 스택은 다음 특별·페스 모집으로 이월', en:'Limited · only from Unique Pick-Up · Unique stack carries to the next Unique or Fest banner'},
+      start:'2026-12-22T15:00:00+09:00', end:'2027-01-05T10:59:00+09:00', src:'official'},
+    {name:{ko:'모에 (수영복) · 후부키 (수영복) ★3 — 픽업 복각', en:'Moe (Swimsuit) · Fubuki (Swimsuit) ★3 — Pick-Up rerun'},
+      detail:{ko:'통상 복각 · 픽업 스택은 다음 픽업 모집으로 이월', en:'Permanent rerun · Pick-Up stack carries to the next Pick-Up banner'},
+      start:'2026-12-22T15:00:00+09:00', end:'2027-01-05T10:59:00+09:00', src:'official'},
+    {name:{ko:'안나 · 에리나 (신규)', en:'Anna · Erina (new)'},
+      detail:{ko:'신규 픽업 · 1/5 11:00 정기점검 후 · 안나(관통·경장갑 스트라이커) · 에리나(진동·경장갑 스페셜) [추적]', en:'New pickups · after Jan 5 11:00 maintenance · Anna (Piercing · Light Armor Striker) · Erina (Sonic · Light Armor Special) [tracker]'},
       start:'2027-01-05T11:00:00+09:00', end:'2027-01-19T10:59:00+09:00', src:'tracked'}
   ],
   updates:[
     {name:{ko:'12/22 정기점검 · 업데이트', en:'Dec 22 maintenance · update'},
       detail:{ko:'11:00~15:00 KST · 점검 보상 청휘석 480 (우편 12-29 23:59까지)', en:'11:00–15:00 KST · 480 Pyroxene compensation (mail until Dec 29 23:59)'},
       kind:'maintenance', start:'2026-12-22T11:00:00+09:00', end:'2026-12-22T15:00:00+09:00', src:'official'},
-    {name:{ko:"1/5 정기점검 · 신규 이벤트 「It's our Engine! ~183호를 탈출하라!~」", en:"Jan 5 maintenance · new event “It's our Engine! ~183호를 탈출하라!~”"},
+    {name:{ko:"1/5 정기점검 · 신규 이벤트 「It's our Engine! ~183호를 탈출하라!~」", en:"Jan 5 maintenance · new event “It's our Engine! ~Escape from No. 183!~”"},
       detail:{ko:'2027-01-05 11:00 KST 점검 예정 · 신규 픽업 안나·에리나 · 점검 상세 시간·보상 미확인', en:'Maintenance expected Jan 5 11:00 KST · new Anna · Erina · exact hours & compensation unconfirmed'},
       kind:'maintenance', start:'2027-01-05T11:00:00+09:00', src:'tracked'}
   ],
   events:[
-    {name:{ko:'복각 이벤트 「여름 하늘의 프로미스」', en:'Rerun event 「여름 하늘의 프로미스」'},
-      detail:{ko:'배포 학생 이치카 (수영복) 획득 · 이벤트 상점은 재개방 후 1주 더 운영', en:'Welfare student 이치카 (수영복) · shop open for 1 extra week'},
-      start:'2026-12-22', end:'2027-01-05', src:'tracked'},
+    {name:{ko:'복각 이벤트 「여름 하늘의 프로미스」', en:'Rerun event “Summer Sky Promise”'},
+      detail:{ko:'배포 학생 이치카 (수영복) · 이벤트 상점은 재개방 후 1주 더 운영 (교환 1/12 10:59까지)', en:'Welfare student Ichika (Swimsuit) · shop open for 1 extra week (exchange to Jan 12 10:59)'},
+      start:'2026-12-22T15:00:00+09:00', end:'2027-01-05T10:59:00+09:00', src:'official'},
     {name:{ko:'크리스마스 특별 쿠폰 + 접속 선물', en:'Christmas coupon + login gift'},
       detail:{ko:'청휘석 300 (쿠폰 12-25 10:00~) + 300 (접속 선물 12-24 10:00~) = 합 600', en:'300 (coupon from Dec 25 10:00) + 300 (login gift from Dec 24 10:00) = 600 Pyroxene'},
       start:'2026-12-24T10:00:00+09:00', end:'2026-12-31T23:59:00+09:00', src:'official'},
-    {name:{ko:'대결전 「시로쿠로 · 시가지전」', en:'Grand Assault 「시로쿠로 · 시가지전」'},
-      detail:{ko:'추적 사이트 일정', en:'Tracker schedule'},
-      start:'2026-12-29', end:'2027-01-05', src:'tracked'},
+    {name:{ko:'대결전 「시로&쿠로 · 시가지전」 (시즌 37)', en:'Grand Assault “Shiro & Kuro” (urban)'},
+      detail:{ko:'시즌 37 · 12/29 11:00 ~ 1/5 03:59 · 보상 수령 ~1/26 10:59', en:'Season 37 · Dec 29 11:00 – Jan 5 03:59 · reward claim to Jan 26 10:59'},
+      start:'2026-12-29T11:00:00+09:00', end:'2027-01-05T03:59:00+09:00', src:'tracked'},
     {name:{ko:'12/22 점검 보상 청휘석 480', en:'Dec 22 maintenance reward: 480 Pyroxene'},
       detail:{ko:'우편 수령 12-29 23:59까지', en:'Claim from mail by Dec 29 23:59'},
       start:'2026-12-22T15:00:00+09:00', end:'2026-12-29T23:59:00+09:00', src:'official'},
-    {name:{ko:"신규 이벤트 「It's our Engine! ~183호를 탈출하라!~」", en:"New event “It's our Engine! ~183호를 탈출하라!~”"},
-      detail:{ko:'01-05 ~ 01-19 · 신규 학생 안나·에리나', en:'Jan 5 – Jan 19 · new students 안나 · 에리나'},
-      start:'2027-01-05', end:'2027-01-19', src:'tracked'}
+    {name:{ko:"신규 이벤트 「It's our Engine! ~183호를 탈출하라!~」", en:"New event “It's our Engine! ~Escape from No. 183!~”"},
+      detail:{ko:'01-05 ~ 01-19 · 신규 학생 안나·에리나', en:'Jan 5 – Jan 19 · new students Anna · Erina'},
+      start:'2027-01-05', end:'2027-01-19', src:'tracked'},
+    {name:{ko:'미니 스토리 「용궁으로 가는 길」 (1~2화)', en:'Mini Story “Road to the Dragon Palace” (ep. 1–2)'},
+      detail:{ko:'12/29 11:00 추가 · 한정 미션 1/12 10:59까지', en:'Added Dec 29 11:00 · limited missions to Jan 12 10:59'},
+      start:'2026-12-29T11:00:00+09:00', always:true, src:'official'}
   ],
   codes:[
     {code:'SNOWYTEAPARTY26', reward:{ko:'청휘석 300개', en:'300 Pyroxene'}, exp:'2026-12-31T23:59:00+09:00',
@@ -540,28 +643,31 @@ const GAMES = [
             en:'Select server Korea, then enter member code (in-game Menu → Account → Customer Service) + coupon · KTOWN4U excluded (inactive/unconfirmed) · separate login gift 300 Pyroxene (Dec 24 10:00 – Dec 31 23:59, mail) [tracker]'},
   jp:{
     pickups:[
-      {name:{ko:'이쿠미 · 마미 (신규, Sonic) ★3', en:'이쿠미 · 마미 (new, Sonic) ★3'}, detail:{ko:'JP 12/23 업데이트 후', en:'After the JP Dec 23 update'},
-        start:'2026-12-23', end:'2027-01-06T10:59:00+09:00', src:'official'},
-      {name:{ko:'리콜렉트 모집 (7명 중 1명 지정)', en:'Recollect recruitment (pick 1 of 7)'},
-        detail:{ko:'와카모 · 호시노(수영복) · 미카 · 하나코(수영복) · 히나(드레스) · 호시노(무장) · 시로코*테러', en:'와카모 · 호시노(수영복) · 미카 · 하나코(수영복) · 히나(드레스) · 호시노(무장) · 시로코*테러'},
+      {name:{ko:'이쿠미 · 마미 (신규) ★3', en:'Ikumi · Mami (new) ★3'}, detail:{ko:'JP 12/23 업데이트 후 · 12/23 21:00 ~ 1/6 10:59 JST', en:'After the JP Dec 23 update · Dec 23 21:00 – Jan 6 10:59 JST'},
+        start:'2026-12-23T21:00:00+09:00', end:'2027-01-06T10:59:00+09:00', src:'official'},
+      {name:{ko:'리콜렉트 모집 (7명 중 1명 선택)', en:'Recollect Recruitment (pick 1 of 7)'},
+        detail:{ko:'와카모 · 호시노(수영복) · 미카 · 하나코(수영복) · 히나(드레스) · 호시노(무장) · 시로코*테러', en:'Wakamo · Hoshino (Swimsuit) · Mika · Hanako (Swimsuit) · Hina (Dress) · Hoshino (Battle) · Shiroko (Terror)'},
         start:'2026-12-30T11:00:00+09:00', end:'2027-01-06T10:59:00+09:00', src:'official'}
     ],
     updates:[
       {name:{ko:'JP 12/23 정기점검', en:'JP Dec 23 maintenance'}, detail:{ko:'11:00~21:00 JST 예정', en:'Scheduled 11:00–21:00 JST'},
         kind:'maintenance', start:'2026-12-23T11:00:00+09:00', end:'2026-12-23T21:00:00+09:00', src:'official'},
-      {name:{ko:'JP 다음 점검', en:'JP next maintenance'}, detail:{ko:'정기점검 주기 기준 · JP 공지 미확인 · 이후 합동화력연습 「호위 연습」 01-06~01-13', en:'Based on the regular cycle · JP notice unconfirmed · then Joint Exercise 「호위 연습」 Jan 6–13'},
+      {name:{ko:'JP 다음 점검', en:'JP next maintenance'}, detail:{ko:'정기점검 주기 기준 · JP 공지 미확인 · 이후 합동화력연습 「호위 연습」 01-06~01-13', en:'Based on the regular cycle · JP notice unconfirmed · then Joint Firing Exercise “Escort Drill” Jan 6–13'},
         kind:'maintenance', start:'2027-01-06T11:00:00+09:00', src:'est'}
     ],
     events:[
-      {name:{ko:'「ENGAGE! ~트리니티 포레스트에 숨은 수수께끼~」', en:'“ENGAGE! ~트리니티 포레스트에 숨은 수수께끼~”'},
+      {name:{ko:'「ENGAGE! ~트리니티 포레스트에 숨은 수수께끼~」', en:'“ENGAGE! ~Mystery in the Trinity Forest~”'},
         detail:{ko:'JP 이벤트 · 교환 01-13 10:59까지', en:'JP event · shop until Jan 13 10:59'},
-        start:'2026-12-23', end:'2027-01-06T10:59:00+09:00', src:'official'},
-      {name:{ko:'총력전 「예로니무스」 (실내전·경장갑)', en:'Total Assault 「예로니무스」 (indoor · light armor)'},
+        start:'2026-12-23T21:00:00+09:00', end:'2027-01-06T10:59:00+09:00', src:'official'},
+      {name:{ko:'총력전 「히에로니무스」 (실내전·경장갑)', en:'Total Assault “Hieronymus” (indoor · light armor)'},
+        detail:{ko:'12/30 11:00 ~ 1/6 03:59 JST · 공격 타입 폭발', en:'Dec 30 11:00 – Jan 6 03:59 JST · Explosive attack type'},
         start:'2026-12-30T11:00:00+09:00', end:'2027-01-06T03:59:00+09:00', src:'official'},
-      {name:{ko:'제약해제결전 「티페레트」', en:'Unlimited Decagrammaton 「티페레트」'},
-        start:'2026-12-24', end:'2027-01-20', src:'official'},
-      {name:{ko:'합동화력연습 「호위 연습」', en:'Joint Exercise 「호위 연습」'},
-        start:'2027-01-06', end:'2027-01-13', src:'tracked'},
+      {name:{ko:'제약해결결전 「티페레트」', en:'Limit Break Decisive Battle “Tifaret”'},
+        detail:{ko:'12/24 11:00 ~ 1/20 03:59 JST · 실내 · 탄력장갑', en:'Dec 24 11:00 – Jan 20 03:59 JST · Indoor · Elastic Armor'},
+        start:'2026-12-24T11:00:00+09:00', end:'2027-01-20T03:59:00+09:00', src:'official'},
+      {name:{ko:'합동화력연습 「호위 연습」', en:'Joint Firing Exercise “Escort Drill”'},
+        detail:{ko:'1/6 11:00 ~ 1/13 03:59 JST · 시가지 · 탄력장갑', en:'Jan 6 11:00 – Jan 13 03:59 JST · Urban · Elastic Armor'},
+        start:'2027-01-06T11:00:00+09:00', end:'2027-01-13T03:59:00+09:00', src:'tracked'},
       {name:{ko:'퍼블리셔 변경 — 기존 시리얼코드 교환 사이트 종료 예정', en:'Publisher change — old serial code site ends'},
         detail:{ko:'2027-01-20(수) 점검 시작 이후 이용 불가 · 유효기간 내 코드는 그 전에 교환 권장 [공식 JP]', en:'Unavailable after the Jan 20, 2027 maintenance · redeem valid codes before then [official JP]'},
         kind:'notice', start:'2027-01-20', src:'official'}
@@ -586,231 +692,299 @@ const GAMES = [
     ]
   }
 },
-/* ------------------------------------------------------------ 4. ZZZ */
+/* ------------------------------------------------------------ 5. GENSHIN */
 {
-  id:'zzz',
-  name:{ko:'젠레스 존 제로', en:'Zenless Zone Zero'},
-  version:{ko:'3.4', en:'3.4'},
-  pubLine:{ko:'HoYoverse · 3.4 「긴 나날의 끝자락」', en:'HoYoverse · 3.4 “The Finality of the Day”'},
-  gc:'#D4FF00', grgb:'212,255,0', ink:'#4A5C00', inkD:'#D4FF00',
-  dna:{ko:'시유 방어전 · 강습전 · W-엔진', en:'Shiyu Defense · Deadly Assault · W-Engine'},
+  id:'genshin',
+  name:{ko:'원신', en:'Genshin Impact'},
+  version:{ko:'7.3', en:'7.3'},
+  pubLine:{ko:'HoYoverse · 7.3 「그녀가 사랑한 세상」', en:'HoYoverse · 7.3 “The World She Loves”'},
+  gc:'#C9A45C', grgb:'201,164,92', ink:'#7A5A16', inkD:'#D3BC8E',
+  dna:{ko:'나선 · 환상극 · 원소 반응', en:'Spiral Abyss · Imaginarium · Reactions'},
   pickups:[
-    {name:{ko:'로빈 (S, 에테르·방어)', en:'로빈 (S, Ether · Defense)'},
-      detail:{ko:'「빛에 실린 맑은 선율」 (Radiant Timbre) · A급 루시아나 데 몬테피오 · 벤 빅거 · W-엔진 「은하의 운율」', en:'“Radiant Timbre” · A-rank 루시아나 데 몬테피오 · 벤 빅거 · W-Engine 「은하의 운율」'},
-      start:'2026-12-02T12:00:00+09:00', end:'2027-01-12T15:59:00+09:00', src:'official'},
-    {name:{ko:'태양을 가져온 자 (S, 요원·단조)', en:'태양을 가져온 자 (S, Attack · ...)'},
-      detail:{ko:'「밤을 태워 이룬 낮」 (Burning Night Into Day) · W-엔진 「몽환의 흑염」', en:'“Burning Night Into Day” · W-Engine 「몽환의 흑염」'},
-      start:'2026-12-02T12:00:00+09:00', end:'2027-01-12T15:59:00+09:00', src:'official'},
-    {name:{ko:'카프카 (S, 전기·이상, 신규)', en:'카프카 (S, Electric · Anomaly, new)'},
-      detail:{ko:'스타레일 콜라보 · 「종막을 향한 야상곡」 (Final Act\'s Nocturne) · W-엔진 「거미가 남긴 악장」', en:'HSR collab · “Final Act\'s Nocturne” · W-Engine 「거미가 남긴 악장」'},
-      start:'2027-01-01T13:00:00+09:00', end:'2027-01-21T15:59:00+09:00', src:'tracked'},
-    {name:{ko:'앨리스 타임필드 (S, 물리·이상, 복각)', en:'앨리스 타임필드 (S, Physical · Anomaly, rerun)'},
-      detail:{ko:'「Sworn to Noble Courage」', en:'“Sworn to Noble Courage”'},
-      start:'2027-01-01T13:00:00+09:00', end:'2027-01-12T15:59:00+09:00', src:'tracked'}
+    {name:{ko:'아나스타샤 (5★ 얼음·활)', en:'Anastasya (5★ Cryo · Bow)'},
+      detail:{ko:'「극야의 첫 여명」 · 4★ 알료샤·레일라·설탕 · 12/16 12:00 ~ 1/5 18:59', en:'“Darkest Night Turns to Dawn” · 4★ Alyosha · Layla · Sucrose · Dec 16 12:00 – Jan 5 18:59'},
+      start:'2026-12-16T12:00:00+09:00', end:'2027-01-05T18:59:00+09:00', src:'official'},
+    {name:{ko:'다니카 (5★ 번개·양손검)', en:'Danica (5★ Electro · Claymore)'},
+      detail:{ko:'「별을 섬기는 자」 · 4★ 알료샤·레일라·설탕 · 1/5 18:59 종료', en:'“In the Pale Star’s Service” · 4★ Alyosha · Layla · Sucrose · ends Jan 5 18:59'},
+      start:'2026-12-16T12:00:00+09:00', end:'2027-01-05T18:59:00+09:00', src:'official'},
+    {name:{ko:'무기 기원 「신의 주조」 — 은빛 백야 · 봄의 파도', en:'Weapon wish “Epitome Invocation” — Silverdawn · Torrents of Spring'},
+      detail:{ko:'5★ 활 · 양손검 2종 픽업 · 12/16 12:00 ~ 1/5 18:59', en:'Two 5★ rate-ups (Bow · Claymore) · Dec 16 12:00 – Jan 5 18:59'},
+      start:'2026-12-16T12:00:00+09:00', end:'2027-01-05T18:59:00+09:00', src:'official'},
+    {name:{ko:'니콜 · 바르카 (복각)', en:'Nicole · Varka (rerun)'},
+      detail:{ko:'7.3 후반 · 1/5 19:00 오픈 예정 ~ 1/26 15:59 · 기원명·4★·무기 기원은 공지 전', en:'7.3 phase 2 · opens Jan 5 19:00 – Jan 26 15:59 · banner name, 4★ and weapon picks not posted'},
+      start:'2027-01-05T19:00:00+09:00', end:'2027-01-26T15:59:00+09:00', src:'official'}
   ],
   updates:[
-    {name:{ko:'3.4 「긴 나날의 끝자락」', en:'3.4 “The Finality of the Day”'},
-      detail:{ko:'2026-12-02 07:00 점검 시작(약 5시간) · 총 42일 · 공식 종료 2027-01-13 07:00 · 점검 보상 폴리크롬 300 + 문제 수정 300', en:'Started Dec 2 07:00 (~5h) · 42 days · official end Jan 13 07:00 · 300 + 300 Polychrome'},
-      start:'2026-12-02T07:00:00+09:00', end:'2027-01-13T07:00:00+09:00', src:'official'},
-    {name:{ko:'3.5 전환', en:'3.5 transition'},
-      detail:{ko:'3.4 공식 종료 시각 기준 · 3.5 점검 공지·제목 미게시 · 예고 에이전트 세실리아 (S, 바람·지원), 휴기 (S, 얼음) [추적]', en:'Based on the official 3.4 end time · 3.5 notice & title not posted · teased agents 세실리아 (S, Wind · Support), 휴기 (S, Ice) [tracker]'},
-      start:'2027-01-13T07:00:00+09:00', src:'est'},
-    {name:{ko:'문제 수정 보상 로그인 수령 마감', en:'Fix compensation claim deadline'},
-      detail:{ko:'공지 표기 2027-01-01 24:59 KST (표기 그대로)', en:'Notice reads Jan 1, 2027 24:59 KST'},
-      start:null, end:'2027-01-01', src:'official'}
+    {name:{ko:'7.3 「그녀가 사랑한 세상」', en:'7.3 “The World She Loves”'},
+      detail:{ko:'2026-12-16 07:00 점검 시작 (약 5시간) · 점검 보상 원석 300 + 문제 수정 보상 300 · 7.3 기간 2027-01-27 07:00까지', en:'Started Dec 16 07:00 (~5h maintenance) · 300 + 300 Primogem compensation · 7.3 runs to Jan 27, 2027 07:00'},
+      start:'2026-12-16T07:00:00+09:00', end:'2027-01-27T07:00:00+09:00', src:'official'},
+    {name:{ko:'7.4 버전 (공식 미발표)', en:'Version 7.4 (not announced)'},
+      detail:{ko:'7.3 공지 종료 시각과 7.0~7.3 42일 주기로 계산 · 점검 2027-01-27 07:00 약 5시간 예상 · 제목·신규 캐릭터·방송일 미확인', en:'Estimated from the notice end time and the 42-day cycle of 7.0–7.3 · maintenance around Jan 27, 2027 07:00 (~5h) · title, new characters, stream date unconfirmed'},
+      start:'2027-01-27T07:00:00+09:00', src:'est'}
   ],
   events:[
-    {name:{ko:'「특별한 손님」 — 로빈 무료', en:'「특별한 손님」 — free Robin'},
-      detail:{ko:'로그인하면 한정 S급 에이전트 로빈 무료 + 40레벨 육성 보급 + 추천 디스크 2세트', en:'Log in for limited S-rank agent 로빈 + level 40 growth supply + 2 recommended disc sets'},
-      start:'2026-12-02T07:00:00+09:00', end:'2027-02-24T06:59:00+09:00', src:'official'},
-    {name:{ko:'「서프라이즈 배송 중」', en:'「서프라이즈 배송 중」'},
-      detail:{ko:'7일 누적 로그인 폴리크롬 1,600', en:'7-day cumulative login: 1,600 Polychrome'},
-      start:'2027-01-01T11:00:00+09:00', end:'2027-01-12T04:59:00+09:00', src:'official'},
-    {name:{ko:'「별빛 여정의 약속」', en:'「별빛 여정의 약속」'},
-      detail:{ko:'7일 로그인 폴리크롬 240 + 액세서리 「납작 폼폼」', en:'7-day login: 240 Polychrome + accessory 「납작 폼폼」'},
-      start:'2026-12-23T11:00:00+09:00', end:'2027-01-12T04:59:00+09:00', src:'official'},
-    {name:{ko:'「연극 같은 꿈에 빠지다」 · 「기이한 미궁」 · 「개막 연출」', en:'「연극 같은 꿈에 빠지다」 · 「기이한 미궁」 · 「개막 연출」'},
-      detail:{ko:'무료 A급 방부 「폼폼」·칭호·폴리크롬 (~1/12 04:59) · 기이한 미궁 ~1/13 06:59 · 개막 연출 ~1/13 06:59', en:'Free A-rank Bangboo 「폼폼」 · title · Polychrome (to Jan 12 04:59) · others to Jan 13 06:59'},
-      start:'2026-12-02T07:00:00+09:00', end:'2027-01-12T04:59:00+09:00', src:'official'}
+    {name:{ko:'「바람의 노래와 꽃의 이름」 (메인 이벤트)', en:'“The Wind’s Refrain, the Flower’s Name” (main event)'},
+      detail:{ko:'노엘 · 보상 원석 920 · 무료 4★ 양손검 「라이언의 열정」 및 재련 재료 · 지식의 왕관 · 12/31 11:00 ~ 1/18 04:59', en:'Noelle · 920 Primogems · free 4★ claymore “Blazing Lionfang” + refinement materials · Crown of Insight · Dec 31 11:00 – Jan 18 04:59'},
+      start:'2026-12-31T11:00:00+09:00', end:'2027-01-18T04:59:00+09:00', src:'official'},
+    {name:{ko:'마신 임무 제7장 제7막·제8막', en:'Archon Quest Chapter 7 Acts 7–8'},
+      detail:{ko:'「무구한 여명을 향해」·「그녀가 사랑한 세상」 영구 개방 · 기간 한정 보상 원석 620 (2027-01-26 15:59까지)', en:'Permanently open · limited 620 Primogems (to Jan 26 15:59)'},
+      start:'2026-12-16T12:00:00+09:00', end:'2027-01-26T15:59:00+09:00', src:'official'},
+    {name:{ko:'스티지언 온슬로트 (Stygian Onslaught)', en:'Stygian Onslaught'},
+      detail:{ko:'원석 450 · 깨달음의 먼지 · 12/23 11:00 ~ 1/26 04:59 · 1/2 04:59까지 「혼란 폭주」 기간(비경 유물 추가 파밍)', en:'450 Primogems · Dust of Enlightenment · Dec 23 11:00 – Jan 26 04:59 · “Disturbance Outbreak” extra artifact farming until Jan 2 04:59'},
+      start:'2026-12-23T11:00:00+09:00', end:'2027-01-26T04:59:00+09:00', src:'official'},
+    {name:{ko:'「따뜻한 겨울의 놀이공원」', en:'“Winter Funfair Frolic”'},
+      detail:{ko:'별바다 세계 · 겨울 한정 보상 · 임무 12/28 13:00 ~ 1/11 04:59 · 콘텐츠 1/15 04:59까지', en:'Miliastra Wonderland · winter-limited rewards · missions Dec 28 13:00 – Jan 11 04:59 · content to Jan 15 04:59'},
+      start:'2026-12-28T13:00:00+09:00', end:'2027-01-15T04:59:00+09:00', src:'official'},
+    {name:{ko:'웹 이벤트 「겨울이 끝나간다」', en:'Web event “Winter Nears Its End”'},
+      detail:{ko:'12-16 13:00 ~ 12-30 00:59 KST (공지 12-29 23:59:59 UTC+8) · 오늘 밤 종료', en:'Dec 16 13:00 – Dec 30 00:59 KST (notice 23:59:59 UTC+8 on Dec 29) · ends tonight'},
+      start:'2026-12-16T13:00:00+09:00', end:'2026-12-30T00:59:00+09:00', src:'official'},
+    {name:{ko:'「전략 기획: 통찰의 탐구」', en:'“Strategic Planning: Insightful Inquiry”'},
+      detail:{ko:'원석 420 · 전술 보드 시뮬레이션 · 1/8 ~ 1/18 (추적 사이트 기준)', en:'420 Primogems · tactical board simulation · Jan 8–18 (tracker basis)'},
+      start:'2027-01-08', end:'2027-01-18', src:'tracked'},
+    {name:{ko:'「축성의 격류」', en:'“Overflowing Favor”'},
+      detail:{ko:'성유물 비경 보상 2배 · 1/18 05:00 ~ 1/25 04:59 · 7.3 이벤트 일정표 기준', en:'Double artifact domain rewards · Jan 18 05:00 – Jan 25 04:59 · from the 7.3 event calendar'},
+      start:'2027-01-18T05:00:00+09:00', end:'2027-01-25T04:59:00+09:00', src:'tracked'}
   ],
   codes:[
-    {code:'SEASUNBRINGER', reward:{ko:'W-엔진 에너지 모듈×1 · 데니×20,000', en:'W-Engine Energy Module×1 · 20,000 Dennies'}, exp:null, note:{ko:'신규(12-27) · 공식 X 게시', en:'New (Dec 27) · official X'}},
-    {code:'RETURN2ZZZ', reward:{ko:'폴리크롬 60 · 데니×6,666', en:'60 Polychrome · 6,666 Dennies'}, exp:null, note:{ko:'ZZZ34SUNBRINGER와 중복 사용 불가로 보도', en:'Reported as not stackable with ZZZ34SUNBRINGER'}},
-    {code:'ZZZ34SUNBRINGER', reward:{ko:'폴리크롬 60 · 데니×6,666', en:'60 Polychrome · 6,666 Dennies'}, exp:null, note:{ko:'3.4 방송 코드', en:'3.4 stream code'}},
-    {code:'ZZZHSRCOLLAB', reward:{ko:'폴리크롬 50', en:'50 Polychrome'}, exp:null, note:{ko:'공식 X 유래(콜라보)', en:'From official X (collab)'}},
-    {code:'HOLLOWRUN34', reward:{ko:'폴리크롬 20 · 데니×2,222', en:'20 Polychrome · 2,222 Dennies'}, exp:null, note:{ko:'만료일 미표기', en:'No expiry listed'}},
-    {code:'LEVELUP34', reward:{ko:'폴리크롬 20 · 데니×2,222', en:'20 Polychrome · 2,222 Dennies'}, exp:null, note:{ko:'만료일 미표기', en:'No expiry listed'}},
-    {code:'INKSHIFT34', reward:{ko:'폴리크롬 20 · 데니×2,222', en:'20 Polychrome · 2,222 Dennies'}, exp:null, note:{ko:'만료일 미표기', en:'No expiry listed'}},
-    {code:'ZENLESSGIFT', reward:{ko:'폴리크롬 50 · 공식 조사관 일지×2 · W-엔진 전원 공급×3 · 방부 알고리즘 모듈×1', en:'50 Polychrome · Official Investigator Log×2 · W-Engine Power Supply×3 · Bangboo Algorithm Module×1'}, exp:null, note:{ko:'장기 유지 코드(9월 등록)', en:'Long-running code (listed since September)'}},
-    {code:'AGENTVRELEASE34', reward:{ko:'폴리크롬 30', en:'30 Polychrome'}, exp:null, status:'unconfirmed', note:{ko:'미확인 — gachafeed 활성 목록엔 없음(만료 처리 안 됨) · 시도해 볼 코드', en:'Unconfirmed — absent from gachafeed active list (never marked expired) · try at your own risk'}}
+    {code:'TSARITSA', reward:{ko:'원석 30 · 모라 20,000 · 영웅의 경험×2', en:'30 Primogems · 20,000 Mora · 2 Hero’s Wit'}, exp:null,
+      note:{ko:'신규 (12/29) · 공식 X·추적 사이트 추가 · 만료일 미표기', en:'New (Dec 29) · added by official X and trackers · no expiry listed'}},
+    {code:'HAPPYNEWYEAR', reward:{ko:'모라 20,000 · 영웅의 경험×3 · 「영원한 겨울의 은혜」×1 · 「아침의 질서」×1 · 서리꽃 수프×1 · 무지개 아리아×1 · 「에너지 보충식」×1', en:'20,000 Mora · 3 Hero’s Wit · Grace of Everwinter ×1 · Order of the Morning ×1 · Hoarfrost Soup ×1 · Iridescent Aria ×1 · “Energy-Replenishing Meal” ×1'},
+      exp:'2027-01-10T01:00:00+09:00', note:{ko:'신규 (12/28) · 공식 X 게시 · 출처 표기 1/10 00:00 UTC+8 (= 01:00 KST) / gachafeed 1/9', en:'New (Dec 28) · official X · end 1/10 00:00 UTC+8 (= 01:00 KST) per NextStage / Jan 9 per gachafeed'}},
+    {code:'TsaritsasCallToArms', reward:{ko:'원석 40 · 모라 20,000 · 영웅의 경험×3', en:'40 Primogems · 20,000 Mora · 3 Hero’s Wit'},
+      exp:'2027-01-16T00:59:00+09:00', note:{ko:'공식 공지 「여왕의 소집령」 유래 · 만료 2027-01-15 23:59 UTC+8 (= 1/16 00:59 KST)', en:'From the official “Tsaritsa’s Call to Arms” notice · ends Jan 15 23:59 UTC+8 (= Jan 16 00:59 KST)'}},
+    {code:'AMONGSNEZHNAYA', reward:{ko:'모라 20,000 · 영웅의 경험×3 · 베리 아이스크림 · 민트 젤리', en:'20,000 Mora · 3 Hero’s Wit · Rimecurrant Ice Cream · Mint Jelly'}, exp:null,
+      note:{ko:'공식 X 유래 · gachafeed에 일부 ‘안 됨’ 신고 표시(교차 확인 중) · 만료일 미표기', en:'From official X · gachafeed flags some failure reports (being checked) · no expiry listed'}},
+    {code:'GS73XIABBB', reward:{ko:'모라 30,000 · 영웅의 경험×3 · 정제용 마법 광물×5', en:'30,000 Mora · 3 Hero’s Wit · 5 Mystic Enhancement Ore'}, exp:null,
+      note:{ko:'GS73XOQOTQ와 같은 보상 · 둘 중 하나만 사용 가능', en:'Same rewards as GS73XOQOTQ · only one of the pair can be used'}},
+    {code:'GS73XOQOTQ', reward:{ko:'모라 30,000 · 영웅의 경험×3 · 정제용 마법 광물×5', en:'30,000 Mora · 3 Hero’s Wit · 5 Mystic Enhancement Ore'}, exp:null,
+      note:{ko:'GS73XIABBB와 같은 보상 · 둘 중 하나만 사용 가능', en:'Same rewards as GS73XIABBB · only one of the pair can be used'}},
+    {code:'ANASTASYA', reward:{ko:'모라 20,000 · 영웅의 경험×2 · 정제용 마법 광물×2', en:'20,000 Mora · 2 Hero’s Wit · 2 Mystic Enhancement Ore'}, exp:null,
+      note:{ko:'공식 X 유래 · 만료일 미표기', en:'From official X · no expiry listed'}},
+    {code:'BDDXLL2RKD9S', reward:{ko:'원석 60 · 모험가의 경험×5', en:'60 Primogems · 5 Adventurer’s Experience'}, exp:null,
+      note:{ko:'만료일 미표기', en:'No expiry listed'}},
+    {code:'QYJWFB784MFL', reward:{ko:'원석 60 · 모험가의 경험×5', en:'60 Primogems · 5 Adventurer’s Experience'}, exp:null,
+      note:{ko:'만료일 미표기 · 11월 등록 코드', en:'No expiry listed · listed since November'}},
+    {code:'PJ2KEBRAYSRM', reward:{ko:'원석 60 · 모험가의 경험×5', en:'60 Primogems · 5 Adventurer’s Experience'},
+      exp:'2026-12-30T00:30:00+09:00', note:{ko:'오늘(12/29) 밤 만료 예정 · 21:27 KST 기준 약 3시간 남음', en:'Ends tonight (Dec 29) · about 3 hours left at 21:27 KST'}},
+    {code:'GENSHINGIFT', reward:{ko:'원석 50 · 영웅의 경험×3', en:'50 Primogems · 3 Hero’s Wit'}, exp:null, always:true,
+      note:{ko:'상시 코드 (간헐 소진) · gacha.gg 12/23 일시 중단 표기, GameWith는 무기한으로 기재', en:'Permanent (periodically capped) · gacha.gg listed it stopped Dec 23; GameWith keeps it as no-expiry'}},
+    {code:'ULBBS93Q1I7R', reward:{ko:'모라 10,000 · 모험가의 경험×10 · 정제용 광물×5 · 생선 볶음면×5 · 절운고추 치킨×5', en:'10,000 Mora · 10 Adventurer’s Experience · 5 Fine Enhancement Ore · 5 Stir-Fried Fish Noodles · 5 Jueyun Chili Chicken'},
+      exp:null, status:'unconfirmed', note:{ko:'gachafeed 활성 목록에 있으나 ‘일부 안 됨’ 신고 표시 · gacha.gg는 작동으로 표기 · 보상은 확인됨 · 활성 합계 제외', en:'In gachafeed’s active list but flagged with failure reports · gacha.gg lists it as working · rewards known · excluded from the active count'}},
+    {code:'IVYY41SS212I', reward:{ko:'보상 미표기', en:'Rewards not listed'}, exp:null, status:'unconfirmed',
+      note:{ko:'gachafeed 활성 목록에 있으나 보상 미확인 · ‘일부 안 됨’ 신고 · 활성 합계 제외', en:'In gachafeed’s active list but rewards unconfirmed · failure reports · excluded from the active count'}}
   ],
-  codePage:{label:{ko:'공식 리딤 페이지', en:'Official redemption page'}, url:'https://zenless.hoyoverse.com/redemption?lang=ko-kr'},
-  codeNote:{ko:'게임 내: 메뉴 → 더보기 → 리딤 코드 · 활성 8종 (모두 만료일 미표기) · AGENTVRELEASE34는 미확인으로 분리 · 이미 만료: 3BRINGER1202, SUNCHASER, SUNBRINGERBANGBOO34 등',
-            en:'In-game: Menu → More → Redeem code · 8 active (no expiry listed) · AGENTVRELEASE34 separated as unconfirmed · already expired: 3BRINGER1202, SUNCHASER, SUNBRINGERBANGBOO34, etc.'},
+  codePage:{label:{ko:'공식 리딤 페이지', en:'Official redemption page'}, url:'https://genshin.hoyoverse.com/ko/gift'},
+  codeNote:{ko:'모험 등급 10 이상 필요 · 게임 내: 파이몬 메뉴 → 설정 → 계정 → 적립 코드 · 만료일 미표기는 조사 시점에 만료일이 공지되지 않은 코드입니다. 활성 11종(상시 1종 포함) · 미확인 2종은 활성 합계 제외.',
+            en:'Requires Adventure Rank 10+ · In-game: Paimon Menu → Settings → Account → Redeem Code · “No expiry listed” means no expiry was published at snapshot time. 11 active (incl. 1 always-on) · 2 unconfirmed excluded from the active count.'},
   guide:{
     points:[
-      {ko:'시유 방어전·강습전이 핵심 콘텐츠', en:'Shiyu Defense and Deadly Assault are the core modes'},
-      {ko:'에이전트별 W-엔진·디스크 세팅', en:'W-Engine and Drive Disc setup per agent'},
-      {ko:'3.4 로그인 무료 S급 로빈 (~2/24 06:59)', en:'Free S-rank 로빈 from the 3.4 login event (to Feb 24 06:59)'}
+      {ko:'나선·환상극·원소 반응 조합이 핵심', en:'Spiral Abyss, Imaginarium Theater, and elemental reactions are the core'},
+      {ko:'이벤트로 무료 4★ 양손검 「라이언의 열정」 확보 (12/31~)', en:'Grab the free 4★ claymore “Blazing Lionfang” from the event (from Dec 31)'},
+      {ko:'7.4는 공식 미발표 · 1/27 07:00 KST는 추정', en:'7.4 is unannounced · Jan 27 07:00 KST is an estimate'}
     ],
     links:[
-      {label:{ko:'공식 공지 (한국)', en:'Official news (KR)'}, url:'https://zenless.hoyoverse.com/ko-kr/news'},
-      {label:{ko:'3.4 업데이트 공지', en:'3.4 update notice'}, url:'https://zenless.hoyoverse.com/ko-kr/news/167559'},
-      {label:{ko:'공식 리딤 페이지', en:'Official redemption'}, url:'https://zenless.hoyoverse.com/redemption?lang=ko-kr'},
-      {label:{ko:'zenlesscodes 3.4', en:'zenlesscodes 3.4'}, url:'https://zenlesscodes.com/versions/3-4/'},
-      {label:{ko:'gacha.gg 배너', en:'gacha.gg banners'}, url:'https://www.gacha.gg/zenless-zone-zero/banners'},
-      {label:{ko:'bannerhistory 픽업', en:'bannerhistory pickups'}, url:'https://bannerhistory.app/ko/zzz-pickup-history'},
-      {label:{ko:'gachafeed 코드', en:'gachafeed codes'}, url:'https://gachafeed.moe/zzz/codes/'}
+      {label:{ko:'공식 공지 (한국)', en:'Official news (KR)'}, url:'https://genshin.hoyoverse.com/ko/news'},
+      {label:{ko:'7.3 업데이트 안내', en:'7.3 update details'}, url:'https://genshin.hoyoverse.com/ko/news/detail/168359'},
+      {label:{ko:'공식 리딤 페이지', en:'Official redemption'}, url:'https://genshin.hoyoverse.com/ko/gift'},
+      {label:{ko:'HoYoLAB', en:'HoYoLAB'}, url:'https://www.hoyolab.com/'},
+      {label:{ko:'gacha.gg 배너', en:'gacha.gg banners'}, url:'https://www.gacha.gg/genshin-impact/banners'},
+      {label:{ko:'gachafeed 코드', en:'gachafeed codes'}, url:'https://gachafeed.moe/genshin/codes/'},
+      {label:{ko:'Genshin Wiki', en:'Genshin Wiki'}, url:'https://genshin-impact.fandom.com/wiki/Genshin_Impact_Wiki'}
     ]
   }
 },
-/* ------------------------------------------------------------ 5. HONKAI IMPACT 3RD */
+/* ------------------------------------------------------------ 6. HONKAI: STAR RAIL */
 {
-  id:'hi3',
-  name:{ko:'붕괴3rd', en:'Honkai Impact 3rd'},
-  version:{ko:'9.2', en:'9.2'},
-  pubLine:{ko:'HoYoverse · 9.2 「천외의 여행자」 · KR/GL', en:'HoYoverse · 9.2 “Alone in the Vast Beyond” · KR/GL'},
-  gc:'#4DD0FF', grgb:'77,208,255', ink:'#0A6C8F', inkD:'#7CD8FF',
-  dna:{ko:'초끈 공간 · 기억 전장 · 낙원', en:'Superstring · Memorial Arena · Elysian Realm'},
+  id:'hsr',
+  name:{ko:'붕괴: 스타레일', en:'Honkai: Star Rail'},
+  version:{ko:'4.8', en:'4.8'},
+  pubLine:{ko:'HoYoverse · 4.8 「필름에서 온 여행객」 · KR/GL', en:'HoYoverse · 4.8 “Traveler from the Film Reel” · KR/GL'},
+  gc:'#7B6CF6', grgb:'123,108,246', ink:'#4B3FB8', inkD:'#B4ABFF',
+  dna:{ko:'혼돈의 기억 · 허구 이야기 · 종말의 환영', en:'Memory of Chaos · Pure Fiction · Apocalyptic Shadow'},
   pickups:[
-    {name:{ko:'비타 (S급 협력 캐릭터) · 협력 보급 (AstralOp Supply)', en:'비타 (S-rank AstralOp) · AstralOp Supply'},
-      detail:{ko:'최대 60회 확정 · 첫 60회 10회마다 장비 보급 카드×2 (최대 12장) · 9.3 복각 예정', en:'Guaranteed within 60 pulls · every 10 of the first 60 gives 2 equipment cards (max 12) · rerun in 9.3'},
-      start:'2026-12-24T17:00:00+09:00', end:'2027-02-05T12:00:00+09:00', src:'officialCite'},
-    {name:{ko:'장비 보급 — 「별의 여행자」 추천', en:'Equipment supply — recommended for 「별의 여행자」'},
-      detail:{ko:'신의 열쇠 「페더 디바이스」 (+초월 「페더 디바이스·포켓 점퍼」) + 성흔 「별하늘의 악사」 세트 · 기간 미확인 (GachaHub 1/7 04:00 표기, 공지 미명시)', en:'Key 「페더 디바이스」 + stigma 「별하늘의 악사」 set · duration unconfirmed (GachaHub shows Jan 7 04:00; notice omits it)'},
-      start:null, end:null, src:'unk'}
+    {name:{ko:'엘렌 (5★ · 파멸·얼음 · 신규 · ZZZ 콜라보 한정)', en:'Ellen (5★ · Destruction · Ice · NEW · ZZZ collab limited)'},
+      detail:{ko:'「심해, 방해 금지」 · 4★ 나타샤 · 페라 · 한아 · 전용 광추 「비 오는 날엔 근무 배정 금지」 · 12/23 12:00 ~ 2/1 04:59', en:'“Let Sleeping Sharks Lie” · 4★ Natasha · Pela · Hanya · Signature LC “No Shifts on Rainy Days” · Dec 23 12:00 – Feb 1 04:59'},
+      start:'2026-12-23T12:00:00+09:00', end:'2027-02-01T04:59:00+09:00', src:'official'},
+    {name:{ko:'아스트라 야오 (5★ · 화합·양자 · 신규 · 무료 배포)', en:'Astra Yao (5★ · Harmony · Quantum · NEW · FREE)'},
+      detail:{ko:'「피어나는 찬란한 빛」 · 「교차하는 선율」 로그인으로 1명 무료 · 전용 광추 「밝게 빛나는 그녀처럼」', en:'“The Greatest Glow” · 1 free copy via “Intersecting Melodies” login · Signature LC “Shine Bright Like Her”'},
+      start:'2026-12-23T12:00:00+09:00', end:'2027-02-01T04:59:00+09:00', src:'official'},
+    {name:{ko:'로빈·서머레토 (5★ · 기억·바람 · 복각)', en:'Robin • Summeretto (5★ · Remembrance · Wind · rerun)'},
+      detail:{ko:'「서머 앙상블」 · 1/13 12:59 종료 · 전용 광추 「그대는 나아가 노래하리니」', en:'“Summer Chorus” · ends Jan 13 12:59 · Signature LC “Rise and Sing”'},
+      start:'2026-12-23T12:00:00+09:00', end:'2027-01-13T12:59:00+09:00', src:'official'},
+    {name:{ko:'어벤츄린·웨이브 (5★ · 환락·양자 · 복각 · 후반 예고)', en:'Aventurine • Waveflair (5★ · Elation · Quantum · rerun · phase 2)'},
+      detail:{ko:'「넘실대는 금빛 파도」 · 1/13 13:00 오픈 ~ 2/1 04:59 · 전용 광추 「파도에 내던진 한여름」', en:'“Over the Gilded Tides” · opens Jan 13 13:00 – Feb 1 04:59 · Signature LC “Summer Rides the Surf”'},
+      start:'2027-01-13T13:00:00+09:00', end:'2027-02-01T04:59:00+09:00', src:'tracked'}
   ],
   updates:[
-    {name:{ko:'9.2 「천외의 여행자」', en:'9.2 “Alone in the Vast Beyond”'},
-      detail:{ko:'2026-12-24 17:00 ~ 2027-02-25 · 점검 11:00~17:00(약 6시간) · 점검 보상 수정 600개 (수령 2027-01-07 04:00까지)', en:'Dec 24 17:00 – Feb 25, 2027 · maintenance 11:00–17:00 (~6h) · 600 Crystals (claim by Jan 7 04:00)'},
-      start:'2026-12-24T17:00:00+09:00', end:'2027-02-25', src:'official'},
-    {name:{ko:'9.3', en:'9.3'},
-      detail:{ko:'9.2 공식 종료일 기준 · 제목·신규 캐릭터·점검 시각 미확인 (유출성 정보 제외)', en:'Based on the 9.2 official end date · title, new characters, maintenance time unconfirmed'},
-      start:'2027-02-25', src:'est'}
+    {name:{ko:'4.8 「필름에서 온 여행객」', en:'4.8 “Traveler from the Film Reel”'},
+      detail:{ko:'2026-12-23 07:00~12:00 점검 · 4.8 기간 ~ 2027-02-01 07:00 · 5.0 정보 미발표', en:'Maintenance Dec 23 07:00–12:00 · 4.8 runs to Feb 1, 2027 07:00 · 5.0 details not announced'},
+      start:'2026-12-23T12:00:00+09:00', end:'2027-02-01T07:00:00+09:00', src:'official'}
   ],
   events:[
-    {name:{ko:'테마 이벤트 「스페셜 공연 대작전」', en:'Theme event 「스페셜 공연 대작전」'},
-      detail:{ko:'부생·도진의 날개 전용 코스튬 「천상의 흑깃」, 첫 공연 기념 메달, 수정, 소스 프리즘 등', en:'Costume 「천상의 흑깃」, first-show medal, Crystals, Source Prisms'},
-      start:'2026-12-24T17:00:00+09:00', end:'2027-01-07T04:00:00+09:00', src:'tracked'},
-    {name:{ko:'보너스 이벤트 「반가운 날갯짓」', en:'Bonus event 「반가운 날갯짓」'},
-      detail:{ko:'화면 임무 5개 중 4개 완료 시 「별의 여행자」 캐릭터 카드', en:'Complete 4 of 5 missions for a 「별의 여행자」 character card'},
-      start:'2026-12-24T17:00:00+09:00', end:'2027-01-07T04:00:00+09:00', src:'tracked'},
-    {name:{ko:'메인 스토리 「천외 그림자의 독백」', en:'Main story 「천외 그림자의 독백」'},
-      detail:{ko:'별의 속편 1장 · 수정·소스 프리즘 보상 · 9.2 기간', en:'Chapter 1 · Crystals & Source Prisms · runs through 9.2'},
-      start:'2026-12-24T17:00:00+09:00', end:'2027-02-25', src:'officialCite'},
-    {name:{ko:'기타 9.2 이벤트 · 로그인 보상', en:'Other 9.2 events · login rewards'},
-      detail:{ko:'「망치 한 방, 인생 역전!」 경매 이벤트 · 「별의 소망」 기간 한정 누적 충전 · 로그인 이벤트 성흔 「별하늘의 악사」 선택 상자×1', en:'Auction event · limited cumulative top-up · login stigma selector ×1'},
-      start:'2026-12-24T17:00:00+09:00', end:'2027-02-25', src:'official'}
+    {name:{ko:'「교차하는 선율」 — 한정 ★5 아스트라 야오 무료', en:'“Intersecting Melodies” — free limited 5★ Astra Yao'},
+      detail:{ko:'로그인 즉시 콜라보 한정 ★5 아스트라 야오 1명 + Lv.60 육성 재료 · 4.8 ~ 5.0 종료 전 (5.0 종료일 미발표)', en:'Log in for a collab limited 5★ Astra Yao + Lv.60 materials · 4.8 until Version 5.0 ends (5.0 end date not announced)'},
+      start:'2026-12-23T12:00:00+09:00', end:null, src:'official'},
+    {name:{ko:'「별의 선물」 — 7일 누적 출석', en:'“Gift of Odyssey” — 7-day check-in'},
+      detail:{ko:'별의 궤도 전용티켓×10 + 콜라보 펫 「이아스」 · 서버 1/31 03:59 → KST 1/31 04:59', en:'10 Star Rail Special Passes + collab pet “Eous” · server Jan 31 03:59 → Jan 31 04:59 KST'},
+      start:'2026-12-23T12:00:00+09:00', end:'2027-01-31T04:59:00+09:00', src:'official'},
+    {name:{ko:'「『웅나』 낙원 교향곡!」 — ZZZ 콜라보 이벤트', en:'“En-nah” Arcadia Symphony! — ZZZ collab event'},
+      detail:{ko:'성옥×1,360 · 자가 변형성 레진×1 · 운명의 발자취×2 · 개척 코디 머리장식 「사기등등」', en:'1,360 Stellar Jade · 1 Self-Modeling Resin · 2 Tracks of Destiny · Trailblazer head accessory'},
+      start:'2026-12-23T12:00:00+09:00', end:'2027-02-01T04:59:00+09:00', src:'official'},
+    {name:{ko:'개척 임무 「필름에서 온 여행객」 · 후문 「이상 낙원 유람기」', en:'Trailblaze Mission “Traveler from the Film Reel” · Continuance “Planarcadia Reverie”'},
+      detail:{ko:'신규 스토리 2편 + 신규 필드 「이상 사물 수용소」 · 4.8 업데이트 후 영구 개방', en:'Two new stories + new field “ASC Center” · permanently available after the 4.8 update'},
+      start:'2026-12-23T12:00:00+09:00', always:true, src:'official'},
+    {name:{ko:'「무명의 공훈」 4.8', en:'“Nameless Honor” 4.8'},
+      detail:{ko:'공훈 레벨 최대 Lv.70 · 별의 궤도 티켓 · 자가 변형성 레진 · 운명의 발자취', en:'Honor level up to Lv.70 · Star Rail Passes · Self-Modeling Resin · Tracks of Destiny'},
+      start:'2026-12-23T12:00:00+09:00', end:'2027-02-01T04:59:00+09:00', src:'official'},
+    {name:{ko:'「차원 분열」 — 차원 장신구 2배 드랍', en:'“Planar Fissure” — double Planar Ornament drops'},
+      detail:{ko:'차원 장신구 도전 보상 2배 (횟수 제한) · 1/4 05:00 ~ 1/18 04:59', en:'Double Planar Ornament rewards (limited count) · Jan 4 05:00 – Jan 18 04:59'},
+      start:'2027-01-04T05:00:00+09:00', end:'2027-01-18T04:59:00+09:00', src:'tracked'},
+    {name:{ko:'「주사위부터 시작하는 수용」', en:'“Containment Starts With a Roll”'},
+      detail:{ko:'이상 사물 수용소 · 성옥×500 · 운명의 발자취×1 · 1/13 13:00 ~ 2/1 04:59', en:'ASC Center · 500 Stellar Jade · 1 Track of Destiny · Jan 13 13:00 – Feb 1 04:59'},
+      start:'2027-01-13T13:00:00+09:00', end:'2027-02-01T04:59:00+09:00', src:'official'},
+    {name:{ko:'「출발 준비」 — 5.0 육성 재료 미리 획득', en:'“Ready to Move Out” — preview 5.0 materials'},
+      detail:{ko:'5.0 유물·캐릭터 육성 재료 + 매일 개척력×120 · 1/20 21:30 ~ 2/1 04:59', en:'Some Version 5.0 Relics and character materials + an extra 120 Trailblaze Power a day · Jan 20 21:30 – Feb 1 04:59'},
+      start:'2027-01-20T21:30:00+09:00', end:'2027-02-01T04:59:00+09:00', src:'official'}
   ],
   codes:[
-    {code:'ZYI8UOJY6Z', reward:{ko:'수정 100', en:'100 Crystals'}, exp:'2027-01-25T00:59:00+09:00', scope:'global',
-      note:{ko:'공식 X 12-27 게시 · 만료 2027-01-24 23:59 UTC+8 = 1/25 00:59 KST', en:'Official X Dec 27 · expires Jan 24 23:59 UTC+8 = Jan 25 00:59 KST'}},
-    {code:'JQSMMXE5TO', reward:{ko:'성석 500 · 체력 물약×1 · HOHO 방학 티켓×4', en:'500 Asterite · Stamina Potion×1 · HOHO vacation ticket×4'}, exp:'2027-01-20T23:59:00+09:00', scope:'global',
-      note:{ko:'만료 2027-01-20', en:'Expires Jan 20, 2027'}},
-    {code:'SEEYOU2027', reward:{ko:'수정 60', en:'60 Crystals'}, exp:'2027-01-06T23:59:00+09:00', scope:'global',
-      note:{ko:'만료 2027-01-06', en:'Expires Jan 6, 2027'}},
-    {code:'N61QCLK6JK', reward:{ko:'성석 500 · 체력 물약×1 · HOHO 방학 티켓×4', en:'500 Asterite · Stamina Potion×1 · HOHO vacation ticket×4'}, exp:'2027-01-06T23:59:00+09:00', scope:'global',
-      note:{ko:'만료 2027-01-06', en:'Expires Jan 6, 2027'}},
-    {code:'L3SRL2HW5K', reward:{ko:'성석 500 · 체력 물약×1 · HOHO 방학 티켓×4', en:'500 Asterite · Stamina Potion×1 · HOHO vacation ticket×4'}, exp:'2026-12-29T23:59:00+09:00', scope:'global',
-      note:{ko:'2026-12-29 (오늘) 만료', en:'Expires today, Dec 29, 2026'}}
+    {code:'5A5VAMGNBAV3', reward:{ko:'성옥×50 · 신용 포인트×10,000', en:'50 Stellar Jade · 10,000 Credits'}, exp:null,
+      note:{ko:'신규 (12/24) · 공식 리딤코드 · 만료일 미공지 — 조기 종료될 수 있음', en:'New (Dec 24) · official redeem code · no end date announced — may end early'}},
+    {code:'STARRAILZZZERO', reward:{ko:'여행 가이드×3 · ≪복슬복슬호≫ 다기능 응원봉×2', en:'3 Traveler’s Guide · 2 The Fluffy Multi-Functional Fan Glowstick'}, exp:null,
+      note:{ko:'신규 (12/23) · ZZZ 콜라보 코드 · 공식 리딤코드 · 만료일 미공지 — 조기 종료될 수 있음', en:'New (Dec 23) · ZZZ collab code · official redeem code · no end date announced — may end early'}},
+    {code:'4TKSX77Y58QK', reward:{ko:'성옥×30 · 여행 가이드×3 · 응축한 에테르×5 · 유실된 황금 파편×4 · 신용 포인트×20,000', en:'30 Stellar Jade · 3 Traveler’s Guide · 5 Condensed Aether · 4 Lost Gold Fragment · 20,000 Credits'}, exp:null,
+      note:{ko:'추적 사이트 활성 목록 · 만료일 미공지', en:'Tracker-listed active · no end date announced'}},
+    {code:'5S6ZHRWTDNJB', reward:{ko:'성옥×60', en:'60 Stellar Jade'}, exp:null,
+      note:{ko:'추적 사이트 활성 목록 (12/23 재작동 확인) · 만료일 미공지', en:'Tracker-listed active (working again Dec 23) · no end date announced'}},
+    {code:'CREATIONNYMPH', reward:{ko:'성옥×60 · 연료×1 · 영웅 변수×1', en:'60 Stellar Jade · 1 Fuel · 1 Heroic Variable'}, exp:null, always:true,
+      note:{ko:'상시 코드 (오케마 숨은 코드) · 만료일 미공지', en:'Permanent code (hidden in Okhema) · no end date'}},
+    {code:'FAREWELL', reward:{ko:'성옥×60 · 연료×1', en:'60 Stellar Jade · 1 Fuel'}, exp:null, always:true,
+      note:{ko:'상시 코드 (스틱시아 숨은 코드) · 만료일 미공지', en:'Permanent code (hidden in Styxia) · no end date'}},
+    {code:'OMEGA', reward:{ko:'성옥×60 · 연료×1', en:'60 Stellar Jade · 1 Fuel'}, exp:null, always:true,
+      note:{ko:'상시 코드 (11/07 공개) · 만료일 미공지', en:'Permanent code (listed Nov 7, 2025) · no end date'}},
+    {code:'IFYOUAREREADINGTHIS', reward:{ko:'성옥×60 · 연료×1', en:'60 Stellar Jade · 1 Fuel'}, exp:null, always:true,
+      note:{ko:'상시 코드 · 만료일 미공지', en:'Permanent code · no end date'}},
+    {code:'STARRAILGIFT', reward:{ko:'성옥×50 · 여행 가이드×2 · 병 소다×5 · 신용 포인트×10,000', en:'50 Stellar Jade · 2 Traveler’s Guide · 5 Bottled Soda · 10,000 Credits'}, exp:null, always:true,
+      note:{ko:'출시 상시 코드 · 만료일 미공지', en:'Launch permanent code · no end date'}},
+    {code:'CTK5DRQVT48F', reward:{ko:'보상 미표기', en:'Rewards not listed'}, exp:null, status:'unconfirmed',
+      note:{ko:'gacha.gg·Game8 추적 목록에 12/23 추가된 활성 코드로 표기 · 보상 미공개 · 오래된 코드일 수 있음 · 활성 합계 제외', en:'Listed as an active Dec 23 code by gacha.gg and Game8 · rewards unpublished · may be an older code · excluded from the active count'}}
+  ],
+  codePage:{label:{ko:'공식 리딤 페이지', en:'Official redemption page'}, url:'https://hsr.hoyoverse.com/gift'},
+  codeNote:{ko:'2026-12-29 22:40 KST 기준으로 추적 사이트를 다시 대조했어요. 활성 9종(상시 코드 5종 포함) · CTK5DRQVT48F는 보상 미공개로 미확인 분리 · 실제 게임 내 교환은 미검증(이미 사용했거나 우편 임무 미완료면 실패).',
+            en:'Re-checked at 22:40 KST on Dec 29, 2026 against trackers. 9 active (including 5 permanent codes) · CTK5DRQVT48F separated as unconfirmed (rewards unpublished) · in-game redemption not verified (fails if already used or the mail quest is not cleared).'},
+  guide:{
+    points:[
+      {ko:'혼돈의 기억·허구 이야기·종말의 환영이 주간 엔드콘텐츠', en:'Memory of Chaos, Pure Fiction, and Apocalyptic Shadow are the weekly endgame'},
+      {ko:'4.8 네 캐릭터 워프는 같은 캐릭터 천장을 공유 (로빈·서머레토 → 어벤츄린·웨이브)', en:'All four 4.8 character warps share one pity (Robin • Summeretto → Aventurine • Waveflair)'},
+      {ko:'로그인만으로 ★5 아스트라 야오 무료 · 「교차하는 선율」', en:'Free 5★ Astra Yao just by logging in · “Intersecting Melodies”'}
+    ],
+    links:[
+      {label:{ko:'공식 뉴스 (한국)', en:'Official news (KR)'}, url:'https://hsr.hoyoverse.com/ko-kr/news'},
+      {label:{ko:'4.8 업데이트 안내', en:'4.8 update details'}, url:'https://hsr.hoyoverse.com/ko-kr/news/168353'},
+      {label:{ko:'공식 리딤 페이지', en:'Official redemption page'}, url:'https://hsr.hoyoverse.com/gift'},
+      {label:{ko:'HoYoLAB', en:'HoYoLAB'}, url:'https://www.hoyolab.com/'},
+      {label:{ko:'gacha.gg 엔드컨텐츠', en:'gacha.gg endgame modes'}, url:'https://www.gacha.gg/honkai-star-rail/modes'},
+      {label:{ko:'gacha.gg 리딤코드', en:'gacha.gg codes'}, url:'https://www.gacha.gg/honkai-star-rail/codes'},
+      {label:{ko:'Tooltip.gg 4.8 일정', en:'Tooltip.gg 4.8 schedule'}, url:'https://tooltip.gg/ko/gacha-games/honkai-star-rail/version-4-8/'},
+      {label:{ko:'Prydwen 스타레일', en:'Prydwen Star Rail'}, url:'https://www.prydwen.gg/star-rail/'},
+      {label:{ko:'Fandom 스타레일 위키', en:'HSR Fandom Wiki'}, url:'https://honkai-star-rail.fandom.com/wiki/Honkai:_Star_Rail_Wiki'}
+    ]
+  }
+},
+/* ------------------------------------------------------------ 7. WUTHERING WAVES */
+{
+  id:'wuwa',
+  name:{ko:'명조', en:'Wuthering Waves'},
+  version:{ko:'4.0', en:'4.0'},
+  pubLine:{ko:'KURO GAMES · 4.0 · KR/GL · Asia', en:'KURO GAMES · 4.0 · KR/GL · Asia'},
+  gc:'#2AA6A6', grgb:'42,166,166', ink:'#0E5D60', inkD:'#52D1C6',
+  dna:{ko:'튜닝 · 역경의 탑 · 죽음의 노래 · 에코', en:'Convene · Tower of Adversity · Whimpering Wastes · Echoes'},
+  pickups:[
+    {name:{ko:'안나 (5성 · 용융·증폭기 · 신규)', en:'Anna (5★ · Fusion · Rectifier · NEW)'},
+      detail:{ko:'「핏빛에 빠져든 밤」 · 서브 딜러 · 피해 증폭 · 4.0 전반 (12/22 12:00 ~ 1/14 10:59)', en:'“Night Drowned in Crimson” · Sub-DPS · DMG Amp · V4.0 Phase I (Dec 22 12:00 – Jan 14 10:59)'},
+      start:'2026-12-22T12:00:00+09:00', end:'2027-01-14T10:59:00+09:00', src:'official'},
+    {name:{ko:'에이메스 (5성 · 용융·직검 · 복각)', en:'Aemeath (5★ · Fusion · Sword · rerun)'},
+      detail:{ko:'「봄바람을 타고 온 별의 여정」 · 메인 딜러 · 조화 파동/불꽃 · 4.0 전반 복각', en:'“Take Flight in Spring” · Main DPS · Tune Rupture/Fusion Burst · V4.0 Phase I rerun'},
+      start:'2026-12-22T12:00:00+09:00', end:'2027-01-14T10:59:00+09:00', src:'official'},
+    {name:{ko:'모니에 (5성 · 용융·대검 · 복각)', en:'Mornye (5★ · Fusion · Broadblade · rerun)'},
+      detail:{ko:'「별빛이 닿을 수 없는 곳에 있다 해도」 · 서포터 · 치유 · 4.0 전반 복각', en:'“Distant May the Starlights Be” · Support · Healer · V4.0 Phase I rerun'},
+      start:'2026-12-22T12:00:00+09:00', end:'2027-01-14T10:59:00+09:00', src:'official'},
+    {name:{ko:'루시 (5성 · 회절·권총 · 콜라보)', en:'Lucy (5★ · Spectro · Pistols · collab)'},
+      detail:{ko:'「달 위를 거니는 꿈」 · 메인 딜러 · 조화 해킹 · 콜라보 최종 복각 (2/1 12:59 종료 · 재복각 없음)', en:'“Dreaming Upon the Moon” · Main DPS · Tune Hack · final collab rerun (ends Feb 1 12:59 · never returns)'},
+      start:'2026-12-22T12:00:00+09:00', end:'2027-02-01T12:59:00+09:00', src:'official'},
+    {name:{ko:'레베카 (5성 · 전도·권총 · 콜라보)', en:'Rebecca (5★ · Electro · Pistols · collab)'},
+      detail:{ko:'「잿불 속 다시 깨어난 분노」 · 서브 딜러 · 강공격 지원 · 콜라보 최종 복각', en:'“Rekindled Embers of Rage” · Sub-DPS · Heavy Attack buffer · final collab rerun'},
+      start:'2026-12-22T12:00:00+09:00', end:'2027-02-01T12:59:00+09:00', src:'official'},
+    {name:{ko:'(예정) 루시엘 · 청초 · 데니아 — 4.0 후반', en:'(Upcoming) Lucielle · Qingxiao · Denia — V4.0 Phase II'},
+      detail:{ko:'1/14 11:00 오픈 ~ 2/1 12:59 · 루시엘(회절·권총·힐러) · 청초(기류·직검) · 데니아(용융·증폭기)', en:'Opens Jan 14 11:00 – Feb 1 12:59 · Lucielle (Spectro · Pistols healer) · Qingxiao (Aero · Sword) · Denia (Fusion · Rectifier)'},
+      start:'2027-01-14T11:00:00+09:00', end:'2027-02-01T12:59:00+09:00', src:'tracked'}
+  ],
+  updates:[
+    {name:{ko:'4.0 「저물어 가는 고향, 아물지 않은 상처」', en:'4.0 “Homebound, Into Twilight, Scars and All”'},
+      detail:{ko:'2026-12-22 12:00 ~ 2027-02-01 12:59 · 아시아 서버(UTC+8) 공지 → KST +1시간 환산', en:'Dec 22 12:00 – Feb 1, 2027 12:59 · Asia server (UTC+8) notices shown +1h in KST'},
+      start:'2026-12-22T12:00:00+09:00', end:'2027-02-01T12:59:00+09:00', src:'official'},
+    {name:{ko:'4.1 버전 업데이트 [추정]', en:'V4.1 update [Est.]'},
+      detail:{ko:'2027-02-02 05:00~12:00 KST 점검 추정 · 공식 미발표', en:'Maintenance expected Feb 2, 2027 05:00–12:00 UTC+9 · not announced'},
+      start:'2027-02-02T05:00:00+09:00', end:'2027-02-02T12:00:00+09:00', src:'est'}
+  ],
+  events:[
+    {name:{ko:'종말 매트릭스 · 악몽의 끝 (3주기 1페이즈)', en:'Endstate Matrix · Nightmare’s End (Cycle 3, Phase I)'},
+      detail:{ko:'12/29 05:00 시작 ~ 4.1 점검 전 · 단계 보상 별의 소리 400', en:'Starts Dec 29 05:00 · until 4.1 maintenance · 400 Astrite stage reward'},
+      start:'2026-12-29T05:00:00+09:00', end:'2027-02-02T04:59:00+09:00', src:'official'},
+    {name:{ko:'스퀘어 업 · 게임 오브 페이트', en:'Square Up: Game of Fate'},
+      detail:{ko:'별의 소리 1,200 · 칭호 · 메카슈트 랩핑 · 이상 에코 · 한정 목록 2/1 12:59 마감', en:'1,200 Astrite · title · Mechsuit livery · Phantom Echo · limited list ends Feb 1 12:59'},
+      start:'2026-12-22T12:00:00+09:00', end:'2027-02-01T12:59:00+09:00', src:'official'},
+    {name:{ko:'신 연방 · 서막의 초대', en:'New Federation: An Invitation'},
+      detail:{ko:'별의 소리 최대 300 · 조수 임무 제5장 제1막 진행 · 2/1 12:59 마감', en:'Up to 300 Astrite · Main Quest Chapter V Act I progress · ends Feb 1 12:59'},
+      start:'2026-12-22T12:00:00+09:00', end:'2027-02-01T12:59:00+09:00', src:'official'},
+    {name:{ko:'광야의 선물 · 7일 출석', en:'Gifts of Wilderness · 7-Day Login'},
+      detail:{ko:'금빛 파도의 무늬 ×5 · 회오리의 무늬 ×5 · 7일 로그인', en:'Radiant Tide ×5 · Lustrous Tide ×5 · 7-day login'},
+      start:'2026-12-22T12:00:00+09:00', end:'2027-02-01T04:59:00+09:00', src:'official'},
+    {name:{ko:'옛 그림자를 찾아서', en:'Traces of the Past'},
+      detail:{ko:'별의 소리 400 · 육성 재료 · 12/31 05:00 ~ 1/14 04:59', en:'400 Astrite · upgrade materials · Dec 31 05:00 – Jan 14 04:59'},
+      start:'2026-12-31T05:00:00+09:00', end:'2027-01-14T04:59:00+09:00', src:'official'},
+    {name:{ko:'울림의 영역 · 2배 보상', en:'Bountiful Crescendo · Double Drops'},
+      detail:{ko:'모의 전투·무기 돌파 재료 2배 · 1/7 05:00 ~ 1/14 04:59', en:'Double Simulation and Forgery drops · Jan 7 05:00 – Jan 14 04:59'},
+      start:'2027-01-07T05:00:00+09:00', end:'2027-01-14T04:59:00+09:00', src:'tracked'},
+    {name:{ko:'껍질 속에서 꾸는 꿈 · 한정 출석', en:'Dream in the Shell · Limited Login'},
+      detail:{ko:'별의 소리 800 · 「침묵」 메카슈트 랩핑 · 4.0 후반 (1/14 11:00 ~ 2/1 04:59)', en:'800 Astrite · “Silence” Mechsuit livery · V4.0 Phase II (Jan 14 11:00 – Feb 1 04:59)'},
+      start:'2027-01-14T11:00:00+09:00', end:'2027-02-01T04:59:00+09:00', src:'official'},
+    {name:{ko:'동기화 시뮬레이션', en:'Sync Simulation'},
+      detail:{ko:'별의 소리 500 · 육성 재료 · 7개 스테이지 · 1/14 11:00 ~ 2/1 04:59', en:'500 Astrite · upgrade materials · 7 stages · Jan 14 11:00 – Feb 1 04:59'},
+      start:'2027-01-14T11:00:00+09:00', end:'2027-02-01T04:59:00+09:00', src:'official'},
+    {name:{ko:'조수 탐험 · 버팔로 산맥', en:'Beyond the Waves: Sierra Buffalo'},
+      detail:{ko:'별의 소리 400 · 회오리의 무늬 ×5 · 1/21 05:00 ~ 2/1 04:59', en:'400 Astrite · Lustrous Tide ×5 · Jan 21 05:00 – Feb 1 04:59'},
+      start:'2027-01-21T05:00:00+09:00', end:'2027-02-01T04:59:00+09:00', src:'official'},
+    {name:{ko:'솔라리스 복귀 초대 · 웹 이벤트', en:'Back to Solaris · Web Event'},
+      detail:{ko:'최대 별의 소리 530 · 클램 코인 · 복귀 방랑자 초대 (1/30까지 코드 연동 권장)', en:'Up to 530 Astrite · Shell Credits · invite returning Rovers (link by Jan 30)'},
+      start:'2026-12-22T12:00:00+09:00', end:'2027-02-02T00:59:00+09:00', src:'official'}
+  ],
+  codes:[
+    {code:'WUTHERINGGIFT', reward:{ko:'별의 소리 50 · 고급 공명 촉진제 2 · 중급 부활 흡입기 2 · 중급 에너지 보충제 2 · 클램 코인 10,000', en:'Astrite ×50 · Premium Resonance Potion ×2 · Medium Revival Inhaler ×2 · Medium Energy Bag ×2 · Shell Credit ×10,000'}, exp:null,
+      note:{ko:'장기 초대 코드. 공식 만료일 미공지이며 영구 보장은 아님. 일부 계정은 이미 사용했거나 실패할 수 있음 [미검증].', en:'Long-running welcome code. No official expiry announced, which does not make it permanent. Some accounts report failure or prior use [not tested].'}},
+    {code:'WuwaTappo', reward:{ko:'Wuwa Tappo 데스크톱 펫 앱 전용 · 양양: 클래식 1종 (별의 소리 없음)', en:'Wuwa Tappo desktop pet app only · Yangyang: Classic collectible (no Astrite)'}, exp:null, status:'unconfirmed',
+      note:{ko:'게임 내 리딤코드가 아님. 쿠로게임즈가 2026-10-26 영구 유효라고 안내한 앱 전용 코드 [추적].', en:'Not an in-game redemption code. Kuro’s Oct 26, 2026 post says it is permanently valid in the desktop app [tracked].'}},
+    {code:'DVME2MOHOQJT', reward:{ko:'별의 소리 20 주장 · 단일 사이트만 게시', en:'Claimed 20 Astrite · single-site listing'}, exp:null, status:'unconfirmed',
+      note:{ko:'교차 검증된 두 번째 출처 없음. 입력 성공을 보장하지 않으며 활성 코드로 세지 않음.', en:'No second independent source. Success is not guaranteed and it is not counted as active.'}}
   ],
   codePage:null,
-  codeNote:{ko:'KR 서버 전용 코드는 이번 조사에서 확인되지 않음(미확인). 아래 5종은 Global(NA/EU) 서버 전용 — 다른 서버에서는 사용 불가. 입력: 게임 내 브리지 좌상단 함장 아바타 → 계정 → 보상 교환 (웹 교환 페이지 없음).',
-            en:'No KR-server codes confirmed in this check (unconfirmed). The 5 below are Global (NA/EU) only — not usable on other servers. Redeem in-game: bridge top-left captain avatar → Account → Exchange rewards (no web page).'},
+  codeNote:{ko:'게임 내 단말기 → 설정 → 기타 설정 → 리딤코드 입력 · 연각 Lv.2 이상 · 대소문자 구분 · 계정당 1회 · 공식 웹 리딤 페이지 없음 · 활성 1종(WUTHERINGGIFT) · 미확인 2종은 활성 합계 제외(WuwaTappo는 데스크톱 앱 전용, DVME2MOHOQJT는 단일 출처)',
+            en:'In-game terminal → Settings → Other → Redeem code · Union Lv.2+ · case-sensitive · once per account · no official web redemption page · 1 active (WUTHERINGGIFT) · 2 unverified excluded from the active count (WuwaTappo is desktop-app only; DVME2MOHOQJT is single-source)'},
   guide:{
     points:[
-      {ko:'초끈 공간·기억 전장·낙원이 주간 콘텐츠', en:'Superstring Dimension, Memorial Arena, and Elysian Realm are the weekly core'},
-      {ko:'비타 협력 보급 ~2/5 12:00 (최대 60회 확정)', en:'비타 AstralOp supply to Feb 5 12:00 (guaranteed within 60 pulls)'},
-      {ko:'KR 서버 코드 없음 · Global 전용 코드만 확인됨', en:'No KR-server codes · Global-only codes confirmed'}
+      {ko:'캐릭터 80 / 160 천장 · 무기 80회 100% 확정 · 콜라보는 별도 천장', en:'Character 80 / 160 pity · weapon 80 guaranteed · collab has its own pity'},
+      {ko:'4.0 전반 픽업은 1/14 10:59 종료 → 11:00 후반(루시엘·청초·데니아) 시작', en:'V4.0 Phase I banners end Jan 14 10:59 → Phase II (Lucielle · Qingxiao · Denia) starts 11:00'},
+      {ko:'콜라보 루시·레베카는 2/1 12:59 종료 후 재복각 없음', en:'Collab Lucy & Rebecca never return after Feb 1 12:59'}
     ],
     links:[
-      {label:{ko:'공식 공지 (한국)', en:'Official news (KR)'}, url:'https://honkaiimpact3.hoyoverse.com/kr/ko-kr/news'},
-      {label:{ko:'9.2 업데이트 공지', en:'9.2 update notice'}, url:'https://honkaiimpact3.hoyoverse.com/kr/ko-kr/news/168467'},
-      {label:{ko:'gachafeed 코드', en:'gachafeed codes'}, url:'https://gachafeed.moe/hi3/codes/'},
-      {label:{ko:'GameKove 코드', en:'GameKove codes'}, url:'https://gamekove.com/ko/codes/honkai-impact-3rd/'},
-      {label:{ko:'GachaHub', en:'GachaHub'}, url:'https://gachahub.app/games/honkai-impact-3'},
-      {label:{ko:'PickupGG', en:'PickupGG'}, url:'https://pickupgg.com/game/honkai3'},
-      {label:{ko:'9.2 정리 (gompli2)', en:'9.2 summary (gompli2)'}, url:'https://gompli2.tistory.com/94'}
-    ]
-  }
-},
-/* ------------------------------------------------------------ 6. ARKNIGHTS */
-{
-  id:'ak',
-  name:{ko:'명일방주', en:'Arknights'},
-  version:{ko:'EP17', en:'EP17'},
-  pubLine:{ko:'Hypergryph / Yostar · EP17 · KR/GL', en:'Hypergryph / Yostar · EP17 · KR/GL'},
-  gc:'#FFC857', grgb:'255,200,87', ink:'#8A5A00', inkD:'#FFD166',
-  dna:{ko:'병과 · 모듈 · 통합전략 · 파밍 효율', en:'Class · Module · Integrated Strategies · Farming'},
-  pickups:[
-    {name:{ko:'커널 헤드헌팅 — 헬라그(가드) · 머드락(디펜더)', en:'Kernel Headhunting — 헬라그 (Guard) · 머드락 (Defender)'},
-      detail:{ko:'★6 헬라그·머드락 / ★5 안드레아나·이스티나·프틸롭시스 · 오늘 04:00 교체', en:'6★ 헬라그 · 머드락 / 5★ 안드레아나 · 이스티나 · 프틸롭시스 · switched today 04:00'},
-      start:'2026-12-29T04:00:00+09:00', end:'2027-01-12T03:59:00+09:00', src:'officialCite'},
-    {name:{ko:'「내려지지 않는 막」 — 트라고디아', en:'「내려지지 않는 막」 — 트라고디아'},
-      detail:{ko:'★6 트라고디아 / ★5 티피·울페나이트 [공식 X]', en:'6★ 트라고디아 / 5★ 티피 · 울페나이트 [official X]'},
-      start:'2026-12-26T16:00:00+09:00', end:'2027-01-09T03:59:00+09:00', src:'official'},
-    {name:{ko:'「확정적 혼돈」 — 아프리사 (신규)', en:'「확정적 혼돈」 — 아프리사 (new)'},
-      detail:{ko:'★6 아프리사 / ★5 페드로·케언 · 150회 내 미획득 시 다음 6★ 확정', en:'6★ 아프리사 / 5★ 페드로 · 케언 · next 6★ guaranteed within 150 pulls'},
-      start:'2026-12-17T16:00:00+09:00', end:'2026-12-31T03:59:00+09:00', src:'official'},
-    {name:{ko:'일반 · 무에나 · 나란투야', en:'Standard · 무에나 · 나란투야'},
-      detail:{ko:'★6 무에나·나란투야 / ★5 벤델라·베이스라인·워미', en:'6★ 무에나 · 나란투야 / 5★ 벤델라 · 베이스라인 · 워미'},
-      start:'2026-12-18', end:'2027-01-01T03:59:00+09:00', src:'officialCite'},
-    {name:{ko:'(예고) 일반 헤드헌팅 복각 — 티티 · 리드 더 플레임 섀도우', en:'(Upcoming) Standard rerun — 티티 · 리드 더 플레임 섀도우'},
-      detail:{ko:'공식 공지 미확인', en:'Official notice unconfirmed'},
-      start:'2027-01-01', end:'2027-01-15', src:'tracked'},
-    {name:{ko:'(예고) 커널 헤드헌팅 — 안젤리나 · 미즈키', en:'(Upcoming) Kernel Headhunting — 안젤리나 · 미즈키'},
-      detail:{ko:'★6 안젤리나·미즈키 / ★5 플래티넘·브로카·플린트', en:'6★ 안젤리나 · 미즈키 / 5★ 플래티넘 · 브로카 · 플린트'},
-      start:'2027-01-05T04:00:00+09:00', src:'est'}
-  ],
-  updates:[
-    {name:{ko:'EP17 「임계 상전이」 (상시)', en:'EP17 「임계 상전이」 (permanent)'},
-      detail:{ko:'요스타 서버 2026-10-14 개방 · 상시 메인 스토리', en:'Opened on Yostar servers Oct 14, 2026 · permanent main story'},
-      start:'2026-10-14', always:true, src:'official'},
-    {name:{ko:'임시 리소스 업데이트 + 콜라보 재개방 SideStory', en:'Temporary resource update + collab rerun SideStory'},
-      detail:{ko:'달위키 예고 · 공식 공지 미확인 (12-30 예정)', en:'dal.wiki preview · official notice unconfirmed (expected Dec 30)'},
-      start:'2026-12-30', src:'unk'},
-    {name:{ko:'신규 이벤트 개방 예고 · 주간 일정', en:'New event preview · weekly schedule'},
-      detail:{ko:'2027-01-01 신규 이벤트 개방 예고 [달위키] · 01-02 새 섬멸 작전 · 01-05 커널 헤드헌팅 교체 (안젤리나·미즈키) [추적]', en:'New event expected Jan 1 [dal.wiki] · Jan 2 new Annihilation stage · Jan 5 Kernel rotation [tracker]'},
-      start:'2027-01-01', src:'tracked'},
-    {name:{ko:'Global 7주년 「Till the Lands Become an Orange」', en:'Global 7th anniversary “Till the Lands Become an Orange”'},
-      detail:{ko:'한국명 「대지가 오렌지 한 알이 될 때까지」 · 2027-01-11 ~ 02-02 · Global 기준 — KR 서버 적용일·점검 시각·공식 공지 미확인', en:'「대지가 오렌지 한 알이 될 때까지」 · Jan 11 – Feb 2, 2027 · Global basis — KR date, maintenance time, official notice unconfirmed'},
-      start:'2027-01-11', end:'2027-02-02', src:'global'}
-  ],
-  events:[
-    {name:{ko:'재개방 SideStory 「붉게 물든 벨벳」 (Act or Die Rerun)', en:'Rerun SideStory “Act or Die Rerun”'},
-      detail:{ko:'무료 ★5 미스 크리스틴 · 가구 「랭크우드 스튜디오」 · 모듈 재료 · 헤드헌팅 허가증 · 상점 「스튜디오 셀프바」 ~2027-01-09 03:59', en:'Free 5★ 미스 크리스틴 · furniture · module mats · headhunting permits · shop until Jan 9 03:59'},
-      start:'2026-12-26T04:00:00+09:00', end:'2027-01-05T03:59:00+09:00', src:'official'},
-    {name:{ko:'기간 한정 「영롱한 소원」 (Amiya 생일)', en:'Limited “A Wish of Delicate Grace” (Amiya birthday)'},
-      detail:{ko:'로그인 보상: 바니바니 무드등 가구 · 아미야의 감사 편지 · 루즈리프/오스피셔스 아워 · 전술 배틀 레코드 등', en:'Login rewards: lamp furniture · Amiya’s letter · tactical battle records and more'},
-      start:'2026-12-23T21:30:00+09:00', end:'2027-01-02T03:59:00+09:00', src:'officialCite'},
-    {name:{ko:'통합 전략 「침몰자의 블랙 플로우」 (상시)', en:'Integrated Strategies 「침몰자의 블랙 플로우」 (permanent)'},
-      detail:{ko:'12-23 21:30 개방 · 12월 레어 보상 ★6 메커니스트', en:'Opened Dec 23 21:30 · December rare reward 6★ 메커니스트'},
-      start:'2026-12-23T21:30:00+09:00', always:true, src:'officialCite'},
-    {name:{ko:'콜라보 「우정은 마법」 (My Little Pony)', en:'Collab 「우정은 마법」 (My Little Pony)'},
-      detail:{ko:'12-17 16:00 개방 · 종료일 미확인 (로그인 보상 12-27 종료 · 콜라보 컬렉션 판매 ~01-07)', en:'Opened Dec 17 16:00 · end date unconfirmed (login rewards ended Dec 27 · collection sale to Jan 7)'},
-      start:'2026-12-17T16:00:00+09:00', src:'unk'},
-    {name:{ko:'웹 콘텐츠 · 굿즈 이벤트', en:'Web content · goods event'},
-      detail:{ko:'「블랙 플로우에 잠기다」 ~01-22 16:00 · 「별빛 다이어리」 ~01-23 03:59 (굿즈 추첨)', en:'「블랙 플로우에 잠기다」 to Jan 22 16:00 · 「별빛 다이어리」 to Jan 23 03:59 (goods raffle)'},
-      start:null, end:'2027-01-23T03:59:00+09:00', src:'officialCite'}
-  ],
-  codes:[],
-  codePage:{label:{ko:'Global 공식 기프트 페이지', en:'Global official gift page'}, url:'https://www.arknights.global/gift'},
-  codeNote:{ko:'활성 코드 0건이 정상입니다 (Global 공식 채널 기준). KR 서버 전용 코드도 없음(미확인). 추적 사이트의 MARTHE · SIDESTORY는 오탐 가능성이 높아 제외했고, 별개 작품의 코드도 제외했습니다.',
-            en:'0 active codes is normal (Global official channels). No KR-only codes either (unconfirmed). MARTHE · SIDESTORY from a tracker were excluded as likely false positives, as were codes for a separate title.'},
-  guide:{
-    points:[
-      {ko:'병과·모듈·통합전략이 육성 핵심', en:'Class, module, and Integrated Strategies are the core of progression'},
-      {ko:'이벤트 상점으로 파밍 효율 확보 (무료 ★5 미스 크리스틴)', en:'Use event shops for farming efficiency (free ★5 미스 크리스틴)'},
-      {ko:'커널/일반 헤드헌팅 일정과 Global 7주년 예고 확인', en:'Track Kernel/Standard headhunting and the Global 7th anniversary preview'}
-    ],
-    links:[
-      {label:{ko:'공식 홈페이지 (한국)', en:'Official site (KR)'}, url:'https://arknights.kr/'},
-      {label:{ko:'공식 카페', en:'Official cafe'}, url:'https://cafe.naver.com/arknightskor'},
-      {label:{ko:'Global 공지', en:'Global news'}, url:'https://www.arknights.global/news'},
-      {label:{ko:'Terra Wiki 이벤트', en:'Terra Wiki events'}, url:'https://arknights.wiki.gg/wiki/Event'},
-      {label:{ko:'arknights.gg 헤드헌팅', en:'arknights.gg headhunting'}, url:'https://arknights.gg/headhunting'},
-      {label:{ko:'arknightsguide 이벤트', en:'arknightsguide events'}, url:'https://arknightsguide.com/events'},
-      {label:{ko:'gagether (한국 미러)', en:'gagether (KR mirror)'}, url:'https://gagether.wiki/ko/games/arknights'}
+      {label:{ko:'명조 공식 뉴스 (KR)', en:'Official News (KR)'}, url:'https://wutheringwaves.kurogames.com/kr/main/news'},
+      {label:{ko:'Official News (EN)', en:'Official News (EN)'}, url:'https://wutheringwaves.kurogames.com/en/main/news'},
+      {label:{ko:'명조 공식 라운지', en:'Official Naver Lounge'}, url:'https://game.naver.com/lounge/WutheringWaves/home'},
+      {label:{ko:'공식 X', en:'Official X'}, url:'https://x.com/Wuthering_Waves'},
+      {label:{ko:'Prydwen', en:'Prydwen'}, url:'https://www.prydwen.gg/wuthering-waves/'},
+      {label:{ko:'Wuthering Waves Wiki', en:'Wuthering Waves Wiki'}, url:'https://wutheringwaves.wiki.gg/'},
+      {label:{ko:'GachaFans', en:'GachaFans'}, url:'https://gachafans.com/wuwa'},
+      {label:{ko:'gacha.gg', en:'gacha.gg'}, url:'https://www.gacha.gg/wuthering-waves/banners'},
+      {label:{ko:'GachaFeed Codes', en:'GachaFeed Codes'}, url:'https://gachafeed.moe/wuwa/codes/'}
     ]
   }
 }
@@ -841,7 +1015,8 @@ const EMBLEMS = {
   genshin: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M16 2.8c1.3 6.7 3.4 8.9 10.2 10.2v2c-6.8 1.3-8.9 3.5-10.2 10.2h-0c-1.3-6.7-3.4-8.9-10.2-10.2v-2C12.6 11.7 14.7 9.5 16 2.8z" transform="translate(0 2)" fill="currentColor"/><circle cx="25" cy="7" r="1.7" fill="currentColor"/></svg>',
   ba: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><ellipse cx="16" cy="10.6" rx="10" ry="3.6" stroke="currentColor" stroke-width="2.8"/><path d="M9.5 19.5l6.5 6.4 6.5-6.4" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   zzz: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><rect x="4.5" y="4.5" width="23" height="23" rx="7.5" stroke="currentColor" stroke-width="2.8"/><path d="M18.6 8.2L11.6 17.4h3.9l-1.4 6.4 7.4-9.6h-4z" fill="currentColor"/></svg>',
-  hi3: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M16 3.2l10.2 6.4v12.8L16 28.8 5.8 22.4V9.6z" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="M16 9.2l4.4 6.8-4.4 6.8-4.4-6.8z" fill="currentColor"/></svg>',
+  hsr: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M16 3.6l3.3 8.7 9.2.5-7.2 5.8 2.5 8.9L16 22.2l-7.8 5.3 2.5-8.9L3.5 12.8l9.2-.5z" fill="currentColor"/><circle cx="26.4" cy="6.2" r="1.7" fill="currentColor"/></svg>',
+  wuwa: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M4 20.5c3.4 0 3.4-3.1 6.8-3.1s3.4 3.1 6.8 3.1 3.4-3.1 6.8-3.1 3.4 3.1 3.6 3.1" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M4 13.3c3.4 0 3.4-3.1 6.8-3.1s3.4 3.1 6.8 3.1 3.4-3.1 6.8-3.1 3.4 3.1 3.6 3.1" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>',
   ak: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M16 4.2l11 22.2H5z" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="M16 12.4v8.4M12.4 16.8h7.2" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>'
 };
 const SVG_EXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
@@ -932,10 +1107,13 @@ function decorateSentences(root) {
       while (m < txt.length && /\s/.test(txt.charAt(m))) m++;
       if (m >= txt.length) continue;
       if (/[a-z0-9]/.test(txt.charAt(m))) continue;
-      var wm = txt.slice(Math.max(0, k - 24), k).match(/([A-Za-z][A-Za-z.]*)$/);
+      var seg = txt.slice(Math.max(0, k - 24), k);
+      var wm = seg.match(/([A-Za-z][A-Za-z.]*)$/);
       if (wm) {
         var w = wm[1].toLowerCase().replace(/\./g, "");
-        if (SENT_ABBR[w] || /^[a-z]$/.test(w)) continue;
+        // "8s.", "-50%p.", "20s." — digits (and %) right before the unit letter mean a sentence end, not an abbreviation.
+        var numUnit = /[\d%％]$/.test(seg.slice(0, wm.index));
+        if (!numUnit && (SENT_ABBR[w] || /^[a-z]$/.test(w))) continue;
       }
       bounds.push(m);
     }
@@ -966,6 +1144,80 @@ function decorateSentences(root) {
     p.replaceChild(frag, n);
   }
 }
+/* ---- Closing bracket/quote + Korean particle glue: keeps "[혼돈]을", "「제로 커넥트」가", "(최대 24%)과" on one line ---- */
+var JO_PART = "으로|에서|까지|부터|을|를|이|가|은|는|로|의|와|과|도|에|만|뿐";
+var JO_LEAD_RE = new RegExp("^(?:" + JO_PART + ")(?![가-힣])");
+function joCloseChar(ch) { return ch === "]" || ch === ")" || ch === "」" || ch === "”"; }
+function decorateJos(root) {
+  if (!root || !document.createTreeWalker) return;
+  var i, n, p, txt, m, last, frag, walker, nodes;
+  var isEn = document.documentElement.lang === "en";
+  // 1) closing mark (+ short [ ... ] group) + particle inside one text node -> nowrap span
+  walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+  nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  var sameRe = new RegExp("(\\[[^\\[\\]]{1,16}\\]|[\\]\\)」”])(?:" + JO_PART + ")(?![가-힣])", "g");
+  for (i = 0; i < nodes.length; i++) {
+    n = nodes[i]; p = n.parentNode;
+    if (!p || p.nodeType !== 1) continue;
+    if (p.closest && p.closest(".jo-nb, script, style, noscript, textarea, option")) continue;
+    txt = n.nodeValue || "";
+    if (!/[\]\)」”]/.test(txt)) continue;
+    sameRe.lastIndex = 0; last = 0; frag = null;
+    while ((m = sameRe.exec(txt))) {
+      if (!frag) frag = document.createDocumentFragment();
+      if (m.index > last) frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
+      var sp = document.createElement("span");
+      sp.className = "jo-nb";
+      sp.textContent = m[0];
+      frag.appendChild(sp);
+      last = m.index + m[0].length;
+    }
+    if (frag) {
+      if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+      p.replaceChild(frag, n);
+    }
+  }
+  if (isEn) return;
+  // 2) particle at the start of a text node right after an inline element ending with a closing mark
+  walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+  nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (i = 0; i < nodes.length; i++) {
+    n = nodes[i]; p = n.parentNode;
+    if (!p || p.nodeType !== 1) continue;
+    if (p.closest && p.closest(".jo-nb, script, style, noscript, textarea, option")) continue;
+    txt = n.nodeValue || "";
+    var lm = JO_LEAD_RE.exec(txt);
+    if (!lm) continue;
+    var prev = n.previousSibling;
+    while (prev && prev.nodeType === 3 && !(prev.nodeValue || "")) prev = prev.previousSibling;
+    if (!prev || prev.nodeType !== 1) continue;
+    var cs = window.getComputedStyle ? window.getComputedStyle(prev) : null;
+    if (cs && cs.display && cs.display.indexOf("inline") !== 0) continue;
+    var jo = lm[0], rest = txt.slice(jo.length);
+    var jut = document.createElement("span");
+    jut.className = "jo-nb";
+    if (cs && cs.whiteSpace === "nowrap") {
+      jut.textContent = jo;
+      prev.appendChild(jut);
+      if (/(^|\s)bq(\s|$)/.test(prev.className || "")) prev.className += " jo-in";
+    } else {
+      var pl = prev.lastChild;
+      while (pl && pl.nodeType !== 1 && pl.nodeType !== 3) pl = pl.previousSibling;
+      if (!pl || pl.nodeType !== 3) continue;
+      var pv = pl.nodeValue || "";
+      if (!pv) continue;
+      var closeCh = pv.charAt(pv.length - 1);
+      if (!joCloseChar(closeCh)) continue;
+      pl.nodeValue = pv.slice(0, -1);
+      jut.textContent = closeCh + jo;
+      prev.appendChild(jut);
+      if (/(^|\s)bq(\s|$)/.test(prev.className || "")) prev.className += " jo-in";
+    }
+    if (rest) n.nodeValue = rest; else p.removeChild(n);
+  }
+}
 var sentObs = null;
 function observeSentences() {
   // Tab, modal, language and filter re-renders all go through innerHTML/textContent,
@@ -976,12 +1228,12 @@ function observeSentences() {
       var m = muts[i];
       if (m.type === "characterData") {
         var tp = m.target && m.target.parentNode;
-        if (tp && tp.nodeType === 1) decorateSentences(tp);
+        if (tp && tp.nodeType === 1) { decorateSentences(tp); decorateJos(tp); }
       } else {
         for (var k = 0; k < m.addedNodes.length; k++) {
           var nd = m.addedNodes[k];
           var el = nd.nodeType === 1 ? nd : nd.parentNode;
-          if (el && el.nodeType === 1) decorateSentences(el);
+          if (el && el.nodeType === 1) { decorateSentences(el); decorateJos(el); }
         }
       }
     }
@@ -1117,7 +1369,7 @@ function renderSummary(){
   const urg = urgentCodes().length;
   const unk = allCodes().filter(function(x){ return x.c.status === 'unconfirmed'; }).length;
   let html = '';
-  html += '<span class="schip"><strong>6</strong> ' + t('개 게임', 'Games') + '</span>';
+  html += '<span class="schip"><strong>' + GAMES.length + '</strong> ' + t('개 게임', 'Games') + '</span>';
   html += '<span class="schip"><span class="dot' + (urg ? ' red' : '') + '"></span>' + t('오늘/곧 만료', 'Expiring soon') + ' <strong>' + urg + '</strong></span>';
   html += '<span class="schip">' + t('활성 코드', 'Active codes') + ' <strong>' + act + '</strong></span>';
   document.getElementById('summaryRow').innerHTML = html;
@@ -1173,11 +1425,30 @@ const BANNERS = [
     alt:{ ko:'원신 픽업 배너 — 아나스타샤 · 다니카', en:'Genshin Impact pickup banner — Anastasya · Danica' },
     title:{ ko:'아나스타샤 · 다니카', en:'Anastasya · Danica' },
     aria:{ ko:'원신 전용 대시보드 열기', en:'Open Genshin Impact dashboard' },
-    dday:{ iso:'2027-01-05T17:59:00+09:00', label:{ ko:'~1/5', en:'To Jan 5' } } }
+    dday:{ iso:'2027-01-05T18:59:00+09:00', label:{ ko:'~1/5', en:'To Jan 5' } } },
+  { id:'hsr', href:'./hsr/',
+    accent:'#7B6CF6', accentInk:'#141026',
+    img:{ ko:'./hsr/assets/kr_ellen.jpg', en:'./hsr/assets/en_ellen.jpg' },
+    alt:{ ko:'붕괴: 스타레일 픽업 배너 — 엘렌', en:'Honkai: Star Rail pickup banner — Ellen' },
+    title:{ ko:'4.8 · 엘렌 · 아스트라 야오 · 로빈·서머레토', en:'4.8 · Ellen · Astra Yao · Robin • Summeretto' },
+    aria:{ ko:'붕괴: 스타레일 전용 대시보드 열기', en:'Open Honkai: Star Rail dashboard' },
+    dday:{ iso:'2027-02-01T04:59:00+09:00', label:{ ko:'4.8', en:'4.8' } } },
+  { id:'wuwa', href:'./wuwa/',
+    accent:'#2AA6A6', accentInk:'#04272A',
+    img:{ ko:'./wuwa/assets/kr_anna.jpg', en:'./wuwa/assets/en_anna.jpg' },
+    alt:{ ko:'명조 픽업 배너 — 안나', en:'Wuthering Waves pickup banner — Anna' },
+    title:{ ko:'4.0 · 안나 · 에이메스 · 모니에 · 루시/레베카', en:'4.0 · Anna · Aemeath · Mornye · Lucy/Rebecca' },
+    aria:{ ko:'명조 전용 대시보드 열기', en:'Open Wuthering Waves dashboard' },
+    dday:{ iso:'2027-01-14T10:59:00+09:00', label:{ ko:'1단계', en:'Phase I' } } }
 ];
-const PENDING_IDS = ['hi3'];
-const PENDING_SUM = {
-  hi3: { ko:['비타 협력 보급 ~2/5', 'Global 전용 · 활성 코드 {code}'], en:['Vita AstralOp supply to 2/5', 'Global only · {code}'] }
+const DASH = {
+  nikke:   { href:'https://nikke-dashboard.kimhoma.workers.dev/', ext:true, label:{ ko:'니케 전용 대시보드', en:'NIKKE dashboard' } },
+  ak:      { href:'./arknights/', label:{ ko:'명일방주 전용 대시보드', en:'Arknights dashboard' } },
+  zzz:     { href:'./zzz/', label:{ ko:'젠존제 전용 대시보드', en:'Zenless Zone Zero dashboard' } },
+  ba:      { href:'./blue-archive/', label:{ ko:'블루 아카이브 전용 대시보드', en:'Blue Archive dashboard' } },
+  genshin: { href:'./genshin/', label:{ ko:'원신 전용 대시보드', en:'Genshin Impact dashboard' } },
+  hsr:     { href:'./hsr/', label:{ ko:'붕괴: 스타레일 전용 대시보드', en:'Honkai: Star Rail dashboard' } },
+  wuwa:    { href:'./wuwa/', label:{ ko:'명조 전용 대시보드', en:'Wuthering Waves dashboard' } }
 };
 function activeCodeCount(g){ return g.codes.filter(function(c){ return c.status !== 'unconfirmed' && !isExpired(c); }).length; }
 function ddayPill(d){
@@ -1207,42 +1478,15 @@ function bannerHTML(b, g){
       '<button type="button" class="bn-more" data-open-game="' + g.id + '">' + t('상세 보기', 'Details') + SVG_CHEV + '</button></div>' +
   '</div>';
 }
-function pendingBadge(g){
-  const urg = g.codes.filter(function(c){ if (c.status === 'unconfirmed') return false; const e = codeExpiry(c); return e.urgent && !e.expired; });
-  const today = urg.filter(function(c){ return codeExpiry(c).d === 0; });
-  if (today.length) return '<span class="badge b-red">' + t('오늘 만료 ', 'Expires today ') + today.length + '</span>';
-  if (urg.length) return '<span class="badge b-amber">' + t('만료 임박 ', 'Expiring soon ') + urg.length + '</span>';
-  return '';
-}
-function pendingHTML(g){
-  const n = activeCodeCount(g);
-  const pair = lang === 'en' ? PENDING_SUM[g.id].en : PENDING_SUM[g.id].ko;
-  const codePhrase = lang === 'en' ? (n + (n === 1 ? ' active code' : ' active codes')) : (n + '종');
-  const l2 = pair[1].replace('{code}', codePhrase);
-  return '<article class="ccard" data-game="' + g.id + '" style="' + gameVars(g) + '" data-open-game="' + g.id + '" tabindex="0" role="button" aria-label="' + esc(L(g.name) + ' ' + t('상세 보기', 'details')) + '">' +
-    emblemHTML(g) +
-    '<div class="cc-body">' +
-      '<div class="cc-head"><h3 class="cc-name">' + escRich(L(g.name)) + '</h3><span class="ver">' + escRich(L(g.version)) + '</span>' + pendingBadge(g) + '</div>' +
-      '<p class="cc-sum"><span class="cc-l1">' + escRich(pair[0]) + '</span><span class="cc-l2">' + escRich(l2) + '</span></p>' +
-    '</div>' +
-    '<span class="chev">' + SVG_CHEV + '</span>' +
-  '</article>';
-}
 function renderOverview(){
   const el = document.getElementById('view-overview');
   const bannerItems = BANNERS.map(function(b){
     const g = byId(b.id);
     return g ? bannerHTML(b, g) : '';
   }).join('');
-  const pendingItems = PENDING_IDS.map(function(id){
-    const g = byId(id);
-    return g ? pendingHTML(g) : '';
-  }).join('');
   el.innerHTML =
-    '<div class="sec-head ov-head"><h2>' + t('대시보드 허브', 'Dashboard Hub') + '</h2><p>' + t('5종', '5 ready') + '</p></div>' +
-    '<div class="banners">' + bannerItems + '</div>' +
-    '<div class="sec-head ov-head"><h2>' + t('준비 중 · 곧 추가', 'Coming soon') + '</h2><p>' + t('붕괴3rd', 'HI3') + '</p></div>' +
-    '<div class="ccards">' + pendingItems + '</div>';
+    '<div class="sec-head ov-head"><h2>' + t('대시보드 허브', 'Dashboard Hub') + '</h2><p>' + t('7종', '7 ready') + '</p></div>' +
+    '<div class="banners">' + bannerItems + '</div>';
 }
 
 /* ============================================================
@@ -1432,8 +1676,8 @@ function renderGuides(){
   const el = document.getElementById('view-guides');
   let html = '<div class="note-card">' +
     '<h2>' + t('게임별 공략 DNA 비교', 'Guide DNA at a glance') + '</h2>' +
-    '<p>' + escRich(t('6개 게임이 각자 무엇을 우선해 봐야 하는지 한눈에 정리했습니다. 2단계에서는 게임별 심화 공략 페이지(픽업별 셋팅·파티·주간 숙제)를 추가할 예정입니다.',
-      'What each of the six games asks you to focus on. Phase 2 will add per-game deep guides (per-banner builds, teams, weekly chores).')) + '</p>' +
+    '<p>' + escRich(t('7개 게임이 각자 무엇을 우선해 봐야 하는지 한눈에 정리했습니다. 2단계에서는 게임별 심화 공략 페이지(픽업별 셋팅·파티·주간 숙제)를 추가할 예정입니다.',
+      'What each of the seven games asks you to focus on. Phase 2 will add per-game deep guides (per-banner builds, teams, weekly chores).')) + '</p>' +
   '</div><div class="grid">';
   GAMES.forEach(function(g){
     const points = g.guide.points.map(function(p){ return '<li>' + escRich(L(p)) + '</li>'; }).join('');
@@ -1462,18 +1706,19 @@ function renderFooter(){
   const nw = function(x){ return '<span class="nw">' + x + '</span>'; };
   const notices = [
     '© SHIFT UP Corp. ' + nw('All Rights Reserved.'),
-    '© HoYoverse. All rights reserved. Genshin Impact is a trademark of HoYoverse.',
-    'Zenless Zone Zero © HOYOVERSE. ' + nw('All rights reserved.'),
-    'Copyright © COGNOSPHERE. ' + nw('All Rights Reserved.'),
+    '© HYPERGRYPH © Yostar · ' + nw('All Rights Reserved.'),
+    '© 2017 Hypergryph Co., Ltd. © 2019 YOSTAR LIMITED. ' + nw('All Rights Reserved.'),
+    'Zenless Zone Zero © HOYOVERSE. ' + nw('All Rights Reserved.'),
     '© 2021 NEXON Korea Corp. &amp; NEXON Games Co., Ltd. ' + nw('All Rights Reserved.'),
-    '© HYPERGRYPH © Yostar',
-    '© 2017 Hypergryph Co., Ltd. © 2019 YOSTAR LIMITED. ' + nw('All Rights Reserved.')
+    '© HoYoverse. All rights reserved. Genshin Impact is a trademark of HoYoverse.',
+    'Copyright © COGNOSPHERE. ' + nw('All Rights Reserved.'),
+    '© KURO GAMES. All rights reserved. Wuthering Waves is a trademark of Kuro Games.'
   ];
   el.innerHTML =
     '<p class="foot-strong">' + t('비공식 팬 프로젝트입니다. 각 게임의 로고·이미지·공지 원문의 저작권은 원 권리자에게 있습니다.',
       'Unofficial fan project. All game logos, images, and notices belong to their respective rights holders.') + '</p>' +
     '<p class="foot-copy">' + notices.map(function(x){ return '<span>' + x + '</span>'; }).join(' ') + '</p>' +
-    '<div class="foot-meta"><span><b>' + t('최종 확인', 'Last verified') + ': 2026-12-29</b> ' + escRich('(' + t('조사 기준 시각 14:31 KST', 'snapshot 14:31 KST') + ')') + '</span>' +
+    '<div class="foot-meta"><span><b>' + t('최종 확인', 'Last verified') + ': 2026-12-29</b> ' + escRich('(' + t('기준 시각 2026-12-29 23:55 KST', 'snapshot 2026-12-29 23:55 KST') + ')') + '</span>' +
     '<span>' + t('리딤코드는 기준 시각에 활성으로 보도된 값이며, 실제 교환·만료 여부는 게임 내에서 확인하세요.',
       'Codes were reported active at the snapshot time; actual validity can change in-game.') + '</span></div>';
 }
@@ -1510,17 +1755,9 @@ function modalBodyHTML(g){
       '<button type="button" data-ba-region="jp" aria-pressed="' + (baRegion === 'jp') + '">' + t('일섭 미래시', 'JP future') + '</button>' +
       '</div></div>';
   }
-  if (g.id === 'ba'){
-    html += '<div class="m-section"><a class="dash-btn" href="./blue-archive/" data-stop>' + t('블루 아카이브 전용 대시보드', 'Blue Archive dashboard') + SVG_EXT + '</a></div>';
-  }
-  if (g.id === 'ak'){
-    html += '<div class="m-section"><a class="dash-btn" href="./arknights/" data-stop>' + t('명일방주 전용 대시보드', 'Arknights dashboard') + SVG_EXT + '</a></div>';
-  }
-  if (g.id === 'zzz'){
-    html += '<div class="m-section"><a class="dash-btn" href="./zzz/" data-stop>' + t('젠존제 전용 대시보드', 'Zenless Zone Zero dashboard') + SVG_EXT + '</a></div>';
-  }
-  if (g.id === 'genshin'){
-    html += '<div class="m-section"><a class="dash-btn" href="./genshin/" data-stop>' + t('원신 전용 대시보드', 'Genshin Impact dashboard') + SVG_EXT + '</a></div>';
+  const dk = DASH[g.id];
+  if (dk){
+    html += '<div class="m-section"><a class="dash-btn" href="' + esc(dk.href) + '" data-stop' + (dk.ext ? ' target="_blank" rel="noopener"' : '') + '>' + t(dk.label.ko, dk.label.en) + SVG_EXT + '</a></div>';
   }
   html += '<div class="m-section"><div class="m-h"><span>' + t('픽업', 'Pickup banners') + '</span>' + (isBA && baRegion === 'jp' ? '<span class="m-h-sub">' + escRich(t('일섭(JP) 미래시', 'JP future sight')) + '</span>' : '') + '</div>' +
     '<div class="m-list">' + (modalItems(obj, 'pickups') || '') + '</div></div>';
@@ -1647,6 +1884,7 @@ document.addEventListener('keydown', function(e){
 });
 renderAll();
 decorateSentences(document.body);
+decorateJos(document.body);
 observeSentences();
 </script>
 </body>
