@@ -45,6 +45,8 @@ html[lang="en"] .ttl-br{margin-left:-.14em}
 /* Full-width (...) groups: the whole parenthesis drops to the next line as one unit */
 .paren-nb{display:inline-block;max-width:100%;word-break:keep-all;overflow-wrap:break-word}
 .paren-nb .pt{white-space:nowrap}
+/* Sentence blocks after a period: a new sentence drops to a fresh line as one unit */
+.sent{display:inline-block;max-width:100%;word-break:keep-all;overflow-wrap:break-word}
 h1,h2,h3{text-wrap:balance}
 p,li,blockquote{text-wrap:pretty}
 .note-box,.foot-copy,.foot-strong,.t-sub,.t-title,.bname,.bmeta,.code-reward,.code-note,.cc-sum{text-wrap:pretty}
@@ -901,6 +903,91 @@ function escRich(s){
     return '<span class="' + cls + '">' + m + '</span>';
   });
 }
+/* Sentence breaks after a period */
+var SENT_ABBR = {mr:1,mrs:1,ms:1,dr:1,st:1,prof:1,sr:1,jr:1,vs:1,etc:1,no:1,lv:1,inc:1,corp:1,ltd:1,co:1,ver:1,vol:1,fig:1,ref:1,tel:1,dept:1,approx:1,est:1,adv:1,min:1,max:1,eg:1,ie:1,am:1,pm:1,us:1,uk:1,jan:1,feb:1,mar:1,apr:1,jun:1,jul:1,aug:1,sep:1,sept:1,oct:1,nov:1,dec:1};
+function decorateSentences(root) {
+  // A new sentence after a period (". ") becomes an inline-block (.sent) so it never starts
+  // at the end of a line and gets clipped onto the next line. Numbers/versions (v1.2.3,
+  // 12.16), abbreviations (U.S., a.m., Corp.), ellipsis (...) are never split.
+  if (!root || !document.createTreeWalker) return;
+  var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+  var nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (var i = 0; i < nodes.length; i++) {
+    var n = nodes[i];
+    var p = n.parentNode;
+    if (!p || p.nodeType !== 1) continue;
+    if (p.closest(".sent, .paren-nb, .nw, script, style, noscript, textarea, option, code, pre")) continue;
+    var txt = n.nodeValue || "";
+    if (txt.indexOf(".") < 0) continue;
+    var bounds = [], depth = 0;
+    for (var k = 0; k < txt.length; k++) {
+      var ch = txt.charAt(k);
+      if (ch === "(" || ch === "（") { depth++; continue; }
+      if (ch === ")" || ch === "）") { if (depth > 0) depth--; continue; }
+      if (ch !== "." || depth > 0) continue;
+      if (k + 1 >= txt.length || !/\s/.test(txt.charAt(k + 1))) continue;
+      if (k > 0 && (txt.charAt(k - 1) === "." || txt.charAt(k - 1) === "…")) continue;
+      var m = k + 1;
+      while (m < txt.length && /\s/.test(txt.charAt(m))) m++;
+      if (m >= txt.length) continue;
+      if (/[a-z0-9]/.test(txt.charAt(m))) continue;
+      var wm = txt.slice(Math.max(0, k - 24), k).match(/([A-Za-z][A-Za-z.]*)$/);
+      if (wm) {
+        var w = wm[1].toLowerCase().replace(/\./g, "");
+        if (SENT_ABBR[w] || /^[a-z]$/.test(w)) continue;
+      }
+      bounds.push(m);
+    }
+    if (!bounds.length) continue;
+    var cs = window.getComputedStyle ? window.getComputedStyle(p) : null;
+    if (cs) {
+      if (cs.display === "flex" || cs.display === "inline-flex" || cs.display === "grid" || cs.display === "inline-grid") continue;
+      if (cs.whiteSpace === "nowrap" || cs.whiteSpace === "pre") continue;
+    }
+    var frag = document.createDocumentFragment();
+    var first = bounds[0], cut = first;
+    while (cut > 0 && /\s/.test(txt.charAt(cut - 1))) cut--;
+    if (cut > 0) frag.appendChild(document.createTextNode(txt.slice(0, cut)));
+    var last = cut;
+    for (var b = 0; b < bounds.length; b++) {
+      var ms = bounds[b];
+      var end = (b + 1 < bounds.length) ? bounds[b + 1] : txt.length;
+      var e = end;
+      while (e > ms && /\s/.test(txt.charAt(e - 1))) e--;
+      if (ms > last) frag.appendChild(document.createTextNode(txt.slice(last, ms)));
+      var sp = document.createElement("span");
+      sp.className = "sent";
+      sp.textContent = txt.slice(ms, e);
+      frag.appendChild(sp);
+      last = e;
+    }
+    if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+    p.replaceChild(frag, n);
+  }
+}
+var sentObs = null;
+function observeSentences() {
+  // Tab, modal, language and filter re-renders all go through innerHTML/textContent,
+  // so watching the DOM covers every rendered text and never touches attributes or scripts.
+  if (sentObs || !window.MutationObserver || !document.body) return;
+  sentObs = new MutationObserver(function (muts) {
+    for (var i = 0; i < muts.length; i++) {
+      var m = muts[i];
+      if (m.type === "characterData") {
+        var tp = m.target && m.target.parentNode;
+        if (tp && tp.nodeType === 1) decorateSentences(tp);
+      } else {
+        for (var k = 0; k < m.addedNodes.length; k++) {
+          var nd = m.addedNodes[k];
+          var el = nd.nodeType === 1 ? nd : nd.parentNode;
+          if (el && el.nodeType === 1) decorateSentences(el);
+        }
+      }
+    }
+  });
+  sentObs.observe(document.body, { childList: true, subtree: true, characterData: true });
+}
 function pad2(n){ return n < 10 ? '0' + n : '' + n; }
 function byId(id){ for (let i = 0; i < GAMES.length; i++) if (GAMES[i].id === id) return GAMES[i]; return null; }
 
@@ -1559,6 +1646,8 @@ document.addEventListener('keydown', function(e){
   }
 });
 renderAll();
+decorateSentences(document.body);
+observeSentences();
 </script>
 </body>
 </html>

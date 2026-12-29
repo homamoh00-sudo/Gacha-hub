@@ -1,6 +1,7 @@
 <!doctype html>
 <!--
-  블루 아카이브 업데이트 대시보드 v1.2.2 (gacha-hub/blue-archive/)
+  블루 아카이브 업데이트 대시보드 v1.2.3 (gacha-hub/blue-archive/)
+  v1.2.3: 마침표 뒤 문장 새 줄 시작(.sent) — 다중 문장 텍스트에서 다음 문장이 줄 끝에 걸쳐 잘리지 않도록 문장 단위 inline-block 정렬
   v1.2.2: 괄호 (...) 통째로 다음 줄 정렬(parenNB · .paren-nb) — 모든 탭·모달·일섭 토글 텍스트의 괄호 그룹을 inline-block으로 묶어 중간 줄바꿈 방지
   v1.2.1: 서버 토글 「일섭」으로 문구 정리 + 「샬레 출석부」 제목 오른쪽([심플|전체] 아래)으로 이동
   - 오프라인 전용: 외부 요청 0 (CSS/JS/폰트 내장 · assets/ 상대경로)
@@ -216,6 +217,8 @@
     /* Full-width (...) groups: the whole parenthesis drops to the next line as one unit */
     .paren-nb { display: inline-block; max-width: 100%; word-break: keep-all; overflow-wrap: break-word; }
     .paren-nb .pt { white-space: nowrap; }
+    /* Full-width sentence blocks after a period: a new sentence drops to a fresh line as one unit */
+    .sent { display: inline-block; max-width: 100%; word-break: keep-all; overflow-wrap: break-word; }
     .b-agent { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 13px; font-weight: 800; line-height: 1.3; }
     .b-agent .nm { display: inline-block; white-space: nowrap; }
     .b-agent > .chip, .b-agent > .tchip { flex: 0 0 auto; }
@@ -804,7 +807,7 @@
       </div>
       <div class="footer-row">
         <span class="footer-src" data-i18n="footerSrc">출처: 공식 12/22 업데이트·픽업 공지 · 공식 JP 뉴스 · bluearchive.wiki · 몰루로그 · SchaleDB · Prydwen · gachafeed</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.2.2 · 공지·출처 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.2.3 · 공지·출처 ↗</button>
       </div>
       <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2026-12-29 · 한섭·GL + 일섭 · UTC+9(KST/JST) 기준</div>
       <div class="footer-ip" data-i18n="footerIp">비공식 팬 페이지 · © 2021 NEXON Korea Corp. & NEXON Games Co., Ltd. / © Yostar (제휴 · 후원 관계 없음)</div>
@@ -842,7 +845,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmTitle">공지 · 출처 안내</h3>
-          <p class="cmodal-sub" data-i18n="nmSub">v1.2.2 · 확인 2026-12-29</p>
+          <p class="cmodal-sub" data-i18n="nmSub">v1.2.3 · 확인 2026-12-29</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
       </div>
@@ -977,6 +980,71 @@
           }
         }
       }
+      // ============================================================
+      // 0c. Sentence breaks after a period
+      // ============================================================
+      var SENT_ABBR = {mr:1,mrs:1,ms:1,dr:1,st:1,prof:1,sr:1,jr:1,vs:1,etc:1,no:1,lv:1,inc:1,corp:1,ltd:1,co:1,ver:1,vol:1,fig:1,ref:1,tel:1,dept:1,approx:1,est:1,adv:1,min:1,max:1,eg:1,ie:1,am:1,pm:1,us:1,uk:1,jan:1,feb:1,mar:1,apr:1,jun:1,jul:1,aug:1,sep:1,sept:1,oct:1,nov:1,dec:1};
+      function decorateSentences(root) {
+        // A new sentence after a period (". ") becomes an inline-block (.sent) so it never starts
+        // at the end of a line and gets clipped onto the next line. Numbers/versions (v1.2.3,
+        // 12.16), abbreviations (U.S., a.m., Corp.), ellipsis (...) are never split.
+        if (!root || !document.createTreeWalker) return;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+        var nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        for (var i = 0; i < nodes.length; i++) {
+          var n = nodes[i];
+          var p = n.parentNode;
+          if (!p || p.nodeType !== 1) continue;
+          if (p.closest(".sent, .paren-nb, .nw, script, style, noscript, textarea, option, code, pre")) continue;
+          var txt = n.nodeValue || "";
+          if (txt.indexOf(".") < 0) continue;
+          var bounds = [], depth = 0;
+          for (var k = 0; k < txt.length; k++) {
+            var ch = txt.charAt(k);
+            if (ch === "(" || ch === "（") { depth++; continue; }
+            if (ch === ")" || ch === "）") { if (depth > 0) depth--; continue; }
+            if (ch !== "." || depth > 0) continue;
+            if (k + 1 >= txt.length || !/\s/.test(txt.charAt(k + 1))) continue;
+            if (k > 0 && (txt.charAt(k - 1) === "." || txt.charAt(k - 1) === "…")) continue;
+            var m = k + 1;
+            while (m < txt.length && /\s/.test(txt.charAt(m))) m++;
+            if (m >= txt.length) continue;
+            if (/[a-z0-9]/.test(txt.charAt(m))) continue;
+            var wm = txt.slice(Math.max(0, k - 24), k).match(/([A-Za-z][A-Za-z.]*)$/);
+            if (wm) {
+              var w = wm[1].toLowerCase().replace(/\./g, "");
+              if (SENT_ABBR[w] || /^[a-z]$/.test(w)) continue;
+            }
+            bounds.push(m);
+          }
+          if (!bounds.length) continue;
+          var cs = window.getComputedStyle ? window.getComputedStyle(p) : null;
+          if (cs) {
+            if (cs.display === "flex" || cs.display === "inline-flex" || cs.display === "grid" || cs.display === "inline-grid") continue;
+            if (cs.whiteSpace === "nowrap" || cs.whiteSpace === "pre") continue;
+          }
+          var frag = document.createDocumentFragment();
+          var first = bounds[0], cut = first;
+          while (cut > 0 && /\s/.test(txt.charAt(cut - 1))) cut--;
+          if (cut > 0) frag.appendChild(document.createTextNode(txt.slice(0, cut)));
+          var last = cut;
+          for (var b = 0; b < bounds.length; b++) {
+            var ms = bounds[b];
+            var end = (b + 1 < bounds.length) ? bounds[b + 1] : txt.length;
+            var e = end;
+            while (e > ms && /\s/.test(txt.charAt(e - 1))) e--;
+            if (ms > last) frag.appendChild(document.createTextNode(txt.slice(last, ms)));
+            var sp = document.createElement("span");
+            sp.className = "sent";
+            sp.textContent = txt.slice(ms, e);
+            frag.appendChild(sp);
+            last = e;
+          }
+          if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+          p.replaceChild(frag, n);
+        }
+      }
       var parenObs = null;
       function observeParens() {
         // Every render (tabs, modals, language/server switch) goes through innerHTML/textContent,
@@ -987,12 +1055,12 @@
             var m = muts[i];
             if (m.type === "characterData") {
               var tp = m.target && m.target.parentNode;
-              if (tp && tp.nodeType === 1) decorateParens(tp);
+              if (tp && tp.nodeType === 1) { decorateSentences(tp); decorateParens(tp); }
             } else {
               for (var k = 0; k < m.addedNodes.length; k++) {
                 var nd = m.addedNodes[k];
                 var el = nd.nodeType === 1 ? nd : nd.parentNode;
-                if (el && el.nodeType === 1) decorateParens(el);
+                if (el && el.nodeType === 1) { decorateSentences(el); decorateParens(el); }
               }
             }
           }
@@ -1074,13 +1142,13 @@
         linksRowSub: "15 sites (official · trackers · wiki)",
         hubLink: "← Hub",
         footerSrc: "Sources: official Dec 22 update & pickup notices · official JP news · bluearchive.wiki · mollulog · SchaleDB · Prydwen · gachafeed",
-        footerVerBtn: "v1.2.2 · Notice & sources ↗",
+        footerVerBtn: "v1.2.3 · Notice & sources ↗",
         footerMeta: "Last updated: 2026-12-29 · KR/GL + JP · UTC+9 (KST/JST) basis",
         footerIp: "Unofficial fan page · © 2021 NEXON Korea Corp. & NEXON Games Co., Ltd. / © Yostar (no affiliation or endorsement)",
         closeBtn: "Close",
         lbAria: "View image larger",
         nmTitle: "Notice · sources",
-        nmSub: "v1.2.2 · checked 2026-12-29",
+        nmSub: "v1.2.3 · checked 2026-12-29",
         nmSecNotice: "Latest notice summary",
         nmRow1K: "Coupon",
         nmRow1V: "Dec 25–31 SNOWYTEAPARTY26 — 300 Pyroxene (once per account)",
@@ -3059,6 +3127,7 @@
         var st = sessionStorage.getItem("ba_tab");
         if (st !== null && !isNaN(Number(st))) selectTab(Number(st), false);
       } catch (e) {}
+      decorateSentences(document.body);
       decorateParens(document.body);
       observeParens();
     })();
