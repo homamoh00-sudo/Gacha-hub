@@ -1,6 +1,7 @@
 <!doctype html>
 <!--
-  블루 아카이브 업데이트 대시보드 v1.2.1 (gacha-hub/blue-archive/)
+  블루 아카이브 업데이트 대시보드 v1.2.2 (gacha-hub/blue-archive/)
+  v1.2.2: 괄호 (...) 통째로 다음 줄 정렬(parenNB · .paren-nb) — 모든 탭·모달·일섭 토글 텍스트의 괄호 그룹을 inline-block으로 묶어 중간 줄바꿈 방지
   v1.2.1: 서버 토글 「일섭」으로 문구 정리 + 「샬레 출석부」 제목 오른쪽([심플|전체] 아래)으로 이동
   - 오프라인 전용: 외부 요청 0 (CSS/JS/폰트 내장 · assets/ 상대경로)
   - 한섭·글로벌(KR/GL) 메인 + 일섭(JP) 미래시 병기 · UTC+9(KST/JST) 기준
@@ -212,6 +213,9 @@
     .lead-q { margin-left: 0; }
     /* CJK corner-bracket quotes 「…」: trim the built-in side gap on both sides (v1.2.0) */
     .q-bracket { display: inline-block; white-space: nowrap; margin-left: -0.34em; margin-right: -0.28em; }
+    /* Full-width (...) groups: the whole parenthesis drops to the next line as one unit */
+    .paren-nb { display: inline-block; max-width: 100%; word-break: keep-all; overflow-wrap: break-word; }
+    .paren-nb .pt { white-space: nowrap; }
     .b-agent { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 13px; font-weight: 800; line-height: 1.3; }
     .b-agent .nm { display: inline-block; white-space: nowrap; }
     .b-agent > .chip, .b-agent > .tchip { flex: 0 0 auto; }
@@ -800,7 +804,7 @@
       </div>
       <div class="footer-row">
         <span class="footer-src" data-i18n="footerSrc">출처: 공식 12/22 업데이트·픽업 공지 · 공식 JP 뉴스 · bluearchive.wiki · 몰루로그 · SchaleDB · Prydwen · gachafeed</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.2.1 · 공지·출처 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.2.2 · 공지·출처 ↗</button>
       </div>
       <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2026-12-29 · 한섭·GL + 일섭 · UTC+9(KST/JST) 기준</div>
       <div class="footer-ip" data-i18n="footerIp">비공식 팬 페이지 · © 2021 NEXON Korea Corp. & NEXON Games Co., Ltd. / © Yostar (제휴 · 후원 관계 없음)</div>
@@ -838,7 +842,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmTitle">공지 · 출처 안내</h3>
-          <p class="cmodal-sub" data-i18n="nmSub">v1.2.1 · 확인 2026-12-29</p>
+          <p class="cmodal-sub" data-i18n="nmSub">v1.2.2 · 확인 2026-12-29</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
       </div>
@@ -916,6 +920,85 @@
         // 「…」 : trim the wide side bearings so quotes sit naturally in a line
         return out.replace(/「[^「」]*」|「|」/g, function (m) { return '<span class="q-bracket">' + m + "</span>"; });
       }
+      // ============================================================
+      // 0b. (...) parenthesis groups: keep the whole group on one line
+      // ============================================================
+      function decorateParens(root) {
+        // Wrap each (...) group in an inline-block (.paren-nb) so it drops to the next line whole
+        // instead of splitting mid-paren. Hyphen/tilde tokens (UTC-7, 12-11) stay unbroken via .pt.
+        if (!root || !document.createTreeWalker) return;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+        var nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        var tokRe = /[^\s<&][^\s<&]*[-~][^\s<&]*/g;
+        for (var i = 0; i < nodes.length; i++) {
+          var n = nodes[i];
+          var p = n.parentNode;
+          if (!p || p.nodeType !== 1) continue;
+          if (p.closest(".paren-nb, script, style, noscript, textarea, option")) continue;
+          var txt = n.nodeValue || "";
+          if (txt.indexOf("(") < 0) continue;
+          var frag = null, last = 0, pos = 0;
+          while (pos < txt.length) {
+            if (txt.charAt(pos) === "(") {
+              var depth = 0, j = pos, close = -1;
+              for (; j < txt.length; j++) {
+                if (txt.charAt(j) === "(") depth++;
+                else if (txt.charAt(j) === ")") { depth--; if (depth === 0) { close = j; break; } }
+              }
+              if (close > pos) {
+                if (!frag) frag = document.createDocumentFragment();
+                if (pos > last) frag.appendChild(document.createTextNode(txt.slice(last, pos)));
+                var wrap = document.createElement("span");
+                wrap.className = "paren-nb";
+                wrap.appendChild(document.createTextNode("("));
+                var inner = txt.slice(pos + 1, close);
+                var tl = 0, m;
+                tokRe.lastIndex = 0;
+                while ((m = tokRe.exec(inner))) {
+                  if (m.index > tl) wrap.appendChild(document.createTextNode(inner.slice(tl, m.index)));
+                  var pt = document.createElement("span");
+                  pt.className = "pt";
+                  pt.textContent = m[0];
+                  wrap.appendChild(pt);
+                  tl = m.index + m[0].length;
+                }
+                if (tl < inner.length) wrap.appendChild(document.createTextNode(inner.slice(tl)));
+                wrap.appendChild(document.createTextNode(")"));
+                frag.appendChild(wrap);
+                pos = close + 1; last = pos; continue;
+              }
+            }
+            pos++;
+          }
+          if (frag) {
+            if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+            p.replaceChild(frag, n);
+          }
+        }
+      }
+      var parenObs = null;
+      function observeParens() {
+        // Every render (tabs, modals, language/server switch) goes through innerHTML/textContent,
+        // so watching the DOM covers all rendered text and never touches attributes or scripts.
+        if (parenObs || !window.MutationObserver || !document.body) return;
+        parenObs = new MutationObserver(function (muts) {
+          for (var i = 0; i < muts.length; i++) {
+            var m = muts[i];
+            if (m.type === "characterData") {
+              var tp = m.target && m.target.parentNode;
+              if (tp && tp.nodeType === 1) decorateParens(tp);
+            } else {
+              for (var k = 0; k < m.addedNodes.length; k++) {
+                var nd = m.addedNodes[k];
+                var el = nd.nodeType === 1 ? nd : nd.parentNode;
+                if (el && el.nodeType === 1) decorateParens(el);
+              }
+            }
+          }
+        });
+        parenObs.observe(document.body, { childList: true, subtree: true, characterData: true });
+      }
       function getVal(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
       function setVal(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
       function delVal(k) { try { localStorage.removeItem(k); } catch (e) {} }
@@ -991,13 +1074,13 @@
         linksRowSub: "15 sites (official · trackers · wiki)",
         hubLink: "← Hub",
         footerSrc: "Sources: official Dec 22 update & pickup notices · official JP news · bluearchive.wiki · mollulog · SchaleDB · Prydwen · gachafeed",
-        footerVerBtn: "v1.2.1 · Notice & sources ↗",
+        footerVerBtn: "v1.2.2 · Notice & sources ↗",
         footerMeta: "Last updated: 2026-12-29 · KR/GL + JP · UTC+9 (KST/JST) basis",
         footerIp: "Unofficial fan page · © 2021 NEXON Korea Corp. & NEXON Games Co., Ltd. / © Yostar (no affiliation or endorsement)",
         closeBtn: "Close",
         lbAria: "View image larger",
         nmTitle: "Notice · sources",
-        nmSub: "v1.2.1 · checked 2026-12-29",
+        nmSub: "v1.2.2 · checked 2026-12-29",
         nmSecNotice: "Latest notice summary",
         nmRow1K: "Coupon",
         nmRow1V: "Dec 25–31 SNOWYTEAPARTY26 — 300 Pyroxene (once per account)",
@@ -2343,7 +2426,7 @@
         if (wrap) {
           if (server === "jp") {
             wrap.innerHTML = JP_PREVIEW.map(function (blk) {
-              return '<div class="card card-pad" style="margin-bottom:8px"><h4 style="margin:0 0 5px;font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px">' + esc(L(blk.h)) + ' <span class="chip unc">' + esc(t("추정 · 미확인", "EST. · UNCONFIRMED")) + '</span></h4><ul class="e-list">' + blk.items.map(function (it) { return "<li>" + esc(L(it)) + "</li>"; }).join("") + "</ul></div>";
+              return '<div class="card card-pad" style="margin-bottom:8px"><h4 style="margin:0 0 5px;font-size:13px;font-weight:800;display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px"><span>' + esc(L(blk.h)) + '</span><span class="chip unc">' + esc(t("추정 · 미확인", "EST. · UNCONFIRMED")) + '</span></h4><ul class="e-list">' + blk.items.map(function (it) { return "<li>" + esc(L(it)) + "</li>"; }).join("") + "</ul></div>";
             }).join("");
           } else {
             wrap.innerHTML = "";
@@ -2976,6 +3059,8 @@
         var st = sessionStorage.getItem("ba_tab");
         if (st !== null && !isNaN(Number(st))) selectTab(Number(st), false);
       } catch (e) {}
+      decorateParens(document.body);
+      observeParens();
     })();
   </script>
 </body>

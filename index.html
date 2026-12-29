@@ -42,6 +42,9 @@ html[lang="en"] body{word-break:normal}
 html[lang="en"] .ttl-br{margin-left:-.14em}
 .nb.bq{margin-right:-.28em}
 .nb.bq.bq-p{margin-right:0}
+/* Full-width (...) groups: the whole parenthesis drops to the next line as one unit */
+.paren-nb{display:inline-block;max-width:100%;word-break:keep-all;overflow-wrap:break-word}
+.paren-nb .pt{white-space:nowrap}
 h1,h2,h3{text-wrap:balance}
 p,li,blockquote{text-wrap:pretty}
 .note-box,.foot-copy,.foot-strong,.t-sub,.t-title,.bname,.bmeta,.code-reward,.code-note,.cc-sum{text-wrap:pretty}
@@ -855,10 +858,34 @@ function t(ko, en){ return lang === 'en' ? en : ko; }
 function L(x){ if (x == null) return ''; return typeof x === 'string' ? x : (lang === 'en' ? (x.en != null ? x.en : x.ko) : x.ko); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
 const NW_RE = /(?:\d{4}[.\-]\d{1,2}[.\-]\d{1,2}(?:[T ]\d{2}:\d{2}(?::\d{2})?)?|\d{1,2}[.\-]\d{1,2} \d{2}:\d{2}|~?\d{1,2}\/\d{1,2}(?: \d{2}:\d{2})?|\bD-\d+|\d{2}:\d{2}(?::\d{2})?)/g;
+function parenNB(s){
+  // Wrap each (...) group in an inline-block so it drops to the next line whole instead of splitting mid-paren.
+  // Hyphen/tilde tokens inside (UTC-7, 12-11) stay unbroken even when a group is wider than the line.
+  if (s.indexOf('(') < 0) return s;
+  let out = '', i = 0; const n = s.length;
+  while (i < n){
+    if (s.charAt(i) === '('){
+      let depth = 0, j = i, close = -1;
+      for (; j < n; j++){
+        if (s.charAt(j) === '(') depth++;
+        else if (s.charAt(j) === ')'){ depth--; if (depth === 0){ close = j; break; } }
+      }
+      if (close > i){
+        const inner = s.slice(i + 1, close).replace(/[^\s<&][^\s<&]*[-~][^\s<&]*/g, function(tok){ return '<span class="pt">' + tok + '</span>'; });
+        out += '<span class="paren-nb">(' + inner + ')</span>';
+        i = close + 1; continue;
+      }
+    }
+    out += s.charAt(i); i++;
+  }
+  return out;
+}
 function escRich(s){
   const raw = s == null ? '' : String(s);
   let first = /^[「“]/.test(raw);
-  return esc(raw).replace(NW_RE, function(m){ return '<span class="nw">' + m + '</span>'; }).replace(/ · /g, '\u00A0· ').replace(/「[^」]+」|“[^”]+”/g, function(m, off, str){
+  let out = esc(raw);
+  if (out.indexOf('(') >= 0) out = parenNB(out);
+  return out.replace(NW_RE, function(m){ return '<span class="nw">' + m + '</span>'; }).replace(/ · /g, '\u00A0· ').replace(/「[^」]+」|“[^”]+”/g, function(m, off, str){
     let cls = first ? 'nb ttl-br' : 'nb';
     first = false;
     if (m.charAt(m.length - 1) === '」') {
@@ -1176,7 +1203,7 @@ function scheduleGroupHTML(g){
   const items = sortedItems(combineItems(g));
   html += '<div class="tlist">' + items.map(schedItemHTML).join('') + '</div>';
   if (g.id === 'ba' && g.jp){
-    html += '<div class="subregion">' + t('일섭(JP) 미래시 · 추정', 'JP future sight · estimates') + '</div>';
+    html += '<div class="subregion">' + escRich(t('일섭(JP) 미래시 · 추정', 'JP future sight · estimates')) + '</div>';
     html += '<div class="tlist">' + sortedItems(combineItems(g.jp)).map(schedItemHTML).join('') + '</div>';
   }
   html += '</div>';
@@ -1187,7 +1214,7 @@ function tzNoteHTML(){
   if (lang === 'ko') msg = t('모든 시각은 KST(UTC+9) 기준입니다. EN으로 바꾸면 브라우저 현지 시간으로 자동 변환됩니다.', '');
   else if (isUTC9()) msg = 'All times are KST (UTC+9).';
   else msg = 'Times are converted to your local timezone (' + localTZ() + '). Source times are KST (UTC+9).';
-  return '<p class="tz-note">' + SVG_CLOCK + '<span>' + esc(msg) + '</span></p>';
+  return '<p class="tz-note">' + SVG_CLOCK + '<span>' + escRich(msg) + '</span></p>';
 }
 function renderSchedule(){
   const el = document.getElementById('view-schedule');
@@ -1307,8 +1334,8 @@ function renderGuides(){
   const el = document.getElementById('view-guides');
   let html = '<div class="note-card">' +
     '<h2>' + t('게임별 공략 DNA 비교', 'Guide DNA at a glance') + '</h2>' +
-    '<p>' + t('6개 게임이 각자 무엇을 우선해 봐야 하는지 한눈에 정리했습니다. 2단계에서는 게임별 심화 공략 페이지(픽업별 셋팅·파티·주간 숙제)를 추가할 예정입니다.',
-      'What each of the six games asks you to focus on. Phase 2 will add per-game deep guides (per-banner builds, teams, weekly chores).') + '</p>' +
+    '<p>' + escRich(t('6개 게임이 각자 무엇을 우선해 봐야 하는지 한눈에 정리했습니다. 2단계에서는 게임별 심화 공략 페이지(픽업별 셋팅·파티·주간 숙제)를 추가할 예정입니다.',
+      'What each of the six games asks you to focus on. Phase 2 will add per-game deep guides (per-banner builds, teams, weekly chores).')) + '</p>' +
   '</div><div class="grid">';
   GAMES.forEach(function(g){
     const points = g.guide.points.map(function(p){ return '<li>' + escRich(L(p)) + '</li>'; }).join('');
@@ -1348,7 +1375,7 @@ function renderFooter(){
     '<p class="foot-strong">' + t('비공식 팬 프로젝트입니다. 각 게임의 로고·이미지·공지 원문의 저작권은 원 권리자에게 있습니다.',
       'Unofficial fan project. All game logos, images, and notices belong to their respective rights holders.') + '</p>' +
     '<p class="foot-copy">' + notices.map(function(x){ return '<span>' + x + '</span>'; }).join(' ') + '</p>' +
-    '<div class="foot-meta"><span><b>' + t('최종 확인', 'Last verified') + ': 2026-12-29</b> (' + t('조사 기준 시각 14:31 KST', 'snapshot 14:31 KST') + ')</span>' +
+    '<div class="foot-meta"><span><b>' + t('최종 확인', 'Last verified') + ': 2026-12-29</b> ' + escRich('(' + t('조사 기준 시각 14:31 KST', 'snapshot 14:31 KST') + ')') + '</span>' +
     '<span>' + t('리딤코드는 기준 시각에 활성으로 보도된 값이며, 실제 교환·만료 여부는 게임 내에서 확인하세요.',
       'Codes were reported active at the snapshot time; actual validity can change in-game.') + '</span></div>';
 }
@@ -1394,7 +1421,7 @@ function modalBodyHTML(g){
   if (g.id === 'zzz'){
     html += '<div class="m-section"><a class="dash-btn" href="./zzz/" data-stop>' + t('젠존제 전용 대시보드', 'Zenless Zone Zero dashboard') + SVG_EXT + '</a></div>';
   }
-  html += '<div class="m-section"><div class="m-h"><span>' + t('픽업', 'Pickup banners') + '</span>' + (isBA && baRegion === 'jp' ? '<span class="m-h-sub">' + t('일섭(JP) 미래시', 'JP future sight') + '</span>' : '') + '</div>' +
+  html += '<div class="m-section"><div class="m-h"><span>' + t('픽업', 'Pickup banners') + '</span>' + (isBA && baRegion === 'jp' ? '<span class="m-h-sub">' + escRich(t('일섭(JP) 미래시', 'JP future sight')) + '</span>' : '') + '</div>' +
     '<div class="m-list">' + (modalItems(obj, 'pickups') || '') + '</div></div>';
   html += '<div class="m-section"><div class="m-h"><span>' + t('점검 · 다음 업데이트', 'Maintenance · Next update') + '</span></div>' +
     '<div class="m-list">' + (modalItems(obj, 'updates') || '') + '</div></div>';

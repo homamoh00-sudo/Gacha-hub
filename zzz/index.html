@@ -1,6 +1,7 @@
 <!doctype html>
 <!--
-  젠레스 존 제로 업데이트 대시보드 v1.2.0 (웹 배포본)
+  젠레스 존 제로 업데이트 대시보드 v1.2.1 (웹 배포본)
+  - v1.2.1: 괄호 (...) 통째로 다음 줄 정렬(parenNB · .paren-nb) — 모든 탭·모달·라이트박스 캡션의 괄호 그룹을 inline-block으로 묶어 중간 줄바꿈 방지
   - v1.2.0: 심플 모드 다이어트(1줄 히어로 · 다음 마감 D 배지 카드 · 컴팩트 배너 + 설명 → · 하단 요약 행 3개 · 상단 공지 띠/시즌 배지/부제/D-day 칩/카운터 숨김) · 에이전트 모달에 채널·기간·A급·조건·출처 추가 (전체 모드는 기존 정보 100% 유지)
   - v1.1.2: 픽업 에이전트 4명 스킬·특징 설명 모달 · keep-all 줄바꿈 · KR/EN 배너 자동 전환 · 「」 괄호 정렬 · 히어로 제목 ‘로프꾼 의뢰판’
   - 외부 요청 0 (CSS/JS/폰트/이미지 모두 내장 · assets/ 상대경로)
@@ -552,6 +553,9 @@
     .nb { white-space: nowrap; }
     .nb.bq { display: inline-block; margin-left: -0.30em; margin-right: -0.30em; }
     .nb.bq.bq-p { margin-right: 0; }
+    /* Full-width (...) groups: the whole parenthesis drops to the next line as one unit */
+    .paren-nb { display: inline-block; max-width: 100%; word-break: keep-all; overflow-wrap: break-word; }
+    .paren-nb .pt { white-space: nowrap; }
     .ttl-br { display: inline-block; margin-left: -0.42em; margin-right: -0.30em; }
     html[lang="en"] .ttl-br { margin-left: -0.14em; margin-right: 0; }
     .b-agent-name { white-space: nowrap; }
@@ -766,7 +770,7 @@
       </div>
       <div class="footer-row">
         <span class="footer-src" data-i18n="footerSrc">출처: 공식 3.4 업데이트 공지 · 공식 뉴스 · HoYoLAB · zenlesscodes · gacha.gg · gachafeed</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.2.0 · 공지·출처 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.2.1 · 공지·출처 ↗</button>
       </div>
       <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2026-12-29 · 글로벌(Asia) · UTC+9 기준</div>
       <div class="footer-ip" data-i18n="footerIp">비공식 팬 페이지 · Zenless Zone Zero © HOYOVERSE / COGNOSPHERE (제휴 · 후원 관계 없음)</div>
@@ -786,7 +790,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmTitle">공지 · 출처 안내</h3>
-          <p class="cmodal-sub" data-i18n="nmSub">v1.2.0 · 확인 2026-12-29</p>
+          <p class="cmodal-sub" data-i18n="nmSub">v1.2.1 · 확인 2026-12-29</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
       </div>
@@ -919,6 +923,61 @@
           if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
           p.replaceChild(frag, n);
         }
+        decorateParens(root);
+      }
+      function decorateParens(root) {
+        // Wrap each (...) group in an inline-block (.paren-nb) so it drops to the next line whole
+        // instead of splitting mid-paren. Hyphen/tilde tokens (UTC-7, 12-11) stay unbroken via .pt.
+        if (!root || !document.createTreeWalker) return;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+        var nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        var tokRe = /[^\s<&][^\s<&]*[-~][^\s<&]*/g;
+        for (var i = 0; i < nodes.length; i++) {
+          var n = nodes[i];
+          var p = n.parentNode;
+          if (!p || p.nodeType !== 1) continue;
+          if (p.closest(".paren-nb, script, style, noscript, textarea, option")) continue;
+          var txt = n.nodeValue || "";
+          if (txt.indexOf("(") < 0) continue;
+          var frag = null, last = 0, pos = 0;
+          while (pos < txt.length) {
+            if (txt.charAt(pos) === "(") {
+              var depth = 0, j = pos, close = -1;
+              for (; j < txt.length; j++) {
+                if (txt.charAt(j) === "(") depth++;
+                else if (txt.charAt(j) === ")") { depth--; if (depth === 0) { close = j; break; } }
+              }
+              if (close > pos) {
+                if (!frag) frag = document.createDocumentFragment();
+                if (pos > last) frag.appendChild(document.createTextNode(txt.slice(last, pos)));
+                var wrap = document.createElement("span");
+                wrap.className = "paren-nb";
+                wrap.appendChild(document.createTextNode("("));
+                var inner = txt.slice(pos + 1, close);
+                var tl = 0, m;
+                tokRe.lastIndex = 0;
+                while ((m = tokRe.exec(inner))) {
+                  if (m.index > tl) wrap.appendChild(document.createTextNode(inner.slice(tl, m.index)));
+                  var pt = document.createElement("span");
+                  pt.className = "pt";
+                  pt.textContent = m[0];
+                  wrap.appendChild(pt);
+                  tl = m.index + m[0].length;
+                }
+                if (tl < inner.length) wrap.appendChild(document.createTextNode(inner.slice(tl)));
+                wrap.appendChild(document.createTextNode(")"));
+                frag.appendChild(wrap);
+                pos = close + 1; last = pos; continue;
+              }
+            }
+            pos++;
+          }
+          if (frag) {
+            if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+            p.replaceChild(frag, n);
+          }
+        }
       }
       function getVal(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
       function setVal(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -1002,13 +1061,13 @@
         linksRowSub: "13 sites (official · trackers · wiki)",
         hubLink: "← Hub",
         footerSrc: "Sources: official 3.4 update notice · official news · HoYoLAB · zenlesscodes · gacha.gg · gachafeed",
-        footerVerBtn: "v1.2.0 · Notice & sources ↗",
+        footerVerBtn: "v1.2.1 · Notice & sources ↗",
         footerMeta: "Last updated: 2026-12-29 · Global (Asia) · UTC+9 basis",
         footerIp: "Unofficial fan page · Zenless Zone Zero © HOYOVERSE / COGNOSPHERE (no affiliation or endorsement)",
         closeBtn: "Close",
         lbAria: "View image larger",
         nmTitle: "Notice · sources",
-        nmSub: "v1.2.0 · checked 2026-12-29",
+        nmSub: "v1.2.1 · checked 2026-12-29",
         nmSecNotice: "Latest notice summary",
         nmRow1K: "NEW",
         nmRow1V: "Dec 27 redeem code SEASUNBRINGER — W-Engine Energy Module ×1 · 20,000 Dennies",
@@ -2482,6 +2541,10 @@
         if (agentModalId) renderAgentModal();
         applyView(view, false);
         decorateQuotes(document.querySelector(".app"));
+        if (noticeModal) decorateQuotes(noticeModal);
+        if (agentModal) decorateQuotes(agentModal);
+        var lbBox = document.getElementById("lightbox");
+        if (lbBox) decorateQuotes(lbBox);
         if (persist) setVal(LANG_KEY, lang);
       }
 
@@ -2493,7 +2556,7 @@
         if (!lbEl || !img) return;
         img.setAttribute("src", src);
         img.setAttribute("alt", cap || "");
-        if (c) c.textContent = cap || "";
+        if (c) { c.textContent = cap || ""; decorateQuotes(c); }
         lbEl.classList.add("open");
       }
       function closeLightbox() {
@@ -2557,7 +2620,7 @@
         }
         var src = document.getElementById("agentModalSrc");
         if (src) src.textContent = L(a.src);
-        decorateQuotes(body); decorateQuotes(bg);
+        decorateQuotes(agentModal);
       }
       function openAgentModal(id) {
         if (!AGENT_INFO[id]) return;
