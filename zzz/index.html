@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
-  젠레스 존 제로 업데이트 대시보드 v1.1.1 (웹 배포본)
-  - v1.1.1: 픽업 에이전트 4명 스킬·특징 설명 모달 · keep-all 줄바꿈 · KR/EN 배너 자동 전환 · 「」 괄호 왼쪽 정렬·줄바꿈 그룹화
+  젠레스 존 제로 업데이트 대시보드 v1.1.2 (웹 배포본)
+  - v1.1.2: 픽업 에이전트 4명 스킬·특징 설명 모달 · keep-all 줄바꿈 · KR/EN 배너 자동 전환 · 「」 괄호 정렬 · 히어로 제목 ‘로프꾼 의뢰판’
   - 외부 요청 0 (CSS/JS/폰트/이미지 모두 내장 · assets/ 상대경로)
   - 글로벌(Asia) 서버 · UTC+9(KST) 기준
   - #hubLink: 종합 허브(../)로 이동하는 상대경로 링크
@@ -461,7 +461,7 @@
     .toast { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px); background: var(--ink); color: var(--lime); font-size: 12.5px; font-weight: 700; padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; z-index: 95; max-width: 88vw; text-align: center; }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    /* ---------- Agent info button & modal (v1.1.1) ---------- */
+    /* ---------- Agent info button & modal (v1.1.2) ---------- */
     .b-agent-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: -1px; }
     .agent-info-btn { display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-height: 36px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--ink); background: var(--lime); color: var(--ink); font-size: 11.5px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; cursor: pointer; white-space: nowrap; }
     .agent-info-btn .ai-arrow { font-family: var(--font-cond); font-size: 13px; font-weight: 800; line-height: 1; }
@@ -493,7 +493,7 @@
     .amodal-foot { flex: 0 0 auto; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: #fff; }
     .amodal-src { font-size: 10.5px; color: var(--muted); line-height: 1.45; margin-bottom: 8px; }
 
-    /* ---------- Readability: keep-all line breaks & balanced titles (v1.1.1) ---------- */
+    /* ---------- Readability: keep-all line breaks & balanced titles (v1.1.2) ---------- */
     .hero h1, .s-head h3, .b-title, .e-title, .cmodal-title, .amodal-title, .chk-title, .amodal-sec-title, .rc-boss, .adv-boss, .link-cat-label { text-wrap: balance; }
     p, .b-rate, .b-cond, .cmodal-note, .amodal-list li, .amodal-tagline p, .rule-list li, .tl-title, .tl-note, .rc-buff, .rc-bring, .rc-bonus, .rc-attrs, .hero-sub, .muted-p, .cc-reward, .cc-note, .chk-sub, .lc-desc, .e-sub, .e-list li, .amodal-src { text-wrap: pretty; }
     .nb { white-space: nowrap; }
@@ -536,8 +536,8 @@
     <section class="hero">
       <div class="season-pill" data-i18n="seasonPill">3.4 「긴 나날의 끝자락」 · 글로벌(Asia) · UTC+9</div>
       <span class="tz-note" id="tzNote" hidden></span>
-      <div class="hero-line"><h1 id="heroTitle" data-i18n="heroTitle">변조 · 리딤코드 · 시유·강습전</h1></div>
-      <p class="hero-sub" data-i18n="heroSub">지금 열린 변조와 1/1 카프카·앨리스, 활성 리딤코드, 시유·강습전 약점까지 한눈에 (이미지를 누르면 크게 열려요)</p>
+      <div class="hero-line"><h1 id="heroTitle" data-i18n="heroTitle">로프꾼 의뢰판</h1></div>
+      <p class="hero-sub" data-i18n="heroSub">변조 일정 · 리딤코드 · 시유·강습전 약점 한눈에</p>
       <div class="dday-strip" id="ddayStrip"></div>
     </section>
 
@@ -701,7 +701,7 @@
       </div>
       <div class="footer-row">
         <span class="footer-src" data-i18n="footerSrc">출처: 공식 3.4 업데이트 공지 · 공식 뉴스 · HoYoLAB · zenlesscodes · gacha.gg · gachafeed</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.1.1 · 공지·출처 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.1.2 · 공지·출처 ↗</button>
       </div>
       <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2026-12-29 · 글로벌(Asia) · UTC+9 기준</div>
       <div class="footer-ip" data-i18n="footerIp">비공식 팬 페이지 · Zenless Zone Zero © HOYOVERSE / COGNOSPHERE (제휴 · 후원 관계 없음)</div>
@@ -721,7 +721,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmTitle">공지 · 출처 안내</h3>
-          <p class="cmodal-sub" data-i18n="nmSub">v1.1.1 · 확인 2026-12-29</p>
+          <p class="cmodal-sub" data-i18n="nmSub">v1.1.2 · 확인 2026-12-29</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
       </div>
@@ -868,8 +868,8 @@
         nbText: "New code SEASUNBRINGER (Dec 27) · Kafka & Alice open Jan 1 13:00",
         nbChev: "Notice ↗",
         seasonPill: "3.4 “The Finality of the Day” · Global (Asia) · UTC+9",
-        heroTitle: "Signal Search · Codes · Shiyu & Assault",
-        heroSub: "Current channels, Kafka & Alice on Jan 1, active redeem codes and endgame weaknesses at a glance (tap an image to enlarge)",
+        heroTitle: "Proxy Board",
+        heroSub: "Banners · redeem codes · endgame weaknesses at a glance",
         navAria: "Zenless Zone Zero dashboard tabs",
         tab0: "Banners",
         tab1: "Codes",
@@ -926,13 +926,13 @@
         linksRowSub: "13 sites (official · trackers · wiki)",
         hubLink: "← Hub",
         footerSrc: "Sources: official 3.4 update notice · official news · HoYoLAB · zenlesscodes · gacha.gg · gachafeed",
-        footerVerBtn: "v1.1.1 · Notice & sources ↗",
+        footerVerBtn: "v1.1.2 · Notice & sources ↗",
         footerMeta: "Last updated: 2026-12-29 · Global (Asia) · UTC+9 basis",
         footerIp: "Unofficial fan page · Zenless Zone Zero © HOYOVERSE / COGNOSPHERE (no affiliation or endorsement)",
         closeBtn: "Close",
         lbAria: "View image larger",
         nmTitle: "Notice · sources",
-        nmSub: "v1.1.1 · checked 2026-12-29",
+        nmSub: "v1.1.2 · checked 2026-12-29",
         nmSecNotice: "Latest notice summary",
         nmRow1K: "NEW",
         nmRow1V: "Dec 27 redeem code SEASUNBRINGER — W-Engine Energy Module ×1 · 20,000 Dennies",
@@ -1187,7 +1187,7 @@
       ];
 
       // ============================================================
-      // 4b. Agent info (v1.1.1) — 에이전트 설명 모달
+      // 4b. Agent info (v1.1.2) — 에이전트 설명 모달
       // ============================================================
       var AGENT_INFO = {
         sunbringer: {
@@ -2380,7 +2380,7 @@
       function openNoticeModal() { if (noticeModal) noticeModal.classList.add("open"); }
       function closeNoticeModal() { if (noticeModal) noticeModal.classList.remove("open"); }
 
-      // ---- agent info modal (v1.1.1) ----
+      // ---- agent info modal (v1.1.2) ----
       var agentModal = document.getElementById("agentModal");
       var agentModalId = null;
       function agentListHTML(items) {
