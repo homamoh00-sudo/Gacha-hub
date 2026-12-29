@@ -1,6 +1,7 @@
 <!doctype html>
 <!--
-  젠레스 존 제로 업데이트 대시보드 v1.2.2 (웹 배포본)
+  젠레스 존 제로 업데이트 대시보드 v1.2.3 (웹 배포본)
+  - v1.2.3: QA 수정 — 닫는 기호+조사 nowrap 접착(decorateJos · alice 모달 `[혼돈]을`) · 문장 분할기가 `20s.`·`13s.` 같은 숫자+단위 마침표를 약어로 오인하던 문제 수정 · EN 잔존 한글 정리(#codeZero `8 active` · `3.4 Phase 2` · 보스 부제 영문)
   - v1.2.2: 마침표 뒤 문장 새 줄 시작(.sent) — 다중 문장 텍스트에서 다음 문장이 줄 끝에 걸쳐 잘리지 않도록 문장 단위 inline-block 정렬
   - v1.2.1: 괄호 (...) 통째로 다음 줄 정렬(parenNB · .paren-nb) — 모든 탭·모달·라이트박스 캡션의 괄호 그룹을 inline-block으로 묶어 중간 줄바꿈 방지
   - v1.2.0: 심플 모드 다이어트(1줄 히어로 · 다음 마감 D 배지 카드 · 컴팩트 배너 + 설명 → · 하단 요약 행 3개 · 상단 공지 띠/시즌 배지/부제/D-day 칩/카운터 숨김) · 에이전트 모달에 채널·기간·A급·조건·출처 추가 (전체 모드는 기존 정보 100% 유지)
@@ -554,6 +555,10 @@
     .nb { white-space: nowrap; }
     .nb.bq { display: inline-block; margin-left: -0.30em; margin-right: -0.30em; }
     .nb.bq.bq-p { margin-right: 0; }
+    .nb.bq.jo-in { margin-right: 0; }
+    .nb.bq.jo-in > .jo-nb { margin-left: -0.30em; }
+    /* Closing bracket/quote + Korean particle: glued so they never split across lines */
+    .jo-nb { white-space: nowrap; }
     /* Full-width (...) groups: the whole parenthesis drops to the next line as one unit */
     .paren-nb { display: inline-block; max-width: 100%; word-break: keep-all; overflow-wrap: break-word; }
     .paren-nb .pt { white-space: nowrap; }
@@ -658,7 +663,7 @@
       <div class="s-head"><h3 data-i18n="secCodes">리딤코드</h3><span class="s-head-meta" data-i18n="secCodesMeta">2026-12-29 기준 · 활성 8종</span></div>
       <div class="card card-pad">
         <div class="code-status">
-          <span class="code-zero" id="codeZero">활성 8종</span>
+          <span class="code-zero" id="codeZero" data-i18n="codeZero">활성 8종</span>
           <span class="code-pill" data-i18n="codePill">만료일 미표기</span>
           <span class="code-pill" id="codeDonePill">입력 완료 0 / 8</span>
         </div>
@@ -773,7 +778,7 @@
       </div>
       <div class="footer-row">
         <span class="footer-src" data-i18n="footerSrc">출처: 공식 3.4 업데이트 공지 · 공식 뉴스 · HoYoLAB · zenlesscodes · gacha.gg · gachafeed</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.2.2 · 공지·출처 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.2.3 · 공지·출처 ↗</button>
       </div>
       <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2026-12-29 · 글로벌(Asia) · UTC+9 기준</div>
       <div class="footer-ip" data-i18n="footerIp">비공식 팬 페이지 · Zenless Zone Zero © HOYOVERSE / COGNOSPHERE (제휴 · 후원 관계 없음)</div>
@@ -793,7 +798,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmTitle">공지 · 출처 안내</h3>
-          <p class="cmodal-sub" data-i18n="nmSub">v1.2.2 · 확인 2026-12-29</p>
+          <p class="cmodal-sub" data-i18n="nmSub">v1.2.3 · 확인 2026-12-29</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
       </div>
@@ -928,6 +933,7 @@
           p.replaceChild(frag, n);
         }
         decorateParens(root);
+        decorateJos(root);
       }
       // ============================================================
       // 0c. Sentence breaks after a period
@@ -960,10 +966,13 @@
             while (m < txt.length && /\s/.test(txt.charAt(m))) m++;
             if (m >= txt.length) continue;
             if (/[a-z0-9]/.test(txt.charAt(m))) continue;
-            var wm = txt.slice(Math.max(0, k - 24), k).match(/([A-Za-z][A-Za-z.]*)$/);
+            var ws = Math.max(0, k - 24), seg = txt.slice(ws, k);
+            var wm = seg.match(/([A-Za-z][A-Za-z.]*)$/);
             if (wm) {
               var w = wm[1].toLowerCase().replace(/\./g, "");
-              if (SENT_ABBR[w] || /^[a-z]$/.test(w)) continue;
+              // "20s.", "13s.", "-50%p." — digits (and %) right before the unit letter mean a sentence end, not an abbreviation.
+              var numUnit = /[\d%％]$/.test(seg.slice(0, wm.index));
+              if (!numUnit && (SENT_ABBR[w] || /^[a-z]$/.test(w))) continue;
             }
             bounds.push(m);
           }
@@ -992,6 +1001,81 @@
           }
           if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
           p.replaceChild(frag, n);
+        }
+      }
+      // ---- Closing bracket/quote + Korean particle glue ----
+      // Keeps "[혼돈]을", "「제로 커넥트」가", "(최대 24%)과" on the same line as their closing mark.
+      var JO_PART = "으로|에서|까지|부터|을|를|이|가|은|는|로|의|와|과|도|에|만|뿐";
+      var JO_LEAD_RE = new RegExp("^(?:" + JO_PART + ")(?![가-힣])");
+      function joCloseChar(ch) { return ch === "]" || ch === ")" || ch === "」" || ch === "”"; }
+      function decorateJos(root) {
+        if (!root || !document.createTreeWalker) return;
+        var i, n, p, txt, m, last, frag, walker, nodes;
+        // 1) closing mark (+ short [ ... ] group) + particle inside one text node -> nowrap span
+        walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+        nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        var sameRe = new RegExp("(\\[[^\\[\\]]{1,16}\\]|[\\]\\)」”])(?:" + JO_PART + ")(?![가-힣])", "g");
+        for (i = 0; i < nodes.length; i++) {
+          n = nodes[i]; p = n.parentNode;
+          if (!p || p.nodeType !== 1) continue;
+          if (p.closest && p.closest(".jo-nb, .jo-wrap, script, style, noscript, textarea, option")) continue;
+          txt = n.nodeValue || "";
+          if (!/[\]\)」”]/.test(txt)) continue;
+          sameRe.lastIndex = 0; last = 0; frag = null;
+          while ((m = sameRe.exec(txt))) {
+            if (!frag) frag = document.createDocumentFragment();
+            if (m.index > last) frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
+            var sp = document.createElement("span");
+            sp.className = "jo-nb";
+            sp.textContent = m[0];
+            frag.appendChild(sp);
+            last = m.index + m[0].length;
+          }
+          if (frag) {
+            if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+            p.replaceChild(frag, n);
+          }
+        }
+        // 2) particle at the start of a text node right after an inline element ending with a closing mark
+        walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+        nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        for (i = 0; i < nodes.length; i++) {
+          n = nodes[i]; p = n.parentNode;
+          if (!p || p.nodeType !== 1) continue;
+          if (p.closest && p.closest(".jo-nb, .jo-wrap, script, style, noscript, textarea, option")) continue;
+          txt = n.nodeValue || "";
+          var lm = JO_LEAD_RE.exec(txt);
+          if (!lm) continue;
+          var prev = n.previousSibling;
+          while (prev && prev.nodeType === 3 && !(prev.nodeValue || "")) prev = prev.previousSibling;
+          if (!prev || prev.nodeType !== 1) continue;
+          if (prev.closest && prev.closest(".jo-wrap")) continue;
+          var cs = window.getComputedStyle ? window.getComputedStyle(prev) : null;
+          if (cs && cs.display && cs.display.indexOf("inline") !== 0) continue;
+          var jo = lm[0], rest = txt.slice(jo.length);
+          var jut = document.createElement("span");
+          jut.className = "jo-nb";
+          if (cs && cs.whiteSpace === "nowrap") {
+            // container already cannot wrap (e.g. .nb.bq quote): add the particle, keep the ] / 」 inside
+            jut.textContent = jo;
+            prev.appendChild(jut);
+            if (/(^|\s)bq(\s|$)/.test(prev.className || "")) prev.className += " jo-in";
+          } else {
+            var pl = prev.lastChild;
+            while (pl && pl.nodeType !== 1 && pl.nodeType !== 3) pl = pl.previousSibling;
+            if (!pl || pl.nodeType !== 3) continue;
+            var pv = pl.nodeValue || "";
+            if (!pv) continue;
+            var closeCh = pv.charAt(pv.length - 1);
+            if (!joCloseChar(closeCh)) continue;
+            pl.nodeValue = pv.slice(0, -1);
+            jut.textContent = closeCh + jo;
+            prev.appendChild(jut);
+            if (/(^|\s)bq(\s|$)/.test(prev.className || "")) prev.className += " jo-in";
+          }
+          if (rest) n.nodeValue = rest; else p.removeChild(n);
         }
       }
       function decorateParens(root) {
@@ -1094,6 +1178,7 @@
         ruleNote: "Exclusive Channel and W-Engine Channel each share their own pity and guarantee, which carry over to the next channel of the same type. The soft-pity start point is not published officially, so it is not listed here.",
         secCodes: "Redeem codes",
         secCodesMeta: "As of Dec 29, 2026 · 8 active",
+        codeZero: "8 active",
         codePill: "No expiry listed",
         codeNote: "8 codes reported active by trackers as of Dec 29, 2026. None list an expiry, and the actual in-game redemption was not verified (may fail on accounts or regions that already used them).",
         codeBtn: "Open official redemption page",
@@ -1130,13 +1215,13 @@
         linksRowSub: "13 sites (official · trackers · wiki)",
         hubLink: "← Hub",
         footerSrc: "Sources: official 3.4 update notice · official news · HoYoLAB · zenlesscodes · gacha.gg · gachafeed",
-        footerVerBtn: "v1.2.2 · Notice & sources ↗",
+        footerVerBtn: "v1.2.3 · Notice & sources ↗",
         footerMeta: "Last updated: 2026-12-29 · Global (Asia) · UTC+9 basis",
         footerIp: "Unofficial fan page · Zenless Zone Zero © HOYOVERSE / COGNOSPHERE (no affiliation or endorsement)",
         closeBtn: "Close",
         lbAria: "View image larger",
         nmTitle: "Notice · sources",
-        nmSub: "v1.2.2 · checked 2026-12-29",
+        nmSub: "v1.2.3 · checked 2026-12-29",
         nmSecNotice: "Latest notice summary",
         nmRow1K: "NEW",
         nmRow1V: "Dec 27 redeem code SEASUNBRINGER — W-Engine Energy Module ×1 · 20,000 Dennies",
@@ -1637,21 +1722,21 @@
         rooms: [
           {
             id: "sh1", no: { ko: "1번 방", en: "ROOM 1" }, mode: "Critical Node",
-            boss: "Mirage Archer Unit", bossSub: "A-H0L0 Type Intelligent Tactical Construct",
+            boss: "Mirage Archer Unit", bossSub: { ko: "A-H0L0 Type Intelligent Tactical Construct", en: "A-H0L0 Type Intelligent Tactical Construct" },
             weak: ["physical", "ether"], resist: ["fire"], buffAttrs: ["electric"], specs: ["anomaly"],
             buff: { ko: "이상 특성 공격력 +15% · 전기 속성 이상을 부여하면 15초간 파티원의 혼돈 피해 +40%, 이상 마스터리 +40", en: "Anomaly Agents ATK +15% · inflicting Electric Anomaly grants squad Disorder DMG +40% and Anomaly Proficiency +40 for 15s" },
             bring: { ko: "전기 이상 + 두 번째 속성(물리·에테르)으로 혼돈 — 불 속성은 내성이라 피하기", en: "Electric Anomaly + a second element (Physical / Ether) for Disorder — avoid Fire, it resists" }
           },
           {
             id: "sh2", no: { ko: "2번 방", en: "ROOM 2" }, mode: "Critical Node",
-            boss: "Metamorphosed – Tepes", bossSub: "Frontiers 1–4와 같은 버프",
+            boss: "Metamorphosed – Tepes", bossSub: { ko: "Frontiers 1–4와 같은 버프", en: "Same buff as Frontiers 1–4" },
             weak: ["fire", "electric"], resist: ["ice"], buffAttrs: ["fire"], specs: ["armorer"],
             buff: { ko: "파티원 불 속성 피해 +30% · [단조] 강화 특수 스킬 후 15초간 방어력 +10%, 예리 피해 +20%, 파티원 그로기 수치 +20%", en: "Squad Fire DMG +30% · after an Armorer's EX Special: DEF +10%, Sharp DMG +20%, squad Daze +20% for 15s" },
             bring: { ko: "불·전기 딜러 + 단조(태양을 가져온 자 · 클라렛) — 얼음은 내성", en: "Fire / Electric dealer with an Armorer (Sunbringer · Claret) — resists Ice" }
           },
           {
             id: "sh3", no: { ko: "3번 방", en: "ROOM 3" }, mode: "Critical Node",
-            boss: "Miasmic – Thracian", bossSub: "Critical Node 최종 방",
+            boss: "Miasmic – Thracian", bossSub: { ko: "Critical Node 최종 방", en: "Critical Node final room" },
             weak: ["ether", "wind"], resist: ["electric"], buffAttrs: [], specs: ["rupture"],
             buff: { ko: "최대 HP +15%, 관입 피해 +30% · [명파] 궁극기 후 20초간 치명타 피해 +30%", en: "Max HP +15%, Sheer DMG +30% · after a Rupture agent's Ultimate: CRIT DMG +30% for 20s" },
             bring: { ko: "명파 딜러 (에테르·바람 약점) — 전기는 내성", en: "Rupture dealer (weak to Ether · Wind) — resists Electric" }
@@ -1678,7 +1763,7 @@
         bosses: [
           {
             id: "da1", no: { ko: "시련 1", en: "TRIAL 1" }, mode: "Trial",
-            boss: "Newborn Chain – Nameless Kelim", bossSub: "재탄생의 매듭 · 불 약점",
+            boss: "Newborn Chain – Nameless Kelim", bossSub: { ko: "재탄생의 매듭 · 불 약점", en: "Knot of Rebirth · Fire weak" },
             weak: ["fire"], resist: ["ice"], buffSpecs: ["armorer"],
             buff: { ko: "추천 선택 버프: Pierce ([단조])", en: "Recommended pick: Pierce (Armorer)" },
             note: { ko: "이상 피해 40% 감소 — 이상 팀은 피하기. 제어 스킬 '셧다운' 중 적 그로기 피해 배율 +35%", en: "Takes 40% less Anomaly DMG — leave Anomaly at home. Shutting down its control skill raises its Stun DMG Multiplier by 35%" },
@@ -1687,7 +1772,7 @@
           },
           {
             id: "da2", no: { ko: "시련 2", en: "TRIAL 2" }, mode: "Trial",
-            boss: "Ye Shiyuan the Thrall", bossSub: "악몽에 묶인 자 · 엽석연",
+            boss: "Ye Shiyuan the Thrall", bossSub: { ko: "악몽에 묶인 자 · 엽석연", en: "Thrall of Nightmare · Ye Shiyuan" },
             weak: ["ice", "physical", "wind"], resist: ["electric"], buffSpecs: ["attack", "stun"],
             buff: { ko: "추천 선택 버프: Ruinveil ([강공 · 격파])", en: "Recommended pick: Ruinveil (Attack · Stun)" },
             note: { ko: "그로기 중 치명타 피해 50% 증가 — 궁극기를 그로기 타이밍에 몰기. 교대할 때마다 방어력 -8%, 이상 축적 내성 +15% (최대 3스택)", en: "While stunned it takes 50% more CRIT DMG — hold Ultimates for the stun. Each turn swap: DEF -8%, Anomaly Buildup RES +15% (up to 3)" },
@@ -1696,7 +1781,7 @@
           },
           {
             id: "da3", no: { ko: "시련 3", en: "TRIAL 3" }, mode: "Trial",
-            boss: "Girtablullu", bossSub: "기르타블리르 · 바람 약점",
+            boss: "Girtablullu", bossSub: { ko: "기르타블리르 · 바람 약점", en: "Girtablullu · Wind weak" },
             weak: ["wind"], resist: [], buffSpecs: ["anomaly"],
             buff: { ko: "추천 선택 버프: Reverse Surge ([이상])", en: "Recommended pick: Reverse Surge (Anomaly)" },
             note: { ko: "속성 이상 부여마다 '그림자' 1스택 (이상 피해 +7.5%, 소용돌이 피해 +5%, 최대 3, 10초) · 장막 중 그림자 부여로 장막 20% 감소 · 그로기 +15%", en: "Each Attribute Anomaly applies a Shadow stack (Anomaly DMG +7.5%, Vortex DMG +5%, up to 3, 10s) · during Corruptive Barrier, Shadow removes 20% barrier and adds 15% Daze" },
@@ -2238,7 +2323,7 @@
       }
       function cycleHeadHTML(start, end) {
         var dd = ddOf(start, end, false);
-        return '<span class="cycle-tag">3.4 2기</span>' +
+        return '<span class="cycle-tag">' + esc(t("3.4 2기", "3.4 Phase 2")) + '</span>' +
           '<span class="cycle-dates">' + esc(koRange(start, end)) + (lang === "en" ? " UTC+9" : "") + "</span>" +
           '<span class="cycle-left">' + esc(dd.label) + "</span>";
       }
@@ -2250,7 +2335,7 @@
         if (shr) shr.innerHTML = SHIYU.rooms.map(function (r) {
           return '<article class="room-card" data-target="' + r.id + '">' +
             '<div class="rc-no"><span class="n">' + esc(L(r.no)) + '</span><span class="mode">' + esc(r.mode) + "</span></div>" +
-            '<div class="rc-boss">' + esc(r.boss) + "<small>" + esc(r.bossSub) + "</small></div>" +
+            '<div class="rc-boss">' + esc(r.boss) + "<small>" + esc(L(r.bossSub)) + "</small></div>" +
             '<div class="rc-attrs">' + attrRow(t("약점", "Weak"), r.weak, "weak") + attrRow(t("내성", "Resist"), r.resist, "resist") + "</div>" +
             '<div class="rc-buff"><b>' + esc(t("방 버프", "ROOM BUFF")) + "</b>" + esc(L(r.buff)) + "</div>" +
             '<div class="rc-bring">' + esc(L(r.bring)) + "</div>" +
@@ -2274,7 +2359,7 @@
         if (dr) dr.innerHTML = DEADLY.bosses.map(function (r) {
           return '<article class="room-card" data-target="' + r.id + '">' +
             '<div class="rc-no"><span class="n">' + esc(L(r.no)) + '</span><span class="mode">' + esc(r.mode) + "</span></div>" +
-            '<div class="rc-boss">' + esc(r.boss) + "<small>" + esc(r.bossSub) + "</small></div>" +
+            '<div class="rc-boss">' + esc(r.boss) + "<small>" + esc(L(r.bossSub)) + "</small></div>" +
             '<div class="rc-attrs">' + attrRow(t("약점", "Weak"), r.weak, "weak") + attrRow(t("내성", "Resist"), r.resist, "resist") + "</div>" +
             '<div class="rc-buff"><b>' + esc(t("추천 버프", "BUFF PICK")) + "</b>" + esc(L(r.buff)) + "</div>" +
             '<div class="rc-buff"><b>' + esc(t("핵심 메커니즘", "KEY MECHANIC")) + "</b>" + esc(L(r.note)) + "</div>" +

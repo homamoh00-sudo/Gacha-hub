@@ -1,6 +1,7 @@
 <!doctype html>
 <!--
-  원신 업데이트 대시보드 v1.0.1 (gacha-hub/genshin/)
+  원신 업데이트 대시보드 v1.0.2 (gacha-hub/genshin/)
+  - v1.0.2: QA 수정 — 문장 분할기가 `8s.`·`-50%p.` 같은 숫자+단위 마침표를 약어로 오인하던 문제 수정 (anastasya EN 모달·KO `.half-tip` 문장 걸침 해소)
   - v1.0.1: 마침표 뒤 문장 새 줄 시작(.sent) — 다중 문장 텍스트에서 다음 문장이 줄 끝에 걸쳐 잘리지 않도록 문장 단위 inline-block 정렬
   - 세계관 제목: 여행자 모험 수첩 / Traveler Log
   - 심플 모드(기본): 1줄 히어로 · 다음 마감 D 배지 카드 · 컴팩트 배너 + 설명 → · 하단 요약 행 3개 (전체 모드·요약 행·모달에 100% 정보 보존)
@@ -757,7 +758,7 @@
       </div>
       <div class="footer-row">
         <span class="footer-src" data-i18n="footerSrc">출처: 공식 7.3 업데이트 안내 · 공식 공지 API(ko·en) · 공식 X · HoYoLAB · gachafeed · GameWith · gacha.gg · Prydwen</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.0.1 · 공지·출처 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.0.2 · 공지·출처 ↗</button>
       </div>
       <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2026-12-29 21:50 · 아시아 서버(UTC+8) 공지 → UTC+9 환산</div>
       <div class="footer-ip" data-i18n="footerIp">비공식 팬 페이지 · © HoYoverse. All rights reserved. Genshin Impact is a trademark of HoYoverse. (제휴 · 후원 관계 없음)</div>
@@ -777,7 +778,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmTitle">공지 · 출처 안내</h3>
-          <p class="cmodal-sub" data-i18n="nmSub">v1.0.1 · 확인 2026-12-29 21:30 KST</p>
+          <p class="cmodal-sub" data-i18n="nmSub">v1.0.2 · 확인 2026-12-29 21:30 KST</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
       </div>
@@ -954,10 +955,13 @@
             while (m < txt.length && /\s/.test(txt.charAt(m))) m++;
             if (m >= txt.length) continue;
             if (/[a-z0-9]/.test(txt.charAt(m))) continue;
-            var wm = txt.slice(Math.max(0, k - 24), k).match(/([A-Za-z][A-Za-z.]*)$/);
+            var ws = Math.max(0, k - 24), seg = txt.slice(ws, k);
+            var wm = seg.match(/([A-Za-z][A-Za-z.]*)$/);
             if (wm) {
               var w = wm[1].toLowerCase().replace(/\./g, "");
-              if (SENT_ABBR[w] || /^[a-z]$/.test(w)) continue;
+              // "8s.", "-50%p.", "20s." — digits (and %) right before the unit letter mean a sentence end, not an abbreviation.
+              var numUnit = /[\d%％]$/.test(seg.slice(0, wm.index));
+              if (!numUnit && (SENT_ABBR[w] || /^[a-z]$/.test(w))) continue;
             }
             bounds.push(m);
           }
@@ -1128,13 +1132,13 @@
         linksRowSub: "15 sites (official · trackers · wiki)",
         hubLink: "← Hub",
         footerSrc: "Sources: official 7.3 update details · official announcement API (ko·en) · official X · HoYoLAB · gachafeed · GameWith · gacha.gg · Prydwen",
-        footerVerBtn: "v1.0.1 · Notice & sources ↗",
+        footerVerBtn: "v1.0.2 · Notice & sources ↗",
         footerMeta: "Last updated: 2026-12-29 21:50 · Asia server (UTC+8) notices converted to UTC+9",
         footerIp: "Unofficial fan page · © HoYoverse. All rights reserved. Genshin Impact is a trademark of HoYoverse. (no affiliation or endorsement)",
         closeBtn: "Close",
         lbAria: "View image larger",
         nmTitle: "Notice · sources",
-        nmSub: "v1.0.1 · checked 2026-12-29 21:30 KST",
+        nmSub: "v1.0.2 · checked 2026-12-29 21:30 KST",
         nmSecNotice: "Latest notice summary",
         nmRow1K: "NEW",
         nmRow1V: "Dec 29 redeem code TSARITSA — 30 Primogems · 20,000 Mora · 2 Hero's Wit",

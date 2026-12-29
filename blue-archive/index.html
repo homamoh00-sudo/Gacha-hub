@@ -1,6 +1,7 @@
 <!doctype html>
 <!--
-  블루 아카이브 업데이트 대시보드 v1.2.3 (gacha-hub/blue-archive/)
+  블루 아카이브 업데이트 대시보드 v1.2.4 (gacha-hub/blue-archive/)
+  v1.2.4: QA 수정 — 키릴 문자 lookalike(Druka) 교정 · 학생 명칭 「호시노(무장)」으로 용어 통일 · #codeZero EN i18n(활성 1종 → 1 active)
   v1.2.3: 마침표 뒤 문장 새 줄 시작(.sent) — 다중 문장 텍스트에서 다음 문장이 줄 끝에 걸쳐 잘리지 않도록 문장 단위 inline-block 정렬
   v1.2.2: 괄호 (...) 통째로 다음 줄 정렬(parenNB · .paren-nb) — 모든 탭·모달·일섭 토글 텍스트의 괄호 그룹을 inline-block으로 묶어 중간 줄바꿈 방지
   v1.2.1: 서버 토글 「일섭」으로 문구 정리 + 「샬레 출석부」 제목 오른쪽([심플|전체] 아래)으로 이동
@@ -698,7 +699,7 @@
       <div class="s-head"><h3 data-i18n="secCodes">쿠폰</h3><span class="s-head-meta" data-i18n="secCodesMeta">2026-12-29 기준 · 활성 1종</span></div>
       <div class="card card-pad">
         <div class="code-status">
-          <span class="code-zero" id="codeZero">활성 1종</span>
+          <span class="code-zero" id="codeZero" data-i18n="codeZero">활성 1종</span>
           <span class="code-pill hot" id="codeDday"></span>
           <span class="code-pill" id="codeDonePill">입력 완료 0 / 1</span>
         </div>
@@ -807,7 +808,7 @@
       </div>
       <div class="footer-row">
         <span class="footer-src" data-i18n="footerSrc">출처: 공식 12/22 업데이트·픽업 공지 · 공식 JP 뉴스 · bluearchive.wiki · 몰루로그 · SchaleDB · Prydwen · gachafeed</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.2.3 · 공지·출처 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.2.4 · 공지·출처 ↗</button>
       </div>
       <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2026-12-29 · 한섭·GL + 일섭 · UTC+9(KST/JST) 기준</div>
       <div class="footer-ip" data-i18n="footerIp">비공식 팬 페이지 · © 2021 NEXON Korea Corp. & NEXON Games Co., Ltd. / © Yostar (제휴 · 후원 관계 없음)</div>
@@ -845,7 +846,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmTitle">공지 · 출처 안내</h3>
-          <p class="cmodal-sub" data-i18n="nmSub">v1.2.3 · 확인 2026-12-29</p>
+          <p class="cmodal-sub" data-i18n="nmSub">v1.2.4 · 확인 2026-12-29</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
       </div>
@@ -1114,6 +1115,7 @@
         secRulesMeta: "Pity · stack",
         secCodes: "Coupons",
         secCodesMeta: "As of Dec 29, 2026 · 1 active",
+        codeZero: "1 active",
         codeBtn: "Open Nexon coupon page",
         codeWarnT: "How to enter · notes",
         expiredTitle: "Show expired codes",
@@ -1142,13 +1144,13 @@
         linksRowSub: "15 sites (official · trackers · wiki)",
         hubLink: "← Hub",
         footerSrc: "Sources: official Dec 22 update & pickup notices · official JP news · bluearchive.wiki · mollulog · SchaleDB · Prydwen · gachafeed",
-        footerVerBtn: "v1.2.3 · Notice & sources ↗",
+        footerVerBtn: "v1.2.4 · Notice & sources ↗",
         footerMeta: "Last updated: 2026-12-29 · KR/GL + JP · UTC+9 (KST/JST) basis",
         footerIp: "Unofficial fan page · © 2021 NEXON Korea Corp. & NEXON Games Co., Ltd. / © Yostar (no affiliation or endorsement)",
         closeBtn: "Close",
         lbAria: "View image larger",
         nmTitle: "Notice · sources",
-        nmSub: "v1.2.3 · checked 2026-12-29",
+        nmSub: "v1.2.4 · checked 2026-12-29",
         nmSecNotice: "Latest notice summary",
         nmRow1K: "Coupon",
         nmRow1V: "Dec 25–31 SNOWYTEAPARTY26 — 300 Pyroxene (once per account)",
@@ -1953,8 +1955,8 @@
             title: { ko: "리콜렉트 모집 — 7명 중 1명 선택", en: "Recollect Recruitment — pick 1 of 7" },
             sub: { ko: "12/30 11:00 ~ 1/6 10:59 JST", en: "Dec 30 11:00 – Jan 6 10:59 JST" },
             start: "2026-12-30T11:00:00+09:00", end: "2027-01-06T10:59:00+09:00",
-            rewards: { ko: ["대상: 와카모 · 호시노(수영복) · 미카 · 하나코(수영복) · 히나(드레스) · 호시노(임전) · 시로코*테러", "첫 획득 시 신명문자 100개 · 픽업 대상 변경 가능 · 대상 학생 전용 신명문자 패키지 판매"], en: ["Targets: Wakamo · Hoshino (Swimsuit) · Mika · Hanako (Swimsuit) · Hina (Dress) · Hoshino (Battle) · Shiroko (Terror)", "First copy grants 100 Elephs · target can be changed · dedicated Eleph packs on sale"] },
-            notes: { ko: ["이번 회차부터 호시노(임전)·시로코*테러가 새로 선택 대상에 추가", "대상 학생은 다른 픽업 모집에 포함되지 않음"], en: ["Hoshino (Battle) and Shiroko (Terror) are newly selectable this time", "Target students are not included in other pickups"] },
+            rewards: { ko: ["대상: 와카모 · 호시노(수영복) · 미카 · 하나코(수영복) · 히나(드레스) · 호시노(무장) · 시로코*테러", "첫 획득 시 신명문자 100개 · 픽업 대상 변경 가능 · 대상 학생 전용 신명문자 패키지 판매"], en: ["Targets: Wakamo · Hoshino (Swimsuit) · Mika · Hanako (Swimsuit) · Hina (Dress) · Hoshino (Battle) · Shiroko (Terror)", "First copy grants 100 Elephs · target can be changed · dedicated Eleph packs on sale"] },
+            notes: { ko: ["이번 회차부터 호시노(무장)·시로코*테러가 새로 선택 대상에 추가", "대상 학생은 다른 픽업 모집에 포함되지 않음"], en: ["Hoshino (Battle) and Shiroko (Terror) are newly selectable this time", "Target students are not included in other pickups"] },
             srcNote: { ko: "12/19 방송 · 게임위즈(12-24) · 신게이 (12-19)", en: "Dec 19 stream · GameWith (Dec 24) · Kamigame (Dec 19)" }, link: "https://kamigame.jp/bluearchive/page/453850602682764877.html" },
           { id: "engage", main: true, ph: "cyan", phBig: "ENGAGE!", phK: "TRINITY FOREST MYSTERY", phT: { ko: "ENGAGE! ~트리니티 포레스트에 숨은 수수께끼~", en: "ENGAGE! ~Mystery in the Trinity Forest~" }, src: "official",
             title: { ko: "ENGAGE! ~트리니티 포레스트에 숨은 수수께끼~", en: "ENGAGE! ~Mystery in the Trinity Forest~" },
@@ -2041,7 +2043,7 @@
             { id: "kr_light", defs: ["light"], no: { ko: "경장갑", en: "LIGHT ARMOR" }, mode: { ko: "토먼트 · 인세인", en: "Torment · Insane" },
               boss: { ko: "시로&쿠로 — 경장갑", en: "Shiro & Kuro — Light Armor" }, bossSub: { ko: "시가지 · 유효 공격 타입 폭발", en: "Urban · effective attack type: Explosive" },
               atk: { ko: "폭발 특효", en: "Explosive" },
-              core: { ko: ["수영복 이로하(확정 치명 메인딜)", "아루 · 무리오 · 무이미 · 드루카(파트너 딜러)", "리오 · 키사키 · 수영복 이부키(스페셜)", "체유카 · 수즈코(이동기)"], en: ["Iroha (Swimsuit) — guaranteed CRIT main dealer", "Aru · Muro · Mui · Drukа — partner dealers", "Rio · Kisaki · Ibuki (Swimsuit) — Special", "Cheruka · Suzuko — movers"] },
+              core: { ko: ["수영복 이로하(확정 치명 메인딜)", "아루 · 무리오 · 무이미 · 드루카(파트너 딜러)", "리오 · 키사키 · 수영복 이부키(스페셜)", "체유카 · 수즈코(이동기)"], en: ["Iroha (Swimsuit) — guaranteed CRIT main dealer", "Aru · Muro · Mui · Druka — partner dealers", "Rio · Kisaki · Ibuki (Swimsuit) — Special", "Cheruka · Suzuko — movers"] },
               tips: { ko: ["1딜러: 수영복 이로하 + 드아루–리오–키사키", "2딜러: 수영복 이로하 + 아루/무리오/무이미/드루카 · 스페셜 수영복 이부키", "이동기 체유카·수즈코로 안정성 확보"], en: ["Solo: Iroha (Swimsuit) with Dress Aru–Rio–Kisaki", "Dual dealer: Iroha (Swimsuit) + Aru/Muro/Mui/Druka · Special Ibuki (Swimsuit)", "Movers Cheruka/Suzuko add stability"] },
               cut: { ko: "한섭 플레컷 ~4,003만 (12/28 기준)", en: "KR Platinum cutoff ~40.03M (Dec 28)" } },
             { id: "kr_special", defs: ["special"], no: { ko: "특수장갑", en: "SPECIAL ARMOR" }, mode: { ko: "토먼트 · 인세인", en: "Torment · Insane" },
