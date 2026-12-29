@@ -40,6 +40,8 @@ html[lang="en"] body{word-break:normal}
 .nb{white-space:nowrap}
 .ttl-br{display:inline-block;margin-left:-.42em}
 html[lang="en"] .ttl-br{margin-left:-.14em}
+.nb.bq{margin-right:-.28em}
+.nb.bq.bq-p{margin-right:0}
 h1,h2,h3{text-wrap:balance}
 p,li,blockquote{text-wrap:pretty}
 .note-box,.foot-copy,.foot-strong,.t-sub,.t-title,.bname,.bmeta,.code-reward,.code-note,.cc-sum{text-wrap:pretty}
@@ -135,7 +137,7 @@ nav.tabs button[aria-selected="true"]::after{content:"";position:absolute;left:1
 .ov-head + .ov-head,.banners + .ov-head{margin-top:22px}
 .ov-head p{white-space:nowrap}
 .banners{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-@media (min-width:880px){ .banners{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px} }
+@media (min-width:880px){ .banners{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px} }
 .bwrap{min-width:0;display:flex;flex-direction:column;gap:5px}
 .banner{position:relative;display:block;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#111315;color:#fff;text-decoration:none;isolation:isolate;box-shadow:0 1px 2px rgba(15,23,42,.10),0 10px 26px rgba(15,23,42,.16);transition:transform .16s ease-out,box-shadow .16s ease-out}
 .banner:active{transform:scale(.985)}
@@ -159,7 +161,7 @@ nav.tabs button[aria-selected="true"]::after{content:"";position:absolute;left:1
 .bn-more{appearance:none;border:0;background:transparent;color:var(--ink);font:inherit;font-size:12px;font-weight:800;padding:0 3px;min-height:28px;cursor:pointer;display:inline-flex;align-items:center;gap:1px;white-space:nowrap}
 .bn-more svg{width:13px;height:13px}
 .ccards{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
-@media (min-width:720px){ .ccards{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (min-width:720px){ .ccards{grid-template-columns:repeat(2,minmax(0,1fr))} }
 .ccard{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:11px 10px 11px 12px;min-width:0;cursor:pointer;transition:transform .15s ease-out,box-shadow .15s ease-out;text-align:left}
 .ccard:active{transform:scale(.985)}
 @media (hover:hover){ .ccard:hover{box-shadow:0 4px 18px rgba(15,23,42,.07)} }
@@ -483,10 +485,10 @@ const GAMES = [
   gc:'#4CA6F2', grgb:'76,166,242', ink:'#0B63B0', inkD:'#7CC4FA',
   dna:{ko:'총력전 · 대결전 · 방어타입', en:'Total Assault · Grand Assault · Defense type'},
   pickups:[
-    {name:{ko:'카스미 (수영복) ★3', en:'카스미 (수영복) ★3'}, detail:{ko:'신규 · 관통·스트라이커 · 픽업 모집', en:'New · Piercing · Striker · Pickup recruitment'},
+    {name:{ko:'카스미 (수영복) ★3', en:'카스미 (수영복) ★3'}, detail:{ko:'신규 · 관통·스트라이커', en:'New · Piercing · Striker'},
       start:'2026-12-22', end:'2027-01-05T10:59:00+09:00', src:'official'},
     {name:{ko:'모에 (수영복) · 후부키 (수영복) · 세이아 (수영복) · 하스미 (수영복) ★3', en:'모에 (수영복) · 후부키 (수영복) · 세이아 (수영복) · 하스미 (수영복) ★3'},
-      detail:{ko:'복각 4종 (세이아·하스미는 특별 픽업 모집)', en:'4 reruns (세이아 · 하스미 special pickup)'},
+      detail:{ko:'복각 4종 (세이아·하스미는 한정 · 스택 별도)', en:'4 reruns (세이아 · 하스미 limited · separate stack)'},
       start:'2026-12-22', end:'2027-01-05T10:59:00+09:00', src:'official'},
     {name:{ko:'안나 · 에리나 (신규)', en:'안나 · 에리나 (new)'}, detail:{ko:'신규 픽업 · 1/5 정기점검 후 · 2027-01-05 11:00 ~ 2027-01-19 10:59', en:'New pickup · after Jan 5 maintenance · Jan 5 11:00 – Jan 19 10:59'},
       start:'2027-01-05T11:00:00+09:00', end:'2027-01-19T10:59:00+09:00', src:'tracked'}
@@ -584,16 +586,16 @@ const GAMES = [
   dna:{ko:'시유 방어전 · 강습전 · W-엔진', en:'Shiyu Defense · Deadly Assault · W-Engine'},
   pickups:[
     {name:{ko:'로빈 (S, 에테르·방어)', en:'로빈 (S, Ether · Defense)'},
-      detail:{ko:'채널 변조 「빛에 실린 맑은 선율」 (Radiant Timbre) · A급 루시아나 데 몬테피오 · 벤 빅거 · W-엔진 「은하의 운율」', en:'Channel “Radiant Timbre” · A-rank 루시아나 데 몬테피오 · 벤 빅거 · W-Engine 「은하의 운율」'},
+      detail:{ko:'「빛에 실린 맑은 선율」 (Radiant Timbre) · A급 루시아나 데 몬테피오 · 벤 빅거 · W-엔진 「은하의 운율」', en:'“Radiant Timbre” · A-rank 루시아나 데 몬테피오 · 벤 빅거 · W-Engine 「은하의 운율」'},
       start:'2026-12-02T12:00:00+09:00', end:'2027-01-12T15:59:00+09:00', src:'official'},
     {name:{ko:'태양을 가져온 자 (S, 요원·단조)', en:'태양을 가져온 자 (S, Attack · ...)'},
-      detail:{ko:'채널 변조 「밤을 태워 이룬 낮」 (Burning Night Into Day) · W-엔진 「몽환의 흑염」', en:'Channel “Burning Night Into Day” · W-Engine 「몽환의 흑염」'},
+      detail:{ko:'「밤을 태워 이룬 낮」 (Burning Night Into Day) · W-엔진 「몽환의 흑염」', en:'“Burning Night Into Day” · W-Engine 「몽환의 흑염」'},
       start:'2026-12-02T12:00:00+09:00', end:'2027-01-12T15:59:00+09:00', src:'official'},
     {name:{ko:'카프카 (S, 전기·이상, 신규)', en:'카프카 (S, Electric · Anomaly, new)'},
-      detail:{ko:'스타레일 콜라보 · 채널 변조 「종막을 향한 야상곡」 (Final Act\'s Nocturne) · W-엔진 「거미가 남긴 악장」', en:'HSR collab · Channel “Final Act\'s Nocturne” · W-Engine 「거미가 남긴 악장」'},
+      detail:{ko:'스타레일 콜라보 · 「종막을 향한 야상곡」 (Final Act\'s Nocturne) · W-엔진 「거미가 남긴 악장」', en:'HSR collab · “Final Act\'s Nocturne” · W-Engine 「거미가 남긴 악장」'},
       start:'2027-01-01T13:00:00+09:00', end:'2027-01-21T15:59:00+09:00', src:'tracked'},
     {name:{ko:'앨리스 타임필드 (S, 물리·이상, 복각)', en:'앨리스 타임필드 (S, Physical · Anomaly, rerun)'},
-      detail:{ko:'채널 변조 「Sworn to Noble Courage」', en:'Channel “Sworn to Noble Courage”'},
+      detail:{ko:'「Sworn to Noble Courage」', en:'“Sworn to Noble Courage”'},
       start:'2027-01-01T13:00:00+09:00', end:'2027-01-12T15:59:00+09:00', src:'tracked'}
   ],
   updates:[
@@ -734,13 +736,13 @@ const GAMES = [
     {name:{ko:'커널 헤드헌팅 — 헬라그(가드) · 머드락(디펜더)', en:'Kernel Headhunting — 헬라그 (Guard) · 머드락 (Defender)'},
       detail:{ko:'★6 헬라그·머드락 / ★5 안드레아나·이스티나·프틸롭시스 · 오늘 04:00 교체', en:'6★ 헬라그 · 머드락 / 5★ 안드레아나 · 이스티나 · 프틸롭시스 · switched today 04:00'},
       start:'2026-12-29T04:00:00+09:00', end:'2027-01-12T03:59:00+09:00', src:'officialCite'},
-    {name:{ko:'재개방 이벤트 헤드헌팅 「내려지지 않는 막」 — 트라고디아', en:'Rerun event headhunting 「내려지지 않는 막」 — 트라고디아'},
+    {name:{ko:'「내려지지 않는 막」 — 트라고디아', en:'「내려지지 않는 막」 — 트라고디아'},
       detail:{ko:'★6 트라고디아 / ★5 티피·울페나이트 [공식 X]', en:'6★ 트라고디아 / 5★ 티피 · 울페나이트 [official X]'},
       start:'2026-12-26T16:00:00+09:00', end:'2027-01-09T03:59:00+09:00', src:'official'},
-    {name:{ko:'이벤트 헤드헌팅 「확정적 혼돈」 — 아프리사 (신규)', en:'Event headhunting 「확정적 혼돈」 — 아프리사 (new)'},
+    {name:{ko:'「확정적 혼돈」 — 아프리사 (신규)', en:'「확정적 혼돈」 — 아프리사 (new)'},
       detail:{ko:'★6 아프리사 / ★5 페드로·케언 · 150회 내 미획득 시 다음 6★ 확정', en:'6★ 아프리사 / 5★ 페드로 · 케언 · next 6★ guaranteed within 150 pulls'},
       start:'2026-12-17T16:00:00+09:00', end:'2026-12-31T03:59:00+09:00', src:'official'},
-    {name:{ko:'일반 헤드헌팅 확률 UP — 무에나 · 나란투야', en:'Standard headhunting rate-up — 무에나 · 나란투야'},
+    {name:{ko:'일반 · 무에나 · 나란투야', en:'Standard · 무에나 · 나란투야'},
       detail:{ko:'★6 무에나·나란투야 / ★5 벤델라·베이스라인·워미', en:'6★ 무에나 · 나란투야 / 5★ 벤델라 · 베이스라인 · 워미'},
       start:'2026-12-18', end:'2027-01-01T03:59:00+09:00', src:'officialCite'},
     {name:{ko:'(예고) 일반 헤드헌팅 복각 — 티티 · 리드 더 플레임 섀도우', en:'(Upcoming) Standard rerun — 티티 · 리드 더 플레임 섀도우'},
@@ -856,9 +858,14 @@ const NW_RE = /(?:\d{4}[.\-]\d{1,2}[.\-]\d{1,2}(?:[T ]\d{2}:\d{2}(?::\d{2})?)?|\
 function escRich(s){
   const raw = s == null ? '' : String(s);
   let first = /^[「“]/.test(raw);
-  return esc(raw).replace(NW_RE, function(m){ return '<span class="nw">' + m + '</span>'; }).replace(/ · /g, '\u00A0· ').replace(/「[^」]+」|“[^”]+”/g, function(m){
-    const cls = first ? 'nb ttl-br' : 'nb';
+  return esc(raw).replace(NW_RE, function(m){ return '<span class="nw">' + m + '</span>'; }).replace(/ · /g, '\u00A0· ').replace(/「[^」]+」|“[^”]+”/g, function(m, off, str){
+    let cls = first ? 'nb ttl-br' : 'nb';
     first = false;
+    if (m.charAt(m.length - 1) === '」') {
+      cls += ' bq';
+      const after = str.charAt(off + m.length);
+      if (after && /[:：,，.。)）;；]/.test(after)) cls += ' bq-p';
+    }
     return '<span class="' + cls + '">' + m + '</span>';
   });
 }
@@ -1033,11 +1040,17 @@ const BANNERS = [
     alt:{ ko:'젠존제 픽업 배너 — 로빈', en:'Zenless Zone Zero pickup banner — Robin' },
     title:{ ko:'태양을 가져온 자 · 로빈(무료)', en:'Sunbringer · Robin (free)' },
     aria:{ ko:'젠존제 전용 대시보드 열기', en:'Open Zenless Zone Zero dashboard' },
-    dday:{ iso:'2027-01-12T15:59:00+09:00', label:{ ko:'태양·로빈', en:'Sunbringer · Robin' } } }
+    dday:{ iso:'2027-01-12T15:59:00+09:00', label:{ ko:'태양·로빈', en:'Sunbringer · Robin' } } },
+  { id:'ba', href:'./blue-archive/',
+    accent:'#4CA6F2', accentInk:'#08243F',
+    img:{ ko:'./blue-archive/assets/kr_kasumi.jpg', en:'./blue-archive/assets/en_kasumi.jpg' },
+    alt:{ ko:'블루 아카이브 픽업 배너 — 카스미(수영복)', en:'Blue Archive pickup banner — Kasumi (Swimsuit)' },
+    title:{ ko:'카스미(수영복) · 복각 4종', en:'Kasumi (Swimsuit) · 4 reruns' },
+    aria:{ ko:'블루 아카이브 전용 대시보드 열기', en:'Open Blue Archive dashboard' },
+    dday:{ iso:'2027-01-05T10:59:00+09:00', label:{ ko:'~1/5', en:'To Jan 5' } } }
 ];
-const PENDING_IDS = ['ba', 'genshin', 'hi3'];
+const PENDING_IDS = ['genshin', 'hi3'];
 const PENDING_SUM = {
-  ba: { ko:['카스미(수영복) 신규 + 복각 4종 ~1/5', '일섭 미래시 · 활성 코드 {code}'], en:['Kasumi (Swimsuit) new + 4 reruns to 1/5', 'JP future · {code}'] },
   genshin: { ko:['아나스타샤·다니카 ~1/5 → 니콜·바르카', '활성 코드 {code}'], en:['Anastasia · Danica to 1/5 → Nicole · Varka', '{code}'] },
   hi3: { ko:['비타 협력 보급 ~2/5', 'Global 전용 · 활성 코드 {code}'], en:['Vita AstralOp supply to 2/5', 'Global only · {code}'] }
 };
@@ -1101,9 +1114,9 @@ function renderOverview(){
     return g ? pendingHTML(g) : '';
   }).join('');
   el.innerHTML =
-    '<div class="sec-head ov-head"><h2>' + t('대시보드 허브', 'Dashboard Hub') + '</h2><p>' + t('3종', '3 ready') + '</p></div>' +
+    '<div class="sec-head ov-head"><h2>' + t('대시보드 허브', 'Dashboard Hub') + '</h2><p>' + t('4종', '4 ready') + '</p></div>' +
     '<div class="banners">' + bannerItems + '</div>' +
-    '<div class="sec-head ov-head"><h2>' + t('준비 중 · 곧 추가', 'Coming soon') + '</h2><p>' + t('블루 아카이브 · 원신 · 붕괴3rd', 'Blue Archive · Genshin · HI3') + '</p></div>' +
+    '<div class="sec-head ov-head"><h2>' + t('준비 중 · 곧 추가', 'Coming soon') + '</h2><p>' + t('원신 · 붕괴3rd', 'Genshin · HI3') + '</p></div>' +
     '<div class="ccards">' + pendingItems + '</div>';
 }
 
@@ -1371,6 +1384,9 @@ function modalBodyHTML(g){
       '<button type="button" data-ba-region="kr" aria-pressed="' + (baRegion === 'kr') + '">' + t('한섭·GL', 'KR · GL') + '</button>' +
       '<button type="button" data-ba-region="jp" aria-pressed="' + (baRegion === 'jp') + '">' + t('일섭 미래시', 'JP future') + '</button>' +
       '</div></div>';
+  }
+  if (g.id === 'ba'){
+    html += '<div class="m-section"><a class="dash-btn" href="./blue-archive/" data-stop>' + t('블루 아카이브 전용 대시보드', 'Blue Archive dashboard') + SVG_EXT + '</a></div>';
   }
   if (g.id === 'ak'){
     html += '<div class="m-section"><a class="dash-btn" href="./arknights/" data-stop>' + t('명일방주 전용 대시보드', 'Arknights dashboard') + SVG_EXT + '</a></div>';
