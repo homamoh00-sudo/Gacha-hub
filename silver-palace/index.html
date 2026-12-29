@@ -1,0 +1,2132 @@
+<!doctype html>
+<html lang="ko" data-wide data-view="simple">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>실버 팰리스 업데이트 대시보드</title>
+  <style>
+    :root {
+      --bg: #F3EDDF;
+      --bg-2: #E7DFCB;
+      --card: #FFFDF7;
+      --card-2: #F8F2E4;
+      --ink: #1F2937;
+      --ink-2: #34414F;
+      --muted: #5D6673;
+      --line: #DED4BE;
+      --line-2: #C7B99D;
+      --gold: #C39A52;
+      --gold-bright: #E7C889;
+      --gold-ink: #6A4A10;
+      --gold-soft: #F8EFD9;
+      --gold-line: #E2CB98;
+      --navy: #2C4660;
+      --navy-bright: #D9E4EC;
+      --navy-soft: #E5EDF3;
+      --navy-line: #B4C6D4;
+      --navy-ink: #1F3A52;
+      --silver: #8FA3B3;
+      --silver-soft: #EDF1F4;
+      --ok: #146C43;
+      --ok-soft: #E3F3E9;
+      --info: #195E83;
+      --danger: #9E2A22;
+      --danger-soft: #FBEAE7;
+      --danger-line: #E6B8B1;
+      --shadow: 0 1px 2px rgba(31, 41, 55, .05), 0 7px 20px rgba(31, 41, 55, .08);
+      --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", "Liberation Sans", Arial, sans-serif;
+      --font-serif: "Hahmlet", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Liberation Sans", Arial, serif;
+      --font-cond: "Barlow Condensed", "Pretendard", "Noto Sans CJK KR", "Liberation Sans", Arial, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, "Liberation Mono", monospace;
+      --el-ignis: #B5482B;      --el-ignis-soft: #FBEAE2;    --el-ignis-line: #EABBA8;
+      --el-glacies: #2A7BAE;    --el-glacies-soft: #E5F1F9;  --el-glacies-line: #A7CEE5;
+      --el-fulmen: #6A4BB8;     --el-fulmen-soft: #EFE9FA;   --el-fulmen-line: #C9B5EC;
+      --el-alba: #A67C1E;       --el-alba-soft: #F9F1DA;     --el-alba-line: #E3CD92;
+      --el-ferrugo: #8A3B63;    --el-ferrugo-soft: #F7E4EC;  --el-ferrugo-line: #E1ADC3;
+      --el-gravitas: #4E5B77;   --el-gravitas-soft: #E9ECF3;  --el-gravitas-line: #BFC7D8;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      background:
+        radial-gradient(900px 420px at 100% -60px, rgba(195, 154, 82, .16), transparent 62%),
+        radial-gradient(700px 380px at -10% 10%, rgba(143, 163, 179, .18), transparent 60%),
+        linear-gradient(180deg, #FAF6EC 0%, var(--bg) 30%, var(--bg-2) 100%);
+      color: var(--ink); font-family: var(--font-sans); line-height: 1.4;
+      overflow-x: hidden; -webkit-text-size-adjust: 100%;
+      word-break: keep-all; overflow-wrap: break-word;
+      font-variant-numeric: tabular-nums;
+    }
+    button { font: inherit; color: inherit; }
+    a { color: inherit; }
+    img { max-width: 100%; }
+    .app { width: 100%; max-width: 760px; margin: 0 auto; padding: 10px 12px calc(34px + env(safe-area-inset-bottom)); }
+    @media (min-width: 900px) {
+      html[data-view="simple"] .app { max-width: 820px; }
+      html[data-view="full"] .app { max-width: 1180px; }
+    }
+    html[data-view="full"] .s-only { display: none !important; }
+    html[data-view="simple"] .f-only { display: none !important; }
+
+    /* ---------- Typography helpers ---------- */
+    .nowrap, .date, .pt, .code-text { white-space: nowrap; }
+    .paren-nb { display: inline-block; max-width: 100%; word-break: keep-all; overflow-wrap: break-word; }
+    .paren-nb .pt { white-space: nowrap; }
+    .nb, .bq { display: inline-block; max-width: 100%; }
+    .bq { margin-left: -.34em; margin-right: -.28em; }
+    .bq.bq-p { margin-right: 0; }
+    .bq.jo-in { margin-right: 0; }
+    .jo-nb { white-space: nowrap; }
+    .sent { display: inline-block; width: 100%; }
+    .local { display: block; font-size: 10.5px; color: var(--muted); font-weight: 500; line-height: 1.35; }
+
+    /* ---------- Header ---------- */
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 0 5px; }
+    .brand { display: flex; align-items: center; gap: 7px; min-width: 0; font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-mark { width: 25px; height: 25px; flex: 0 0 auto; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; background: var(--ink); color: var(--gold-bright); font-family: var(--font-serif); font-size: 16px; font-weight: 800; box-shadow: inset 0 0 0 1px rgba(231, 200, 137, .5); }
+    .brand-short, .brand-mini { display: none; }
+    @media (max-width: 430px) {
+      .brand-full { display: none; }
+      .brand-short { display: inline; }
+      html[lang="en"] .brand-short { display: none; }
+      html[lang="en"] .brand-mini { display: inline; }
+    }
+    .topbar-right { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+    .view-chip { display: inline-flex; align-items: center; border: 1px solid var(--ink); background: #fffdf7; border-radius: 999px; padding: 3px; gap: 2px; cursor: pointer; min-height: 44px; }
+    .vm-seg { padding: 0 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; color: var(--muted); line-height: 1.3; min-height: 36px; display: inline-flex; align-items: center; }
+    .vm-seg.on { background: var(--ink); color: var(--gold-bright); }
+    .lang-chip { min-width: 44px; height: 44px; padding: 0 8px; border-radius: 999px; border: 1px solid var(--ink); background: #fffdf7; font-family: var(--font-cond); font-weight: 800; font-size: 14px; letter-spacing: .04em; cursor: pointer; }
+    .page-no { font-family: var(--font-cond); font-size: 13px; font-weight: 800; color: var(--ink-2); letter-spacing: .05em; min-width: 47px; text-align: right; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 2px 2px 0; }
+    .season-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: var(--navy-soft); border: 1px solid var(--navy-line); color: var(--navy-ink); font-size: 11px; font-weight: 800; max-width: 100%; line-height: 1.35; }
+    .season-pill::before { content: ""; width: 7px; height: 7px; background: var(--gold); border: 1px solid var(--ink); transform: rotate(45deg); flex: 0 0 auto; }
+    .hero-line { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; }
+    .hero h1 { margin: 0; font-family: var(--font-serif); font-size: 24px; line-height: 1.18; letter-spacing: -.04em; font-weight: 800; text-wrap: balance; }
+    @media (min-width: 700px) { .hero h1 { font-size: 30px; } }
+    .hero-sub { margin: 4px 0 0; font-size: 12px; color: var(--muted); line-height: 1.45; text-wrap: pretty; }
+    .tz-note { display: block; font-size: 11px; color: var(--muted); margin-top: 5px; line-height: 1.4; }
+    .tz-note[hidden] { display: none; }
+    html[data-view="simple"] .hero .season-pill,
+    html[data-view="simple"] .hero .hero-sub,
+    html[data-view="simple"] .hero .tz-note { display: none !important; }
+    html[data-view="simple"] .hero-line { margin-top: 0; }
+    html[data-view="simple"] .hero h1 { font-size: 23px; }
+    html[data-view="simple"] .compact-banner,
+    html[data-view="simple"] .page-no { display: none !important; }
+
+    /* ---------- Compact banner ---------- */
+    .compact-banner { width: 100%; display: flex; align-items: center; gap: 7px; min-height: 46px; padding: 8px 10px 8px 12px; margin: 8px 0 8px; border: 1px solid var(--ink); background: linear-gradient(90deg, #1F2937 0%, #2B3D50 100%); color: #F7F2E6; border-radius: 13px; cursor: pointer; text-align: left; box-shadow: var(--shadow); }
+    .cb-dot { width: 8px; height: 8px; background: var(--gold-bright); flex: 0 0 auto; transform: rotate(45deg); }
+    .cb-txt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; font-weight: 700; }
+    html[data-view="full"] .cb-txt { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.45; }
+    .cb-btn { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 32px; padding: 0 8px; border-radius: 9px; background: var(--gold); color: var(--ink); font-size: 11px; font-weight: 800; white-space: nowrap; }
+
+    /* ---------- Tabs ---------- */
+    .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 2px solid var(--ink); margin: 9px 0 11px; position: sticky; top: 0; z-index: 20; background: rgba(243, 237, 223, .95); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .tab-btn { appearance: none; border: 0; background: none; border-bottom: 4px solid transparent; margin-bottom: -2px; padding: 6px 1px 6px; min-height: 52px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--ink-2); min-width: 0; }
+    .tab-btn .num { font-family: var(--font-cond); font-size: 11px; letter-spacing: .08em; color: var(--muted); font-weight: 800; line-height: 1.1; padding: 0 5px; border-radius: 4px; }
+    .tab-btn .lbl { font-size: 11px; font-weight: 700; line-height: 1.2; white-space: nowrap; letter-spacing: -.03em; }
+    html[lang="en"] .tab-btn .lbl { font-size: 9px; letter-spacing: 0; }
+    .tab-btn.active { color: var(--ink); border-bottom-color: var(--gold); }
+    .tab-btn.active .num { background: var(--ink); color: var(--gold-bright); }
+    .tab-btn.active .lbl { font-weight: 800; }
+    .panel-view { display: none; }
+    .panel-view.active { display: block; animation: fade .16s ease; }
+    @keyframes fade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+    /* ---------- Section heads ---------- */
+    .s-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 14px 2px 8px; }
+    .s-head:first-child { margin-top: 4px; }
+    .s-head h3 { margin: 0; font-family: var(--font-serif); font-size: 15px; font-weight: 800; letter-spacing: -.015em; display: flex; align-items: center; gap: 7px; }
+    .s-head h3::before { content: ""; width: 8px; height: 8px; background: var(--gold); border: 1.5px solid var(--ink); flex: 0 0 auto; transform: rotate(45deg); }
+    .s-head-meta { font-family: var(--font-cond); font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: .04em; white-space: nowrap; }
+
+    /* ---------- Next deadline card ---------- */
+    .next-hero { width: 100%; display: flex; align-items: center; gap: 11px; padding: 12px 12px 12px 15px; background: linear-gradient(105deg, #FFFDF7 0%, #F4EFE1 100%); border: 1px solid var(--gold-line); border-radius: 16px; box-shadow: var(--shadow); text-align: left; cursor: pointer; }
+    .next-hero:active { filter: brightness(.985); }
+    .nh-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .nh-kicker { font-size: 11.5px; font-weight: 800; color: var(--gold-ink); letter-spacing: .01em; line-height: 1.3; }
+    .nh-title { font-family: var(--font-serif); font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.32; letter-spacing: -.02em; text-wrap: balance; }
+    .nh-sub { font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.38; }
+    .nh-date { font-family: var(--font-cond); font-size: 12.5px; font-weight: 800; color: var(--ink-2); letter-spacing: .02em; }
+    .nh-badge { flex: 0 0 auto; min-width: 58px; padding: 8px 9px 7px; border-radius: 13px; background: var(--ink); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; text-align: center; }
+    .nh-badge b { font-family: var(--font-cond); font-size: 23px; font-weight: 800; letter-spacing: .02em; color: var(--gold-bright); }
+    .nh-badge small { font-size: 9.5px; font-weight: 700; color: #C9D3DE; margin-top: 4px; }
+
+    /* ---------- Banners ---------- */
+    .banners { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 760px) { html[data-view="full"] .banners { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+    @media (min-width: 1020px) { html[data-view="full"] .banners { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
+    .bcard { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; min-width: 0; }
+    .bcard.notext { border-style: dashed; background: #FFFCF4; box-shadow: none; }
+    .bcard-media { position: relative; aspect-ratio: 960 / 522; background: var(--ink); overflow: hidden; cursor: zoom-in; border: 0; padding: 0; display: block; width: 100%; }
+    .bcard-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .bcard-plain { position: relative; padding: 18px 14px 14px; background: linear-gradient(135deg, #2A3E52 0%, #1F2937 100%); color: #F7F2E6; min-height: 112px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; }
+    .bcard-plain .bp-orn { position: absolute; right: 12px; top: 10px; font-family: var(--font-serif); font-size: 30px; color: rgba(231, 200, 137, .38); line-height: 1; }
+    .bcard-plain .bp-name { font-family: var(--font-serif); font-size: 19px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
+    .bcard-plain .bp-sub { font-size: 11.5px; color: #D5DEE6; line-height: 1.4; }
+    .bdgs { position: absolute; right: 8px; top: 8px; display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; z-index: 2; max-width: calc(100% - 16px); }
+    .bdg { display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-cond); font-weight: 800; font-size: 12px; letter-spacing: .03em; line-height: 1; padding: 5px 8px; border-radius: 7px; background: var(--gold); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .3); white-space: nowrap; }
+    .bdg.new { background: var(--ink); color: var(--gold-bright); border: 1px solid var(--gold); }
+    .bdg.next { background: #fffdf7; color: var(--ink); border: 1px solid var(--ink); }
+    .bdg.soon { background: var(--navy); color: #fff; border: 1px solid var(--navy); }
+    .bdg.std { background: #fffdf7; color: var(--ink-2); border: 1px dashed var(--ink-2); }
+    .bs-foot { display: flex; align-items: center; justify-content: space-between; gap: 9px; padding: 10px 11px 11px 13px; }
+    .bs-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .bs-name { font-family: var(--font-serif); font-size: 16px; font-weight: 800; letter-spacing: -.02em; line-height: 1.28; color: var(--ink); display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .bs-spec { font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.4; }
+    .bs-btn { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--ink); background: var(--gold-bright); color: var(--ink); font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; cursor: pointer; white-space: nowrap; }
+    .bs-btn:active { transform: translateY(1px); }
+    .bs-btn:focus-visible, .tab-btn:focus-visible, .s-row:focus-visible, .next-hero:focus-visible, .up-card:focus-visible, .compact-banner:focus-visible, .chk-item:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
+    .bs-btn .bs-arrow { font-family: var(--font-cond); font-size: 14px; font-weight: 800; line-height: 1; }
+    .bcard-body { padding: 10px 13px 13px; border-top: 1px solid var(--line); background: var(--card-2); }
+    .b-desc { margin: 0 0 8px; font-size: 12px; color: var(--ink-2); line-height: 1.55; }
+    .meta-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px 8px; margin: 7px 0; }
+    .meta-item { background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 7px 8px; min-width: 0; }
+    .meta-k { display: block; font-size: 10px; font-weight: 800; color: var(--muted); letter-spacing: .02em; line-height: 1.25; }
+    .meta-v { display: block; font-size: 11.5px; font-weight: 750; color: var(--ink); line-height: 1.35; margin-top: 2px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 5px; margin: 7px 0 5px; }
+    .mini-bdg { display: inline-flex; align-items: center; padding: 3px 7px; border-radius: 6px; background: var(--navy-soft); border: 1px solid var(--navy-line); color: var(--navy-ink); font-size: 10.5px; font-weight: 800; line-height: 1.3; }
+    .mini-bdg.gold { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold-ink); }
+    .mini-bdg.warn { background: var(--danger-soft); border-color: var(--danger-line); color: var(--danger); }
+    .mini-bdg.muted { background: #F2EDE2; border-color: var(--line); color: var(--muted); }
+    .tiny { font-size: 10.8px; color: var(--muted); line-height: 1.48; margin: 5px 0 0; }
+    .chip { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; border: 1px solid var(--line-2); background: #fff; color: var(--ink-2); line-height: 1.25; white-space: nowrap; }
+    .chip.ignis { background: var(--el-ignis-soft); border-color: var(--el-ignis-line); color: var(--el-ignis); }
+    .chip.glacies { background: var(--el-glacies-soft); border-color: var(--el-glacies-line); color: var(--el-glacies); }
+    .chip.fulmen { background: var(--el-fulmen-soft); border-color: var(--el-fulmen-line); color: var(--el-fulmen); }
+    .chip.alba { background: var(--el-alba-soft); border-color: var(--el-alba-line); color: var(--el-alba); }
+    .chip.ferrugo { background: var(--el-ferrugo-soft); border-color: var(--el-ferrugo-line); color: var(--el-ferrugo); }
+    .chip.gravitas { background: var(--el-gravitas-soft); border-color: var(--el-gravitas-line); color: var(--el-gravitas); }
+
+    /* ---------- Upcoming / rules ---------- */
+    .up-list { display: grid; gap: 8px; }
+    .up-card { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 10px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); cursor: pointer; text-align: left; }
+    .up-card:active { filter: brightness(.985); }
+    .up-ord { flex: 0 0 auto; font-family: var(--font-cond); font-size: 16px; font-weight: 800; color: var(--navy-ink); width: 23px; text-align: center; }
+    .up-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .up-name { font-family: var(--font-serif); font-size: 13.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .up-sub { font-size: 11.5px; color: var(--muted); line-height: 1.38; }
+    .up-arrow { flex: 0 0 auto; font-family: var(--font-cond); font-size: 18px; font-weight: 800; color: var(--ink-2); }
+    .up-card.soon { border-style: dashed; background: #FFFCF4; }
+    .rules-card, .info-card, .eg-card, .calc-card, .chk-card { background: var(--card); border: 1px solid var(--line); border-radius: 15px; box-shadow: var(--shadow); }
+    .rules-card, .info-card { padding: 12px 13px; }
+    .info-card p { margin: 0; font-size: 11.8px; color: var(--ink-2); line-height: 1.55; }
+    .rule-item { padding: 8px 0; border-bottom: 1px solid var(--line); }
+    .rule-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .rule-item:first-child { padding-top: 0; }
+    .rule-item .mini-bdg { margin-bottom: 5px; }
+    .rule-item p { margin: 0; font-size: 11.8px; color: var(--ink-2); line-height: 1.55; }
+    .weapon-line { margin-top: 8px; padding: 10px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 13px; font-size: 11.5px; color: var(--ink-2); line-height: 1.55; }
+    .weapon-line b { color: var(--ink); }
+
+    /* ---------- Summary rows ---------- */
+    .summary-rows { display: grid; gap: 8px; margin-top: 14px; }
+    .s-row { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 10px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; cursor: pointer; text-align: left; box-shadow: var(--shadow); }
+    .s-row .sr-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .sr-title { font-size: 13px; font-weight: 850; letter-spacing: -.015em; }
+    .sr-sub { font-size: 11px; color: var(--muted); line-height: 1.35; }
+    .sr-val { font-family: var(--font-cond); font-size: 17px; font-weight: 800; color: var(--ink); white-space: nowrap; letter-spacing: .01em; display: inline-flex; align-items: baseline; gap: 2px; flex: 0 0 auto; }
+    .sr-arrow { color: inherit; font-family: var(--font-cond); font-size: 15px; font-weight: 800; flex: 0 0 auto; }
+
+    /* ---------- Codes ---------- */
+    .code-card { background: var(--card); border: 1px solid var(--line); border-radius: 15px; box-shadow: var(--shadow); padding: 12px 13px; margin-bottom: 9px; }
+    .code-card.done { opacity: .64; background: #F8F4EA; }
+    .code-card.unverified { border-style: dashed; background: #FFFCF4; box-shadow: none; }
+    .code-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .code-text { flex: 1 1 auto; min-width: 0; font-family: var(--font-mono); font-size: 17px; font-weight: 800; letter-spacing: .015em; padding: 7px 9px; border-radius: 9px; background: var(--ink); color: var(--gold-bright); user-select: all; -webkit-user-select: all; cursor: text; overflow-x: auto; }
+    .code-card.unverified .code-text { background: #F1ECE0; color: var(--ink); border: 1px solid var(--line-2); }
+    .code-check { flex: 0 0 auto; min-height: 44px; padding: 0 12px; border-radius: 11px; border: 1px solid var(--ink); background: var(--card); font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .code-check[aria-pressed="true"] { background: var(--ink); color: var(--gold-bright); }
+    .code-reward { margin: 8px 0 0; font-size: 11.8px; color: var(--ink-2); line-height: 1.5; }
+    .code-note { margin: 6px 0 0; font-size: 11px; color: var(--muted); line-height: 1.5; }
+    .expired-fold { margin-top: 10px; border: 1px solid var(--line); border-radius: 13px; background: #F8F3E7; overflow: hidden; }
+    .expired-fold summary { cursor: pointer; padding: 12px 13px; min-height: 46px; font-size: 12px; font-weight: 800; color: var(--ink-2); list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .expired-fold summary::-webkit-details-marker { display: none; }
+    .expired-fold summary::after { content: "+"; font-family: var(--font-cond); font-size: 18px; font-weight: 800; color: var(--muted); }
+    .expired-fold[open] summary::after { content: "−"; }
+    .expired-body { padding: 0 12px 11px; }
+    .expired-item { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid var(--line); font-size: 11.5px; }
+    .expired-code { font-family: var(--font-mono); font-weight: 800; color: var(--ink); user-select: all; -webkit-user-select: all; }
+    .expired-meta { color: var(--muted); }
+    .inline-link { display: inline-block; font-weight: 800; color: var(--navy-ink); text-decoration: underline; text-underline-offset: 2px; }
+
+    /* ---------- Endgame ---------- */
+    .eg-card { padding: 12px 13px; margin-bottom: 9px; }
+    .eg-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .eg-head-main { min-width: 0; }
+    .eg-title { margin: 0; font-family: var(--font-serif); font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.35; }
+    .eg-meta { margin-top: 3px; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+    .eg-dday { flex: 0 0 auto; display: inline-flex; flex-direction: column; align-items: center; padding: 6px 8px 5px; border-radius: 10px; background: var(--ink); color: #fff; min-width: 48px; line-height: 1; }
+    .eg-dday b { font-family: var(--font-cond); font-size: 18px; font-weight: 800; color: var(--gold-bright); }
+    .eg-dday small { font-size: 9.5px; color: #C9D3DE; margin-top: 3px; }
+    .eg-lead { margin: 9px 0 0; font-size: 12px; font-weight: 650; color: var(--ink-2); line-height: 1.55; }
+    .eg-detail { margin-top: 8px; border-top: 1px solid var(--line); padding-top: 8px; }
+    .eg-line { margin: 5px 0 0; font-size: 11.7px; color: var(--ink-2); line-height: 1.55; }
+    .eg-line b { color: var(--ink); font-weight: 850; }
+    .text-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; margin-top: 7px; padding: 0 12px; border: 1px solid var(--ink); border-radius: 11px; background: var(--card); font-size: 12px; font-weight: 800; cursor: pointer; }
+
+    /* ---------- Events ---------- */
+    .event-card { background: var(--card); border: 1px solid var(--line); border-radius: 15px; box-shadow: var(--shadow); padding: 12px 13px; margin-bottom: 9px; }
+    .event-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .event-head-main { min-width: 0; }
+    .event-title { margin: 0; font-family: var(--font-serif); font-size: 14px; font-weight: 800; letter-spacing: -.02em; line-height: 1.35; }
+    .event-meta { font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+    .event-reward { margin: 7px 0 0; font-size: 11.8px; font-weight: 750; color: var(--gold-ink); line-height: 1.45; }
+    .event-body { margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--line); }
+    .event-body p { margin: 0; font-size: 11.5px; color: var(--ink-2); line-height: 1.55; }
+    .event-card.permanent { background: #FCFAF3; }
+    .event-card.upcoming { background: #FFFCF4; border-style: dashed; box-shadow: none; }
+
+    /* ---------- Checklist ---------- */
+    .chk-card { padding: 12px 13px; margin-bottom: 9px; }
+    .chk-grid { display: grid; gap: 7px; }
+    .chk-item { width: 100%; min-height: 46px; display: flex; align-items: center; gap: 9px; padding: 8px 10px; background: var(--card); border: 1px solid var(--line); border-radius: 11px; cursor: pointer; text-align: left; }
+    .chk-box { width: 22px; height: 22px; flex: 0 0 auto; border-radius: 7px; border: 1.5px solid var(--ink-2); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900; color: transparent; background: var(--card); }
+    .chk-item[aria-pressed="true"] { background: var(--navy-soft); border-color: var(--navy-line); }
+    .chk-item[aria-pressed="true"] .chk-box { background: var(--ink); border-color: var(--ink); color: var(--gold-bright); }
+    .chk-item[aria-pressed="true"] .chk-label { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+    .chk-label { font-size: 12px; font-weight: 700; color: var(--ink); line-height: 1.4; }
+    .chk-sub { display: block; font-size: 10.5px; font-weight: 500; color: var(--muted); margin-top: 1px; }
+
+    /* ---------- Calculator ---------- */
+    .calc-card { padding: 12px 13px; }
+    .calc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .calc-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .calc-field.full { grid-column: 1 / -1; }
+    .calc-field label { font-size: 10.8px; font-weight: 800; color: var(--muted); line-height: 1.3; }
+    .calc-field input, .calc-field select { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--card); font-family: var(--font-cond); font-size: 17px; font-weight: 800; color: var(--ink); }
+    .calc-field select { font-family: var(--font-sans); font-size: 13px; }
+    .calc-field input:focus, .calc-field select:focus { outline: 2px solid var(--navy); outline-offset: 1px; }
+    .calc-result { margin-top: 10px; padding: 11px 12px; border-radius: 12px; background: linear-gradient(110deg, #1F2937 0%, #2D4157 100%); color: #F8F4EA; }
+    .calc-result .cr-main { font-family: var(--font-cond); font-size: 27px; font-weight: 800; color: var(--gold-bright); line-height: 1.05; }
+    .calc-result .cr-label { font-size: 11px; color: #C9D6E2; margin-bottom: 2px; font-weight: 700; }
+    .cr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 10px; margin-top: 9px; }
+    .cr-cell { border-top: 1px solid rgba(255, 255, 255, .16); padding-top: 6px; }
+    .cr-k { display: block; font-size: 10px; color: #BCCBD8; font-weight: 700; }
+    .cr-v { display: block; font-family: var(--font-cond); font-size: 17px; font-weight: 800; color: #fff; margin-top: 1px; }
+    .cr-verdict { margin-top: 9px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .16); font-size: 11.5px; line-height: 1.5; color: #EAF1F6; }
+
+    /* ---------- Timeline ---------- */
+    .tl { position: relative; margin-left: 6px; padding-left: 18px; border-left: 2px solid var(--navy-line); }
+    .tl-item { position: relative; padding: 0 0 12px; }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-item::before { content: ""; position: absolute; left: -25px; top: 4px; width: 10px; height: 10px; background: var(--card); border: 2px solid var(--navy); transform: rotate(45deg); }
+    .tl-item.hot::before { background: var(--gold); border-color: var(--ink); }
+    .tl-item.est::before { border-style: dashed; border-color: var(--muted); }
+    .tl-date { font-family: var(--font-cond); font-size: 12px; font-weight: 800; color: var(--navy-ink); letter-spacing: .02em; }
+    .tl-title { font-size: 12.8px; font-weight: 850; letter-spacing: -.01em; line-height: 1.35; margin-top: 1px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .tl-sub { font-size: 11px; color: var(--muted); line-height: 1.45; margin-top: 2px; }
+    .tl-dday { font-family: var(--font-cond); font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 5px; background: var(--ink); color: var(--gold-bright); letter-spacing: .02em; }
+    .tl-item.est .tl-dday { background: var(--card); color: var(--muted); border: 1px dashed var(--line-2); }
+
+    /* ---------- Links ---------- */
+    .links-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .link-card { display: flex; align-items: center; gap: 8px; min-height: 58px; padding: 10px 10px; background: var(--card); border: 1px solid var(--line); border-radius: 13px; text-decoration: none; box-shadow: var(--shadow); min-width: 0; }
+    .link-card:active { filter: brightness(.985); }
+    .lc-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .lc-name { font-size: 12.2px; font-weight: 850; color: var(--ink); line-height: 1.3; }
+    .lc-desc { font-size: 10.3px; color: var(--muted); line-height: 1.38; word-break: keep-all; }
+    .lc-ext { flex: 0 0 auto; font-family: var(--font-cond); font-size: 17px; font-weight: 800; color: var(--navy-ink); }
+    .ver-art { margin-top: 8px; border-radius: 13px; overflow: hidden; border: 1px solid var(--line); }
+    .ver-art img { display: block; width: 100%; height: auto; }
+
+    /* ---------- Footer ---------- */
+    .footer { margin-top: 22px; padding-top: 13px; border-top: 1px solid var(--line-2); }
+    .ip-note { font-size: 10.5px; color: var(--muted); line-height: 1.55; margin: 0 0 10px; text-wrap: pretty; }
+    .foot-actions { display: flex; gap: 8px; width: 100%; }
+    .hub-link { flex: 1 1 auto; width: 100%; display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 8px 10px; border-radius: 12px; text-decoration: none; font-size: 12px; font-weight: 800; text-align: center; line-height: 1.3; }
+    .hub-link { background: var(--ink); color: #fff; border: 1px solid var(--ink); }
+    .ver { margin-top: 8px; text-align: center; font-family: var(--font-cond); font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .05em; }
+
+    /* ---------- Modals ---------- */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 80; display: none; align-items: flex-end; justify-content: center; background: rgba(14, 20, 28, .6); padding: 0; }
+    .modal-backdrop.open { display: flex; }
+    @media (min-width: 700px) { .modal-backdrop { align-items: center; padding: 18px; } }
+    .modal { width: 100%; max-width: 680px; max-height: 88vh; overflow-y: auto; background: var(--card); border-radius: 20px 20px 0 0; box-shadow: 0 20px 60px rgba(0, 0, 0, .3); padding-bottom: env(safe-area-inset-bottom); }
+    @media (min-width: 700px) { .modal { border-radius: 20px; max-height: 86vh; padding-bottom: 0; } }
+    .modal-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 15px 16px 11px; background: rgba(255, 253, 247, .97); border-bottom: 1px solid var(--line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .mh-main { min-width: 0; }
+    .modal-kicker { display: block; font-size: 10.5px; font-weight: 850; color: var(--gold-ink); letter-spacing: .04em; margin-bottom: 3px; }
+    .modal-title { margin: 0; font-family: var(--font-serif); font-size: 19px; font-weight: 800; letter-spacing: -.03em; line-height: 1.25; text-wrap: balance; }
+    .modal-sub { margin: 4px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+    .modal-x { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card); font-size: 23px; line-height: 1; cursor: pointer; color: var(--ink-2); }
+    .modal-body { padding: 13px 16px 16px; }
+    .modal-sec { margin-bottom: 13px; }
+    .modal-sec:last-child { margin-bottom: 0; }
+    .modal-sec-title { font-size: 11.5px; font-weight: 850; color: var(--ink); letter-spacing: -.005em; display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .modal-sec-title::before { content: ""; width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg); flex: 0 0 auto; }
+    .modal-sec p { margin: 0 0 5px; font-size: 12px; color: var(--ink-2); line-height: 1.6; text-wrap: pretty; }
+    .modal-sec p .sent { text-wrap: pretty; }
+    .modal-sec p:last-child { margin-bottom: 0; }
+    .m-list { margin: 0; padding: 0; list-style: none; }
+    .m-list li { display: grid; grid-template-columns: 11px minmax(0, 1fr); gap: 5px; margin: 0 0 5px; font-size: 11.8px; color: var(--ink-2); line-height: 1.6; text-wrap: pretty; }
+    .m-list li::before { content: "•"; color: var(--gold); font-weight: 900; line-height: 1.6; }
+    .m-list li > div { display: block; min-width: 0; }
+    .m-list li .sent { display: inline-block; width: 100%; text-wrap: pretty; }
+    .m-list li:last-child { margin-bottom: 0; }
+    .m-kv { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 5px 9px; font-size: 11.5px; line-height: 1.58; }
+    .m-kv dt { color: var(--muted); font-weight: 750; margin: 0; }
+    .m-kv dd { margin: 0; color: var(--ink-2); }
+    .m-card { padding: 10px 11px; border: 1px solid var(--line); border-radius: 12px; background: var(--card-2); margin-bottom: 7px; }
+    .m-card:last-child { margin-bottom: 0; }
+    .m-card h4 { margin: 0 0 4px; font-size: 12px; font-weight: 850; }
+    .m-card p { margin: 0 0 3px; font-size: 11.5px; line-height: 1.58; text-wrap: pretty; }
+    .m-card p .sent { text-wrap: pretty; }
+    .m-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .m-link { display: inline-flex; align-items: center; min-height: 38px; padding: 6px 10px; border-radius: 9px; border: 1px solid var(--line-2); background: var(--card); text-decoration: none; font-size: 11px; font-weight: 800; color: var(--ink-2); }
+    .m-link.primary { border-color: var(--ink); background: var(--ink); color: var(--gold-bright); }
+    .modal-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px 14px; border-top: 1px solid var(--line); }
+    .modal-src { font-size: 10px; color: var(--muted); line-height: 1.45; min-width: 0; }
+    .btn-close { flex: 0 0 auto; min-height: 44px; padding: 0 15px; border-radius: 11px; border: 1px solid var(--ink); background: var(--ink); color: #fff; font-size: 12px; font-weight: 800; cursor: pointer; }
+
+    /* ---------- Lightbox ---------- */
+    .lightbox { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; background: rgba(8, 12, 18, .92); padding: 14px; }
+    .lightbox.open { display: flex; flex-direction: column; gap: 10px; }
+    .lightbox img { max-width: 100%; max-height: 78vh; object-fit: contain; border-radius: 10px; box-shadow: 0 10px 40px rgba(0, 0, 0, .5); }
+    .lightbox-cap { color: #F2EEE3; font-size: 12px; font-weight: 700; text-align: center; max-width: 90%; line-height: 1.45; }
+    .lightbox-x { position: fixed; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .55); background: rgba(24, 32, 44, .85); color: #fff; font-size: 24px; cursor: pointer; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">◈</span>
+      <span class="brand-full" data-i18n="brandFull">실버 팰리스 대시보드</span>
+      <span class="brand-short" data-i18n="brandShort">실버 팰리스</span>
+      <span class="brand-mini" data-i18n="brandMini">Silver Palace</span>
+    </div>
+    <div class="topbar-right">
+      <button class="view-chip" id="viewModeBtn" type="button" aria-label="전체 모드로 전환">
+        <span class="vm-seg on" data-view="simple" data-i18n="viewSimple">심플</span>
+        <span class="vm-seg" data-view="full" data-i18n="viewFull">전체</span>
+      </button>
+      <button class="lang-chip" id="langBtn" type="button" data-lang="ko" aria-label="Switch to English">EN</button>
+      <span class="page-no" id="pageNo">01 / 05</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="season-pill" data-i18n="seasonPill">1.0 「잿더미 신데렐라」 · 2026.12.14 ~ 2027.01.25 · v1.0.1.21</span>
+    <div class="hero-line"><h1 data-i18n="heroTitle">탐정 사건 수첩</h1></div>
+    <p class="hero-sub" data-i18n="heroSub">수사 · 리딤코드 · 가상 실험과 호텔 · 이벤트를 한 장에.</p>
+    <span class="tz-note" id="tzNote" hidden></span>
+  </section>
+
+  <button class="compact-banner" id="noticeBanner" type="button" data-open-notice>
+    <span class="cb-dot" aria-hidden="true"></span>
+    <span class="cb-txt" id="nbText" data-i18n="nbText">1.0 진행 중 · 신데렐라 · 1/4 붉은 장미 · 1/25 분젠</span>
+    <span class="cb-btn" data-i18n="nbBtn">설명 →</span>
+  </button>
+
+  <nav class="tabs" role="tablist" aria-label="실버 팰리스 대시보드 탭" data-i18n-aria="navAria">
+    <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="0" data-no="01 / 05"><span class="num">01</span><span class="lbl" data-i18n="tab0">수사·픽업</span></button>
+    <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="1" data-no="02 / 05"><span class="num">02</span><span class="lbl" data-i18n="tab1">리딤코드</span></button>
+    <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="2" data-no="03 / 05"><span class="num">03</span><span class="lbl" data-i18n="tab2">도전·콘텐츠</span></button>
+    <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="3" data-no="04 / 05"><span class="num">04</span><span class="lbl" data-i18n="tab3">이벤트·체크</span></button>
+    <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="4" data-no="05 / 05"><span class="num">05</span><span class="lbl" data-i18n="tab4">일정·링크</span></button>
+  </nav>
+
+  <main>
+    <section class="panel-view active" id="panel-0" data-panel="0">
+      <button class="next-hero" id="nextHero" type="button"></button>
+      <div class="s-head"><h3 data-i18n="secActive">진행 중 공연 · 독백</h3><span class="s-head-meta" id="activeMeta"></span></div>
+      <div class="banners" id="bannerGrid"></div>
+      <div class="weapon-line" id="rateupLine"></div>
+
+      <div class="s-head"><h3 data-i18n="secUpcoming">다음 차례 · 버전 예고</h3><span class="s-head-meta" data-i18n="secUpcomingMeta">1/4 → 1/25</span></div>
+      <div class="up-list" id="upcomingList"></div>
+
+      <div class="s-head f-only"><h3 data-i18n="secRules">개막 규칙 한눈에</h3><span class="s-head-meta" data-i18n="rulesMeta">100 / 80 · 66 소프트 피티</span></div>
+      <div class="rules-card f-only" id="rulesBox"></div>
+      <div class="weapon-line f-only" id="standardLine"></div>
+      <button class="text-btn s-only" type="button" data-info="rules" data-i18n="rulesBtn">천장 · 이월 규칙 설명 →</button>
+    </section>
+
+    <section class="panel-view" id="panel-1" data-panel="1">
+      <div class="s-head"><h3 data-i18n="secCodes">지금 쓸 수 있는 리딤코드</h3><span class="s-head-meta" id="codesMeta"></span></div>
+      <div id="codesWrap"></div>
+      <div class="info-card" id="codeHelp"></div>
+    </section>
+
+    <section class="panel-view" id="panel-2" data-panel="2">
+      <div class="s-head"><h3 data-i18n="secEndgame">도전 · 주간 콘텐츠</h3><span class="s-head-meta" data-i18n="secEndgameMeta">12/30 04:00 KST 기준</span></div>
+      <div id="endgameWrap"></div>
+      <div class="info-card" id="endgameNote"></div>
+    </section>
+
+    <section class="panel-view" id="panel-3" data-panel="3">
+      <div class="s-head"><h3 data-i18n="secEvents">보상 · 이벤트</h3><span class="s-head-meta" data-i18n="secEventsMeta">기간 한정과 상시</span></div>
+      <div id="eventsWrap"></div>
+
+      <div class="s-head"><h3 data-i18n="secCheck">일일 · 주간 루틴</h3><span class="s-head-meta" data-i18n="secCheckMeta">05:00 KST 초기화</span></div>
+      <div class="chk-card" id="checkWrap"></div>
+
+      <div class="s-head"><h3 data-i18n="secCalc">뽑기 계산기</h3><span class="s-head-meta" data-i18n="secCalcMeta">천장 100 · 모티브 80</span></div>
+      <div class="calc-card" id="calcWrap"></div>
+    </section>
+
+    <section class="panel-view" id="panel-4" data-panel="4">
+      <div class="s-head"><h3 data-i18n="secTimeline">통합 일정</h3><span class="s-head-meta" data-i18n="secTimelineMeta">12/14 → 2/18</span></div>
+      <div class="tl" id="timelineWrap"></div>
+      <div class="s-head"><h3 data-i18n="secNextVer">다음 버전 예고</h3><span class="s-head-meta" data-i18n="secNextVerMeta">2027.01.25 · 24일 특별 버전</span></div>
+      <div id="nextVersionWrap"></div>
+      <div class="s-head"><h3 data-i18n="secLinks">공식 · 커뮤니티 · 위키</h3><span class="s-head-meta" data-i18n="secLinksMeta">새 창으로 열기</span></div>
+      <div class="links-grid" id="linksWrap"></div>
+    </section>
+  </main>
+
+  <div class="summary-rows s-only" id="summaryRows"></div>
+
+  <footer class="footer">
+    <p class="ip-note" data-i18n="ipNote">비공식 팬 페이지이며 Elementa와 제휴·후원 관계가 없습니다. © Elementa. All rights reserved. Silver Palace는 Elementa의 상표입니다.</p>
+    <div class="foot-actions">
+      <a class="hub-link" id="hubLink" href="../" data-i18n="hubLink">← 종합 허브</a>
+    </div>
+    <div class="ver" id="verLine" data-i18n="verLine">v1.0.0 · 2026-12-30 04:00 KST 기준 · KR/GL</div>
+  </footer>
+</div>
+
+<div class="modal-backdrop" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="mh-main">
+        <span class="modal-kicker" data-i18n="noticeKicker">실버 팰리스 대시보드 · 기준 안내</span>
+        <h3 class="modal-title" id="noticeTitle" data-i18n="noticeTitle">탐정 사건 수첩 v1.0.0</h3>
+        <p class="modal-sub" data-i18n="noticeSub">2026-12-30 04:00 KST 기준 · KR/GL(한섭·글로벌)</p>
+      </div>
+      <button class="modal-x" type="button" id="closeNoticeX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
+    </div>
+    <div class="modal-body" id="noticeBody"></div>
+    <div class="modal-foot">
+      <div class="modal-src" data-i18n="noticeFoot">출처: 공식 공지·공식 배너·추적 사이트 교차 확인</div>
+      <button class="btn-close" type="button" id="closeNoticeBtn" data-i18n="closeBtn">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="mh-main">
+        <span class="modal-kicker" id="infoKicker"></span>
+        <h3 class="modal-title" id="infoTitle"></h3>
+        <p class="modal-sub" id="infoSub"></p>
+      </div>
+      <button class="modal-x" type="button" id="closeInfoX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
+    </div>
+    <div class="modal-body" id="infoBody"></div>
+    <div class="modal-foot">
+      <div class="modal-src" id="infoSrc"></div>
+      <button class="btn-close" type="button" id="closeInfoBtn" data-i18n="closeBtn">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="배너 크게 보기" data-i18n-aria="lightboxAria">
+  <button class="lightbox-x" type="button" id="lightboxX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
+  <img id="lightboxImg" alt="" />
+  <div class="lightbox-cap" id="lightboxCap"></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ============================================================
+  // 0. Storage · language · decoration
+  // ============================================================
+  var LANG_KEY = "sp_lang";
+  var VIEW_KEY = "sp_view";
+  var TAB_KEY = "sp_tab";
+  var NOW = Date.now();
+  var DAY = 86400000;
+
+  function readLang() {
+    try { var s = localStorage.getItem(LANG_KEY); if (s === "en" || s === "ko") return s; } catch (e) {}
+    return "ko";
+  }
+  var lang = readLang();
+  function t(ko, en) { return lang === "en" ? en : ko; }
+  function L(o) { if (!o) return ""; if (typeof o === "string") return o; return (lang === "en" && o.en) ? o.en : o.ko; }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function getVal(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function setVal(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function delVal(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function getFlag(k) { return getVal(k) === "1"; }
+  function setFlag(k, on) { if (on) setVal(k, "1"); else delVal(k); }
+  function fmtNum(n) { return String(Math.max(0, Math.round(Number(n) || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function asset(file) { return "assets/" + (lang === "en" ? "en_" : "kr_") + file + ".jpg"; }
+
+  function sentHTML(str) {
+    return splitSentences(str).map(function (x) {
+      return '<span class="sent">' + esc(x) + '</span>';
+    }).join(" ");
+  }
+  function sentInlineHTML(str) {
+    return splitSentences(str).map(esc).join('<br>');
+  }
+  function splitSentences(str) {
+    str = String(str == null ? "" : str);
+    if (!str) return [];
+    var out = [], start = 0, re = /[.!?]\s+(?=[가-힣A-Z「“‘(])/g, m;
+    while ((m = re.exec(str))) {
+      var prev = str.slice(Math.max(0, m.index - 8), m.index + 1);
+      if (/\b(?:e\.g|i\.e|vs|Mr|Dr|No)\.$/.test(prev)) continue;
+      out.push(str.slice(start, m.index + 1));
+      start = m.index + m[0].length;
+    }
+    out.push(str.slice(start));
+    return out.filter(function (x) { return x && x.trim(); }).map(function (x) { return x.trim(); });
+  }
+
+  function titleHTML(s) {
+    var str = String(s == null ? "" : s);
+    var m = /^([「“][^」”]+[」”])\s*([\s\S]*)$/.exec(str);
+    if (m) return '<span class="nb ttl-br">' + esc(m[1]) + "</span>" + (m[2] ? " " + esc(m[2]) : "");
+    return esc(str);
+  }
+  function decorateQuotes(root) {
+    if (!root || !document.createTreeWalker) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i], p = n.parentNode;
+      if (!p || (p.classList && p.classList.contains("nb"))) continue;
+      var txt = n.nodeValue || "";
+      if (txt.indexOf("「") < 0 && txt.indexOf("“") < 0) continue;
+      var re = /「[^」]+」|“[^”]+”/g;
+      if (!re.test(txt)) continue;
+      re.lastIndex = 0;
+      var frag = document.createDocumentFragment();
+      var last = 0, m;
+      while ((m = re.exec(txt))) {
+        if (m.index > last) frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
+        var sp = document.createElement("span");
+        var qcls = "nb";
+        if (m[0].charAt(0) === "「") {
+          qcls += " bq";
+          var afterCh = txt.charAt(m.index + m[0].length);
+          if (afterCh && /[:：,，.。)）;；]/.test(afterCh)) qcls += " bq-p";
+        }
+        sp.className = qcls;
+        sp.textContent = m[0];
+        frag.appendChild(sp);
+        last = m.index + m[0].length;
+      }
+      if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+      p.replaceChild(frag, n);
+    }
+  }
+  function decorateParens(root) {
+    if (!root || !document.createTreeWalker) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    var tokRe = /[^\s<&][^\s<&]*[-~][^\s<&]*/g;
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i], p = n.parentNode;
+      if (!p || p.nodeType !== 1) continue;
+      if (p.closest(".paren-nb, script, style, noscript, textarea, option")) continue;
+      var txt = n.nodeValue || "";
+      if (txt.indexOf("(") < 0) continue;
+      var frag = null, last = 0, pos = 0;
+      while (pos < txt.length) {
+        if (txt.charAt(pos) === "(") {
+          var depth = 0, j = pos, close = -1;
+          for (; j < txt.length; j++) {
+            if (txt.charAt(j) === "(") depth++;
+            else if (txt.charAt(j) === ")") { depth--; if (depth === 0) { close = j; break; } }
+          }
+          if (close > pos) {
+            if (!frag) frag = document.createDocumentFragment();
+            if (pos > last) frag.appendChild(document.createTextNode(txt.slice(last, pos)));
+            var wrap = document.createElement("span");
+            wrap.className = "paren-nb";
+            wrap.appendChild(document.createTextNode("("));
+            var inner = txt.slice(pos + 1, close), tl = 0, m;
+            tokRe.lastIndex = 0;
+            while ((m = tokRe.exec(inner))) {
+              if (m.index > tl) wrap.appendChild(document.createTextNode(inner.slice(tl, m.index)));
+              var pt = document.createElement("span");
+              pt.className = "pt";
+              pt.textContent = m[0];
+              wrap.appendChild(pt);
+              tl = m.index + m[0].length;
+            }
+            if (tl < inner.length) wrap.appendChild(document.createTextNode(inner.slice(tl)));
+            wrap.appendChild(document.createTextNode(")"));
+            frag.appendChild(wrap);
+            pos = close + 1; last = pos; continue;
+          }
+        }
+        pos++;
+      }
+      if (frag) {
+        if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+        p.replaceChild(frag, n);
+      }
+    }
+  }
+  function decorate(root) {
+    if (!root) return;
+    decorateSentences(root);
+    decorateQuotes(root);
+    decorateParens(root);
+    decorateJos(root);
+  }
+
+  // Sentence breaks after a period (same as the other Gacha-hub dashboards)
+  var SENT_ABBR = {mr:1,mrs:1,ms:1,dr:1,st:1,prof:1,sr:1,jr:1,vs:1,etc:1,no:1,lv:1,inc:1,corp:1,ltd:1,co:1,ver:1,vol:1,fig:1,ref:1,tel:1,dept:1,approx:1,est:1,adv:1,min:1,max:1,eg:1,ie:1,am:1,pm:1,us:1,uk:1,jan:1,feb:1,mar:1,apr:1,jun:1,jul:1,aug:1,sep:1,sept:1,oct:1,nov:1,dec:1};
+  function decorateSentences(root) {
+    if (!root || !document.createTreeWalker) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i], p = n.parentNode;
+      if (!p || p.nodeType !== 1) continue;
+      if (p.closest(".sent, .paren-nb, .nw, script, style, noscript, textarea, option, code, pre")) continue;
+      var txt = n.nodeValue || "";
+      if (txt.indexOf(".") < 0) continue;
+      var bounds = [], depth = 0;
+      for (var k = 0; k < txt.length; k++) {
+        var ch = txt.charAt(k);
+        if (ch === "(" || ch === "（") { depth++; continue; }
+        if (ch === ")" || ch === "）") { if (depth > 0) depth--; continue; }
+        if (ch !== "." || depth > 0) continue;
+        if (k + 1 >= txt.length || !/\s/.test(txt.charAt(k + 1))) continue;
+        if (k > 0 && (txt.charAt(k - 1) === "." || txt.charAt(k - 1) === "…")) continue;
+        var m = k + 1;
+        while (m < txt.length && /\s/.test(txt.charAt(m))) m++;
+        if (m >= txt.length) continue;
+        if (/[a-z0-9]/.test(txt.charAt(m))) continue;
+        var ws = Math.max(0, k - 24), seg = txt.slice(ws, k);
+        var wm = seg.match(/([A-Za-z][A-Za-z.]*)$/);
+        if (wm) {
+          var w = wm[1].toLowerCase().replace(/\./g, "");
+          var numUnit = /[\d%％]$/.test(seg.slice(0, wm.index));
+          if (!numUnit && (SENT_ABBR[w] || /^[a-z]$/.test(w))) continue;
+        }
+        bounds.push(m);
+      }
+      if (!bounds.length) continue;
+      var cs = window.getComputedStyle ? window.getComputedStyle(p) : null;
+      if (cs) {
+        if (cs.display === "flex" || cs.display === "inline-flex" || cs.display === "grid" || cs.display === "inline-grid") continue;
+        if (cs.whiteSpace === "nowrap" || cs.whiteSpace === "pre") continue;
+      }
+      var frag = document.createDocumentFragment();
+      var first = bounds[0], cut = first;
+      while (cut > 0 && /\s/.test(txt.charAt(cut - 1))) cut--;
+      if (cut > 0) frag.appendChild(document.createTextNode(txt.slice(0, cut)));
+      var last = cut;
+      for (var b = 0; b < bounds.length; b++) {
+        var ms = bounds[b];
+        var end = (b + 1 < bounds.length) ? bounds[b + 1] : txt.length;
+        var e = end;
+        while (e > ms && /\s/.test(txt.charAt(e - 1))) e--;
+        if (ms > last) frag.appendChild(document.createTextNode(txt.slice(last, ms)));
+        var sp = document.createElement("span");
+        sp.className = "sent";
+        sp.textContent = txt.slice(ms, e);
+        frag.appendChild(sp);
+        last = e;
+      }
+      if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+      p.replaceChild(frag, n);
+    }
+  }
+
+  // Closing bracket/quote + Korean particle glue
+  var JO_PART = "으로|에서|까지|부터|을|를|이|가|은|는|로|의|와|과|도|에|만|뿐";
+  var JO_LEAD_RE = new RegExp("^(?:" + JO_PART + ")(?![가-힣])");
+  function joCloseChar(ch) { return ch === "]" || ch === ")" || ch === "」" || ch === "”"; }
+  function decorateJos(root) {
+    if (!root || !document.createTreeWalker) return;
+    var i, n, p, txt, m, last, frag, walker, nodes;
+    walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    var sameRe = new RegExp("(\\[[^\\[\\]]{1,16}\\]|[\\]\\)」”])(?:" + JO_PART + ")(?![가-힣])", "g");
+    for (i = 0; i < nodes.length; i++) {
+      n = nodes[i]; p = n.parentNode;
+      if (!p || p.nodeType !== 1) continue;
+      if (p.closest && p.closest(".jo-nb, .jo-wrap, script, style, noscript, textarea, option")) continue;
+      txt = n.nodeValue || "";
+      if (!/[\]\)」”]/.test(txt)) continue;
+      sameRe.lastIndex = 0; last = 0; frag = null;
+      while ((m = sameRe.exec(txt))) {
+        if (!frag) frag = document.createDocumentFragment();
+        if (m.index > last) frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
+        var sp = document.createElement("span");
+        sp.className = "jo-nb";
+        sp.textContent = m[0];
+        frag.appendChild(sp);
+        last = m.index + m[0].length;
+      }
+      if (frag) {
+        if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+        p.replaceChild(frag, n);
+      }
+    }
+    walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (i = 0; i < nodes.length; i++) {
+      n = nodes[i]; p = n.parentNode;
+      if (!p || p.nodeType !== 1) continue;
+      if (p.closest && p.closest(".jo-nb, .jo-wrap, script, style, noscript, textarea, option")) continue;
+      txt = n.nodeValue || "";
+      var lm = JO_LEAD_RE.exec(txt);
+      if (!lm) continue;
+      var prev = n.previousSibling;
+      while (prev && prev.nodeType === 3 && !(prev.nodeValue || "")) prev = prev.previousSibling;
+      if (!prev || prev.nodeType !== 1) continue;
+      if (prev.closest && prev.closest(".jo-wrap")) continue;
+      var cs = window.getComputedStyle ? window.getComputedStyle(prev) : null;
+      if (cs && cs.display && cs.display.indexOf("inline") !== 0) continue;
+      var jo = lm[0], rest = txt.slice(jo.length);
+      var jut = document.createElement("span");
+      jut.className = "jo-nb";
+      if (cs && cs.whiteSpace === "nowrap") {
+        jut.textContent = jo;
+        prev.appendChild(jut);
+      } else {
+        var pl = prev.lastChild;
+        while (pl && pl.nodeType !== 1 && pl.nodeType !== 3) pl = pl.previousSibling;
+        if (!pl || pl.nodeType !== 3) continue;
+        var pv = pl.nodeValue || "";
+        if (!pv) continue;
+        var closeCh = pv.charAt(pv.length - 1);
+        if (!joCloseChar(closeCh)) continue;
+        pl.nodeValue = pv.slice(0, -1);
+        jut.textContent = closeCh + jo;
+        prev.appendChild(jut);
+        if (/(^|\s)bq(\s|$)/.test(prev.className || "")) prev.className += " jo-in";
+      }
+      if (rest) n.nodeValue = rest; else p.removeChild(n);
+    }
+  }
+
+  // ============================================================
+  // 1. Time helpers
+  // ============================================================
+  function parseKST(s) { return Date.parse(s); }
+  function browserOffsetMin() { return new Date().getTimezoneOffset(); }
+  function browserIsUtc9() { return browserOffsetMin() === -540; }
+  function kstParts(ms) {
+    var d = new Date(ms + 9 * 3600000);
+    return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), hh: d.getUTCHours(), mm: d.getUTCMinutes() };
+  }
+  function pad2(n) { return n < 10 ? "0" + n : "" + n; }
+  function kstDate(ms, year, dateOnly) {
+    var p = kstParts(ms);
+    if (lang === "en") {
+      var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      if (dateOnly) return months[p.m - 1] + " " + p.d + (year ? ", " + p.y : "");
+      return months[p.m - 1] + " " + p.d + (year ? ", " + p.y : "") + " " + pad2(p.hh) + ":" + pad2(p.mm);
+    }
+    if (dateOnly) return (year ? p.y + "." : "") + p.m + "/" + p.d;
+    return (year ? p.y + "." : "") + p.m + "/" + p.d + " " + pad2(p.hh) + ":" + pad2(p.mm);
+  }
+  function localDate(ms, dateOnly) {
+    var d = new Date(ms);
+    var m = d.getMonth() + 1, day = d.getDate(), hh = d.getHours(), mm = d.getMinutes();
+    if (lang === "en") {
+      var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      if (dateOnly) return months[m - 1] + " " + day;
+      return months[m - 1] + " " + day + " " + pad2(hh) + ":" + pad2(mm);
+    }
+    if (dateOnly) return m + "/" + day;
+    return m + "/" + day + " " + pad2(hh) + ":" + pad2(mm);
+  }
+  function dateRangeHTML(start, end, withLocal, dateOnly) {
+    if (lang === "en") {
+      var a = kstDate(start, false, dateOnly) + " – " + kstDate(end, false, dateOnly) + " UTC+9";
+      var html = '<span class="date">' + esc(a) + '</span>';
+      if (withLocal && !browserIsUtc9()) {
+        html += '<span class="local">Local: ' + esc(localDate(start, dateOnly) + " – " + localDate(end, dateOnly)) + '</span>';
+      }
+      return html;
+    }
+    return '<span class="date">' + esc(kstDate(start, false, dateOnly) + " – " + kstDate(end, false, dateOnly)) + '</span>';
+  }
+  function singleDateHTML(ms, withLocal, dateOnly) {
+    if (lang === "en") {
+      var html = '<span class="date">' + esc(kstDate(ms, false, dateOnly) + " UTC+9") + '</span>';
+      if (withLocal && !browserIsUtc9()) html += '<span class="local">Local: ' + esc(localDate(ms, dateOnly)) + '</span>';
+      return html;
+    }
+    return '<span class="date">' + esc(kstDate(ms, false, dateOnly)) + '</span>';
+  }
+  function ddayInfo(ms, startMode) {
+    var diff = ms - NOW;
+    if (diff <= 0) return { label: t("종료", "ENDED"), cls: "ended", num: 0 };
+    var d = Math.ceil(diff / DAY);
+    return { label: "D-" + d + (startMode ? t(" 시작", " OPEN") : ""), cls: d <= 3 ? "hot" : "", num: d };
+  }
+  function statusInfo(item) {
+    if (item.start && NOW < item.start) {
+      var sd = ddayInfo(item.start, true);
+      return { label: sd.label, cls: "upcoming" };
+    }
+    if (item.end) {
+      var ed = ddayInfo(item.end, false);
+      return { label: ed.label, cls: ed.num <= 3 ? "hot" : (ed.num ? "" : "ended") };
+    }
+    return { label: t("상시", "ALWAYS"), cls: "permanent" };
+  }
+
+  // ============================================================
+  // 2. Data
+  // ============================================================
+  var CHARS = [
+    {
+      id: "cinderella", img: "cinderella", tag: "new",
+      name: { ko: "신데렐라", en: "Cinderella" },
+      el: { ko: "연소", en: "Ignis" }, elKey: "ignis",
+      weapon: { ko: "블레이드", en: "Blade" },
+      role: { ko: "아웃로 · 메인 딜러", en: "Outlaw · Main DPS" },
+      banner: { ko: "개미의 복수", en: "The Ant's Revenge" },
+      start: parseKST("2026-12-14T12:00:00+09:00"), end: parseKST("2027-01-04T12:59:59+09:00"),
+      summary: { ko: "잿더미에서 다시 일어난 한정 5★ 연소 아웃로. 담금질 상태의 연계와 과열 강화 차지 공격으로 화력을 몰아넣는 메인 딜러.", en: "A limited 5★ Ignis Outlaw risen from the ashes. A main DPS who chains her Quenched state and Overheat-enhanced Charged Attack into a burst window." },
+      bullets: {
+        ko: ["일반 공격으로 원한의 불꽃을 모아 스킬 「재용해」로 넓게 분사하고 과열을 쌓음. 과열이 가득 차면 강화 차지 공격으로 폭발.", "필살기 「화염의 마차」로 12초간 담금질 상태에 들어가 일반 공격과 스킬이 강화되며, 마무리 일격이 넓은 범위 연소 피해를 줌.", "패링·회피 반격으로도 원한의 불꽃이 차므로, 노란빛 공격은 패링하고 빨간빛 공격은 회피로 받아치는 흐름이 중요."],
+        en: ["Basic Attacks build Vengeful Flame, then Re-Smelt sprays fire in a wide arc and builds Overheat. At full Overheat, the Enhanced Charged Attack detonates the stored damage.", "Carriage of Conflagration enters the Quenched state for 12s, enhancing Basic Attacks and Skill, and ends in a wide Ignis finishing strike.", "Parry and Dodge Counters also grant Vengeful Flame, so parry yellow-flash attacks and dodge red-flash attacks to keep the cycle going."]
+      },
+      teams: {
+        ko: ["신데렐라 · 틴슬리 · 신시아 2세 · 그라티아", "신데렐라 · 붉은 장미 · 틴슬리 · 그라티아", "신데렐라 · 그라티아 · 신시아 2세 · 탐정"],
+        en: ["Cinderella · Tinsley · Cynthia II · Gratia", "Cinderella · Red Rose · Tinsley · Gratia", "Cinderella · Gratia · Cynthia II · Detective"]
+      },
+      sig: { ko: "돌 속의 흐르는 불 수수께끼", en: "The Burning Stone Mystery" },
+      sigNote: { ko: "치명타 확률 +24%. 일반 공격마다 연소 피해 +2.4% (6초, 최대 10중첩). 필살기 사용 시 즉시 10중첩이 되고, 10중첩이면 치명타 피해 +33.6%.", en: "CRIT Rate +24%. Each Basic Attack grants Ignis DMG +2.4% for 6s (max 10 stacks). Ultimate immediately grants 10 stacks, and at 10 stacks CRIT DMG +33.6%." },
+      periodNote: { ko: "1.0 전반 · 2027-01-04 12:59 KST 종료", en: "V1.0 Phase I · ends Jan 4, 2027 12:59 UTC+9" },
+      source: "official KR/EN banner notice (258/256) + Tooltip.GG + The Games Wiki"
+    },
+    {
+      id: "redrose", img: "redrose", tag: "next",
+      name: { ko: "붉은 장미", en: "Red Rose" },
+      el: { ko: "연소", en: "Ignis" }, elKey: "ignis",
+      weapon: { ko: "듀얼 피스톨", en: "Dual pistols" },
+      role: { ko: "세이비어 · 연소 지원", en: "Saviour · Ignis support" },
+      banner: { ko: "핏빛 성상에 피어난 장미", en: "The Rose Upon the Rood of Blood" },
+      start: parseKST("2027-01-04T13:00:00+09:00"), end: parseKST("2027-01-25T06:59:00+09:00"),
+      summary: { ko: "무대 위의 붉은 장미. 스킬로 팀 전체 피해를 높이고 필살기로 팀 치명타 피해를 끌어올리는 한정 5★ 연소 세이비어.", en: "Red Rose on the stage. A limited 5★ Ignis Saviour who raises team damage with her Skill and team CRIT DMG with her Ultimate." },
+      bullets: {
+        ko: ["일반 공격 1·3·5타와 강화 차지 공격으로 장미 꽃잎을 모아 스킬 「장미 전쟁」으로 소비하고 현란한 리듬 상태에 들어감.", "현란한 리듬에서 강화 차지 공격 「진홍빛 만개」를 쓰면 50초간 팀 전체 피해 +20%, 적중 시 장미 꽃 3개를 남겨 연소 공격으로 폭발.", "필살기 「그랜드 피날레」는 50초간 팀 전체 치명타 피해 +40% (공격력 비례 최대 +20% 추가)를 주고 장미 꽃 8개를 피움."],
+        en: ["Basic Attack hits 1, 3, and 5 plus the enhanced Charged Attack build Rose Petals; Skill War of the Roses spends them to enter the Bright Rhythm state.", "In Bright Rhythm, Enhanced Charged Attack Crimson Bloom grants the whole team +20% DMG for 50s and spawns 3 Rose Blooms that explode on Ignis hits.", "Ultimate Grand Finale grants the team +40% CRIT DMG for 50s (up to +20% more from ATK) and sprout 8 Rose Blooms."]
+      },
+      teams: {
+        ko: ["신데렐라 · 붉은 장미 · 틴슬리 · 그라티아", "붉은 장미 · 탐정 · 신시아 2세 · 그라티아", "신데렐라 · 붉은 장미 · 신시아 2세 · 그라티아"],
+        en: ["Cinderella · Red Rose · Tinsley · Gratia", "Red Rose · Detective · Cynthia II · Gratia", "Cinderella · Red Rose · Cynthia II · Gratia"]
+      },
+      sig: { ko: "피의 세례 수수께끼", en: "The Bloodbath Mystery" },
+      sigNote: { ko: "공격력 +22%. 기습기 발동 시 16초간 자신의 연소 피해 +12%. 스킬 사용 시 50초간 팀 전체 연소 피해 +10% (최대 2중첩).", en: "ATK +22%. Tactical Assault grants 12% Ignis DMG for 16s. Skill use grants the whole team 10% Ignis DMG for 50s (max 2 stacks)." },
+      periodNote: { ko: "1.0 후반 · 2027-01-04 시작 · 시각 미공지 [미확인]", en: "V1.0 Phase II · starts Jan 4, 2027 · hour unannounced" },
+      source: "official version calendar + Tooltip.GG / SilverPalace.lab"
+    },
+    {
+      id: "bunsen", img: "bunsen", tag: "soon",
+      name: { ko: "분젠", en: "Bunsen" },
+      el: { ko: "중력", en: "Gravitas" }, elKey: "gravitas",
+      weapon: { ko: "진공청소기 「퀸 빅토리아」", en: "Vacuum “Queen Vactoria”" },
+      role: { ko: "가디언 · 정화관", en: "Guardian · Sanitiser" },
+      banner: { ko: "황혼의 샛별", en: "Twilight Morningstar" },
+      start: parseKST("2027-01-25T07:00:00+09:00"), end: null,
+      summary: { ko: "변경 탐사국 소속 정화관. 영원히 열두 살 몸에 멈춘 채 오염 사건을 처리하는 5★ 중력 가디언.", en: "A Sanitiser advising the Office of Frontier Exploration. A 5★ Gravitas Guardian frozen at twelve who handles contamination incidents." },
+      bullets: {
+        ko: ["일반 공격과 차지 공격으로 청소액을 모으고, 스킬 「목표 청소」로 오염액을 쌓음. 스킬 중에는 적 공격을 회피할 수도 있음.", "오염액이 가득 차면 강화 차지 공격 「역세척」으로 적을 끌어모아 오염 얼룩을 남기고 지속 피해를 줌.", "필살기 「총청소」는 넓은 범위 피해 뒤 은빛 흡입 강타를 5연계하며, 오염 얼룩이 있으면 강타가 강화됨."],
+        en: ["Basic and Charged Attacks build Cleaning Fluid; Skill Targeted Sweep spends it to build Tainted Fluid and can dodge enemy attacks while firing.", "At full Tainted Fluid, Enhanced Charged Attack Reverse Flush pulls enemies in and leaves a Tainted Stain that deals damage over time.", "Ultimate Total Clean-Up deals heavy area damage then chains 5 Silverium Suction Slams, enhanced while a Tainted Stain is active."]
+      },
+      teams: { ko: ["출시 전 · 편성 정보 없음"], en: ["Not released yet"] },
+      sig: { ko: "소망 없는 귀로", en: "Neither Longing nor Belonging" },
+      sigNote: { ko: "1/25 시작 예정. 효과와 수치는 정식 공개 전 [미확인].", en: "Opens Jan 25. Effect and values are not announced yet." },
+      periodNote: { ko: "다음 버전 「지난날의 소망과 첫눈」 · 2027-01-25 시작 · 종료 시각 미공지", en: "Of Bygone Dreams and First Snow · starts Jan 25, 2027 · end hour unannounced" },
+      source: "official version calendar + official Bunsen title page + Tooltip.GG"
+    }
+  ];
+  var ALL_INFO = {};
+  CHARS.forEach(function (c) { ALL_INFO[c.id] = c; });
+
+  var BANNERS = [
+    {
+      id: "cinderella", info: "cinderella", img: "cinderella", tag: "new",
+      name: { ko: "신데렐라", en: "Cinderella" }, chip: { ko: "연소", en: "Ignis" }, chipKey: "ignis",
+      spec: { ko: "아웃로 · 기간 한정 공연", en: "Outlaw · Limited-Time Repertoire" },
+      start: parseKST("2026-12-14T12:00:00+09:00"), end: parseKST("2027-01-04T12:59:59+09:00"),
+      desc: { ko: "잿더미에서 돌아온 한정 5★ 연소 아웃로. 기본 0.4%, 종합 1.4%, 100회 천장이며 카운트는 다음 기간 한정 공연으로 이월.", en: "Limited 5★ Ignis Outlaw. 0.4% base, 1.4% overall, 100 hard pity, and the counter carries over to the next Limited-Time Repertoire." },
+      pity: { ko: "100회 천장 · 픽업 0.4% · 종합 1.4% · 이월", en: "100 hard pity · 0.4% · 1.4% overall · carries over" },
+      note: { ko: "4★ UP: 벤담 · 아르고스 · 퍼소", en: "4★ rate-up: Bentham · Argos · Firtho" },
+      src: "official banner notice (258/256) + official rules notice 172"
+    },
+    {
+      id: "motive1", info: "motive1", img: "motive1", tag: "new",
+      name: { ko: "돌 속의 흐르는 불 수수께끼", en: "The Burning Stone Mystery" }, chip: { ko: "아웃로", en: "Outlaw" }, chipKey: "",
+      spec: { ko: "그녀의 마음, 용광로 · 5★ 모티브", en: "Her Heart, the Flames Within · 5★ Motive" },
+      start: parseKST("2026-12-14T12:00:00+09:00"), end: parseKST("2027-01-04T12:59:59+09:00"),
+      desc: { ko: "신데렐라 전용 한정 5★ 모티브. 치명타 확률 +24%와 일반 공격마다 쌓이는 연소 피해 증가가 핵심.", en: "Cinderella's limited 5★ Motive. 24% CRIT Rate plus stacking Ignis DMG on Basic Attacks." },
+      pity: { ko: "80회 천장 · 픽업 0.4% · 종합 1.5% · 이월", en: "80 hard pity · 0.4% · 1.5% overall · carries over" },
+      note: { ko: "4★ UP: 사무실 · 거짓된 진심의 · 심박수의 수수께끼", en: "4★ rate-up: Office · Duplicity · Heart Rate Mystery" },
+      src: "official monologue notice 294 + rules notice 174"
+    },
+    {
+      id: "debut", info: "banner-debut", img: "debut", tag: "debut",
+      name: { ko: "새로운 막의 시작", en: "A New Curtain Rises" }, chip: { ko: "재연", en: "Simulation" }, chipKey: "",
+      spec: { ko: "데뷔 공연 · 50회 내 5★ 확정", en: "Debut Performance · 5★ within 50" },
+      periodText: { ko: "상시 · 50회 소진 시 종료", en: "Always · closes after 50 pulls" },
+      start: parseKST("2026-12-14T12:00:00+09:00"), end: null,
+      desc: { ko: "신인 탐정을 위한 공연. 5★ 캐릭터 5명 중 한 명을 50회 내에 확정하며, 10회 단위로만 뽑고 재연의 탄환을 20% 할인.", en: "The beginner Debut Performance. Guarantees one of five 5★ characters within 50 pulls, sold only in sets of 10 with 20% off Simulation Shots." },
+      pity: { ko: "50회 천장 · 종합 2.4% · 10회 단위 · 20% 할인", en: "50 hard pity · 2.4% overall · 10-pull sets · 20% off" },
+      note: { ko: "5★: 렉스 · 그라티아 · 틴슬리 · 신시아 2세 · 모르가네", en: "5★: Rex · Gratia · Tinsley · Cynthia II · Morgane" },
+      src: "official rules notice 180"
+    },
+    {
+      id: "std_char", info: "banner-std", img: null, tag: "std",
+      name: { ko: "막이 내린 뒤", en: "Beyond the Curtain" }, chip: { ko: "재연", en: "Simulation" }, chipKey: "",
+      spec: { ko: "상시 공연 · 80회 5★ 확정", en: "Standard Repertoire · 5★ within 80" },
+      start: null, end: null,
+      desc: { ko: "상시 5★ 캐릭터 5명이 0.8%로 등장하며 80회 내 5★을 확정. 200회 누적 시 개막 출사표로 1명을 직접 고름.", en: "Five standard 5★ characters at 0.8% base with a 5★ guaranteed within 80. At 200 pulls you pick one with the one-time Revelation Manifest." },
+      pity: { ko: "80회 천장 · 종합 1.8% · 200회 시 5★ 선택 1회", en: "80 hard pity · 1.8% overall · one 5★ pick at 200" },
+      note: { ko: "5★: 신시아 2세 · 그라티아 · 렉스 · 틴슬리 · 모르가네", en: "5★: Cynthia II · Gratia · Rex · Tinsley · Morgane" },
+      src: "official rules notice 176"
+    },
+    {
+      id: "std_motive", info: "banner-std", img: null, tag: "std",
+      name: { ko: "숨겨진 책장", en: "Hidden Pages" }, chip: { ko: "재연", en: "Simulation" }, chipKey: "",
+      spec: { ko: "상시 독백 · 80회 5★ 확정", en: "Standard Monologue · 5★ within 80" },
+      start: null, end: null,
+      desc: { ko: "상시 5★ 모티브 5종이 0.8%로 등장하며 80회 내 5★ 모티브를 확정.", en: "Five standard 5★ Motives at 0.8% base with a 5★ Motive guaranteed within 80." },
+      pity: { ko: "80회 천장 · 종합 1.8%", en: "80 hard pity · 1.8% overall" },
+      note: { ko: "5★: 한낮의 꿈 · 기사도 · 질서와 형벌 · 은밀한 수레바퀴 · 사랑과 죽음 수수께끼", en: "5★: Daydream · Chivalry · Ordinance · Unrecognised Gear · Love and Death Mystery" },
+      src: "official rules notice 178"
+    }
+  ];
+
+  var UPCOMING = [
+    {
+      id: "redrose", info: "redrose", img: "redrose", tag: "next",
+      name: { ko: "붉은 장미", en: "Red Rose" }, chip: { ko: "연소", en: "Ignis" }, chipKey: "ignis",
+      spec: { ko: "세이비어 · 핏빛 성상에 피어난 장미", en: "Saviour · The Rose Upon the Rood of Blood" },
+      infoId: "redrose", start: parseKST("2027-01-04T13:00:00+09:00"), end: parseKST("2027-01-25T06:59:00+09:00"),
+      tagText: { ko: "1/4 시작", en: "Starts Jan 4" },
+      note: { ko: "전반 종료 직후 시작 [추정] · 4★ UP: 로른 · 구시아 · 코델리아", en: "Starts right after Phase I [est.] · 4★: Lorin · Gucia · Cordelia" }
+    },
+    {
+      id: "motive2", info: "motive2", img: "motive2", tag: "next",
+      name: { ko: "피의 세례 수수께끼", en: "The Bloodbath Mystery" }, chip: { ko: "세이비어", en: "Saviour" }, chipKey: "",
+      spec: { ko: "장미 전쟁 · 5★ 모티브", en: "Wars of the Roses · 5★ Motive" },
+      infoId: "motive2", start: parseKST("2027-01-04T13:00:00+09:00"), end: parseKST("2027-01-25T06:59:00+09:00"),
+      tagText: { ko: "1/4 시작", en: "Starts Jan 4" },
+      note: { ko: "80회 천장 · 4★ UP: 사춘기 · 형식주의 · 상아탑 수수께끼", en: "80 hard pity · 4★: Adolescence · Formalism · Ivory Tower Mystery" }
+    },
+    {
+      id: "bunsen", info: "bunsen", img: "bunsen", tag: "soon",
+      name: { ko: "분젠", en: "Bunsen" }, chip: { ko: "중력", en: "Gravitas" }, chipKey: "gravitas",
+      spec: { ko: "가디언 · 황혼의 샛별", en: "Guardian · Twilight Morningstar" },
+      infoId: "bunsen", start: parseKST("2027-01-25T07:00:00+09:00"), end: null,
+      tagText: { ko: "1/25 예고", en: "Jan 25" },
+      note: { ko: "다음 버전 「지난날의 소망과 첫눈」 · 5★ 중력 가디언", en: "Of Bygone Dreams and First Snow · 5★ Gravitas Guardian" }
+    },
+    {
+      id: "motive3", info: "motive3", img: null, tag: "soon",
+      name: { ko: "소망 없는 귀로", en: "Neither Longing nor Belonging" }, chip: { ko: "모티브", en: "Motive" }, chipKey: "",
+      spec: { ko: "1/25 시작 예정 · 5★ 모티브", en: "Opens Jan 25 · 5★ Motive" },
+      infoId: "motive3", start: parseKST("2027-01-25T07:00:00+09:00"), end: null,
+      tagText: { ko: "1/25 예고", en: "Jan 25" },
+      note: { ko: "효과·수치 미공개 [미확인]", en: "Effect and values unannounced [unverified]" }
+    }
+  ];
+
+  var ENDGAME = [
+    {
+      id: "project",
+      title: { ko: "가상 실험 · 장기 과제", en: "Thought Experiment · Ongoing Project" },
+      meta: { ko: "상시 · 가설 10개 · 별 30개 · 최초 1회 보상", en: "Permanent · 10 hypotheses · 30 stars · one-time rewards" },
+      start: null, end: null, cycle: { ko: "상시", en: "OPEN" },
+      lead: { ko: "탐정 사무소 침실 책상에서 여는 10층 전투 도전. 남은 시간으로 별을 받고, 5번째 가설부터 두 파티가 필요.", en: "A 10-floor combat climb opened from the bedroom desk at the detective office. Clear in time for stars; from Hypothesis 5 you need two teams." },
+      secs: [
+        { k: { ko: "해금", en: "Unlock" }, v: { ko: "명성 레벨 30 + 메인 스토리 제4막 제3절 「작업장」 완료 후 퀘스트 진행.", en: "Reputation Lv.30 and Main Quest Act IV Scene III “All Aboard”, then the Thought Experiment quest." } },
+        { k: { ko: "편성", en: "Teams" }, v: { ko: "1~4층은 1파티, 5~10층은 블랙박스 2개를 2파티로 공략. 두 파티에 같은 캐릭터를 넣을 수 없음.", en: "Floors 1–4 use one team; floors 5–10 have two Black Boxes for two teams with no shared characters." } },
+        { k: { ko: "별 기준", en: "Star times" }, v: { ko: "1~4층은 1:30 · 2:10 · 3:00, 5~10층은 3:00 · 4:20 · 6:00 남기고 클리어하면 별 3개. 전투 시작 후 60초간 파티 공격력 +30%.", en: "Floors 1–4 award stars at 1:30 / 2:10 / 3:00 left; floors 5–10 at 3:00 / 4:20 / 6:00. All teams gain +30% ATK for 60s at battle start." } },
+        { k: { ko: "보상", en: "Rewards" }, v: { ko: "별 30개 합계 리액터 결정 1,600개 · 『만물 연구』 숙련편 40 · 근원의 수정 책갈피 40 · 전술 이론가 1 · 온스 680,000.", en: "30 stars total: 1,600 Reactor Crystals, 40 The Science of All Things: Advanced, 40 Crystal Bookmarks of Provenance, 1 Tactical Theorist, 680,000 Ounces." } },
+        { k: { ko: "추가", en: "Extras" }, v: { ko: "5번째 가설 클리어 시 4★ 수잔 무료 획득. 10번째 가설 클리어 시 브레인스토밍 개방.", en: "Hypothesis 5 grants the 4★ Susan for free; Hypothesis 10 unlocks Brainstorm." } }
+      ],
+      tip: { ko: "장기 과제 보상은 1회 한정이며 초기화되지 않음. 별을 놓쳤어도 파티를 바꿔 다시 도전할 수 있음.", en: "Ongoing Project rewards are one-time and never reset. You can retry any hypothesis with a different team for missed stars." },
+      src: "official 12/12 version calendar + in-game rules + Tooltip.GG / SilverPalace.life / silvernia.dev"
+    },
+    {
+      id: "brainstorm",
+      title: { ko: "브레인스토밍 · 1회차", en: "Brainstorm · Rotation 1" },
+      meta: { ko: "12/14 ~ 1/11 05:00 KST [추정] · 가설 7개 · 별 21개 · 2파티", en: "Dec 14 – Jan 11 05:00 UTC+9 [est.] · 7 hypotheses · 21 stars · 2 teams" },
+      start: parseKST("2026-12-14T05:00:00+09:00"), end: parseKST("2027-01-11T05:00:00+09:00"), cycle: { ko: "회차", en: "LEFT" },
+      lead: { ko: "장기 과제 10번째 가설을 깨면 열리는 고난도 회차 콘텐츠. 7개 가설을 두 파티로 공략하고 별 3개마다 보상을 받음.", en: "A rotating high-difficulty mode unlocked after Hypothesis 10. Clear seven two-team hypotheses and earn rewards every three stars." },
+      secs: [
+        { k: { ko: "보상", en: "Rewards" }, v: { ko: "회차마다 별 21개 합계 리액터 결정 700개 · 『만물 연구』 숙련편 24 · 근원의 수정 책갈피 18 · 온스 560,000.", en: "Each rotation: 21 stars total for 700 Reactor Crystals, 24 The Science of All Things: Advanced, 18 Crystal Bookmarks of Provenance, 560,000 Ounces." } },
+        { k: { ko: "적 레벨", en: "Enemy level" }, v: { ko: "Lv.75 ~ Lv.110 · 1회차는 파티 1 기습기 후 피해 증가, 파티 2 치명타 시 적 연소 내성 감소 효과.", en: "Lv.75–110. Rotation 1: Team 1 gains damage after Tactical Assault; Team 2's CRITs cut enemy Ignis RES." } },
+        { k: { ko: "회차 일정", en: "Rotations" }, v: { ko: "1회차 12/14 ~ 1/11, 2회차 1/11 ~ 1/25, 인지 청소 1/25 ~ 2/8, 조수 효과 2/8 ~ 2/18 (공식 일정표 날짜 기준 UTC+8).", en: "Dec 14 – Jan 11, Jan 11 – Jan 25, Cognitive Cleansing Jan 25 – Feb 8, Tidal Effect Feb 8 – Feb 18 (official calendar dates in UTC+8)." } }
+      ],
+      tip: { ko: "별 보상은 회차마다 초기화되므로 기간 안에 받을 수 있는 만큼 받아 두는 것이 좋음. 새 회차는 월요일 04:00 서버 시간(05:00 KST)에 갱신 [추정].", en: "Star rewards reset each rotation, so claim what you can before it changes. New rotations start Monday 04:00 server time (05:00 UTC+9) [est.]." },
+      src: "official 12/12 version calendar + Tooltip.GG / silverpalace-wiki.wiki"
+    },
+    {
+      id: "hotel",
+      title: { ko: "힐베르트 호텔", en: "Hilbert's Hotel" },
+      meta: { ko: "상시 로그라이크 · 3개 단계 16개 난이도 · 매주 월요일 05:00 KST 초기화", en: "Permanent roguelike · 3 tiers, 16 difficulties · resets Monday 05:00 UTC+9" },
+      start: null, end: parseKST("2027-01-04T05:00:00+09:00"), cycle: { ko: "남음", en: "LEFT" },
+      lead: { ko: "메인 캐릭터 1명만 직접 조작하고 나머지 3명은 기습기로 돕는 로그라이크. 완주로 주간 공적을 쌓아 매주 보상을 받음.", en: "A roguelike where you control one main character while three partners assist with Tactical Assaults. Full runs fill weekly Merits for weekly rewards." },
+      secs: [
+        { k: { ko: "해금", en: "Unlock" }, v: { ko: "명성 레벨 26 + 메인 스토리 제3막 제2절 「신뢰」 완료 후 「힐베르트 호텔」 퀘스트.", en: "Reputation Lv.26 and Main Quest Act III Scene II “Trust”, then the Hilbert's Hotel quest." } },
+        { k: { ko: "주간 보상", en: "Weekly rewards" }, v: { ko: "주간 공적 최대 3,000. 500에 리액터 결정 20, 1,500에 30, 2,500에 추리 탄환 1개와 육성 재료·온스. 1,500짜리 완주 2회면 전부 수령.", en: "Up to 3,000 Weekly Merits. 500 pays 20 Reactor Crystals, 1,500 pays 30, 2,500 pays 1 Deduction Shot plus materials and Ounces. Two 1,500 runs clear everything." } },
+        { k: { ko: "기력", en: "Vitality" }, v: { ko: "일반 완주는 기력 소모 없음. 고난도 스위트룸의 투숙 지원 교환에 기력 60을 사용하며, 기력으로 깨달음도 파밍 가능.", en: "Normal runs cost no Vitality. Exchanging Stay Support in high-difficulty suites costs 60 Vitality and is the way to farm Epiphany." } },
+        { k: { ko: "첫 클리어", en: "First clears" }, v: { ko: "단계별 첫 클리어 보상과 누적 5회 클리어 보상(리액터 결정 합계 100)은 1회 한정.", en: "First-clear rewards per difficulty and the cumulative five-clear reward (100 Reactor Crystals) are one-time." } }
+      ],
+      tip: { ko: "도시 유람 80걸음 일일 임무와 겹치므로 하루 1회 완주가 효율적. 주간 공적은 월요일 04:00 서버 시간(05:00 KST)에 초기화.", en: "A daily run also clears the 80-Step City Roaming task. Weekly Merits reset Monday 04:00 server time (05:00 UTC+9)." },
+      src: "in-game rules + Tooltip.GG / SilverPalace.life / nerdschalk.com"
+    },
+    {
+      id: "review",
+      title: { ko: "사건 회고 · 주간 보스", en: "Case Review · Weekly Bosses" },
+      meta: { ko: "주간 3/3 · 1회 기력 60 · 매주 월요일 05:00 KST 초기화", en: "3/3 weekly · 60 Vitality each · resets Monday 05:00 UTC+9" },
+      start: null, end: parseKST("2027-01-04T05:00:00+09:00"), cycle: { ko: "남음", en: "LEFT" },
+      lead: { ko: "어젠다 → 챌린지 → 사건 회고에서 주간 보스 보상을 받는 콘텐츠. 캐릭터 수법(천성) 강화 재료가 나옴.", en: "Claim weekly boss rewards under Agenda → Challenge → Case Review for character Method upgrade materials." },
+      secs: [
+        { k: { ko: "횟수", en: "Attempts" }, v: { ko: "매주 보상 3회, 1회당 기력 60 (주간 합계 180). 월요일 04:00 서버 시간(05:00 KST)에 초기화.", en: "Three rewarded clears per week at 60 Vitality each (180 total). Resets Monday 04:00 server time (05:00 UTC+9)." } },
+        { k: { ko: "재료", en: "Materials" }, v: { ko: "병 속의 호문쿨루스 배아는 「영원과 찰나」, 불멸의 담금질 체인소드는 「이별과 소각」에서 획득.", en: "Embryo in a Bottle drops from “The Eternal and the Ephemeral”; Everburning Chainsword from “Parting and Cremation”." } },
+        { k: { ko: "수배서", en: "Wanted notices" }, v: { ko: "도시 이벤트 수배서는 1·3·5건 달성 시 리액터 결정 합계 100과 온스 150,000을 1회 지급.", en: "Wanted notices in City Events pay 100 Reactor Crystals and 150,000 Ounces once, in total, across 1/3/5 completions." } }
+      ],
+      tip: { ko: "남은 횟수는 사건 회고 화면에 2/3처럼 표시됨. 주간 초기화 전에 남은 기력을 확인.", en: "The Case Review screen shows remaining clears such as 2/3. Check your Vitality before the weekly reset." },
+      src: "silvernia.dev / SilverPalace.life / nerdschalk.com"
+    },
+    {
+      id: "curious",
+      title: { ko: "기이 사건 추론", en: "Curious Deduction" },
+      meta: { ko: "상시 · 「되살아난 시체의 수수께끼」 진행 중 · 1/25 「강령술 수수께끼」 예정", en: "Permanent · “The Resurrection Mystery” live · “The Séance Mystery” Jan 25" },
+      start: null, end: null, cycle: { ko: "상시", en: "OPEN" },
+      lead: { ko: "메인 스토리와 별도로 조사·추리를 진행하는 사건 시리즈. 출시 시점에는 「되살아난 시체의 수수께끼」가 열려 있음.", en: "A side case series focused on investigation and deduction. “The Resurrection Mystery” is open at launch." },
+      secs: [
+        { k: { ko: "되살아난 시체의 수수께끼", en: "The Resurrection Mystery" }, v: { ko: "출시와 함께 개방. 12/24 패치에서 일부 스토리 대사 음성이 교체됨.", en: "Open since launch. A Dec 24 patch replaced some story voice lines." } },
+        { k: { ko: "강령술 수수께끼", en: "The Séance Mystery" }, v: { ko: "2027-01-25 「지난날의 소망과 첫눈」과 함께 개방. 강령술 모임을 둘러싼 사건 [공식 일정표].", en: "Opens Jan 25, 2027 with Of Bygone Dreams and First Snow. A case around the Séance Circle [official calendar]." } }
+      ],
+      tip: { ko: "스토리 진행과 함께 열리는 상시 콘텐츠라 기한은 없음.", en: "Permanent story content unlocked through progression; no deadline." },
+      src: "official version calendar + 12/24 patch notes 390 + Game8 / Tooltip.GG"
+    },
+    {
+      id: "mobius",
+      title: { ko: "뫼비우스 회랑", en: "Möbius Strip" },
+      meta: { ko: "2027-01-25 개방 예정 · 상세 미공개", en: "Opens Jan 25, 2027 · details unannounced" },
+      start: parseKST("2027-01-25T07:00:00+09:00"), end: null, cycle: { ko: "시작", en: "OPEN" },
+      lead: { ko: "「지난날의 소망과 첫눈」과 함께 추가되는 새 상시 콘텐츠. 공식 일정표에 이름과 날짜만 공개됨.", en: "A new permanent mode added with Of Bygone Dreams and First Snow. The official calendar lists only its name and date." },
+      secs: [
+        { k: { ko: "공개 정보", en: "What is known" }, v: { ko: "2027-01-25 개방 · 상시 콘텐츠 [공식 일정표]. 보상·층수·규칙은 공개 전 [미확인].", en: "Opens Jan 25, 2027 as permanent content [official calendar]. Rewards, floors, and rules are unannounced." } }
+      ],
+      tip: { ko: "1/25 업데이트 공지가 올라오면 상세가 확정됨.", en: "Details will be confirmed with the Jan 25 update notice." },
+      src: "official 12/12 version calendar"
+    }
+  ];
+
+  var EVENTS = [
+    {
+      id: "letter30", hot: true,
+      title: { ko: "스튜디오 편지 보상 · 탄환 30발", en: "Studio Letter · 30 Shots" },
+      start: parseKST("2026-12-19T19:00:00+09:00"), end: parseKST("2027-01-25T06:59:00+09:00"),
+      reward: { ko: "판별 탄환 ×10 · 추리 탄환 ×10 · 재연의 탄환 ×10", en: "Judgement Shot ×10 · Deduction Shot ×10 · Simulation Shot ×10" },
+      desc: { ko: "12/19 스튜디오 편지와 함께 지급된 개막 카운트 오류 수정 보상. 판별 10발·추리 10발·재연 10발을 우편으로 받음.", en: "Compensation for the Revelation counter bug, sent with the Dec 19 studio letter: 10 Judgement, 10 Deduction, and 10 Simulation Shots by mail." },
+      tip: { ko: "「잿더미 신데렐라」 제1막 제2절 「사건 파일」을 완료하고 개막을 개방해야 함. 2027-01-25 06:59 KST까지 조건을 충족하면 받을 수 있고, 우편은 30일간 유효.", en: "Requires clearing Act I Scene II “Case File” and unlocking Revelation. Claim eligibility runs until Jan 25, 2027 06:59 UTC+9; each mail lasts 30 days." },
+      src: "official KR studio letter 378 / EN 376"
+    },
+    {
+      id: "selectors",
+      title: { ko: "5★ 캐릭터 · 모티브 선택권 2종", en: "5★ Character & Motive Selectors" },
+      start: parseKST("2026-12-19T19:00:00+09:00"), end: null,
+      reward: { ko: "조수 이력서 모음집·5성 ×1 · 무심한 수수께끼 모음집·5성 ×1", en: "Silver Assistant Résumé Collection ×1 · Indifferent Riddle Collection ×1" },
+      desc: { ko: "상시 5★ 캐릭터 5명(신시아 2세·렉스·그라티아·모르가네·틴슬리)과 상시 5★ 모티브 5종 중에서 하나씩 고르는 선택권. 한정 캐릭터 신데렐라는 대상이 아님.", en: "Two selectors: one of five standard 5★ characters (Cynthia II, Rex, Gratia, Morgane, Tinsley) and one of five standard 5★ Motives. Cinderella is not included." },
+      tip: { ko: "12/19 19:00 KST부터 같은 수령 조건으로 우편 지급. 우편은 받은 날부터 180일 보관. 가방 → 귀중품에서 사용하며, 보유 캐릭터를 고르면 자질로 전환.", en: "Mailed from Dec 19 19:00 UTC+9 under the same unlock condition. Mail lasts 180 days; use from Bag → Valuables. Picking an owned character converts to their Trait." },
+      src: "official KR studio letter 378 + Tooltip.GG / metahub.wiki"
+    },
+    {
+      id: "patch100", hot: true,
+      title: { ko: "v1.0.1.21 패치 보상 · 리액터 결정 100", en: "v1.0.1.21 Compensation · 100 Crystals" },
+      start: parseKST("2026-12-24T00:00:00+09:00"), dateOnly: true, end: parseKST("2027-01-22T06:59:00+09:00"),
+      reward: { ko: "리액터 결정 ×100", en: "Reactor Crystal ×100" },
+      desc: { ko: "12/24 수정사항 및 최적화 안내 보상. 캐릭터·파트너·탈것 화면 로딩 최적화와 퀘스트·스킬 오류 수정에 대한 우편 보상.", en: "Compensation for the Dec 24 fixes: loading optimizations for character, partner, and mount screens plus quest and skill fixes." },
+      tip: { ko: "공지에는 수령 기한이 없지만 12/24 우편에 29일이 남아 있었다는 해외 가이드가 있어 2027-01-22까지로 추정 [추정]. 12/18 틴슬리 수정 보상 100개와는 별개.", en: "The notice gives no claim deadline; guides reported 29 days left on Dec 24, so it is treated as ending Jan 22, 2027 [est.]. Separate from the Dec 18 Tinsley fix reward of 100." },
+      src: "official patch notes 390 + IndiaTimes / silverpalaceguide.com"
+    },
+    {
+      id: "starlight", hot: true,
+      title: { ko: "별을 줍는 밤", en: "Starlight Gleaning" },
+      start: parseKST("2026-12-14T12:00:00+09:00"), end: parseKST("2027-01-25T06:59:00+09:00"),
+      reward: { ko: "LS 말 [밤의 질주] · 외형 [마법의 하룻밤] · 판별 탄환 ×10 · 재연·추리 탄환 각 ×5 등 10종", en: "LS Horse [Night's Gallop] · outfit [A Magical Night] · Judgment Shot ×10 · Simulation/Deduction Shot ×5 each, 10 items total" },
+      desc: { ko: "보물 이스터에그 10개를 뽑는 외형 이벤트. 첫 회는 무료이고 각 상품은 최대 1회만 나오며, 뽑을수록 남은 상품 확률이 오름.", en: "A cosmetic lottery with 10 treasure easter eggs. The first pull is free; each item drops once, and remaining odds rise as items are taken." },
+      tip: { ko: "10회 전부 완료에 흐르는 빛의 열쇠 72개 = 현자의 돌 6,480개. 남은 열쇠는 종료 후 1개당 리액터 결정 90개로 우편 지급. 1회차에는 탈것·외형 확률이 0%.", en: "All 10 pulls cost 72 Gleaming Keys = 6,480 Sage Stones. Leftover keys convert to 90 Reactor Crystals each by mail. Pull 1 has 0% for the mount and outfit." },
+      src: "official event notice 306 + reward rules 186"
+    },
+    {
+      id: "welcome",
+      title: { ko: "탐정을 위한 환영 선물", en: "A Welcome Gift for Detectives" },
+      start: parseKST("2026-12-15T11:00:00+09:00"), end: parseKST("2027-01-25T06:59:00+09:00"),
+      reward: { ko: "판별 탄환 ×20 · 추리 탄환 ×10", en: "Judgement Shot ×20 · Deduction Shot ×10" },
+      desc: { ko: "12/15~12/17 사흘간 게임 내 우편으로 차례로 도착하는 출시 환영 선물.", en: "Launch welcome mails arriving Dec 15–17: 10 Judgement, 10 Deduction, then 10 Judgement Shots." },
+      tip: { ko: "연속 로그인 불필요. 2027-01-25 06:59 KST 전까지 캐릭터 생성과 우편함 해제를 마치면 세 통 모두 수령 가능. 우편마다 30일 유효.", en: "No consecutive login needed. Create a character and unlock mail before Jan 25, 2027 06:59 UTC+9 to get all three mails; each lasts 30 days." },
+      src: "official notice 318"
+    },
+    {
+      id: "opening",
+      title: { ko: "개막 출석 · 판별 탄환 10", en: "Opening Sign-In · 10 Judgement Shots" },
+      start: parseKST("2026-12-14T12:00:00+09:00"), end: parseKST("2027-01-25T06:59:00+09:00"),
+      reward: { ko: "판별 탄환 ×10", en: "Judgement Shot ×10" },
+      desc: { ko: "버전 1.0 기간 동안 로그인 출석으로 판별 탄환 10개를 나눠 받는 출석 이벤트.", en: "A login event during Version 1.0 paying 10 Judgement Shots across the sign-in days." },
+      tip: { ko: "버전 종료(2027-01-25 06:59 KST) 전까지 출석하면 받을 수 있음 [추정 기간].", en: "Available for sign-ins before the version ends (Jan 25, 2027 06:59 UTC+9) [est. window]." },
+      src: "official version calendar + Tooltip.GG events"
+    },
+    {
+      id: "fortnight",
+      title: { ko: "14일 추론 · 무료 5★ 신시아 2세", en: "Fortnight of Deduction · Free 5★ Cynthia II" },
+      start: parseKST("2026-12-14T12:00:00+09:00"), end: null,
+      reward: { ko: "신시아 2세 · 한낮의 꿈 수수께끼 · LS 말 [제퍼] · 판별 탄환 ×10 · 재연의 탄환 ×20", en: "Cynthia II · The Daydream Mystery · LS Horse [Zephyr] · Judgment Shot ×10 · Simulation Shot ×20" },
+      desc: { ko: "14일 동안(연속 불필요) 접속해 5★ 캐릭터 신시아 2세와 전용 모티브, 탈것, 탄환을 받는 상시 출석.", en: "A permanent 14-day login track (no streak needed) paying 5★ Cynthia II, her Motive, a mount, and Shots." },
+      tip: { ko: "3일 차에 신시아 2세, 14일 차에 한낮의 꿈 수수께끼. 선택권으로 이미 보유한 경우 중복 대신 자질·공감 재료가 됨.", en: "Day 3 gives Cynthia II and day 14 gives The Daydream Mystery. If already owned via the selector, duplicates become Trait or Attunement items." },
+      src: "official launch rewards + Tooltip.GG events"
+    },
+    {
+      id: "prereg",
+      title: { ko: "사전예약 달성 보상", en: "Pre-Registration Milestone Rewards" },
+      start: parseKST("2026-12-14T12:00:00+09:00"), end: null,
+      reward: { ko: "4★ 코델리아 · 재연의 탄환 ×20 · 온스 ×80,000 · 『만물 연구』 확장편 ×10", en: "4★ Cordelia · Simulation Shot ×20 · Ounces ×80,000 · The Science of All Things: Expanded ×10" },
+      desc: { ko: "3,500만 사전예약 달성 보상. 모든 계정에 게임 우편으로 지급됨.", en: "Rewards for passing 35 million pre-registrations, mailed to every account." },
+      tip: { ko: "사전예약 여부와 관계없이 받을 수 있음.", en: "Granted whether or not you pre-registered." },
+      src: "official launch FAQ 246 + Games Press launch release"
+    },
+    {
+      id: "growth",
+      title: { ko: "성장 스토리", en: "Growth Story" },
+      start: parseKST("2026-12-14T12:00:00+09:00"), end: null,
+      reward: { ko: "리액터 결정 ×1,200 · 재연의 탄환 ×50", en: "Reactor Crystal ×1,200 · Simulation Shot ×50" },
+      desc: { ko: "명성 레벨 10·20·30·35·40 달성 시 단계별로 받는 성장 보상.", en: "Progression rewards at Reputation Lv.10, 20, 30, 35, and 40." },
+      tip: { ko: "상시 진행. 재연의 탄환은 상시·데뷔 공연에 사용.", en: "Permanent. Simulation Shots are used on the Standard and Debut banners." },
+      src: "Tooltip.GG launch rewards"
+    },
+    {
+      id: "warrant",
+      title: { ko: "탐정의 지령 · 배틀 패스", en: "Truthfinder's Warrant · Battle Pass" },
+      start: parseKST("2026-12-14T12:00:00+09:00"), end: parseKST("2027-02-17T04:59:59+09:00"),
+      reward: { ko: "무료 트랙 재연의 탄환 ×5 · 유료 트랙 리액터 결정 ×680 · 판별 탄환 ×5 등", en: "Free track Simulation Shot ×5 · paid track Reactor Crystal ×680, Judgement Shot ×5, and more" },
+      desc: { ko: "수행 기록으로 수행 레벨을 올려 보상을 받는 시즌 패스. 당일 기록은 매일 04:00, 주간 기록은 월요일 04:00(서버 시간) 초기화.", en: "A season pass leveled by completing Performance Records. Daily records reset 04:00 and weekly records Monday 04:00 server time." },
+      tip: { ko: "이벤트는 2/17 04:59:59 KST(서버 03:59:59)까지. 유료 상품 구매는 2/17 03:59:59 KST까지.", en: "Event runs until Feb 17, 2027 04:59:59 UTC+9 (03:59:59 server time). Paid tiers can be bought until 03:59:59 UTC+9." },
+      src: "official notice 282"
+    },
+    {
+      id: "twitch",
+      title: { ko: "Twitch Drops", en: "Twitch Drops" },
+      start: parseKST("2026-12-14T12:00:00+09:00"), end: parseKST("2027-01-04T13:00:00+09:00"),
+      reward: { ko: "온스 ×25,000 · 『만물 연구』 진화편 ×5 · 기교의 블루스틸 책갈피 ×5 · 이야기의 맥락 ×10 · 리액터 결정 ×50", en: "Ounces ×25,000 · The Science of All Things: Evolved ×5 · Blue Steel Bookmark ×5 · Threads of the Narrative ×10 · Reactor Crystal ×50" },
+      desc: { ko: "공식 페이지에서 계정을 연동하고 Drops 지원 방송을 시청하면 시간에 따라 보상이 지급됨.", en: "Link your account on the official page and watch Drops-enabled streams to earn tiered rewards." },
+      tip: { ko: "15·30·60·90·120분 단계. 1/4 13:00 KST(12:00 UTC+8) 종료. 프롤로그 완료와 우편함 해제 필요.", en: "Tiers at 15/30/60/90/120 minutes. Ends Jan 4, 2027 13:00 UTC+9 (12:00 UTC+8). Requires the prologue and unlocked mail." },
+      src: "official Twitch bind page + Tooltip.GG events"
+    },
+    {
+      id: "jaunt",
+      title: { ko: "가벼운 여행 가이드", en: "Handbook to Short Jaunts" },
+      start: parseKST("2026-12-31T00:00:00+09:00"), dateOnly: true, end: parseKST("2027-01-17T23:59:59+09:00"),
+      reward: { ko: "리액터 결정 ×120", en: "Reactor Crystal ×120" },
+      desc: { ko: "12/31 시작하는 기간 한정 미니 이벤트. 공식 일정표와 1.0 정리 글에 보상 120 결정으로 표기.", en: "A mini event starting Dec 31. Listed at 120 Reactor Crystals in the 1.0 summaries." },
+      tip: { ko: "공식 일정표는 시작일만 공개. 종료일은 다음 항목(1/17 일상 조달) 시작일 기준으로 표시.", en: "The official calendar gives only the start date; the end shown is the next entry's start (Jan 17 Daily Procurement)." },
+      src: "official version calendar + SilverPalace.life events"
+    },
+    {
+      id: "procurement",
+      title: { ko: "일상 조달", en: "Daily Procurement" },
+      start: parseKST("2027-01-17T00:00:00+09:00"), dateOnly: true, end: parseKST("2027-01-25T23:59:59+09:00"),
+      reward: { ko: "보상 [미확인]", en: "Rewards [unverified]" },
+      desc: { ko: "1/17 시작하는 기간 한정 이벤트. 1.1에서 2/10에 두 번째 일상 조달이 열림.", en: "A limited event starting Jan 17; a second Daily Procurement opens Feb 10 in 1.1." },
+      tip: { ko: "세부 보상과 규칙은 공식 공지에서 확인 [미확인].", en: "Detailed rewards and rules to be confirmed in the official notice [unverified]." },
+      src: "official version calendar"
+    },
+    {
+      id: "fullbloom",
+      title: { ko: "마음꽃 피는 밤 · 1.1", en: "A Night in Full Bloom · 1.1" },
+      start: parseKST("2027-01-25T00:00:00+09:00"), dateOnly: true, end: parseKST("2027-02-18T23:59:59+09:00"),
+      reward: { ko: "보상 [미확인]", en: "Rewards [unverified]" },
+      desc: { ko: "아르젠타이드 축제 기간에 열리는 테마 이벤트. 「지난날의 소망과 첫눈」과 함께 시작.", en: "A themed event for the Argentide festival, opening with Of Bygone Dreams and First Snow." },
+      tip: { ko: "보상과 형식은 아직 공개되지 않음 [미확인].", en: "Rewards and format are not announced yet [unverified]." },
+      src: "official version calendar + Game8"
+    },
+    {
+      id: "anipop",
+      title: { ko: "종이 속 애니팝 모험 · 1.1", en: "Anipop's Adventures Between the Pages · 1.1" },
+      start: parseKST("2027-01-30T00:00:00+09:00"), dateOnly: true, end: parseKST("2027-02-18T23:59:59+09:00"),
+      reward: { ko: "보상 [미확인]", en: "Rewards [unverified]" },
+      desc: { ko: "해피 엘리먼츠(애니팝)와의 콜라보 이벤트. 1/30 시작.", en: "A collaboration event with Happy Elements (Anipop), starting Jan 30." },
+      tip: { ko: "보상과 규칙 미공개 [미확인].", en: "Rewards and rules unannounced [unverified]." },
+      src: "official version calendar"
+    }
+  ];
+
+  var TIMELINE = [
+    { date: "2026-12-14T12:00:00+09:00", kind: "banner", hot: true, title: { ko: "1.0 「잿더미 신데렐라」 출시", en: "V1.0 “Burned to Cinders” launches" }, sub: { ko: "신데렐라 · 그녀의 마음, 용광로 · 별을 줍는 밤 시작", en: "Cinderella, Her Heart the Flames Within, and Starlight Gleaming open" } },
+    { date: "2026-12-19T19:00:00+09:00", kind: "event", hot: true, title: { ko: "스튜디오 편지 보상 우편", en: "Studio letter rewards mailed" }, sub: { ko: "5★ 선택권 2종 · 탄환 30발 (지급 조건 ~1/25 06:59 KST)", en: "Two 5★ selectors and 30 Shots (eligibility to Jan 25 06:59 UTC+9)" } },
+    { date: "2026-12-24T00:00:00+09:00", dateOnly: true, kind: "patch", title: { ko: "v1.0.1.21 수정 · 최적화", en: "v1.0.1.21 fixes & optimizations" }, sub: { ko: "리액터 결정 100 우편 보상", en: "100 Reactor Crystals by mail" } },
+    { date: "2026-12-31T00:00:00+09:00", dateOnly: true, end: "2027-01-17T23:59:59+09:00", kind: "event", title: { ko: "가벼운 여행 가이드", en: "Handbook to Short Jaunts" }, sub: { ko: "리액터 결정 120 · 1/17까지", en: "120 Reactor Crystals · to Jan 17" } },
+    { date: "2027-01-04T12:59:59+09:00", kind: "banner", hot: true, title: { ko: "신데렐라 · 용광로 · Twitch Drops 종료", en: "Cinderella, her Monologue, and Twitch Drops end" }, sub: { ko: "1/4 12:59:59 KST (서버 11:59:59)", en: "Jan 4 12:59:59 UTC+9 (11:59:59 server time)" } },
+    { date: "2027-01-04T13:00:00+09:00", est: true, kind: "banner", hot: true, title: { ko: "붉은 장미 · 장미 전쟁 · 「사랑과 낙화」", en: "Red Rose, Wars of the Roses, and “Where Love Withers”" }, sub: { ko: "전반 종료 직후 시작 [추정] · 종료 시각 미공지", en: "Starts right after Phase I [est.] · end hour unannounced" } },
+    { date: "2027-01-11T05:00:00+09:00", est: true, kind: "endgame", hot: true, title: { ko: "브레인스토밍 2회차", en: "Brainstorm Rotation 2" }, sub: { ko: "1/11 ~ 1/25 [추정 시각]", en: "Jan 11 – Jan 25 [est. hour]" } },
+    { date: "2027-01-17T00:00:00+09:00", dateOnly: true, kind: "event", title: { ko: "일상 조달", en: "Daily Procurement" }, sub: { ko: "1/17 ~ 1/25 · 보상 미확인", en: "Jan 17 – Jan 25 · rewards unverified" } },
+    { date: "2027-01-22T00:00:00+09:00", dateOnly: true, est: true, kind: "event", title: { ko: "v1.0.1.21 보상 우편 만료 [추정]", en: "v1.0.1.21 mail expiry [est.]" }, sub: { ko: "리액터 결정 100 · 우편함에서 남은 기간 확인", en: "100 Reactor Crystals · check remaining days in mail" } },
+    { date: "2027-01-25T06:59:00+09:00", kind: "banner", hot: true, title: { ko: "1.0 종료 · 1.25 업데이트 점검", en: "V1.0 ends · Jan 25 maintenance" }, sub: { ko: "점검 05:59 UTC+8 = 06:59 KST · 별을 줍는 밤·30연 지급 마감", en: "05:59 UTC+8 = 06:59 UTC+9 · Starlight Gleaming and 30-shot eligibility end" } },
+    { date: "2027-01-25T07:00:00+09:00", est: true, kind: "banner", hot: true, title: { ko: "1.1 「지난날의 소망과 첫눈」 시작", en: "“Of Bygone Dreams and First Snow” begins" }, sub: { ko: "분젠 · 소망 없는 귀로 · 강령술 수수께끼 · 마음꽃 피는 밤 · 뫼비우스 회랑 [시각 추정]", en: "Bunsen, Neither Longing nor Belonging, The Séance Mystery, A Night in Full Bloom, Möbius Strip [est. hour]" } },
+    { date: "2027-01-30T00:00:00+09:00", dateOnly: true, kind: "event", title: { ko: "종이 속 애니팝 모험", en: "Anipop's Adventures Between the Pages" }, sub: { ko: "1/30 ~ 2/18 · 콜라보 이벤트", en: "Jan 30 – Feb 18 · collaboration event" } },
+    { date: "2027-02-08T00:00:00+09:00", dateOnly: true, kind: "endgame", title: { ko: "브레인스토밍 · 조수 효과", en: "Brainstorm: Tidal Effect" }, sub: { ko: "2/8 ~ 2/18", en: "Feb 8 – Feb 18" } },
+    { date: "2027-02-10T00:00:00+09:00", dateOnly: true, kind: "event", title: { ko: "일상 조달 2회차", en: "Daily Procurement (second)" }, sub: { ko: "2/10 ~ 2/18 · 보상 미확인", en: "Feb 10 – Feb 18 · rewards unverified" } },
+    { date: "2027-02-17T04:59:59+09:00", kind: "event", title: { ko: "탐정의 지령 종료", en: "Truthfinder's Warrant ends" }, sub: { ko: "유료 상품 구매는 03:59:59 KST까지", en: "Paid tier purchase ends 03:59:59 UTC+9" } },
+    { date: "2027-02-18T00:00:00+09:00", dateOnly: true, est: true, kind: "banner", title: { ko: "1.1 종료 예정", en: "V1.1 ends [est.]" }, sub: { ko: "2027-02-18 (UTC+8) · 다음 버전 정보 미공개", en: "Feb 18, 2027 (UTC+8) · next version unannounced" } }
+  ];
+
+  var LINKS = [
+    { ko: "공식 홈페이지 (KR)", en: "Official Site (KR)", desc: { ko: "실버 팰리스 공식 홈", en: "Silver Palace official site" }, url: "https://silverpalace.elementagames.com/ko-kr/home" },
+    { ko: "공식 뉴스 (KR)", en: "Official News (KR)", desc: { ko: "업데이트·이벤트·패치 공지", en: "Updates, events, patch notes" }, url: "https://silverpalace.elementagames.com/ko-kr/news" },
+    { ko: "Official News (EN)", en: "Official News (EN)", desc: { ko: "Global notices & banner rules", en: "Global notices & banner rules" }, url: "https://silverpalace.elementagames.com/en-us/news" },
+    { ko: "공식 리딤코드 교환", en: "Official Code Redemption", desc: { ko: "로그인 후 코드 입력", en: "Log in and enter codes" }, url: "https://silverpalace.elementagames.com/special/gift/" },
+    { ko: "공식 X (KR)", en: "Official X (KR)", desc: { ko: "버전 일정·캐릭터 소식", en: "Version calendar & character news" }, url: "https://x.com/SilverPalace_ko" },
+    { ko: "Official X (EN)", en: "Official X (EN)", desc: { ko: "EN character pages & codes", en: "EN character pages & codes" }, url: "https://x.com/SilverPalace_EN" },
+    { ko: "공식 네이버 라운지", en: "Official Naver Lounge", desc: { ko: "한국 공식 커뮤니티", en: "Korean official community" }, url: "https://game.naver.com/lounge/Silver_Palace/home" },
+    { ko: "공식 유튜브", en: "Official YouTube", desc: { ko: "트레일러·방송 다시보기", en: "Trailers & broadcast VODs" }, url: "https://www.youtube.com/channel/UC2_90rY9bL2-aAK1Ttox6Pw" },
+    { ko: "Prydwen", en: "Prydwen", desc: { ko: "티어표·캐릭터 공략", en: "Tier list & character guides" }, url: "https://www.prydwen.gg/silver-palace/" },
+    { ko: "Game8", en: "Game8", desc: { ko: "버전 일정·이벤트 공략", en: "Version calendar & event guides" }, url: "https://game8.co/games/Silver-Palace" },
+    { ko: "The Games Wiki", en: "The Games Wiki", desc: { ko: "버전 캘린더·캐릭터", en: "Version calendar & characters" }, url: "https://thegameswiki.com/silver-palace/wiki/" },
+    { ko: "Tooltip.GG", en: "Tooltip.GG", desc: { ko: "배너·이벤트·동기 정리", en: "Banners, events & motives" }, url: "https://tooltip.gg/silver-palace/" }
+  ];
+
+  var CODES_ACTIVE = [
+    { code: "SHIBUYA", reward: { ko: "온스 ×20,000 · 『만물 연구』 확장편 ×2 · 재연의 도금 책갈피 ×2", en: "Ounces ×20,000 · The Science of All Things: Expanded ×2 · Gilded Bookmark of Simulation ×2" }, note: { ko: "12/26 전후로 보도된 최신 코드. 커뮤니티 제보로 작동 확인, 공식 만료일 미공지 [미검증].", en: "Newest reported code from around Dec 26. Community-reported working; no official expiry [not independently tested]." } },
+    { code: "SP1214", reward: { ko: "온스 ×20,000 · 『만물 연구』 확장편 ×2 · 재연의 도금 책갈피 ×2", en: "Ounces ×20,000 · The Science of All Things: Expanded ×2 · Gilded Bookmark of Simulation ×2" }, note: { ko: "출시일 코드. 12/14 게임 내 사용 확인, 만료일 미공지 [미검증].", en: "Launch-day code. Verified in game Dec 14; no expiry announced [not independently tested]." } },
+    { code: "SP777", reward: { ko: "온스 ×20,000 · 『만물 연구』 확장편 ×2 · 재연의 도금 책갈피 ×2", en: "Ounces ×20,000 · The Science of All Things: Expanded ×2 · Gilded Bookmark of Simulation ×2" }, note: { ko: "출시일 코드. 커뮤니티 제보로 작동 확인, 만료일 미공지 [미검증].", en: "Launch-day code. Community-reported working; no expiry announced [not independently tested]." } },
+    { code: "SP888", reward: { ko: "온스 ×20,000 · 『만물 연구』 확장편 ×2 · 재연의 도금 책갈피 ×2", en: "Ounces ×20,000 · The Science of All Things: Expanded ×2 · Gilded Bookmark of Simulation ×2" }, note: { ko: "출시일 코드. 커뮤니티 제보로 작동 확인, 만료일 미공지 [미검증].", en: "Launch-day code. Community-reported working; no expiry announced [not independently tested]." } },
+    { code: "SILVERGIFT", reward: { ko: "온스 ×20,000 · 『만물 연구』 확장편 ×2 · 재연의 도금 책갈피 ×2", en: "Ounces ×20,000 · The Science of All Things: Expanded ×2 · Gilded Bookmark of Simulation ×2" }, note: { ko: "출시일 코드. 커뮤니티 제보로 작동 확인, 만료일 미공지 [미검증].", en: "Launch-day code. Community-reported working; no expiry announced [not independently tested]." } }
+  ];
+  var CODES_UNVERIFIED = [
+    { code: "JPOOH", badge: { ko: "제보 엇갈림", en: "Conflicting reports" }, reward: { ko: "온스 ×20,000 · 『만물 연구』 확장편 ×2 · 재연의 도금 책갈피 ×2", en: "Ounces ×20,000 · The Science of All Things: Expanded ×2 · Gilded Bookmark of Simulation ×2" }, note: { ko: "12/20 사용 확인됐지만 12/22~23 이후 여러 추적 사이트가 만료로 표시. 일부 목록은 아직 작동으로 표기해 활성으로 세지 않음 [미확인].", en: "Worked Dec 20, but several trackers marked it expired after Dec 22–23 while others still list it. Not counted as active [unverified]." } },
+    { code: "SILVERPALACESPB", badge: { ko: "지역 제한설", en: "Region-limited?" }, reward: { ko: "온스 ×20,000 · 『만물 연구』 확장편 ×3 · 재연의 도금 책갈피 ×3 (추적 사이트 표기)", en: "Ounces ×20,000 · Expanded ×3 · Gilded Bookmark ×3 (per trackers)" }, note: { ko: "미주 서버 제한이라는 제보와 만료 표기가 섞임. 12/20 사용 확인 사례 있음. 활성으로 세지 않음 [미확인].", en: "Reports mix an Americas-server restriction with expiry listings; worked Dec 20. Not counted as active [unverified]." } }
+  ];
+  var CODES_EXPIRED = [
+    { code: "SILVERPALACE1214", reward: { ko: "리액터 결정 ×1,600 · 온스 ×30,000 · 『만물 연구』 입문편 ×40 · 음모의 종이 책갈피 ×40 등 9종", en: "Reactor Crystal ×1,600 · Ounces ×30,000 · The Science of All Things: Volume I ×40 · Paper Bookmark of Conspiracy ×40 and more" }, end: { ko: "2026-12-22 00:59 KST 만료 (UTC+8 12/21 23:59)", en: "Expired Dec 22, 2026 00:59 UTC+9 (Dec 21 23:59 UTC+8)" } }
+  ];
+
+  var CHECKS = [
+    { id: "daily_login", group: "daily", ko: "게임 접속", en: "Log in", sub: { ko: "도시 유람 +20걸음", en: "+20 City Roaming Steps" } },
+    { id: "daily_roam", group: "daily", ko: "도시 유람 100걸음 보상 수령", en: "Claim 100 City Roaming Steps", sub: { ko: "리액터 결정 50 · 명성 1,500", en: "50 Reactor Crystals · 1,500 Reputation" } },
+    { id: "daily_vitality", group: "daily", ko: "기력 150 소모", en: "Spend 150 Vitality", sub: { ko: "도시 유람 +60걸음", en: "+60 City Roaming Steps" } },
+    { id: "daily_hotel", group: "daily", ko: "힐베르트 호텔 1회 완주", en: "Clear Hilbert's Hotel once", sub: { ko: "도시 유람 +80걸음 · 주간 공적", en: "+80 Steps · Weekly Merits" } },
+    { id: "daily_stocks", group: "daily", ko: "부동산 증권 수령", en: "Claim City Property Stocks", sub: { ko: "도시 유람 +30걸음", en: "+30 City Roaming Steps" } },
+    { id: "daily_warrant", group: "daily", ko: "탐정의 지령 · 당일 기록", en: "Truthfinder's Warrant daily records", sub: { ko: "매일 04:00 서버 시간 초기화", en: "Resets 04:00 server time" } },
+    { id: "weekly_hotel", group: "weekly", ko: "호텔 주간 공적 3,000 달성", en: "Reach 3,000 Weekly Merits", sub: { ko: "리액터 결정 50 · 추리 탄환 1", en: "50 Reactor Crystals · 1 Deduction Shot" } },
+    { id: "weekly_boss", group: "weekly", ko: "사건 회고 보상 3/3", en: "Case Review rewards 3/3", sub: { ko: "1회 기력 60 · 합계 180", en: "60 Vitality each · 180 total" } },
+    { id: "weekly_warrant", group: "weekly", ko: "탐정의 지령 · 주간 기록", en: "Truthfinder's Warrant weekly records", sub: { ko: "월요일 04:00 서버 시간 초기화", en: "Resets Monday 04:00 server time" } },
+    { id: "weekly_brainstorm", group: "weekly", ko: "브레인스토밍 별 보상 확인", en: "Check Brainstorm star rewards", sub: { ko: "회차마다 초기화 · 별 21개", en: "Resets per rotation · 21 stars" } }
+  ];
+
+  // ============================================================
+  // 3. Static i18n
+  // ============================================================
+  var I18N_EN = {
+    brandFull: "Silver Palace Dashboard", brandShort: "Silver Palace", brandMini: "Silver Palace",
+    viewSimple: "Simple", viewFull: "Full",
+    seasonPill: "V1.0 “Burned to Cinders” · Dec 14, 2026 – Jan 25, 2027 · v1.0.1.21",
+    heroTitle: "Detective Casebook",
+    heroSub: "Cases · codes · Thought Experiment & Hotel · events in one place.",
+    nbText: "V1.0 live · Cinderella · Red Rose Jan 4 · Bunsen Jan 25",
+    nbBtn: "Details →",
+    navAria: "Silver Palace dashboard tabs",
+    tab0: "Banners", tab1: "Codes", tab2: "Challenges", tab3: "Events·Check", tab4: "Schedule·Links",
+    secActive: "Live Repertoires & Monologues", secUpcoming: "Next up & version preview", secUpcomingMeta: "Jan 4 → Jan 25",
+    secRules: "Revelation rules at a glance", rulesMeta: "100 / 80 · soft pity 66", rulesBtn: "Pity & carry-over rules →",
+    secCodes: "Redeem codes available now", secEndgame: "Challenges & weekly content", secEndgameMeta: "As of Dec 30 04:00 UTC+9",
+    secEvents: "Rewards & events", secEventsMeta: "Timed and permanent",
+    secCheck: "Daily & weekly routine", secCheckMeta: "Resets 05:00 UTC+9",
+    secCalc: "Pull calculator", secCalcMeta: "Pity 100 · Motive 80",
+    secTimeline: "Unified timeline", secTimelineMeta: "Dec 14 → Feb 18",
+    secNextVer: "Next version preview", secNextVerMeta: "Jan 25, 2027 · 24-day special version",
+    secLinks: "Official · community · wiki", secLinksMeta: "Opens in a new tab",
+    ipNote: "Unofficial fan page, not affiliated with or endorsed by Elementa. © Elementa. All rights reserved. Silver Palace is a trademark of Elementa.",
+    hubLink: "← Main Hub",
+    noticeKicker: "Silver Palace Dashboard · Basis", noticeTitle: "Detective Casebook v1.0.0", noticeSub: "As of Dec 30, 2026 04:00 UTC+9 · KR/GL scope",
+    noticeFoot: "Sources: official notices, official banners, and cross-checked trackers",
+    closeBtn: "Close",
+    verLine: "v1.0.0 · As of Dec 30, 2026 04:00 UTC+9 · KR/GL",
+    lightboxAria: "View banner enlarged"
+  };
+  var I18N_KO = {
+    brandFull: "실버 팰리스 대시보드", brandShort: "실버 팰리스", brandMini: "Silver Palace",
+    viewSimple: "심플", viewFull: "전체",
+    seasonPill: "1.0 「잿더미 신데렐라」 · 2026.12.14 ~ 2027.01.25 · v1.0.1.21",
+    heroTitle: "탐정 사건 수첩",
+    heroSub: "수사 · 리딤코드 · 가상 실험과 호텔 · 이벤트를 한 장에.",
+    nbText: "1.0 진행 중 · 신데렐라 · 1/4 붉은 장미 · 1/25 분젠",
+    nbBtn: "설명 →",
+    navAria: "실버 팰리스 대시보드 탭",
+    tab0: "수사·픽업", tab1: "리딤코드", tab2: "도전·콘텐츠", tab3: "이벤트·체크", tab4: "일정·링크",
+    secActive: "진행 중 공연 · 독백", secUpcoming: "다음 차례 · 버전 예고", secUpcomingMeta: "1/4 → 1/25",
+    secRules: "개막 규칙 한눈에", rulesMeta: "100 / 80 · 66 소프트 피티", rulesBtn: "천장 · 이월 규칙 설명 →",
+    secCodes: "지금 쓸 수 있는 리딤코드", secEndgame: "도전 · 주간 콘텐츠", secEndgameMeta: "12/30 04:00 KST 기준",
+    secEvents: "보상 · 이벤트", secEventsMeta: "기간 한정과 상시",
+    secCheck: "일일 · 주간 루틴", secCheckMeta: "05:00 KST 초기화",
+    secCalc: "뽑기 계산기", secCalcMeta: "천장 100 · 모티브 80",
+    secTimeline: "통합 일정", secTimelineMeta: "12/14 → 2/18",
+    secNextVer: "다음 버전 예고", secNextVerMeta: "2027.01.25 · 24일 특별 버전",
+    secLinks: "공식 · 커뮤니티 · 위키", secLinksMeta: "새 창으로 열기",
+    ipNote: "비공식 팬 페이지이며 Elementa와 제휴·후원 관계가 없습니다. © Elementa. All rights reserved. Silver Palace는 Elementa의 상표입니다.",
+    hubLink: "← 종합 허브",
+    noticeKicker: "실버 팰리스 대시보드 · 기준 안내", noticeTitle: "탐정 사건 수첩 v1.0.0", noticeSub: "2026-12-30 04:00 KST 기준 · KR/GL(한섭·글로벌)",
+    noticeFoot: "출처: 공식 공지·공식 배너·추적 사이트 교차 확인",
+    closeBtn: "닫기",
+    verLine: "v1.0.0 · 2026-12-30 04:00 KST 기준 · KR/GL",
+    lightboxAria: "배너 크게 보기"
+  };
+  function applyStaticI18n() {
+    var dict = lang === "en" ? I18N_EN : I18N_KO;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n"); if (dict[k] != null) el.textContent = dict[k];
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n-aria"); if (dict[k] != null) el.setAttribute("aria-label", dict[k]);
+    });
+  }
+
+  // ============================================================
+  // 4. Render: banners, upcoming, rules
+  // ============================================================
+  function ddayShort(ms, startMode) {
+    var x = ddayInfo(ms, startMode);
+    return x.num ? "D-" + x.num : t("종료", "END");
+  }
+  function tagLabel(tag) {
+    if (tag === "new") return t("신규", "NEW");
+    if (tag === "next") return t("다음 차례", "Next");
+    if (tag === "soon") return t("1/25 예고", "Jan 25");
+    if (tag === "debut") return t("데뷔", "Debut");
+    if (tag === "std") return t("상시", "Standard");
+    return tag;
+  }
+  function renderNextHero() {
+    var box = document.getElementById("nextHero");
+    if (!box) return;
+    var candidates = [
+      { at: parseKST("2027-01-04T12:59:59+09:00"), title: t("신데렐라 · 그녀의 마음, 용광로 종료", "Cinderella & Her Heart, the Flames Within end"), sub: t("1/4 13:00 붉은 장미 · 장미 전쟁 시작 [추정]", "Red Rose and Wars of the Roses start Jan 4 13:00 [est.]"), tab: 0 },
+      { at: parseKST("2027-01-11T05:00:00+09:00"), title: t("브레인스토밍 1회차 종료", "Brainstorm Rotation 1 ends"), sub: t("2회차 새 가설 · 별 21개 보상 초기화 [추정 시각]", "Rotation 2 hypotheses and 21-star rewards reset [est. hour]"), tab: 2 },
+      { at: parseKST("2027-01-22T06:59:00+09:00"), title: t("v1.0.1.21 보상 우편 만료", "v1.0.1.21 compensation mail expiry"), sub: t("리액터 결정 100 · 우편함 남은 기간 확인 [추정]", "100 Reactor Crystals · check remaining days in mail [est.]"), tab: 3 },
+      { at: parseKST("2027-01-25T06:59:00+09:00"), title: t("1.0 종료 · 별을 줍는 밤 · 30연 지급 마감", "V1.0 ends · Starlight Gleaming & 30-shot deadline"), sub: t("점검 06:59 KST · 1.1 분젠 시작", "Maintenance 06:59 UTC+9 · Bunsen and V1.1 start"), tab: 3 }
+    ];
+    candidates = candidates.filter(function (x) { return x.at > NOW; }).sort(function (a, b) { return a.at - b.at; });
+    var c = candidates[0] || { at: parseKST("2027-02-18T00:00:00+09:00"), title: t("1.1 「지난날의 소망과 첫눈」 종료 예정", "V1.1 Of Bygone Dreams and First Snow ends"), sub: t("다음 버전 정보 미공개", "Next version unannounced"), tab: 4 };
+    var dd = ddayInfo(c.at, false);
+    box.setAttribute("data-goto-tab", String(c.tab));
+    box.innerHTML = '<span class="nh-main">' +
+      '<span class="nh-kicker">' + esc(t("다음 마감", "NEXT DEADLINE")) + '</span>' +
+      '<span class="nh-title">' + esc(c.title) + '</span>' +
+      '<span class="nh-sub">' + esc(c.sub) + '</span>' +
+      '<span class="nh-date">' + singleDateHTML(c.at, true) + '</span>' +
+      '</span><span class="nh-badge"><b>' + esc(dd.label) + '</b><small>' + esc(t("남음", "LEFT")) + '</small></span>';
+    decorate(box);
+    var nb = document.getElementById("nbText");
+    if (nb) {
+      var cind = ddayShort(parseKST("2027-01-04T12:59:59+09:00"), false);
+      nb.textContent = t("1.0 진행 중 · 신데렐라 " + cind + " · 1/4 붉은 장미 · 1/25 분젠", "V1.0 live · Cinderella " + cind + " · Red Rose Jan 4 · Bunsen Jan 25");
+    }
+  }
+
+  function bannerCard(c) {
+    var name = L(c.name);
+    var dd = statusInfo(c);
+    var media;
+    if (c.img) {
+      var img = asset(c.img);
+      media = '<button class="bcard-media" type="button" data-zoom="' + esc(img) + '" data-cap="' + esc(name + " · " + L(c.spec)) + '">' +
+        '<img src="' + esc(img) + '" alt="' + esc(name + " " + L(c.spec) + " banner") + '" loading="lazy" />' +
+        '<span class="bdgs"><span class="bdg ' + c.tag + '">' + esc(tagLabel(c.tag)) + '</span>' + (dd.num ? '<span class="bdg">' + esc(dd.label) + '</span>' : '') + '</span></button>';
+    } else {
+      media = '<div class="bcard-plain"><span class="bp-orn" aria-hidden="true">✦</span>' +
+        '<span class="bdgs"><span class="bdg ' + c.tag + '">' + esc(tagLabel(c.tag)) + '</span></span>' +
+        '<span class="bp-name">' + esc(name) + '</span><span class="bp-sub">' + esc(L(c.spec)) + '</span></div>';
+    }
+    var periodVal = c.periodText ? esc(L(c.periodText)) : ((c.start && c.end) ? dateRangeHTML(c.start, c.end, false) : (c.end ? t("~", "until ") + kstDate(c.end) : t("상시", "Always")));
+    return '<article class="bcard' + (c.img ? "" : " notext") + '" data-id="' + c.id + '">' +
+      media +
+      '<div class="bs-foot"><div class="bs-main">' +
+        '<div class="bs-name">' + esc(name) + (c.chip ? '<span class="chip ' + (c.chipKey || "") + '">' + esc(L(c.chip)) + '</span>' : '') + '</div>' +
+        '<div class="bs-spec">' + esc(L(c.spec) + (c.end ? " · " + t("~", "until ") + kstDate(c.end) : "")) + '</div>' +
+      '</div><button class="bs-btn" type="button" data-info="' + c.info + '">' + esc(t("설명", "Details")) + ' <span class="bs-arrow">→</span></button></div>' +
+      '<div class="bcard-body f-only">' +
+        '<p class="b-desc">' + sentHTML(L(c.desc)) + '</p>' +
+        '<div class="meta-grid">' +
+          '<div class="meta-item"><span class="meta-k">' + esc(t("기간", "Period")) + '</span><span class="meta-v">' + periodVal + '</span></div>' +
+          '<div class="meta-item"><span class="meta-k">' + esc(t("천장 · 확률", "Pity & rates")) + '</span><span class="meta-v">' + esc(L(c.pity)) + '</span></div>' +
+        '</div>' +
+        '<div class="badge-row"><span class="mini-bdg">' + esc(t("공식 공지 기준", "Official notice basis")) + '</span>' + (dd.num ? '<span class="mini-bdg gold">' + esc(dd.label) + '</span>' : '<span class="mini-bdg muted">' + esc(dd.label) + '</span>') + '</div>' +
+        '<p class="tiny">' + sentHTML(L(c.note)) + '</p>' +
+      '</div></article>';
+  }
+  function renderBanners() {
+    var grid = document.getElementById("bannerGrid");
+    if (!grid) return;
+    grid.innerHTML = BANNERS.map(bannerCard).join("");
+    var am = document.getElementById("activeMeta");
+    if (am) am.textContent = t("기간 한정 3 · 상시 2", "3 limited · 2 standard");
+    decorate(grid);
+  }
+
+  function upcomingCard(c, i) {
+    var sub = L(c.spec) + " · " + L(c.tagText);
+    return '<button class="up-card' + (c.tag === "soon" ? " soon" : "") + '" type="button" data-info="' + c.infoId + '">' +
+      '<span class="up-ord">0' + (i + 1) + '</span>' +
+      '<span class="up-main"><span class="up-name">' + esc(L(c.name)) + (c.chipKey ? '<span class="chip ' + c.chipKey + '">' + esc(L(c.chip)) + '</span>' : '') + '</span><span class="up-sub">' + esc(sub + " · " + L(c.note)) + '</span></span>' +
+      '<span class="up-arrow">→</span></button>';
+  }
+  function renderUpcoming() {
+    var box = document.getElementById("upcomingList");
+    if (!box) return;
+    box.innerHTML = UPCOMING.map(upcomingCard).join("");
+    var rl = document.getElementById("rateupLine");
+    if (rl) {
+      rl.innerHTML = '<b>' + esc(t("4★ UP", "4★ rate-up")) + '</b> · ' +
+        sentHTML(t("전반(1/4 12:59까지): 벤담 · 아르고스 · 퍼소 / 후반(1/4 시작): 로른 · 구시아 · 코델리아. 4★ 등장 시 50% 확률로 픽업 4★, 20회 내 확정.", "Phase I (to Jan 4 12:59): Bentham · Argos · Firtho. Phase II (Jan 4): Lorin · Gucia · Cordelia. 50% of 4★ pulls are rate-up, guaranteed within 20."));
+    }
+    var sl = document.getElementById("standardLine");
+    if (sl) {
+      sl.innerHTML = '<b>' + esc(t("상시 공연 · 상시 독백", "Standard Repertoire & Monologue")) + '</b> · ' +
+        sentHTML(t("재연의 탄환을 사용하고 80회 내 5★ 확정 · 5★ 종합 확률 1.8%, 66회부터 상승해 79회 35.8%. 상시 공연 200회 누적 시 「개막 출사표」로 5★ 1명을 1회 선택. 데뷔 공연 「새로운 막의 시작」은 10회 단위·20% 할인, 50회 내 5★ 확정.", "Uses Simulation Shots; 5★ within 80, overall 1.8% rising from pull 66 to 35.8% at 79. At 200 Standard Repertoire pulls, pick one 5★ once. The Debut banner sells 10-pull sets at 20% off and guarantees a 5★ within 50."));
+      decorate(sl);
+    }
+    decorate(box); if (rl) decorate(rl);
+  }
+  function renderRulesBox() {
+    var box = document.getElementById("rulesBox");
+    if (!box) return;
+    box.innerHTML =
+      '<div class="rule-item"><span class="mini-bdg">' + esc(t("기간 한정 공연", "Limited-Time Repertoire")) + '</span><p>' + sentHTML(t("5★ 기본 0.8% (픽업 0.4%) · 픽업 5★ 종합 1.4%. 66번째 개막부터 픽업 확률이 올라 99번째 30%, 100회 천장. 픽업 5★을 뽑으면 카운트 초기화, 배너가 바뀌어도 이월.", "5★ base 0.8% (featured 0.4%) · featured overall 1.4%. Featured odds rise from pull 66 to 30% at pull 99, with hard pity at 100. Pulling the featured 5★ resets the counter; it carries to the next banner.")) + '</p></div>' +
+      '<div class="rule-item"><span class="mini-bdg">' + esc(t("기간 한정 독백", "Limited-Time Monologue")) + '</span><p>' + sentHTML(t("5★ 모티브 기본 0.8% (픽업 0.4%) · 픽업 종합 1.5%. 66번째부터 상승해 79번째 14.4%, 80회 천장. 독백 종류끼리 카운트 공유·이월.", "5★ Motive base 0.8% (featured 0.4%) · featured overall 1.5%. Rises from pull 66 to 14.4% at pull 79, with hard pity at 80. Shared and carried between limited Monologues.")) + '</p></div>' +
+      '<div class="rule-item"><span class="mini-bdg">' + esc(t("상시 · 데뷔", "Standard & Debut")) + '</span><p>' + sentHTML(t("상시 공연·독백은 80회 내 5★ 확정, 종합 1.8%. 상시 공연 200회 누적 시 5★ 1명을 1회 선택. 데뷔 공연은 50회 내 5★ 확정·종합 2.4%, 10회 단위·20% 할인.", "Standard Repertoire and Monologue guarantee a 5★ within 80, overall 1.8%. At 200 Standard Repertoire pulls pick one 5★ once. Debut guarantees a 5★ within 50, overall 2.4%, only in 10-pull sets at 20% off.")) + '</p></div>' +
+      '<div class="rule-item"><span class="mini-bdg">' + esc(t("4★ 공통", "4★ rules")) + '</span><p>' + sentHTML(t("4★ 이상 기본 6% (종합 12%), 10회 내 4★ 이상 확정. 기간 한정 배너는 4★ 획득 시 50% 확률로 픽업 4★, 20회 내 픽업 4★ 확정.", "4★ or higher 6% base (12% overall), at least one within 10 pulls. On limited banners, 50% of 4★ pulls are rate-up, guaranteed within 20.")) + '</p></div>' +
+      '<div class="rule-item"><span class="mini-bdg gold">' + esc(t("재화 · 이월", "Currency & carry-over")) + '</span><p>' + sentHTML(t("개막 1회 = 탄환 1개 또는 리액터 결정 160개. 판별 탄환은 한정 공연, 추리 탄환은 한정 독백, 재연의 탄환은 상시·데뷔 공연 전용. 천장 카운트는 다른 배너 종류와 섞이지 않음.", "One pull costs 1 Shot or 160 Reactor Crystals. Judgement Shots are for Limited Repertoire, Deduction Shots for Limited Monologue, Simulation Shots for Standard and Debut. Counters are separate by banner type.")) + '</p></div>';
+    decorate(box);
+  }
+
+  // ============================================================
+  // 5. Render: codes
+  // ============================================================
+  function codeCheckHTML(code) {
+    var done = getFlag("sp_cpn_" + code);
+    return '<button class="code-check" type="button" data-code="' + esc(code) + '" aria-pressed="' + (done ? "true" : "false") + '">' + esc(done ? t("사용 완료 ✓", "Used ✓") : t("사용 완료 표시", "Mark used")) + '</button>';
+  }
+  function renderCodes() {
+    var wrap = document.getElementById("codesWrap");
+    if (!wrap) return;
+    var html = CODES_ACTIVE.map(function (c) {
+      var done = getFlag("sp_cpn_" + c.code);
+      return '<article class="code-card active' + (done ? " done" : "") + '" data-code-card="' + esc(c.code) + '">' +
+        '<div class="code-row"><span class="code-text" tabindex="0" role="button" aria-label="' + esc(t("코드 선택: ", "Select code: ") + c.code) + '">' + esc(c.code) + '</span>' + codeCheckHTML(c.code) + '</div>' +
+        '<div class="badge-row"><span class="mini-bdg">' + esc(t("활성 · 제보 기준", "Active · reported")) + '</span><span class="mini-bdg muted">' + esc(t("만료일 미공지", "No expiry listed")) + '</span><span class="mini-bdg gold">' + esc(t("공식 발표 아님", "Not officially posted")) + '</span></div>' +
+        '<p class="code-reward">' + esc(L(c.reward)) + '</p>' +
+        '<p class="code-note">' + sentHTML(L(c.note)) + '</p></article>';
+    }).join("");
+
+    html += '<div class="s-head" style="margin-top:12px"><h3>' + esc(t("미확인 · 제보 엇갈림", "Unverified & conflicting")) + '</h3><span class="s-head-meta">' + esc(t("활성 코드에 미포함", "Not counted as active")) + '</span></div>';
+    html += CODES_UNVERIFIED.map(function (c) {
+      return '<article class="code-card unverified"><div class="code-row"><span class="code-text">' + esc(c.code) + '</span><span class="mini-bdg warn">' + esc(L(c.badge)) + '</span></div>' +
+        '<p class="code-reward">' + esc(L(c.reward)) + '</p><p class="code-note">' + sentHTML(L(c.note)) + '</p></article>';
+    }).join("");
+
+    html += '<div class="s-head" style="margin-top:12px"><h3>' + esc(t("다음 코드 일정", "Next code window")) + '</h3><span class="s-head-meta">' + esc(t("1/25 전 [추정]", "Before Jan 25 [est.]")) + '</span></div>' +
+      '<div class="info-card"><p>' + sentHTML(t("1.1 「지난날의 소망과 첫눈」 프리뷰 방송은 1/25 전후로 예상 [추정]. 방송 중 공개된 코드는 보통 며칠 안에 만료되므로 방송 직후 입력해야 함.", "The 1.1 Of Bygone Dreams and First Snow preview is expected around Jan 25 [est.]. Broadcast codes usually expire within days, so enter them right away.")) + '</p></div>';
+
+    html += '<details class="expired-fold"><summary><span>' + esc(t("만료된 코드 1개 펼치기", "Show 1 expired code")) + '</span></summary><div class="expired-body">' +
+      CODES_EXPIRED.map(function (c) {
+        return '<div class="expired-item"><span class="expired-code">' + esc(c.code) + '</span><span class="expired-meta">' + esc(L(c.end)) + ' · ' + esc(L(c.reward)) + '</span></div>';
+      }).join("") + '</div></details>';
+    wrap.innerHTML = html;
+
+    var cm = document.getElementById("codesMeta");
+    if (cm) cm.textContent = t("활성 5 · 미확인 2 · 만료 1", "5 active · 2 unverified · 1 expired");
+
+    var help = document.getElementById("codeHelp");
+    if (help) {
+      help.innerHTML = '<div class="badge-row"><span class="mini-bdg">' + esc(t("입력 경로", "Where to enter")) + '</span><span class="mini-bdg muted">' + esc(t("공식 웹 교환 있음", "Official web redemption")) + '</span></div>' +
+        '<p>' + sentHTML(t("게임 내: 설정 → 계정 → 리딤코드 → 코드 입력 → 확인. 공식 웹: 실버 팰리스 공식 홈페이지 우측 상단 선물 아이콘 또는 아래 교환 페이지에서 로그인 후 코드 입력 → 교환 팩 확정.", "In game: Settings → Account → Redemption Code, enter the code and confirm. Web: log in on the official site and use the gift icon or the redemption page below, then confirm the pack.")) + '</p>' +
+        '<p style="margin-top:6px">' + sentHTML(t("먼저 캐릭터를 만들어야 하며 캐릭터당 1회만 사용 가능. 대소문자는 자동 변환되고 보상은 우편함으로 와서 30일간 유효. 계정 비밀번호를 요구하는 외부 사이트는 사칭일 수 있음.", "Create a character first; one use per character. Codes auto-convert to uppercase, and rewards arrive in mail and last 30 days. Third-party sites asking for your password may be phishing.")) + '</p>' +
+        '<div class="m-links"><a class="m-link primary" href="https://silverpalace.elementagames.com/special/gift/" target="_blank" rel="noopener">' + t("공식 교환 페이지 ↗", "Official redemption page ↗") + '</a><a class="m-link" href="https://silverpalace.elementagames.com/ko-kr/news" target="_blank" rel="noopener">' + t("공식 뉴스 (KR) ↗", "Official News (KR) ↗") + '</a></div>';
+      decorate(help);
+    }
+    decorate(wrap);
+  }
+  function toggleCode(code) {
+    var next = !getFlag("sp_cpn_" + code);
+    setFlag("sp_cpn_" + code, next);
+    document.querySelectorAll('[data-code="' + code + '"]').forEach(function (btn) {
+      btn.setAttribute("aria-pressed", next ? "true" : "false");
+      btn.textContent = next ? t("사용 완료 ✓", "Used ✓") : t("사용 완료 표시", "Mark used");
+    });
+    document.querySelectorAll('[data-code-card="' + code + '"]').forEach(function (card) { card.classList.toggle("done", next); });
+  }
+  function selectCodeText(el) {
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    } catch (e) {}
+  }
+
+  // ============================================================
+  // 6. Render: endgame
+  // ============================================================
+  function egStatus(item) {
+    if (item.start && NOW < item.start) {
+      var sd = ddayInfo(item.start, true);
+      return { label: sd.label, small: t("시작", "OPEN"), hot: false };
+    }
+    if (item.end) {
+      var dd = ddayInfo(item.end, false);
+      return { label: dd.label, small: L(item.cycle), hot: dd.num <= 3 };
+    }
+    return { label: t("상시", "OPEN"), small: L(item.cycle), hot: false };
+  }
+  function egCard(item) {
+    var st = egStatus(item);
+    var cls = (item.start && NOW < item.start) ? " upcoming" : "";
+    var lines = item.secs.map(function (x) {
+      return '<p class="eg-line"><b>' + esc(L(x.k)) + '</b> ' + sentInlineHTML(L(x.v)) + '</p>';
+    }).join("");
+    return '<article class="eg-card' + cls + '" data-eg="' + item.id + '">' +
+      '<div class="eg-head"><div class="eg-head-main"><h4 class="eg-title">' + esc(L(item.title)) + '</h4>' +
+        '<div class="eg-meta">' + esc(L(item.meta)) + '</div></div>' +
+        '<span class="eg-dday"><b>' + esc(st.label) + '</b><small>' + esc(st.small) + '</small></span></div>' +
+      '<p class="eg-lead">' + sentHTML(L(item.lead)) + '</p>' +
+      '<div class="eg-detail f-only">' + lines + '<p class="eg-line"><b>' + esc(t("팁", "Tip")) + '</b> ' + sentInlineHTML(L(item.tip)) + '</p></div>' +
+      '<button class="text-btn s-only" type="button" data-info="eg-' + item.id + '">' + esc(t("상세 보기", "View details")) + ' →</button>' +
+      '</article>';
+  }
+  function renderEndgame() {
+    var wrap = document.getElementById("endgameWrap");
+    if (!wrap) return;
+    wrap.innerHTML = ENDGAME.map(egCard).join("");
+    var note = document.getElementById("endgameNote");
+    if (note) {
+      note.innerHTML = '<div class="badge-row"><span class="mini-bdg">' + esc(t("보상 요약", "Reward summary")) + '</span><span class="mini-bdg gold">' + esc(t("매주 확인", "Check weekly")) + '</span></div>' +
+        '<p>' + sentHTML(t("장기 과제 별 30개 = 리액터 결정 1,600(최초 1회) · 브레인스토밍 회차 = 700 · 힐베르트 호텔 주간 공적 3,000 = 결정 50 + 추리 탄환 1 · 도시 유람 100걸음 = 결정 50/일. 모든 초기화는 서버 04:00 = KST 05:00.", "Ongoing Project 30 stars = 1,600 Reactor Crystals (one time) · Brainstorm rotation = 700 · Hilbert's Hotel 3,000 Weekly Merits = 50 Crystals + 1 Deduction Shot · City Roaming 100 Steps = 50 Crystals per day. All resets are 04:00 server = 05:00 UTC+9.")) + '</p>';
+      decorate(note);
+    }
+    decorate(wrap);
+  }
+
+  // ============================================================
+  // 7. Render: events, checklist, calculator
+  // ============================================================
+  function eventCard(e) {
+    var st = statusInfo(e);
+    var cls = e.end == null ? "permanent" : (e.start > NOW ? "upcoming" : "");
+    var period = e.end ? dateRangeHTML(e.start, e.end, true, e.dateOnly) : singleDateHTML(e.start, true, e.dateOnly) + ' · ' + t("상시", "Always");
+    return '<article class="event-card ' + cls + '">' +
+      '<div class="event-head"><div class="event-head-main"><h4 class="event-title">' + esc(L(e.title)) + '</h4>' +
+        '<div class="event-meta">' + period + '</div></div>' +
+        '<span class="mini-bdg ' + (st.cls === "hot" ? "gold" : (st.cls === "ended" ? "muted" : "")) + '">' + esc(st.label) + '</span></div>' +
+      '<p class="event-reward">' + esc(L(e.reward)) + '</p>' +
+      '<div class="event-body f-only"><p>' + sentHTML(L(e.desc)) + '</p><p style="margin-top:5px"><b>' + esc(t("팁", "Tip")) + '</b> ' + sentInlineHTML(L(e.tip)) + '</p></div>' +
+      '<button class="text-btn s-only" type="button" data-info="ev-' + e.id + '">' + esc(t("설명", "Details")) + ' →</button>' +
+      '</article>';
+  }
+  function renderEvents() {
+    var wrap = document.getElementById("eventsWrap");
+    if (!wrap) return;
+    wrap.innerHTML = EVENTS.map(eventCard).join("");
+    decorate(wrap);
+  }
+  function renderChecklist() {
+    var wrap = document.getElementById("checkWrap");
+    if (!wrap) return;
+    function group(g, title) {
+      return '<div class="s-head" style="margin-top:0"><h3>' + esc(title) + '</h3><span class="s-head-meta">' + esc(t("체크 저장됨", "Saved locally")) + '</span></div><div class="chk-grid">' +
+        CHECKS.filter(function (x) { return x.group === g; }).map(function (x) {
+          var on = getFlag("sp_chk_" + x.id);
+          return '<button class="chk-item" type="button" data-chk="' + x.id + '" aria-pressed="' + (on ? "true" : "false") + '"><span class="chk-box" aria-hidden="true">✓</span><span class="chk-label">' + esc(lang === "en" ? x.en : x.ko) + '<span class="chk-sub">' + esc(L(x.sub)) + '</span></span></button>';
+        }).join("") + '</div>';
+    }
+    wrap.innerHTML = group("daily", t("일일", "Daily")) + '<div style="height:12px"></div>' + group("weekly", t("주간", "Weekly")) +
+      '<p class="tiny" style="margin-top:10px">' + sentHTML(t("일일 초기화 04:00 서버 시간 = 05:00 KST · 주간 초기화 월요일 04:00 서버 시간 = 05:00 KST. 체크는 이 브라우저의 저장 공간에만 남으며 게임과 연동되지 않음.", "Daily reset 04:00 server time = 05:00 UTC+9; weekly reset Monday 04:00 server time = 05:00 UTC+9. Checks stay only in this browser's storage and do not sync with the game.")) + '</p>';
+    decorate(wrap);
+  }
+  function toggleCheck(id) {
+    var next = !getFlag("sp_chk_" + id);
+    setFlag("sp_chk_" + id, next);
+    var btn = document.querySelector('[data-chk="' + id + '"]');
+    if (btn) btn.setAttribute("aria-pressed", next ? "true" : "false");
+  }
+
+  function calcVals() {
+    var tg = getVal("sp_calc_target") === "motive" ? "motive" : "char";
+    var cap = tg === "motive" ? 79 : 99;
+    return {
+      target: tg,
+      crystals: Math.max(0, parseInt(getVal("sp_calc_crystals") || "0", 10) || 0),
+      shots: Math.max(0, parseInt(getVal("sp_calc_shots") || "0", 10) || 0),
+      pity: Math.max(0, Math.min(cap, parseInt(getVal("sp_calc_pity") || "0", 10) || 0)),
+      days: Math.max(0, Math.min(999, parseInt(getVal("sp_calc_days") || "0", 10) || 0))
+    };
+  }
+  function calcResult(v) {
+    var dailyCrystals = v.days * 50 + Math.floor(v.days / 7) * 50;
+    var totalCrystals = v.crystals + dailyCrystals;
+    var cap = v.target === "motive" ? 80 : 100;
+    var pulls = Math.floor(totalCrystals / 160) + v.shots;
+    var toFeatured = cap - v.pity;
+    var verdict;
+    if (pulls >= toFeatured) verdict = t("천장까지 도달 가능 · 확정권", "Enough to reach hard pity");
+    else verdict = t("천장까지 " + (toFeatured - pulls) + "회 부족 · 결정 " + fmtNum((toFeatured - pulls) * 160) + "개 부족", (toFeatured - pulls) + " pulls short of hard pity · " + fmtNum((toFeatured - pulls) * 160) + " Crystals short");
+    return { dailyCrystals: dailyCrystals, totalCrystals: totalCrystals, pulls: pulls, cap: cap, toFeatured: toFeatured, verdict: verdict };
+  }
+  function renderCalc() {
+    var wrap = document.getElementById("calcWrap");
+    if (!wrap) return;
+    var v = calcVals(), r = calcResult(v);
+    wrap.innerHTML = '<div class="calc-grid">' +
+      '<div class="calc-field full"><label for="calcTarget">' + esc(t("계산 대상", "Banner type")) + '</label><select id="calcTarget" data-calc="target"><option value="char"' + (v.target === "char" ? " selected" : "") + '>' + esc(t("기간 한정 공연 · 캐릭터 (100회 천장)", "Limited-Time Repertoire · character (100 hard pity)")) + '</option><option value="motive"' + (v.target === "motive" ? " selected" : "") + '>' + esc(t("기간 한정 독백 · 모티브 (80회 천장)", "Limited-Time Monologue · Motive (80 hard pity)")) + '</option></select></div>' +
+      '<div class="calc-field"><label for="calcCrystals">' + esc(t("보유 리액터 결정", "Reactor Crystals")) + '</label><input id="calcCrystals" data-calc="crystals" type="number" inputmode="numeric" min="0" step="10" value="' + v.crystals + '" /></div>' +
+      '<div class="calc-field"><label for="calcShots">' + esc(v.target === "motive" ? t("보유 추리 탄환", "Deduction Shots") : t("보유 판별 탄환", "Judgement Shots")) + '</label><input id="calcShots" data-calc="shots" type="number" inputmode="numeric" min="0" step="1" value="' + v.shots + '" /></div>' +
+      '<div class="calc-field"><label for="calcPity">' + esc(t("현재 천장 스택 (0–" + (r.cap - 1) + ")", "Current pity (0–" + (r.cap - 1) + ")")) + '</label><input id="calcPity" data-calc="pity" type="number" inputmode="numeric" min="0" max="' + (r.cap - 1) + '" step="1" value="' + v.pity + '" /></div>' +
+      '<div class="calc-field"><label for="calcDays">' + esc(t("수급 일수", "Income days")) + '</label><input id="calcDays" data-calc="days" type="number" inputmode="numeric" min="0" max="999" step="1" value="' + v.days + '" /></div>' +
+      '</div>' +
+      '<div class="calc-result"><div class="cr-label">' + esc(t("사용 가능 개막", "Available pulls")) + '</div><div class="cr-main" id="calcPulls">' + r.pulls + '</div>' +
+        '<div class="cr-grid"><div class="cr-cell"><span class="cr-k">' + esc(t("결정 합계", "Total Crystals")) + '</span><span class="cr-v" id="calcTotal">' + fmtNum(r.totalCrystals) + '</span></div>' +
+        '<div class="cr-cell"><span class="cr-k">' + esc(t("기간 수급", "Income")) + '</span><span class="cr-v" id="calcDaily">' + fmtNum(r.dailyCrystals) + '</span></div>' +
+        '<div class="cr-cell"><span class="cr-k">' + esc(t("천장까지 남은 횟수", "Pulls to hard pity")) + '</span><span class="cr-v" id="calcToFeatured">' + r.toFeatured + '</span></div>' +
+        '<div class="cr-cell"><span class="cr-k">' + esc(t("천장", "Hard pity")) + '</span><span class="cr-v" id="calcCap">' + r.cap + '</span></div></div>' +
+        '<div class="cr-verdict" id="calcVerdict">' + esc(r.verdict) + '</div></div>' +
+      '<p class="tiny">' + sentHTML(t("결정 160개 = 1회 · 기간 수급은 도시 유람 50결정/일 + 힐베르트 호텔 50결정/주 가정 [추정]. 실제 수급은 이벤트·패스에 따라 달라짐.", "160 Crystals per pull · income assumes 50 Crystals/day from City Roaming plus 50/week from Hilbert's Hotel [est.]. Actual income varies with events and the pass.")) + '</p>';
+    decorate(wrap);
+  }
+  function updateCalc() {
+    var els = document.querySelectorAll("[data-calc]");
+    var v = { target: "char", crystals: 0, shots: 0, pity: 0, days: 0 };
+    els.forEach(function (el) {
+      var k = el.getAttribute("data-calc");
+      if (k === "target") { v.target = el.value === "motive" ? "motive" : "char"; setVal("sp_calc_target", v.target); return; }
+      var val = Math.max(0, parseInt(el.value || "0", 10) || 0);
+      if (k === "pity") val = Math.min(v.target === "motive" ? 79 : 99, val);
+      if (k === "days") val = Math.min(999, val);
+      v[k] = val; setVal("sp_calc_" + k, String(val));
+    });
+    var r = calcResult(v);
+    var set = function (id, txt) { var e = document.getElementById(id); if (e) e.textContent = txt; };
+    set("calcPulls", String(r.pulls)); set("calcTotal", fmtNum(r.totalCrystals)); set("calcDaily", fmtNum(r.dailyCrystals));
+    set("calcToFeatured", String(r.toFeatured)); set("calcCap", String(r.cap)); set("calcVerdict", r.verdict);
+    decorate(document.getElementById("calcWrap"));
+  }
+
+  // ============================================================
+  // 8. Render: timeline, next version, links, notice
+  // ============================================================
+  function renderTimeline() {
+    var wrap = document.getElementById("timelineWrap");
+    if (!wrap) return;
+    var items = TIMELINE.slice().sort(function (a, b) { return parseKST(a.date) - parseKST(b.date); });
+    wrap.innerHTML = items.map(function (it) {
+      var start = parseKST(it.date), end = it.end ? parseKST(it.end) : null;
+      var isDeadline = /(종료|마감|만료|end|ends|expiry)/i.test(L(it.title));
+      var dd = ddayInfo(start, !isDeadline);
+      var lbl = start <= NOW && end && end > NOW ? ddayInfo(end, false).label : (start <= NOW ? t("진행 중", "LIVE") : dd.label);
+      var dateTxt = lang === "en" ? kstDate(start, false, it.dateOnly) + " UTC+9" + (end ? " – " + kstDate(end, false, it.dateOnly) : "") : kstDate(start, false, it.dateOnly) + (end ? " – " + kstDate(end, false, it.dateOnly) : "");
+      return '<div class="tl-item ' + (it.est ? "est" : (it.hot ? "hot" : "")) + '">' +
+        '<div class="tl-date">' + esc(dateTxt) + ' <span class="tl-dday">' + esc(lbl) + '</span></div>' +
+        '<div class="tl-title">' + esc(L(it.title)) + (it.est ? ' <span class="mini-bdg muted">' + esc(t("[추정]", "[Est.]")) + '</span>' : '') + '</div>' +
+        '<div class="tl-sub">' + esc(L(it.sub)) + '</div></div>';
+    }).join("");
+    decorate(wrap);
+  }
+  function renderNextVersion() {
+    var wrap = document.getElementById("nextVersionWrap");
+    if (!wrap) return;
+    wrap.innerHTML = '<article class="info-card">' +
+      '<div class="badge-row"><span class="mini-bdg gold">' + esc(t("다음 버전", "Next version")) + '</span><span class="mini-bdg">' + esc(t("2027-01-25 ~ 02-18", "Jan 25 – Feb 18, 2027")) + '</span><span class="mini-bdg muted">' + esc(t("24일 특별 버전", "24-day special version")) + '</span></div>' +
+      '<p><b>' + esc(t("「지난날의 소망과 첫눈」", "“Of Bygone Dreams and First Snow”")) + '</b> — ' + sentHTML(t("아르젠타이드 축제를 배경으로 한 24일 특별 버전. 공식 점검 시작은 2027-01-25 05:59 UTC+8 = 06:59 KST.", "A 24-day special version set during the Argentide festival. Official maintenance starts Jan 25, 2027 05:59 UTC+8 = 06:59 UTC+9.")) + '</p>' +
+      '<div class="ver-art"><img src="' + esc(asset("nextver")) + '" alt="' + esc(t("지난날의 소망과 첫눈 버전 아트", "Of Bygone Dreams and First Snow key art")) + '" loading="lazy" /></div>' +
+      '<ul class="m-list" style="margin-top:9px">' +
+        '<li><div>' + sentHTML(t("신규 5★ 분젠(중력 · 가디언) — 한정 공연 「황혼의 샛별」, 독백 「소망 없는 귀로」.", "New 5★ Bunsen (Gravitas · Guardian) — Twilight Morningstar and Neither Longing nor Belonging.")) + '</div></li>' +
+        '<li><div>' + sentHTML(t("새 스토리 「강령술 수수께끼」 · 테마 이벤트 「마음꽃 피는 밤」 · 1/30 콜라보 「종이 속 애니팝 모험」.", "New story The Séance Mystery · themed event A Night in Full Bloom · Anipop collab Jan 30.")) + '</div></li>' +
+        '<li><div>' + sentHTML(t("새 상시 콘텐츠 「뫼비우스 회랑」 · 브레인스토밍 「인지 청소」(1/25)와 「조수 효과」(2/8).", "New permanent mode Möbius Strip · Brainstorm Cognitive Cleansing (Jan 25) and Tidal Effect (Feb 8).")) + '</div></li>' +
+        '<li><div>' + sentHTML(t("버전 기간 24일 출석으로 판별 탄환 ×5, 추리 탄환 ×5 추가 지급 [스튜디오 편지].", "The 24-day login track adds Judgement Shot ×5 and Deduction Shot ×5 [studio letter].")) + '</div></li>' +
+      '</ul>' +
+      '<p class="tiny">' + sentHTML(t("출처: 공식 버전 일정표(2026-12-12), 12/19 스튜디오 편지, 공식 라이브 프리뷰 요약. 시각이 공개되지 않은 항목은 날짜만 표기하고 추정으로 구분함.", "Sources: official version calendar (Dec 12, 2026), Dec 19 studio letter, official live preview overview. Items without a published hour show dates only and are marked [Est.] where inferred.")) + '</p></article>';
+    decorate(wrap);
+  }
+  function renderLinks() {
+    var wrap = document.getElementById("linksWrap");
+    if (!wrap) return;
+    wrap.innerHTML = LINKS.map(function (l) {
+      return '<a class="link-card" href="' + esc(l.url) + '" target="_blank" rel="noopener"><span class="lc-main"><span class="lc-name">' + esc(lang === "en" ? l.en : l.ko) + '</span><span class="lc-desc">' + esc(L(l.desc)) + '</span></span><span class="lc-ext" aria-hidden="true">↗</span></a>';
+    }).join("");
+    decorate(wrap);
+  }
+
+  function renderNotice() {
+    var body = document.getElementById("noticeBody");
+    if (!body) return;
+    body.innerHTML =
+      '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("현재 버전 · 픽업", "Current version & banners")) + '</div>' +
+        '<div class="ver-art" style="margin-top:0;margin-bottom:8px"><img src="' + esc(asset("version")) + '" alt="' + esc(t("잿더미 신데렐라 버전 아트", "Burned to Cinders key art")) + '" loading="lazy" /></div>' +
+        '<p>' + sentHTML(t("1.0 「잿더미 신데렐라」 · 2026-12-14 12:00 ~ 2027-01-25 06:59 KST. 1/4 12:59:59 KST까지 신데렐라 · 그녀의 마음, 용광로 · Twitch Drops가 진행 중이고, 1/4 붉은 장미 · 장미 전쟁, 1/25 분젠 · 소망 없는 귀로가 이어짐. 현재 패치 v1.0.1.21(12/24).", "V1.0 “Burned to Cinders” · Dec 14, 2026 12:00 – Jan 25, 2027 06:59 UTC+9. Until Jan 4 12:59:59 UTC+9 Cinderella, Her Heart the Flames Within, and Twitch Drops are live; Red Rose and Wars of the Roses follow Jan 4, then Bunsen and Neither Longing nor Belonging on Jan 25. Current patch v1.0.1.21 (Dec 24).")) + '</p></div>' +
+      '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("이번 기준 핵심 숫자", "Key numbers at this snapshot")) + '</div>' +
+        '<dl class="m-kv">' +
+          '<dt>' + esc(t("활성 코드", "Active codes")) + '</dt><dd>' + esc(t("5종 (제보 기준) · 미확인 2 · 만료 1", "5 reported · 2 unverified · 1 expired")) + '</dd>' +
+          '<dt>' + esc(t("한정 천장", "Limited pity")) + '</dt><dd>' + esc(t("캐릭터 100회 · 모티브 80회 · 이월", "Character 100 · Motive 80 · carries over")) + '</dd>' +
+          '<dt>' + esc(t("다음 마감", "Next deadline")) + '</dt><dd>' + esc(t("1/4 12:59:59 KST 신데렐라 종료", "Jan 4 12:59:59 UTC+9 Cinderella ends")) + '</dd>' +
+          '<dt>' + esc(t("1.1 시작", "V1.1 starts")) + '</dt><dd>' + esc(t("2027-01-25 06:59 KST 점검 · 분젠", "Jan 25, 2027 06:59 UTC+9 maintenance · Bunsen")) + '</dd>' +
+          '<dt>' + esc(t("무료 보상", "Free rewards")) + '</dt><dd>' + esc(t("5★ 선택권 2종 · 탄환 30발 · 별을 줍는 밤", "Two 5★ selectors · 30 Shots · Starlight Gleaming")) + '</dd>' +
+        '</dl></div>' +
+      '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("기준 · 범위", "Scope & basis")) + '</div>' +
+        '<p>' + sentHTML(t("KR/GL(한섭·글로벌) 기준. 공식 공지는 서버 시간(UTC+8) 기준이므로 KST UTC+9로 +1시간 환산했고, 일일 초기화는 서버 04:00 = KST 05:00. 기준 시각은 2026-12-30 04:00 KST.", "KR/GL scope. Official notices use server time (UTC+8), converted here to UTC+9 (+1h). Daily reset is 04:00 server = 05:00 UTC+9. Snapshot time: Dec 30, 2026 04:00 UTC+9.")) + '</p></div>' +
+      '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("출처 · 이미지", "Sources & images")) + '</div>' +
+        '<p>' + sentHTML(t("공식: 실버 팰리스 공식 뉴스·개막 규칙 공지(172·174·176·178·180), 배너 공지(258·294), 스튜디오 편지(378), 패치 노트(390), 버전 일정표(210). 교차 확인: Tooltip.GG, SilverPalace.life, Game8, The Games Wiki, Prydwen, silvernia.dev.", "Official: Silver Palace news and Revelation rule notices (172/174/176/178/180), banner notices (258/294), studio letter (378), patch notes (390), version calendar (210). Cross-checked with Tooltip.GG, SilverPalace.life, Game8, The Games Wiki, Prydwen, silvernia.dev.")) + '</p>' +
+        '<p>' + sentHTML(t("배너: Elementa 공식 론칭 안내 이미지(공식 홈 KR/EN)에서 KR/EN 배너 카드를 추출해 960px·q82로 최적화. 분젠 초상은 공식 캐릭터 소개 이미지 기반 합성. 모든 이미지를 직접 눈으로 검수함.", "Banners: KR/EN banner cards cropped from Elementa's official launch overview images (official KR/EN site) and optimized to 960px q82. Bunsen uses a composite of the official character portrait. Every image was visually checked.")) + '</p>' +
+        '<div class="m-links"><a class="m-link primary" href="https://silverpalace.elementagames.com/ko-kr/news" target="_blank" rel="noopener">' + t("공식 뉴스 (KR) ↗", "Official News (KR) ↗") + '</a><a class="m-link" href="https://silverpalace.elementagames.com/en-us/news" target="_blank" rel="noopener">Official News (EN) ↗</a><a class="m-link" href="https://silverpalace.elementagames.com/ko-kr/newsDetail?id=210" target="_blank" rel="noopener">' + t("버전 일정표 ↗", "Version Calendar ↗") + '</a></div></div>' +
+      '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("앱 안내", "About this app")) + '</div>' +
+        '<p>' + sentHTML(t("오프라인에서도 열리는 페이지예요. 체크·입력 값은 이 브라우저의 저장 공간(localStorage)에만 남고 게임 계정과 연동되지 않아요.", "This page also works offline. Checks and inputs stay only in this browser's localStorage and are not linked to the game.")) + '</p></div>';
+    decorate(body);
+  }
+
+  // ============================================================
+  // 9. Render: summary rows
+  // ============================================================
+  function renderSummary() {
+    var box = document.getElementById("summaryRows");
+    if (!box) return;
+    box.innerHTML =
+      '<button class="s-row" type="button" data-goto-tab="1"><span class="sr-main"><span class="sr-title">' + esc(t("리딤코드", "Redeem codes")) + '</span><span class="sr-sub">' + esc(t("활성 5 · 미확인 2 · 만료 1", "5 active · 2 unverified · 1 expired")) + '</span></span><span class="sr-val">5</span><span class="sr-arrow">›</span></button>' +
+      '<button class="s-row" type="button" data-goto-tab="2"><span class="sr-main"><span class="sr-title">' + esc(t("가상 실험 · 힐베르트 호텔", "Thought Experiment · Hilbert's Hotel")) + '</span><span class="sr-sub">' + esc(t("장기 과제 1,600결정 · 호텔 주 50결정", "Ongoing Project 1,600 Crystals · Hotel 50/week")) + '</span></span><span class="sr-val">1,600</span><span class="sr-arrow">›</span></button>' +
+      '<button class="s-row" type="button" data-goto-tab="3"><span class="sr-main"><span class="sr-title">' + esc(t("스튜디오 편지 보상", "Studio letter rewards")) + '</span><span class="sr-sub">' + esc(t("탄환 30발 · 5★ 선택권 2종", "30 Shots · two 5★ selectors")) + '</span></span><span class="sr-val">30</span><span class="sr-arrow">›</span></button>';
+    decorate(box);
+  }
+
+  // ============================================================
+  // 10. Info modal
+  // ============================================================
+  var INFO_EXTRA = {
+    rules: {
+      kicker: { ko: "개막 규칙", en: "Revelation rules" },
+      title: { ko: "천장 · 이월 · 확률 한눈에", en: "Pity, carry-over & rates" },
+      sub: { ko: "한정 캐릭터 100 · 한정 모티브 80 · 상시 80 · 데뷔 50", en: "Limited character 100 · limited Motive 80 · standard 80 · debut 50" },
+      body: function () {
+        return '<div class="m-card"><h4>' + esc(t("기간 한정 공연", "Limited-Time Repertoire")) + '</h4>' +
+          '<p>' + sentHTML(t("5★ 기본 0.8%, 종합 1.63%. 그중 픽업 5★ 기본 0.4%, 종합 1.4%. 66번째 개막부터 픽업 확률이 오르고 99번째 30%에 도달하며, 최대 100회에서 픽업 5★ 확정. 픽업을 뽑으면 카운트 초기화.", "5★ base 0.8%, overall 1.63%; featured 5★ base 0.4%, overall 1.4%. Featured odds rise from pull 66 to 30% at pull 99, with the featured 5★ guaranteed within 100. Pulling it resets the counter.")) + '</p>' +
+          '<p>' + sentHTML(t("모든 기간 한정 공연은 확정 카운트를 공유·이월하며 다른 배너와 별도로 계산. 한정 5★는 상설 공연에 추가되지 않음.", "All Limited-Time Repertoires share and carry the counter, separate from other banner types. Limited 5★ characters are not added to the Standard pool.")) + '</p></div>' +
+          '<div class="m-card"><h4>' + esc(t("기간 한정 독백", "Limited-Time Monologue")) + '</h4>' +
+          '<p>' + sentHTML(t("5★ 모티브 기본 0.8%, 종합 1.75%; 픽업 5★ 모티브 기본 0.4%, 종합 1.5%. 66번째부터 오르고 79번째 14.4%에 도달, 최대 80회 확정. 모든 기간 한정 독백이 카운트를 공유·이월.", "5★ Motive base 0.8%, overall 1.75%; featured 5★ Motive base 0.4%, overall 1.5%. Rises from pull 66 to 14.4% at pull 79, guaranteed within 80. All Limited-Time Monologues share and carry the counter.")) + '</p></div>' +
+          '<div class="m-card"><h4>' + esc(t("상시 공연 · 상시 독백", "Standard Repertoire & Monologue")) + '</h4>' +
+          '<p>' + sentHTML(t("5★ 기본 0.8%, 종합 1.8%. 66번째부터 오르고 79번째 35.8%, 최대 80회 5★ 확정. 상시 공연 200회 누적 시 「개막 출사표」로 5★ 1명을 1회 선택(영구).", "5★ base 0.8%, overall 1.8%. Rises from pull 66 to 35.8% at pull 79, 5★ guaranteed within 80. At 200 Standard Repertoire pulls, pick one 5★ once with the permanent Revelation Manifest.")) + '</p></div>' +
+          '<div class="m-card"><h4>' + esc(t("데뷔 공연 · 4★", "Debut Performance & 4★")) + '</h4>' +
+          '<p>' + sentHTML(t("데뷔 공연은 50회 내 5★ 확정(종합 2.4%), 10회 단위로만 진행하고 재연의 탄환 20% 할인. 4★ 이상은 기본 6%, 종합 12%이며 10회마다 확정. 기간 한정 배너는 4★ 획득 시 50% 확률로 픽업 4★, 20회 내 확정.", "Debut Performance guarantees a 5★ within 50 (overall 2.4%), sold only in 10-pull sets with 20% off. 4★ or higher is 6% base, 12% overall, guaranteed every 10 pulls. On limited banners, 50% of 4★ pulls are rate-up, guaranteed within 20.")) + '</p></div>' +
+          '<div class="m-card"><h4>' + esc(t("재화와 이월", "Currency & carry-over")) + '</h4>' +
+          '<p>' + sentHTML(t("개막 1회 = 탄환 1개 또는 리액터 결정 160개. 판별 탄환은 기간 한정 공연, 추리 탄환은 기간 한정 독백, 재연의 탄환은 상시·데뷔 공연에 사용. 4★ 중복은 자질, 5★ 중복 2~7회는 자질 + 사고 파편 15개, 8회부터는 사고 파편 40개.", "One pull costs 1 Shot or 160 Reactor Crystals. Judgement Shots are for Limited Repertoire, Deduction Shots for Limited Monologue, Simulation Shots for Standard and Debut. Duplicate 4★ become Trait; duplicate 5★ 2–7 become Trait plus 15 Mind Shards, and from the 8th give 40 Mind Shards.")) + '</p></div>';
+      },
+      src: "official KR rules notices 172 / 174 / 176 / 178 / 180 + studio letter 378"
+    },
+    "banner-debut": {
+      kicker: { ko: "데뷔 공연", en: "Debut Performance" },
+      title: { ko: "새로운 막의 시작", en: "A New Curtain Rises" },
+      sub: { ko: "50회 내 5★ 확정 · 10회 단위 · 20% 할인 · 재연의 탄환", en: "5★ within 50 · 10-pull sets · 20% off · Simulation Shots" },
+      body: function () {
+        return '<div class="m-card"><h4>' + esc(t("운영 규칙", "How it works")) + '</h4>' + sentHTML(t("신인 탐정을 위한 공연으로 최대 50회까지 개막할 수 있고, 남은 횟수가 0이 되면 종료됨. 재연의 탄환을 쓰며 '개막 10회' 단위로만 진행하고 20% 할인. 누적 50회 안에 5★ 최소 1명을 확정하며 5★ 종합 확률은 2.4%.", "A beginner banner open for up to 50 pulls and closed once the count hits zero. It uses Simulation Shots, sells only 10-pull sets at 20% off, and guarantees at least one 5★ within 50 with 2.4% overall 5★ odds.")) + '</div>' +
+          '<div class="m-card"><h4>' + esc(t("확정 5★ 5명", "The five 5★ characters")) + '</h4>' +
+          '<p><b>' + esc(t("렉스", "Rex")) + '</b> · ' + esc(t("전격 히어로 · 쌍경찰봉 · 공명 딜러", "Fulmen Hero · truncheons · Resonance DPS")) + '</p>' +
+          '<p><b>' + esc(t("그라티아", "Gratia")) + '</b> · ' + esc(t("응결 가디언 · 대검 · 보호막과 치유", "Glacies Guardian · sword · shields and healing")) + '</p>' +
+          '<p><b>' + esc(t("틴슬리", "Tinsley")) + '</b> · ' + esc(t("정화 가디언 · 기계 도끼 · 그로기 제압", "Alba Guardian · mechanised axe · break and stagger")) + '</p>' +
+          '<p><b>' + esc(t("신시아 2세", "Cynthia II")) + '</b> · ' + esc(t("정화 위트니스 · 인형 · 범용 서포터(14일 추론 무료)", "Alba Witness · plushies · universal support (free from Fortnight of Deduction)")) + '</p>' +
+          '<p><b>' + esc(t("모르가네", "Morgane")) + '</b> · ' + esc(t("부식 빅팀 · 휠체어 · 공명 피해 지원", "Ferrugo Victim · wheelchair · Resonance support")) + '</p></div>' +
+          '<div class="m-card"><h4>' + esc(t("팁", "Tip")) + '</h4>' + sentHTML(t("10~40회 사이에 5★이 먼저 나왔다면 남은 횟수를 채우지 말고 상시 공연으로 옮기면 됨. 데뷔 공연 카운트는 상시 공연 200회 선택과 별도로 계산됨.", "If a 5★ arrives early (pulls 10–40), move on to the Standard banner instead of finishing the 50. The Debut counter is separate from the 200-pull Standard pick.")) + '</div>';
+      },
+      src: "official rules notice 180 + Tooltip.GG character pages"
+    },
+    "banner-std": {
+      kicker: { ko: "상시 배너", en: "Standard banners" },
+      title: { ko: "막이 내린 뒤 · 숨겨진 책장", en: "Beyond the Curtain · Hidden Pages" },
+      sub: { ko: "상시 공연 · 상시 독백 · 80회 5★ 확정 · 재연의 탄환", en: "Standard Repertoire & Monologue · 5★ within 80 · Simulation Shots" },
+      body: function () {
+        return '<div class="m-card"><h4>' + esc(t("상시 공연 「막이 내린 뒤」", "Standard Repertoire: Beyond the Curtain")) + '</h4>' +
+          '<p>' + sentHTML(t("80회 내 5★ 확정, 5★ 기본 0.8%·종합 1.8%. 66회부터 확률이 올라 79회 35.8%. 5★ 획득 시 카운트 초기화. 200회 누적 시 「개막 출사표」로 상시 5★ 1명을 1회 선택(영구).", "5★ guaranteed within 80; 5★ base 0.8%, overall 1.8%, rising from pull 66 to 35.8% at 79. Pulling a 5★ resets the counter. At 200 pulls, choose one standard 5★ once with the permanent Revelation Manifest.")) + '</p>' +
+          '<p>' + esc(t("5★: 신시아 2세 · 그라티아 · 렉스 · 틴슬리 · 모르가네", "5★: Cynthia II · Gratia · Rex · Tinsley · Morgane")) + '</p></div>' +
+          '<div class="m-card"><h4>' + esc(t("상시 독백 「숨겨진 책장」", "Standard Monologue: Hidden Pages")) + '</h4>' +
+          '<p>' + sentHTML(t("80회 내 5★ 모티브 확정, 기본 0.8%·종합 1.8%. 상시 5★ 모티브 5종: 한낮의 꿈 · 기사도 · 질서와 형벌 · 은밀한 수레바퀴 · 사랑과 죽음 수수께끼.", "5★ Motive guaranteed within 80; base 0.8%, overall 1.8%. Five standard 5★ Motives: Daydream, Chivalry, Ordinance, Unrecognised Gear, and Love and Death Mystery.")) + '</p></div>' +
+          '<div class="m-card"><h4>' + esc(t("공통", "Shared")) + '</h4>' + sentHTML(t("상시 배너는 재연의 탄환을 쓰며, 다른 종류의 배너와 카운트를 공유하지 않음. 4★ 이상 6%·종합 12%, 10회 내 4★ 이상 확정.", "Standard banners use Simulation Shots and do not share counters with other banner types. 4★ or higher 6% base / 12% overall, guaranteed within 10.")) + '</div>';
+      },
+      src: "official rules notices 176 / 178"
+    },
+    motive1: {
+      kicker: { ko: "기간 한정 독백", en: "Limited-Time Monologue" },
+      title: { ko: "돌 속의 흐르는 불 수수께끼", en: "The Burning Stone Mystery" },
+      sub: { ko: "그녀의 마음, 용광로 · 5★ 아웃로 모티브 · 80회 천장", en: "Her Heart, the Flames Within · 5★ Outlaw Motive · 80 hard pity" },
+      body: function () {
+        return '<div class="ver-art" style="margin-top:0;margin-bottom:10px"><img src="' + esc(asset("motive1")) + '" alt="' + esc(t("돌 속의 흐르는 불 수수께끼 배너", "The Burning Stone Mystery banner")) + '" loading="lazy" /></div>' +
+          '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("한 줄 요약", "Summary")) + '</div><p>' + sentHTML(t("신데렐라 전용 한정 5★ 모티브. 치명타 확률을 크게 올리고 일반 공격으로 연소 피해를 쌓아 필살기 직후 폭발시키는 구성.", "Cinderella's limited 5★ Motive. It adds a large CRIT Rate boost and stacks Ignis DMG on Basic Attacks, peaking right after her Ultimate.")) + '</p></div>' +
+          '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("고유 효과 (공감 1단계)", "Passive (Attunement 1)")) + '</div>' + '<div class="m-card"><h4>' + esc(t("「돌 속의 흐르는 불」", "“Burning Stone”")) + '</h4><p>' + sentHTML(t("치명타 확률 +24%. 일반 공격을 발동하면 6초간 자신의 연소 피해 +2.4% (최대 10중첩, 중복 발동 시 지속시간 초기화). 필살기 발동 시 즉시 10중첩을 얻고, 10중첩이면 치명타 피해 +33.6%.", "CRIT Rate +24%. Basic Attacks grant +2.4% Ignis DMG for 6s, stacking up to 10 times and refreshing on repeat. Ultimate immediately grants 10 stacks; at 10 stacks gain +33.6% CRIT DMG.")) + '</p><p>' + sentHTML(t("공감 5단계: 치명타 확률 +48% · 일반 공격당 연소 피해 +4.8% · 10중첩 치명타 피해 +67.2%.", "Attunement 5: CRIT Rate +48% · Ignis DMG +4.8% per Basic Attack · +67.2% CRIT DMG at 10 stacks.")) + '</p></div></div>' +
+          '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("기간 · 천장", "Period & pity")) + '</div><div class="m-card"><p><b>' + esc(t("기간", "Period")) + '</b> ' + dateRangeHTML(parseKST("2026-12-14T12:00:00+09:00"), parseKST("2027-01-04T12:59:59+09:00"), true) + '</p><p><b>' + esc(t("천장", "Pity")) + '</b> ' + esc(t("80회 확정 · 픽업 기본 0.4% · 종합 1.5% · 79번째 14.4% · 모든 기간 한정 독백으로 이월", "Hard pity 80 · featured base 0.4% · 1.5% overall · 14.4% at pull 79 · carries over between limited Monologues")) + '</p><p><b>' + esc(t("4★ UP", "4★ rate-up")) + '</b> ' + esc(t("사무실 수수께끼 · 거짓된 진심의 수수께끼 · 심박수의 수수께끼 (20회 내 확정)", "Office Mystery · Duplicity Mystery · Heart Rate Mystery (guaranteed within 20)")) + '</p></div></div>';
+      },
+      src: "official monologue notice 294 + rules notice 174 + Tooltip.GG / silvernia.dev"
+    },
+    motive2: {
+      kicker: { ko: "기간 한정 독백", en: "Limited-Time Monologue" },
+      title: { ko: "피의 세례 수수께끼", en: "The Bloodbath Mystery" },
+      sub: { ko: "장미 전쟁 · 5★ 세이비어 모티브 · 80회 천장", en: "Wars of the Roses · 5★ Saviour Motive · 80 hard pity" },
+      body: function () {
+        return '<div class="ver-art" style="margin-top:0;margin-bottom:10px"><img src="' + esc(asset("motive2")) + '" alt="' + esc(t("피의 세례 수수께끼 배너", "The Bloodbath Mystery banner")) + '" loading="lazy" /></div>' +
+          '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("한 줄 요약", "Summary")) + '</div><p>' + sentHTML(t("붉은 장미 전용 한정 5★ 모티브. 공격력과 기습기 후 연소 피해를 올리고, 스킬 사용 시 파티 전체 연소 피해를 중첩으로 높임.", "Red Rose's limited 5★ Motive. It raises ATK and Ignis DMG after a Tactical Assault, and stacks team-wide Ignis DMG whenever she uses her Skill.")) + '</p></div>' +
+          '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("고유 효과 (공감 1단계)", "Passive (Attunement 1)")) + '</div>' + '<div class="m-card"><h4>' + esc(t("「피의 세례」", "“Bloodbath”")) + '</h4><p>' + sentHTML(t("공격력 +22%. 기습기 발동 시 16초간 자신의 연소 피해 +12%. 스킬 발동 후 50초간 파티 내 모든 캐릭터의 연소 피해 +10% (최대 2중첩).", "ATK +22%. Tactical Assault grants +12% Ignis DMG for 16s. Skill use grants all party members +10% Ignis DMG for 50s, up to 2 stacks.")) + '</p><p>' + sentHTML(t("공감 5단계: 공격력 +44% · 기습기 후 연소 피해 +24% · 파티 연소 피해 +20% (2중첩).", "Attunement 5: ATK +44% · +24% Ignis DMG after Tactical Assault · +20% team Ignis DMG per stack.")) + '</p></div></div>' +
+          '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("기간 · 천장", "Period & pity")) + '</div><div class="m-card"><p><b>' + esc(t("기간", "Period")) + '</b> ' + esc(t("2027-01-04 시작 ~ 2027-01-25 종료 예정 [시각 미공지]", "Starts Jan 4, 2027 – expected to end Jan 25, 2027 [hour unannounced]")) + '</p><p><b>' + esc(t("천장", "Pity")) + '</b> ' + esc(t("80회 확정 · 픽업 기본 0.4% · 종합 1.5% · 이월 · 4★ UP: 사춘기 · 형식주의 · 상아탑 수수께끼", "Hard pity 80 · featured base 0.4% · 1.5% overall · carries over · 4★: Adolescence, Formalism, Ivory Tower Mystery")) + '</p></div></div>';
+      },
+      src: "official version calendar + Tooltip.GG / silverpalace.life"
+    },
+    motive3: {
+      kicker: { ko: "기간 한정 독백", en: "Limited-Time Monologue" },
+      title: { ko: "소망 없는 귀로", en: "Neither Longing nor Belonging" },
+      sub: { ko: "1/25 시작 예정 · 분젠 전용 모티브 · 효과 미공개", en: "Opens Jan 25 · Bunsen's Motive · effect unannounced" },
+      body: function () {
+        return '<div class="modal-sec"><p>' + sentHTML(t("공식 버전 일정표에 2027-01-25 시작으로 이름만 공개된 기간 한정 독백. 분젠의 전용 모티브로 소개되어 있으며, 효과·수치·4★ UP은 아직 발표되지 않음 [미확인].", "A Limited-Time Monologue named on the official version calendar to open Jan 25, 2027. It is listed as Bunsen's Motive, while its effect, values, and 4★ rate-ups are not announced yet [unverified].")) + '</p></div>';
+      },
+      src: "official version calendar + Game8 / Tooltip.GG"
+    }
+  };
+
+  var infoModal = document.getElementById("infoModal");
+  var currentInfoId = null;
+  function renderInfoModal(id) {
+    var body = document.getElementById("infoBody"), kicker = document.getElementById("infoKicker"), title = document.getElementById("infoTitle"), sub = document.getElementById("infoSub"), src = document.getElementById("infoSrc");
+    if (!body || !title) return;
+    currentInfoId = id;
+    if (ALL_INFO[id]) {
+      var c = ALL_INFO[id];
+      kicker.textContent = tagLabel(c.tag) + " · " + L(c.el) + " · " + L(c.role);
+      title.textContent = L(c.name);
+      sub.textContent = L(c.banner) + " · " + L(c.weapon);
+      var period = c.start ? dateRangeHTML(c.start, c.end || c.start, true) : "";
+      var heroImg = c.img ? '<div class="ver-art" style="margin-top:0;margin-bottom:10px"><img src="' + esc(asset(c.img)) + '" alt="' + esc(L(c.name) + " " + L(c.banner)) + '" loading="lazy" /></div>' : '';
+      body.innerHTML = heroImg +
+        '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("한 줄 요약", "Summary")) + '</div><p>' + sentHTML(L(c.summary)) + '</p></div>' +
+        '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("역할 · 핵심 스킬", "Role & key skills")) + '</div><ul class="m-list">' + L(c.bullets).map(function (b) { return '<li><div>' + sentHTML(b) + '</div></li>'; }).join("") + '</ul></div>' +
+        '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("추천 파티", "Recommended teams")) + '</div>' + L(c.teams).map(function (x) { return '<p>· ' + esc(x) + '</p>'; }).join("") + '</div>' +
+        '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("전용 모티브", "Signature Motive")) + '</div><div class="m-card"><h4>' + esc(L(c.sig)) + '</h4><p>' + sentHTML(L(c.sigNote)) + '</p></div></div>' +
+        '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("기간 · 천장 메모", "Period & pity note")) + '</div><div class="m-card"><p><b>' + esc(t("기간", "Period")) + '</b> ' + (c.end ? period : singleDateHTML(c.start, true) + ' · ' + esc(t("종료 시각 미공지", "end hour unannounced"))) + '</p>' +
+          '<p><b>' + esc(t("운영", "Banner note")) + '</b> ' + esc(L(c.periodNote)) + '</p>' +
+          '<p><b>' + esc(t("천장", "Pity")) + '</b> ' + esc(t("기간 한정 공연은 100회 천장 · 픽업 0.4% · 종합 1.4% · 모든 한정 공연으로 이월.", "Limited-Time Repertoire has 100 hard pity · featured 0.4% · 1.4% overall · carries over between limited character banners.")) + '</p></div></div>';
+      src.textContent = t("출처: ", "Source: ") + c.source;
+    } else if (INFO_EXTRA[id]) {
+      var e = INFO_EXTRA[id];
+      kicker.textContent = L(e.kicker); title.textContent = L(e.title); sub.textContent = L(e.sub);
+      body.innerHTML = e.body();
+      src.textContent = t("출처: ", "Source: ") + e.src;
+    } else if (id.indexOf("eg-") === 0) {
+      var eg = ENDGAME.filter(function (x) { return x.id === id.slice(3); })[0];
+      if (!eg) return;
+      var st = egStatus(eg);
+      kicker.textContent = t("도전 콘텐츠", "Challenge content");
+      title.textContent = L(eg.title);
+      sub.textContent = L(eg.meta) + " · " + st.label;
+      body.innerHTML = '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("개요", "Overview")) + '</div><p>' + sentHTML(L(eg.lead)) + '</p></div>' +
+        '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("상세", "Details")) + '</div>' + eg.secs.map(function (x) { return '<div class="m-card"><h4>' + esc(L(x.k)) + '</h4><p>' + sentHTML(L(x.v)) + '</p></div>'; }).join("") + '</div>' +
+        '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("팁", "Tip")) + '</div><p>' + sentHTML(L(eg.tip)) + '</p></div>';
+      src.textContent = t("출처: ", "Source: ") + eg.src;
+    } else if (id.indexOf("ev-") === 0) {
+      var ev = EVENTS.filter(function (x) { return x.id === id.slice(3); })[0];
+      if (!ev) return;
+      var st2 = statusInfo(ev);
+      kicker.textContent = t("이벤트 · 보상 상세", "Event & reward details");
+      title.textContent = L(ev.title);
+      sub.textContent = L(ev.reward);
+      body.innerHTML = '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("설명", "Overview")) + '</div><p>' + sentHTML(L(ev.desc)) + '</p></div>' +
+        '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("팁", "Tip")) + '</div><p>' + sentHTML(L(ev.tip)) + '</p></div>' +
+        '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("기간", "Period")) + '</div><div class="m-card"><p>' + (ev.end ? dateRangeHTML(ev.start, ev.end, true, ev.dateOnly) : singleDateHTML(ev.start, true, ev.dateOnly) + ' · ' + esc(t("상시", "Always"))) + '</p><p><b>' + esc(t("상태", "Status")) + '</b> ' + esc(st2.label) + '</p></div></div>';
+      src.textContent = t("출처: ", "Source: ") + ev.src;
+    }
+    decorate(body);
+    if (infoModal) infoModal.classList.add("open");
+  }
+  function closeInfoModal() { if (infoModal) infoModal.classList.remove("open"); }
+
+  // ============================================================
+  // 11. Tabs / view / language / modals / events
+  // ============================================================
+  var activeTab = 0;
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".panel-view"));
+  function selectTab(idx, persist) {
+    if (isNaN(idx) || idx < 0 || idx >= tabBtns.length) idx = 0;
+    activeTab = idx;
+    tabBtns.forEach(function (b, i) {
+      var on = i === idx;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    panels.forEach(function (p, i) { p.classList.toggle("active", i === idx); });
+    var pn = document.getElementById("pageNo");
+    if (pn && tabBtns[idx]) pn.textContent = tabBtns[idx].getAttribute("data-no") || ("0" + (idx + 1) + " / 05");
+    if (persist) { try { sessionStorage.setItem(TAB_KEY, String(idx)); } catch (e) {} }
+  }
+  function readView() {
+    try { var s = localStorage.getItem(VIEW_KEY); if (s === "simple" || s === "full") return s; } catch (e) {}
+    return "simple";
+  }
+  var view = readView();
+  function applyView(next, persist) {
+    view = next === "full" ? "full" : "simple";
+    try { document.documentElement.setAttribute("data-view", view); } catch (e) {}
+    var btn = document.getElementById("viewModeBtn");
+    if (btn) {
+      btn.querySelectorAll(".vm-seg").forEach(function (seg) { seg.classList.toggle("on", seg.getAttribute("data-view") === view); });
+      btn.setAttribute("aria-label", lang === "en" ? (view === "simple" ? "Switch to Full view" : "Switch to Simple view") : (view === "simple" ? "전체 모드로 전환" : "심플 모드로 전환"));
+    }
+    if (persist) setVal(VIEW_KEY, view);
+    if (persist) requestAnimationFrame(function () { decorate(document.querySelector(".app")); });
+  }
+  function applyTzNote() {
+    var note = document.getElementById("tzNote");
+    if (!note) return;
+    if (lang === "en") {
+      note.hidden = false;
+      note.textContent = browserIsUtc9() ? "Times in UTC+9 · server time is UTC+8 (+1h) · your device is UTC+9" : ("Times in UTC+9 · your local time is shown in grey · server time is UTC+8 (+1h)");
+    } else {
+      note.hidden = true; note.textContent = "";
+    }
+  }
+  function applyLang(next, persist) {
+    lang = next === "en" ? "en" : "ko";
+    try { document.documentElement.lang = lang; } catch (e) {}
+    document.title = lang === "en" ? "Silver Palace Update Dashboard" : "실버 팰리스 업데이트 대시보드";
+    var lb = document.getElementById("langBtn");
+    if (lb) {
+      lb.textContent = lang === "en" ? "KR" : "EN";
+      lb.setAttribute("aria-label", lang === "en" ? "한국어로 전환" : "Switch to English");
+      lb.setAttribute("data-lang", lang);
+    }
+    applyStaticI18n();
+    applyTzNote();
+    renderNextHero();
+    renderBanners();
+    renderUpcoming();
+    renderRulesBox();
+    renderCodes();
+    renderEndgame();
+    renderEvents();
+    renderChecklist();
+    renderCalc();
+    renderTimeline();
+    renderNextVersion();
+    renderLinks();
+    renderNotice();
+    renderSummary();
+    selectTab(activeTab, false);
+    if (infoModal && infoModal.classList.contains("open") && currentInfoId) renderInfoModal(currentInfoId);
+    applyView(view, false);
+    decorate(document.querySelector(".app"));
+    decorate(document.getElementById("noticeModal"));
+    decorate(document.getElementById("infoModal"));
+    if (persist) setVal(LANG_KEY, lang);
+    requestAnimationFrame(function () { decorate(document.querySelector(".app")); });
+  }
+
+  // Lightbox
+  var lbEl = document.getElementById("lightbox");
+  function openLightbox(src, cap) {
+    var img = document.getElementById("lightboxImg"), c = document.getElementById("lightboxCap");
+    if (!lbEl || !img) return;
+    img.setAttribute("src", src); img.setAttribute("alt", cap || "");
+    if (c) c.textContent = cap || "";
+    lbEl.classList.add("open");
+  }
+  function closeLightbox() {
+    if (!lbEl) return;
+    lbEl.classList.remove("open");
+    var img = document.getElementById("lightboxImg"); if (img) img.removeAttribute("src");
+  }
+  var noticeModal = document.getElementById("noticeModal");
+  function openNotice() { if (noticeModal) noticeModal.classList.add("open"); }
+  function closeNotice() { if (noticeModal) noticeModal.classList.remove("open"); }
+
+  // Global click delegation
+  document.addEventListener("click", function (e) {
+    var tgt = e.target; if (!tgt || !tgt.closest) return;
+    var z = tgt.closest("[data-zoom]"); if (z) { openLightbox(z.getAttribute("data-zoom"), z.getAttribute("data-cap") || ""); return; }
+    var ck = tgt.closest(".code-check[data-code]"); if (ck) { toggleCode(ck.getAttribute("data-code")); return; }
+    var ct = tgt.closest(".code-text"); if (ct) { selectCodeText(ct); return; }
+    var go = tgt.closest("[data-goto-tab]"); if (go) { selectTab(Number(go.getAttribute("data-goto-tab")), true); try { window.scrollTo(0, 0); } catch (er) {} return; }
+    var no = tgt.closest("[data-open-notice]"); if (no) { openNotice(); return; }
+    var ai = tgt.closest("[data-info]"); if (ai) { renderInfoModal(ai.getAttribute("data-info")); return; }
+    var chk = tgt.closest("[data-chk]"); if (chk) { toggleCheck(chk.getAttribute("data-chk")); return; }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { closeLightbox(); closeNotice(); closeInfoModal(); }
+    if ((e.key === "Enter" || e.key === " ") && e.target && e.target.classList && e.target.classList.contains("code-text")) {
+      e.preventDefault(); selectCodeText(e.target);
+    }
+  });
+  document.addEventListener("input", function (e) {
+    if (e.target && e.target.hasAttribute && e.target.hasAttribute("data-calc")) updateCalc();
+  });
+  document.addEventListener("change", function (e) {
+    if (e.target && e.target.hasAttribute && e.target.hasAttribute("data-calc")) updateCalc();
+  });
+
+  // Wire static controls
+  tabBtns.forEach(function (b) { b.addEventListener("click", function () { selectTab(Number(b.getAttribute("data-tab")), true); }); });
+  var viewBtn = document.getElementById("viewModeBtn");
+  if (viewBtn) viewBtn.addEventListener("click", function () { applyView(view === "simple" ? "full" : "simple", true); });
+  var langBtn = document.getElementById("langBtn");
+  if (langBtn) langBtn.addEventListener("click", function () { applyLang(lang === "en" ? "ko" : "en", true); });
+  var nBanner = document.getElementById("noticeBanner");
+  if (nBanner) nBanner.addEventListener("click", openNotice);
+  var nX = document.getElementById("closeNoticeX"), nB = document.getElementById("closeNoticeBtn");
+  if (nX) nX.addEventListener("click", closeNotice);
+  if (nB) nB.addEventListener("click", closeNotice);
+  if (noticeModal) noticeModal.addEventListener("click", function (e) { if (e.target === noticeModal) closeNotice(); });
+  var iX = document.getElementById("closeInfoX"), iB = document.getElementById("closeInfoBtn");
+  if (iX) iX.addEventListener("click", closeInfoModal);
+  if (iB) iB.addEventListener("click", closeInfoModal);
+  if (infoModal) infoModal.addEventListener("click", function (e) { if (e.target === infoModal) closeInfoModal(); });
+  var lbX = document.getElementById("lightboxX");
+  if (lbX) lbX.addEventListener("click", closeLightbox);
+  if (lbEl) lbEl.addEventListener("click", function (e) { if (e.target === lbEl) closeLightbox(); });
+
+  // Mutation observer for every dynamically inserted text node
+  var appRoot = document.querySelector(".app");
+  var decoTimer = null;
+  if (window.MutationObserver && appRoot) {
+    var mo = new MutationObserver(function () {
+      if (decoTimer) return;
+      decoTimer = setTimeout(function () {
+        decoTimer = null;
+        decorate(appRoot);
+        decorate(document.getElementById("noticeModal"));
+        decorate(document.getElementById("infoModal"));
+      }, 20);
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+  }
+
+  // Boot
+  applyView(view, false);
+  applyLang(lang, false);
+  try {
+    var st = sessionStorage.getItem(TAB_KEY);
+    if (st !== null && !isNaN(Number(st))) selectTab(Number(st), false);
+  } catch (e) {}
+  decorate(appRoot);
+
+})();
+</script>
+</body>
+</html>

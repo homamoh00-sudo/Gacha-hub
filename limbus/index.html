@@ -1,0 +1,1867 @@
+<!doctype html>
+<html lang="ko" data-wide data-view="simple">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>림버스 컴퍼니 업데이트 대시보드</title>
+  <style>
+    :root {
+      --bg: #F4EFE6;
+      --bg-2: #EAE1D1;
+      --card: #FFFDF8;
+      --card-2: #FBF6EC;
+      --ink: #1D1815;
+      --ink-2: #3B312B;
+      --muted: #6B5D52;
+      --line: #E0D5C2;
+      --line-2: #C9B99F;
+      --crimson: #8E1B1B;
+      --crimson-bright: #E8C168;
+      --crimson-soft: #F7E4E0;
+      --crimson-line: #E3B7AF;
+      --crimson-ink: #6E1111;
+      --gold: #C69A3C;
+      --gold-bright: #E8C168;
+      --gold-ink: #6A4A10;
+      --gold-soft: #F8EED6;
+      --gold-line: #E2CC97;
+      --ok: #1D6B45;
+      --ok-soft: #E3F2E8;
+      --info: #245E80;
+      --danger: #9E241E;
+      --danger-soft: #FBEAE7;
+      --shadow: 0 1px 2px rgba(29, 24, 21, .06), 0 7px 20px rgba(29, 24, 21, .08);
+      --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", "Liberation Sans", Arial, sans-serif;
+      --font-serif: "Hahmlet", "Pretendard", "Noto Sans CJK KR", Georgia, serif;
+      --font-cond: "Barlow Condensed", "Pretendard", "Noto Sans CJK KR", "Liberation Sans", Arial, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, "Liberation Mono", monospace;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      background: radial-gradient(1000px 460px at 100% -80px, rgba(198, 154, 60, .20), transparent 62%), linear-gradient(180deg, #FAF6EE 0%, var(--bg) 30%, var(--bg-2) 100%);
+      color: var(--ink); font-family: var(--font-sans); line-height: 1.4;
+      overflow-x: hidden; -webkit-text-size-adjust: 100%;
+      word-break: keep-all; overflow-wrap: break-word;
+      font-variant-numeric: tabular-nums;
+    }
+    button { font: inherit; color: inherit; }
+    a { color: inherit; }
+    img { max-width: 100%; }
+    .app { width: 100%; max-width: 760px; margin: 0 auto; padding: 10px 12px calc(34px + env(safe-area-inset-bottom)); }
+    @media (min-width: 900px) {
+      html[data-view="simple"] .app { max-width: 820px; }
+      html[data-view="full"] .app { max-width: 1180px; }
+    }
+    html[data-view="full"] .s-only { display: none !important; }
+    html[data-view="simple"] .f-only { display: none !important; }
+
+    /* ---------- Typography helpers ---------- */
+    .nowrap, .date, .pt, .code-text { white-space: nowrap; }
+    .paren-nb { display: inline-block; max-width: 100%; word-break: keep-all; overflow-wrap: break-word; }
+    .paren-nb .pt { white-space: nowrap; }
+    .nb, .bq { display: inline-block; max-width: 100%; }
+    .bq { margin-left: -.34em; margin-right: -.28em; }
+    .bq.bq-p { margin-right: 0; }
+    .bq.jo-in { margin-right: 0; }
+    .jo-nb { white-space: nowrap; }
+    .sent { display: inline-block; width: 100%; }
+    .local { display: block; font-size: 10.5px; color: var(--muted); font-weight: 500; line-height: 1.35; }
+
+    /* ---------- Header ---------- */
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 0 5px; }
+    .brand { display: flex; align-items: center; gap: 7px; min-width: 0; font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-mark { width: 27px; height: 27px; flex: 0 0 auto; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; background: var(--ink); color: var(--gold-bright); font-family: var(--font-cond); font-size: 15px; font-weight: 800; letter-spacing: .03em; box-shadow: inset 0 0 0 1px rgba(232, 193, 104, .55); }
+    .brand-short, .brand-mini { display: none; }
+    @media (max-width: 430px) {
+      .brand-full { display: none; }
+      .brand-short { display: inline; }
+      html[lang="en"] .brand-short { display: none; }
+      html[lang="en"] .brand-mini { display: inline; }
+    }
+    .topbar-right { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+    .view-chip { display: inline-flex; align-items: center; border: 1px solid var(--ink); background: #fff; border-radius: 999px; padding: 3px; gap: 2px; cursor: pointer; min-height: 44px; }
+    .vm-seg { padding: 0 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; color: var(--muted); line-height: 1.3; min-height: 36px; display: inline-flex; align-items: center; }
+    .vm-seg.on { background: var(--ink); color: var(--gold-bright); }
+    .lang-chip { min-width: 44px; height: 44px; padding: 0 8px; border-radius: 999px; border: 1px solid var(--ink); background: #fff; font-family: var(--font-cond); font-weight: 800; font-size: 14px; letter-spacing: .04em; cursor: pointer; }
+    .page-no { font-family: var(--font-cond); font-size: 13px; font-weight: 800; color: var(--ink-2); letter-spacing: .05em; min-width: 47px; text-align: right; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 2px 2px 0; }
+    .season-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: var(--crimson-soft); border: 1px solid var(--crimson-line); color: var(--crimson-ink); font-size: 11px; font-weight: 800; max-width: 100%; line-height: 1.35; }
+    .season-pill::before { content: ""; width: 7px; height: 7px; background: var(--gold); border: 1px solid var(--ink); transform: rotate(45deg); flex: 0 0 auto; }
+    .hero-line { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; }
+    .hero h1 { margin: 0; font-family: var(--font-serif); font-size: 26px; line-height: 1.16; letter-spacing: -.045em; font-weight: 800; text-wrap: balance; }
+    @media (min-width: 700px) { .hero h1 { font-size: 32px; } }
+    .hero-sub { margin: 4px 0 0; font-size: 12px; color: var(--muted); line-height: 1.45; text-wrap: pretty; }
+    .tz-note { display: block; font-size: 11px; color: var(--muted); margin-top: 5px; line-height: 1.4; }
+    .tz-note[hidden] { display: none; }
+    html[data-view="simple"] .hero .season-pill,
+    html[data-view="simple"] .hero .hero-sub,
+    html[data-view="simple"] .hero .tz-note { display: none !important; }
+    html[data-view="simple"] .hero-line { margin-top: 0; }
+    html[data-view="simple"] .hero h1 { font-size: 25px; }
+    html[data-view="simple"] .compact-banner,
+    html[data-view="simple"] .page-no { display: none !important; }
+
+    /* ---------- Compact banner ---------- */
+    .compact-banner { width: 100%; display: flex; align-items: center; gap: 7px; min-height: 46px; padding: 8px 10px 8px 12px; margin: 8px 0 8px; border: 1px solid var(--ink); background: linear-gradient(90deg, #1D1815 0%, #35251F 100%); color: #FBF4E6; border-radius: 13px; cursor: pointer; text-align: left; box-shadow: var(--shadow); }
+    .cb-dot { width: 8px; height: 8px; background: var(--gold-bright); flex: 0 0 auto; transform: rotate(45deg); }
+    .cb-txt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; font-weight: 700; }
+    html[data-view="full"] .cb-txt { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.45; }
+    .cb-btn { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 32px; padding: 0 8px; border-radius: 9px; background: var(--gold); color: var(--ink); font-size: 11px; font-weight: 800; white-space: nowrap; }
+
+    /* ---------- Tabs ---------- */
+    .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 2px solid var(--ink); margin: 9px 0 11px; position: sticky; top: 0; z-index: 20; background: rgba(244, 239, 230, .95); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .tab-btn { appearance: none; border: 0; background: none; border-bottom: 4px solid transparent; margin-bottom: -2px; padding: 6px 1px 6px; min-height: 52px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--ink-2); min-width: 0; }
+    .tab-btn .num { font-family: var(--font-cond); font-size: 11px; letter-spacing: .08em; color: var(--muted); font-weight: 800; line-height: 1.1; padding: 0 5px; border-radius: 4px; }
+    .tab-btn .lbl { font-size: 11px; font-weight: 700; line-height: 1.2; white-space: nowrap; letter-spacing: -.03em; }
+    html[lang="en"] .tab-btn .lbl { font-size: 9px; letter-spacing: 0; }
+    .tab-btn.active { color: var(--ink); border-bottom-color: var(--crimson); }
+    .tab-btn.active .num { background: var(--ink); color: var(--gold-bright); }
+    .tab-btn.active .lbl { font-weight: 800; }
+    .panel-view { display: none; }
+    .panel-view.active { display: block; animation: fade .16s ease; }
+    @keyframes fade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+    /* ---------- Section heads ---------- */
+    .s-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 14px 2px 8px; }
+    .s-head:first-child { margin-top: 4px; }
+    .s-head h3 { margin: 0; font-size: 14.5px; font-weight: 850; letter-spacing: -.015em; display: flex; align-items: center; gap: 7px; }
+    .s-head h3::before { content: ""; width: 8px; height: 8px; background: var(--crimson); border: 1.5px solid var(--ink); flex: 0 0 auto; transform: rotate(45deg); }
+    .s-head-meta { font-family: var(--font-cond); font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: .04em; white-space: nowrap; }
+
+    /* ---------- Next deadline card ---------- */
+    .next-hero { width: 100%; display: flex; align-items: center; gap: 11px; padding: 12px 12px 12px 15px; background: linear-gradient(105deg, #fff 0%, #FBF3E0 100%); border: 1px solid var(--gold-line); border-radius: 16px; box-shadow: var(--shadow); text-align: left; cursor: pointer; }
+    .next-hero:active { filter: brightness(.985); }
+    .nh-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .nh-kicker { font-size: 11.5px; font-weight: 800; color: var(--crimson-ink); letter-spacing: .01em; line-height: 1.3; }
+    .nh-title { font-size: 14px; font-weight: 850; color: var(--ink); line-height: 1.32; letter-spacing: -.02em; text-wrap: balance; }
+    .nh-sub { font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.38; }
+    .nh-date { font-family: var(--font-cond); font-size: 12.5px; font-weight: 800; color: var(--ink-2); letter-spacing: .02em; }
+    .nh-badge { flex: 0 0 auto; min-width: 58px; padding: 8px 9px 7px; border-radius: 13px; background: var(--ink); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; text-align: center; }
+    .nh-badge b { font-family: var(--font-cond); font-size: 23px; font-weight: 800; letter-spacing: .02em; color: var(--gold-bright); }
+    .nh-badge small { font-size: 9.5px; font-weight: 700; color: #D8CDBD; margin-top: 4px; }
+
+    /* ---------- Banners ---------- */
+    .banners { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 760px) { html[data-view="full"] .banners { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+    .bcard { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; min-width: 0; }
+    .bcard-media { position: relative; aspect-ratio: 16 / 9; background: var(--ink); overflow: hidden; cursor: zoom-in; border: 0; padding: 0; display: block; width: 100%; }
+    .bcard-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .bdgs { position: absolute; right: 8px; top: 8px; display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; z-index: 2; max-width: calc(100% - 16px); }
+    .bdg { display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-cond); font-weight: 800; font-size: 12px; letter-spacing: .03em; line-height: 1; padding: 5px 8px; border-radius: 7px; background: var(--gold); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .3); white-space: nowrap; }
+    .bdg.new { background: var(--ink); color: var(--gold-bright); border: 1px solid var(--gold); }
+    .bdg.rerun { background: #fff; color: var(--ink); border: 1px solid var(--ink); }
+    .bdg.est { background: #fff; color: var(--ink); border: 1px dashed var(--ink); }
+    html[lang="en"] .bdgs { top: auto; bottom: 8px; }
+    .bs-foot { display: flex; align-items: center; justify-content: space-between; gap: 9px; padding: 10px 11px 11px 13px; }
+    .bs-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .bs-name { font-size: 15.5px; font-weight: 850; letter-spacing: -.025em; line-height: 1.25; color: var(--ink); display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .bs-spec { font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.35; }
+    .bs-btn { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--ink); background: var(--crimson); color: #FFF6E4; font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; cursor: pointer; white-space: nowrap; }
+    .bs-btn:active { transform: translateY(1px); }
+    .bs-btn:focus-visible, .tab-btn:focus-visible, .s-row:focus-visible, .next-hero:focus-visible, .up-card:focus-visible, .compact-banner:focus-visible, .chk-item:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
+    .bs-btn .bs-arrow { font-family: var(--font-cond); font-size: 14px; font-weight: 800; line-height: 1; }
+    .bcard-body { padding: 0 13px 13px; border-top: 1px solid var(--line); background: var(--card-2); }
+    .b-desc { margin: 10px 0 8px; font-size: 12px; color: var(--ink-2); line-height: 1.55; }
+    .meta-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px 8px; margin: 7px 0; }
+    .meta-item { background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 7px 8px; min-width: 0; }
+    .meta-k { display: block; font-size: 10px; font-weight: 800; color: var(--muted); letter-spacing: .02em; line-height: 1.25; }
+    .meta-v { display: block; font-size: 11.5px; font-weight: 750; color: var(--ink); line-height: 1.35; margin-top: 2px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 5px; margin: 7px 0 5px; }
+    .mini-bdg { display: inline-flex; align-items: center; padding: 3px 7px; border-radius: 6px; background: var(--crimson-soft); border: 1px solid var(--crimson-line); color: var(--crimson-ink); font-size: 10.5px; font-weight: 800; line-height: 1.3; }
+    .mini-bdg.gold { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold-ink); }
+    .mini-bdg.warn { background: var(--danger-soft); border-color: #E8BBB4; color: var(--danger); }
+    .mini-bdg.muted { background: #F1EAE0; border-color: var(--line); color: var(--muted); }
+    .tiny { font-size: 10.8px; color: var(--muted); line-height: 1.48; margin: 5px 0 0; }
+    .chip { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; border: 1px solid var(--line-2); background: #fff; color: var(--ink-2); line-height: 1.25; white-space: nowrap; }
+    .chip.kw { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold-ink); }
+    .chip.wrath { background: #F7E2DE; border-color: #E2B3AA; color: #7C1A14; }
+    .chip.pride { background: #E4ECF8; border-color: #B7C9E6; color: #1E3F78; }
+    .chip.kind { background: var(--crimson-soft); border-color: var(--crimson-line); color: var(--crimson-ink); }
+    .chip.ghost { background: #F1EAE0; border-color: var(--line); color: var(--muted); }
+
+    /* ---------- Upcoming / rules ---------- */
+    .up-list { display: grid; gap: 8px; }
+    .up-card { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 10px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); cursor: pointer; text-align: left; }
+    .up-card:active { filter: brightness(.985); }
+    .up-ord { flex: 0 0 auto; font-family: var(--font-cond); font-size: 16px; font-weight: 800; color: var(--crimson-ink); width: 23px; text-align: center; }
+    .up-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .up-name { font-size: 13.5px; font-weight: 850; letter-spacing: -.02em; line-height: 1.3; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .up-sub { font-size: 11.5px; color: var(--muted); line-height: 1.38; }
+    .up-arrow { flex: 0 0 auto; font-family: var(--font-cond); font-size: 18px; font-weight: 800; color: var(--ink-2); }
+    .up-card.est { border-style: dashed; background: #FFFCF5; }
+    .rules-card, .info-card, .eg-card, .calc-card, .chk-card { background: var(--card); border: 1px solid var(--line); border-radius: 15px; box-shadow: var(--shadow); }
+    .rules-card, .info-card { padding: 12px 13px; }
+    .rule-item { padding: 8px 0; border-bottom: 1px solid var(--line); }
+    .rule-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .rule-item:first-child { padding-top: 0; }
+    .rule-item .mini-bdg { margin-bottom: 5px; }
+    .rule-item p, .info-card p { margin: 0; font-size: 11.8px; color: var(--ink-2); line-height: 1.55; }
+
+    /* ---------- Summary rows ---------- */
+    .summary-rows { display: grid; gap: 8px; margin-top: 14px; }
+    .s-row { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 10px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; cursor: pointer; text-align: left; box-shadow: var(--shadow); }
+    .s-row .sr-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .sr-title { font-size: 13px; font-weight: 850; letter-spacing: -.015em; }
+    .sr-sub { font-size: 11px; color: var(--muted); line-height: 1.35; }
+    .sr-val { font-family: var(--font-cond); font-size: 17px; font-weight: 800; color: var(--ink); white-space: nowrap; letter-spacing: .01em; display: inline-flex; align-items: baseline; gap: 2px; flex: 0 0 auto; }
+    .sr-arrow { color: inherit; font-family: var(--font-cond); font-size: 15px; font-weight: 800; flex: 0 0 auto; }
+
+    /* ---------- Codes ---------- */
+    .code-zero-card { background: var(--card); border: 1px solid var(--crimson-line); border-radius: 15px; box-shadow: var(--shadow); padding: 13px; margin-bottom: 9px; display: flex; align-items: center; gap: 13px; }
+    .cz-num { flex: 0 0 auto; min-width: 74px; text-align: center; font-family: var(--font-cond); font-size: 44px; font-weight: 800; line-height: 1; color: var(--crimson); }
+    .cz-num span { font-size: 16px; margin-left: 2px; color: var(--ink-2); }
+    .cz-txt { flex: 1; min-width: 0; }
+    .cz-txt b { display: block; font-size: 13px; font-weight: 850; margin-bottom: 3px; }
+    .cz-txt p { margin: 0; font-size: 11.5px; color: var(--ink-2); line-height: 1.55; }
+    .reward-card { background: var(--card); border: 1px solid var(--line); border-radius: 13px; padding: 10px 12px; margin-bottom: 8px; }
+    .reward-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .reward-title { margin: 0; font-size: 12.8px; font-weight: 850; letter-spacing: -.01em; line-height: 1.35; }
+    .reward-val { font-size: 11.8px; font-weight: 800; color: var(--crimson-ink); margin-top: 2px; line-height: 1.4; }
+    .reward-meta { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+    .reward-note { margin: 5px 0 0; font-size: 11.2px; color: var(--ink-2); line-height: 1.5; }
+    .expired-fold { margin-top: 10px; border: 1px solid var(--line); border-radius: 13px; background: var(--card-2); overflow: hidden; }
+    .expired-fold summary { cursor: pointer; padding: 12px 13px; min-height: 46px; font-size: 12px; font-weight: 800; color: var(--ink-2); list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .expired-fold summary::-webkit-details-marker { display: none; }
+    .expired-fold summary::after { content: "+"; font-family: var(--font-cond); font-size: 18px; font-weight: 800; color: var(--muted); }
+    .expired-fold[open] summary::after { content: "−"; }
+    .expired-body { padding: 0 12px 11px; }
+    .expired-item { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--ink-2); }
+
+    /* ---------- Endgame ---------- */
+    .eg-card { padding: 12px 13px; margin-bottom: 9px; }
+    .eg-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .eg-head-main { min-width: 0; }
+    .eg-title { margin: 0; font-size: 14px; font-weight: 850; letter-spacing: -.02em; line-height: 1.35; }
+    .eg-meta { margin-top: 3px; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+    .eg-dday { flex: 0 0 auto; display: inline-flex; flex-direction: column; align-items: center; padding: 6px 8px 5px; border-radius: 10px; background: var(--ink); color: #fff; min-width: 48px; line-height: 1; }
+    .eg-dday b { font-family: var(--font-cond); font-size: 18px; font-weight: 800; color: var(--gold-bright); white-space: nowrap; }
+    .eg-dday.hot b { color: #FF9B8A; }
+    .eg-dday small { font-size: 9.5px; color: #D8CDBD; margin-top: 3px; }
+    .eg-lead { margin: 9px 0 0; font-size: 12px; font-weight: 650; color: var(--ink-2); line-height: 1.55; }
+    .eg-detail { margin-top: 8px; border-top: 1px solid var(--line); padding-top: 8px; }
+    .eg-line { margin: 5px 0 0; font-size: 11.7px; color: var(--ink-2); line-height: 1.55; }
+    .eg-line b { color: var(--ink); font-weight: 850; }
+    .eg-tip { margin: 7px 0 0; font-size: 11.4px; color: var(--crimson-ink); line-height: 1.5; }
+    .text-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; margin-top: 7px; padding: 0 12px; border: 1px solid var(--ink); border-radius: 11px; background: #fff; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .sub-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 11px; margin-bottom: 7px; min-width: 0; }
+    .sub-card:last-child { margin-bottom: 0; }
+    .sub-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 5px; }
+    .sub-name { font-size: 12.5px; font-weight: 850; letter-spacing: -.01em; }
+    .sub-card p { margin: 4px 0 0; font-size: 11.3px; color: var(--ink-2); line-height: 1.52; }
+
+    /* ---------- Events ---------- */
+    .event-card { background: var(--card); border: 1px solid var(--line); border-radius: 15px; box-shadow: var(--shadow); padding: 12px 13px; margin-bottom: 9px; }
+    .event-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .event-head-main { min-width: 0; }
+    .event-title { margin: 0; font-size: 13.5px; font-weight: 850; letter-spacing: -.02em; line-height: 1.35; }
+    .event-meta { font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+    .event-reward { margin: 7px 0 0; font-size: 11.8px; font-weight: 750; color: var(--crimson-ink); line-height: 1.45; }
+    .event-body { margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--line); }
+    .event-body p { margin: 0; font-size: 11.5px; color: var(--ink-2); line-height: 1.55; }
+    .event-card.permanent { background: #FCFBF5; }
+    .event-card.upcoming { background: #FFFCF4; border-style: dashed; box-shadow: none; }
+
+    /* ---------- Checklist ---------- */
+    .chk-card { padding: 12px 13px; margin-bottom: 9px; }
+    .chk-grid { display: grid; gap: 7px; }
+    .chk-item { width: 100%; min-height: 46px; display: flex; align-items: center; gap: 9px; padding: 8px 10px; background: #fff; border: 1px solid var(--line); border-radius: 11px; cursor: pointer; text-align: left; }
+    .chk-box { width: 22px; height: 22px; flex: 0 0 auto; border-radius: 7px; border: 1.5px solid var(--ink-2); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900; color: transparent; background: #fff; }
+    .chk-item[aria-pressed="true"] { background: var(--gold-soft); border-color: var(--gold-line); }
+    .chk-item[aria-pressed="true"] .chk-box { background: var(--ink); border-color: var(--ink); color: var(--gold-bright); }
+    .chk-item[aria-pressed="true"] .chk-label { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+    .chk-label { font-size: 12px; font-weight: 700; color: var(--ink); line-height: 1.4; }
+    .chk-sub { display: block; font-size: 10.5px; font-weight: 500; color: var(--muted); margin-top: 1px; }
+
+    /* ---------- Calculator ---------- */
+    .calc-card { padding: 12px 13px; }
+    .calc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .calc-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .calc-field label { font-size: 10.8px; font-weight: 800; color: var(--muted); line-height: 1.3; }
+    .calc-field input { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line-2); border-radius: 10px; background: #fff; font-family: var(--font-cond); font-size: 17px; font-weight: 800; color: var(--ink); }
+    .calc-field input:focus { outline: 2px solid var(--crimson); outline-offset: 1px; }
+    .calc-toggle { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; margin-top: 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; background: var(--card-2); }
+    .calc-toggle input { width: 18px; height: 18px; accent-color: var(--crimson); }
+    .calc-result { margin-top: 10px; padding: 11px 12px; border-radius: 12px; background: linear-gradient(110deg, #1D1815 0%, #3A2820 100%); color: #FBF4E6; }
+    .calc-result .cr-main { font-family: var(--font-cond); font-size: 27px; font-weight: 800; color: var(--gold-bright); line-height: 1.05; }
+    .calc-result .cr-label { font-size: 11px; color: #D8CDBD; margin-bottom: 2px; font-weight: 700; }
+    .cr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 10px; margin-top: 9px; }
+    .cr-cell { border-top: 1px solid rgba(255, 255, 255, .16); padding-top: 6px; }
+    .cr-k { display: block; font-size: 10px; color: #CDBFAE; font-weight: 700; }
+    .cr-v { display: block; font-family: var(--font-cond); font-size: 17px; font-weight: 800; color: #fff; margin-top: 1px; }
+    .cr-verdict { margin-top: 9px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .16); font-size: 11.5px; line-height: 1.5; color: #F6EEDF; }
+
+    /* ---------- Timeline ---------- */
+    .tl { position: relative; margin-left: 6px; padding-left: 18px; border-left: 2px solid var(--crimson-line); }
+    .tl-item { position: relative; padding: 0 0 12px; }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-item::before { content: ""; position: absolute; left: -25px; top: 4px; width: 10px; height: 10px; background: #fff; border: 2px solid var(--crimson); transform: rotate(45deg); }
+    .tl-item.hot::before { background: var(--gold); border-color: var(--ink); }
+    .tl-item.est::before { border-style: dashed; border-color: var(--muted); }
+    .tl-date { font-family: var(--font-cond); font-size: 12px; font-weight: 800; color: var(--crimson-ink); letter-spacing: .02em; }
+    .tl-title { font-size: 12.8px; font-weight: 850; letter-spacing: -.01em; line-height: 1.35; margin-top: 1px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .tl-sub { font-size: 11px; color: var(--muted); line-height: 1.45; margin-top: 2px; }
+    .tl-dday { font-family: var(--font-cond); font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 5px; background: var(--ink); color: var(--gold-bright); letter-spacing: .02em; }
+    .tl-item.est .tl-dday { background: #fff; color: var(--muted); border: 1px dashed var(--line-2); }
+
+    /* ---------- Links ---------- */
+    .links-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .link-card { display: flex; align-items: center; gap: 8px; min-height: 58px; padding: 10px 10px; background: var(--card); border: 1px solid var(--line); border-radius: 13px; text-decoration: none; box-shadow: var(--shadow); min-width: 0; }
+    .link-card:active { filter: brightness(.985); }
+    .lc-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .lc-name { font-size: 12.2px; font-weight: 850; color: var(--ink); line-height: 1.3; }
+    .lc-desc { font-size: 10.3px; color: var(--muted); line-height: 1.38; word-break: keep-all; }
+    .lc-ext { flex: 0 0 auto; font-family: var(--font-cond); font-size: 17px; font-weight: 800; color: var(--crimson-ink); }
+
+    /* ---------- Footer ---------- */
+    .footer { margin-top: 22px; padding-top: 13px; border-top: 1px solid var(--line-2); }
+    .ip-note { font-size: 10.5px; color: var(--muted); line-height: 1.55; margin: 0 0 10px; text-wrap: pretty; }
+    .foot-actions { display: flex; gap: 8px; width: 100%; }
+    .hub-link { flex: 1 1 auto; width: 100%; display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 8px 10px; border-radius: 12px; text-decoration: none; font-size: 12px; font-weight: 800; text-align: center; line-height: 1.3; }
+    .hub-link { background: var(--ink); color: #FFF6E4; border: 1px solid var(--ink); }
+    .ver { margin-top: 8px; text-align: center; font-family: var(--font-cond); font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .05em; }
+
+    /* ---------- Modals ---------- */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 80; display: none; align-items: flex-end; justify-content: center; background: rgba(20, 14, 11, .62); padding: 0; }
+    .modal-backdrop.open { display: flex; }
+    @media (min-width: 700px) { .modal-backdrop { align-items: center; padding: 18px; } }
+    .modal { width: 100%; max-width: 680px; max-height: 88vh; overflow-y: auto; background: var(--card); border-radius: 20px 20px 0 0; box-shadow: 0 20px 60px rgba(0, 0, 0, .28); padding-bottom: env(safe-area-inset-bottom); }
+    @media (min-width: 700px) { .modal { border-radius: 20px; max-height: 86vh; padding-bottom: 0; } }
+    .modal-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 15px 16px 11px; background: rgba(255, 253, 248, .97); border-bottom: 1px solid var(--line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .mh-main { min-width: 0; }
+    .modal-kicker { display: block; font-size: 10.5px; font-weight: 850; color: var(--crimson-ink); letter-spacing: .04em; margin-bottom: 3px; }
+    .modal-title { margin: 0; font-size: 19px; font-weight: 900; letter-spacing: -.035em; line-height: 1.25; text-wrap: balance; }
+    .modal-sub { margin: 4px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+    .modal-x { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--line-2); background: #fff; font-size: 23px; line-height: 1; cursor: pointer; color: var(--ink-2); }
+    .modal-body { padding: 13px 16px 16px; }
+    .modal-sec { margin-bottom: 13px; }
+    .modal-sec:last-child { margin-bottom: 0; }
+    .modal-sec-title { font-size: 11.5px; font-weight: 850; color: var(--ink); letter-spacing: -.005em; display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .modal-sec-title::before { content: ""; width: 6px; height: 6px; background: var(--crimson); transform: rotate(45deg); flex: 0 0 auto; }
+    .modal-sec p { margin: 0 0 5px; font-size: 12px; color: var(--ink-2); line-height: 1.6; text-wrap: balance; }
+    .modal-sec p .sent { text-wrap: balance; }
+    .modal-sec p:last-child { margin-bottom: 0; }
+    .m-list { margin: 0; padding: 0; list-style: none; }
+    .m-list li { display: grid; grid-template-columns: 11px minmax(0, 1fr); gap: 5px; margin: 0 0 5px; font-size: 11.8px; color: var(--ink-2); line-height: 1.6; text-wrap: balance; }
+    .m-list li::before { content: "•"; color: var(--crimson); font-weight: 900; line-height: 1.6; }
+    .m-list li > div { display: block; min-width: 0; }
+    .m-list li .sent { display: inline-block; width: 100%; text-wrap: balance; }
+    .m-list li:last-child { margin-bottom: 0; }
+    .m-kv { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 5px 9px; font-size: 11.5px; line-height: 1.58; }
+    .m-kv dt { color: var(--muted); font-weight: 750; margin: 0; }
+    .m-kv dd { margin: 0; color: var(--ink-2); }
+    .m-card { padding: 10px 11px; border: 1px solid var(--line); border-radius: 12px; background: var(--card-2); margin-bottom: 7px; }
+    .m-card:last-child { margin-bottom: 0; }
+    .m-card h4 { margin: 0 0 4px; font-size: 12px; font-weight: 850; }
+    .m-card p { margin: 0 0 3px; font-size: 11.5px; line-height: 1.58; text-wrap: balance; }
+    .m-card p .sent { text-wrap: balance; }
+    .m-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .m-link { display: inline-flex; align-items: center; min-height: 38px; padding: 6px 10px; border-radius: 9px; border: 1px solid var(--line-2); background: #fff; text-decoration: none; font-size: 11px; font-weight: 800; color: var(--ink-2); }
+    .m-link.primary { border-color: var(--ink); background: var(--ink); color: var(--gold-bright); }
+    .modal-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px 14px; border-top: 1px solid var(--line); }
+    .modal-src { font-size: 10px; color: var(--muted); line-height: 1.45; min-width: 0; }
+    .btn-close { flex: 0 0 auto; min-height: 44px; padding: 0 15px; border-radius: 11px; border: 1px solid var(--ink); background: var(--ink); color: #FFF6E4; font-size: 12px; font-weight: 800; cursor: pointer; }
+
+    /* ---------- Lightbox ---------- */
+    .lightbox { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; background: rgba(10, 7, 6, .92); padding: 14px; }
+    .lightbox.open { display: flex; flex-direction: column; gap: 10px; }
+    .lightbox img { max-width: 100%; max-height: 78vh; object-fit: contain; border-radius: 10px; box-shadow: 0 10px 40px rgba(0, 0, 0, .5); }
+    .lightbox-cap { color: #F6EEDF; font-size: 12px; font-weight: 700; text-align: center; max-width: 90%; line-height: 1.45; }
+    .lightbox-x { position: fixed; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .55); background: rgba(30, 22, 18, .85); color: #fff; font-size: 24px; cursor: pointer; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">LCB</span>
+      <span class="brand-full" data-i18n="brandFull">림버스 대시보드</span>
+      <span class="brand-short" data-i18n="brandShort">림버스 대시보드</span>
+      <span class="brand-mini" data-i18n="brandMini">Limbus</span>
+    </div>
+    <div class="topbar-right">
+      <button class="view-chip" id="viewModeBtn" type="button" aria-label="전체 모드로 전환">
+        <span class="vm-seg on" data-view="simple" data-i18n="viewSimple">심플</span>
+        <span class="vm-seg" data-view="full" data-i18n="viewFull">전체</span>
+      </button>
+      <button class="lang-chip" id="langBtn" type="button" data-lang="ko" aria-label="Switch to English">EN</button>
+      <span class="page-no" id="pageNo">01 / 05</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="season-pill" data-i18n="seasonPill">시즌 8 푼크툼(PUNCTUM) · 10장 「바라보아지는」 · KR/GL UTC+9</span>
+    <div class="hero-line"><h1 data-i18n="heroTitle">관리자 업무 일지</h1></div>
+    <p class="hero-sub" data-i18n="heroSub">추출 · 리딤코드 · 거울 던전과 굴절 철도 · 이벤트와 광기 계산기를 한 장에.</p>
+    <span class="tz-note" id="tzNote" hidden></span>
+  </section>
+
+  <button class="compact-banner" id="noticeBanner" type="button" data-open-notice>
+    <span class="cb-dot" aria-hidden="true"></span>
+    <span class="cb-txt" data-i18n="nbText">시즌 8 · 이스마엘·돈키호테 픽업 D-9 · 12/31 06:00 도상구축 점검 · 크리스마스 출석 진행 중</span>
+    <span class="cb-btn" data-i18n="nbBtn">설명 →</span>
+  </button>
+
+  <nav class="tabs" role="tablist" aria-label="림버스 컴퍼니 대시보드 탭" data-i18n-aria="navAria">
+    <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="0" data-no="01 / 05"><span class="num">01</span><span class="lbl" data-i18n="tab0">추출</span></button>
+    <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="1" data-no="02 / 05"><span class="num">02</span><span class="lbl" data-i18n="tab1">코드</span></button>
+    <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="2" data-no="03 / 05"><span class="num">03</span><span class="lbl" data-i18n="tab2">던전·철도</span></button>
+    <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="3" data-no="04 / 05"><span class="num">04</span><span class="lbl" data-i18n="tab3">이벤트·체크</span></button>
+    <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="4" data-no="05 / 05"><span class="num">05</span><span class="lbl" data-i18n="tab4">일정·링크</span></button>
+  </nav>
+
+  <main>
+    <section class="panel-view active" id="panel-0" data-panel="0">
+      <button class="next-hero" id="nextHero" type="button"></button>
+      <div class="s-head"><h3 data-i18n="secActive">진행 중 추출</h3><span class="s-head-meta" id="activeMeta"></span></div>
+      <div class="banners" id="bannerGrid"></div>
+
+      <div class="s-head"><h3 data-i18n="secExtra">함께 진행 중인 특정 추출</h3><span class="s-head-meta" data-i18n="secExtraMeta">2종 · 1/7 10:00 종료</span></div>
+      <div class="up-list" id="extraList"></div>
+
+      <div class="s-head"><h3 data-i18n="secUpcoming">다음 업데이트 예고</h3><span class="s-head-meta" data-i18n="secUpcomingMeta">12/31 정기 점검 · 1/7 10.5</span></div>
+      <div class="up-list" id="upcomingList"></div>
+
+      <div class="s-head f-only"><h3 data-i18n="secRules">추출 규칙 한눈에</h3><span class="s-head-meta" data-i18n="rulesMeta">130 / 200 · 자판기</span></div>
+      <div class="rules-card f-only" id="rulesBox"></div>
+      <button class="text-btn s-only" type="button" data-info="rules" data-i18n="rulesBtn">천장 · 자판기 규칙 설명 →</button>
+    </section>
+
+    <section class="panel-view" id="panel-1" data-panel="1">
+      <div class="s-head"><h3 data-i18n="secCodes">지금 쓸 수 있는 리딤코드</h3><span class="s-head-meta" id="codesMeta"></span></div>
+      <div id="codesWrap"></div>
+      <div class="info-card" id="codeHelp"></div>
+    </section>
+
+    <section class="panel-view" id="panel-2" data-panel="2">
+      <div class="s-head"><h3 data-i18n="secEndgame">주기 엔드컨텐츠</h3><span class="s-head-meta" data-i18n="secEndgameMeta">12/30 04:10 KST 기준</span></div>
+      <div id="endgameWrap"></div>
+      <div class="info-card" id="endgameNote"></div>
+    </section>
+
+    <section class="panel-view" id="panel-3" data-panel="3">
+      <div class="s-head"><h3 data-i18n="secEvents">진행 중 이벤트 · 우편</h3><span class="s-head-meta" data-i18n="secEventsMeta">12/30 04:10 KST 기준</span></div>
+      <div id="eventsWrap"></div>
+
+      <div class="s-head"><h3 data-i18n="secCheck">일일 · 주간 할 일</h3><span class="s-head-meta" data-i18n="secCheckMeta">체크 저장됨</span></div>
+      <div class="chk-card" id="checkWrap"></div>
+
+      <div class="s-head"><h3 data-i18n="secCalc">광기 · 추출 계산기</h3><span class="s-head-meta" data-i18n="secCalcMeta">이상 200 · 1회 130 광기</span></div>
+      <div class="calc-card" id="calcWrap"></div>
+    </section>
+
+    <section class="panel-view" id="panel-4" data-panel="4">
+      <div class="s-head"><h3 data-i18n="secTimeline">통합 일정</h3><span class="s-head-meta" data-i18n="secTimelineMeta">12/30 → 2/4</span></div>
+      <div class="tl" id="timelineWrap"></div>
+      <div class="s-head"><h3 data-i18n="secNextVer">다음 이야기 · 시즌</h3><span class="s-head-meta" data-i18n="secNextVerMeta">10.5 공식 기간</span></div>
+      <div id="nextVersionWrap"></div>
+      <div class="s-head"><h3 data-i18n="secLinks">공식 · 커뮤니티 · 위키</h3><span class="s-head-meta" data-i18n="secLinksMeta">새 창으로 열기</span></div>
+      <div class="links-grid" id="linksWrap"></div>
+    </section>
+  </main>
+
+  <div class="summary-rows s-only" id="summaryRows"></div>
+
+  <footer class="footer">
+    <p class="ip-note" data-i18n="ipNote">비공식 팬 페이지이며 Project Moon과 제휴·후원 관계가 없습니다 · © Project Moon · All rights reserved · Limbus Company는 Project Moon의 상표입니다.</p>
+    <div class="foot-actions">
+      <a class="hub-link" id="hubLink" href="../" data-i18n="hubLink">← 종합 허브</a>
+    </div>
+    <div class="ver" id="verLine" data-i18n="verLine">v1.0.0 · 2026-12-30 04:10 KST 기준 · KR/GL UTC+9</div>
+  </footer>
+</div>
+
+<div class="modal-backdrop" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="mh-main">
+        <span class="modal-kicker" data-i18n="noticeKicker">림버스 대시보드 · 기준 안내</span>
+        <h3 class="modal-title" id="noticeTitle" data-i18n="noticeTitle">관리자 업무 일지 v1.0.0</h3>
+        <p class="modal-sub" data-i18n="noticeSub">2026-12-30 04:10 KST 기준 · KR/GL 범위</p>
+      </div>
+      <button class="modal-x" type="button" id="closeNoticeX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
+    </div>
+    <div class="modal-body" id="noticeBody"></div>
+    <div class="modal-foot">
+      <div class="modal-src" data-i18n="noticeFoot">출처: Steam 공식 공지 · 공식 배너 · 위키 교차 확인</div>
+      <button class="btn-close" type="button" id="closeNoticeBtn" data-i18n="closeBtn">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="mh-main">
+        <span class="modal-kicker" id="infoKicker"></span>
+        <h3 class="modal-title" id="infoTitle"></h3>
+        <p class="modal-sub" id="infoSub"></p>
+      </div>
+      <button class="modal-x" type="button" id="closeInfoX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
+    </div>
+    <div class="modal-body" id="infoBody"></div>
+    <div class="modal-foot">
+      <div class="modal-src" id="infoSrc"></div>
+      <button class="btn-close" type="button" id="closeInfoBtn" data-i18n="closeBtn">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="배너 크게 보기" data-i18n-aria="lightboxAria">
+  <button class="lightbox-x" type="button" id="lightboxX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
+  <img id="lightboxImg" alt="" />
+  <div class="lightbox-cap" id="lightboxCap"></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ============================================================
+  // 0. Storage · language · decoration
+  // ============================================================
+  var LANG_KEY = "limbus_lang";
+  var VIEW_KEY = "limbus_view";
+  var TAB_KEY = "limbus_tab";
+  var NOW = Date.now();
+  var DAY = 86400000;
+
+  function readLang() {
+    try { var s = localStorage.getItem(LANG_KEY); if (s === "en" || s === "ko") return s; } catch (e) {}
+    return "ko";
+  }
+  var lang = readLang();
+  function t(ko, en) { return lang === "en" ? en : ko; }
+  function L(o) { if (!o) return ""; if (typeof o === "string") return o; return (lang === "en" && o.en) ? o.en : o.ko; }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function getVal(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function setVal(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function delVal(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function getFlag(k) { return getVal(k) === "1"; }
+  function setFlag(k, on) { if (on) setVal(k, "1"); else delVal(k); }
+  function fmtNum(n) { return String(Math.max(0, Math.round(Number(n) || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function asset(file) { return "assets/" + (lang === "en" ? "en_" : "kr_") + file + ".jpg"; }
+
+  function splitSentences(str) {
+    str = String(str == null ? "" : str);
+    if (!str) return [];
+    var out = [], start = 0, re = /[.!?]\s+(?=[가-힣A-Z「“‘(])/g, m;
+    while ((m = re.exec(str))) {
+      var prev = str.slice(Math.max(0, m.index - 8), m.index + 1);
+      if (/\b(?:e\.g|i\.e|vs|Mr|Dr|No)\.$/.test(prev)) continue;
+      out.push(str.slice(start, m.index + 1));
+      start = m.index + m[0].length;
+    }
+    out.push(str.slice(start));
+    return out.filter(function (x) { return x && x.trim(); }).map(function (x) { return x.trim(); });
+  }
+  function sentHTML(str) {
+    return splitSentences(str).map(function (x) {
+      return '<span class="sent">' + esc(x) + '</span>';
+    }).join(" ");
+  }
+  function sentInlineHTML(str) {
+    return splitSentences(str).map(esc).join("<br>");
+  }
+
+  function decorateQuotes(root) {
+    if (!root || !document.createTreeWalker) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i], p = n.parentNode;
+      if (!p || p.nodeType !== 1) continue;
+      if (p.closest(".nb, .bq, script, style, noscript, textarea, option")) continue;
+      var txt = n.nodeValue || "";
+      if (txt.indexOf("「") < 0) continue;
+      var re = /「[^」]{1,18}」/g, m, last = 0, frag = null;
+      while ((m = re.exec(txt))) {
+        if (!frag) frag = document.createDocumentFragment();
+        if (m.index > last) frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
+        var sp = document.createElement("span");
+        var after = txt.charAt(m.index + m[0].length);
+        sp.className = "bq" + (after && /[:：,，.。)）;；]/.test(after) ? " bq-p" : "");
+        sp.textContent = m[0];
+        frag.appendChild(sp);
+        last = m.index + m[0].length;
+      }
+      if (frag) {
+        if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+        p.replaceChild(frag, n);
+      }
+    }
+  }
+
+  function decorateParens(root) {
+    if (!root || !document.createTreeWalker) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    var tokRe = /[^\s<&][^\s<&]*[-~][^\s<&]*/g;
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i], p = n.parentNode;
+      if (!p || p.nodeType !== 1) continue;
+      if (p.closest(".paren-nb, script, style, noscript, textarea, option")) continue;
+      var txt = n.nodeValue || "";
+      if (txt.indexOf("(") < 0) continue;
+      var frag = null, last = 0, pos = 0;
+      while (pos < txt.length) {
+        if (txt.charAt(pos) === "(") {
+          var depth = 0, j = pos, close = -1;
+          for (; j < txt.length; j++) {
+            if (txt.charAt(j) === "(") depth++;
+            else if (txt.charAt(j) === ")") { depth--; if (depth === 0) { close = j; break; } }
+          }
+          if (close > pos) {
+            if (!frag) frag = document.createDocumentFragment();
+            if (pos > last) frag.appendChild(document.createTextNode(txt.slice(last, pos)));
+            var wrap = document.createElement("span");
+            wrap.className = "paren-nb";
+            wrap.appendChild(document.createTextNode("("));
+            var inner = txt.slice(pos + 1, close), tl = 0, m;
+            tokRe.lastIndex = 0;
+            while ((m = tokRe.exec(inner))) {
+              if (m.index > tl) wrap.appendChild(document.createTextNode(inner.slice(tl, m.index)));
+              var pt = document.createElement("span");
+              pt.className = "pt";
+              pt.textContent = m[0];
+              wrap.appendChild(pt);
+              tl = m.index + m[0].length;
+            }
+            if (tl < inner.length) wrap.appendChild(document.createTextNode(inner.slice(tl)));
+            wrap.appendChild(document.createTextNode(")"));
+            frag.appendChild(wrap);
+            pos = close + 1; last = pos; continue;
+          }
+        }
+        pos++;
+      }
+      if (frag) {
+        if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+        p.replaceChild(frag, n);
+      }
+    }
+  }
+  function decorate(root) {
+    if (!root) return;
+    decorateQuotes(root);
+    decorateParens(root);
+    decorateJos(root);
+  }
+
+  // Closing bracket/quote + Korean particle glue: keeps "]을", "」가", ")과" together
+  var JO_PART = "으로|에서|까지|부터|을|를|이|가|은|는|로|의|와|과|도|에|만|뿐";
+  var JO_LEAD_RE = new RegExp("^(?:" + JO_PART + ")(?![가-힣])");
+  function joCloseChar(ch) { return ch === "]" || ch === ")" || ch === "」" || ch === "”"; }
+  function decorateJos(root) {
+    if (!root || !document.createTreeWalker) return;
+    var i, n, p, txt, m, last, frag, walker, nodes;
+    walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    var sameRe = new RegExp("(\\[[^\\[\\]]{1,16}\\]|[\\]\\)」”])(?:" + JO_PART + ")(?![가-힣])", "g");
+    for (i = 0; i < nodes.length; i++) {
+      n = nodes[i]; p = n.parentNode;
+      if (!p || p.nodeType !== 1) continue;
+      if (p.closest && p.closest(".jo-nb, .jo-wrap, script, style, noscript, textarea, option")) continue;
+      txt = n.nodeValue || "";
+      if (!/[\]\)」”]/.test(txt)) continue;
+      sameRe.lastIndex = 0; last = 0; frag = null;
+      while ((m = sameRe.exec(txt))) {
+        if (!frag) frag = document.createDocumentFragment();
+        if (m.index > last) frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
+        var sp = document.createElement("span");
+        sp.className = "jo-nb";
+        sp.textContent = m[0];
+        frag.appendChild(sp);
+        last = m.index + m[0].length;
+      }
+      if (frag) {
+        if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+        p.replaceChild(frag, n);
+      }
+    }
+    walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (i = 0; i < nodes.length; i++) {
+      n = nodes[i]; p = n.parentNode;
+      if (!p || p.nodeType !== 1) continue;
+      if (p.closest && p.closest(".jo-nb, .jo-wrap, script, style, noscript, textarea, option")) continue;
+      txt = n.nodeValue || "";
+      var lm = JO_LEAD_RE.exec(txt);
+      if (!lm) continue;
+      var prev = n.previousSibling;
+      while (prev && prev.nodeType === 3 && !(prev.nodeValue || "")) prev = prev.previousSibling;
+      if (!prev || prev.nodeType !== 1) continue;
+      if (prev.closest && prev.closest(".jo-wrap")) continue;
+      var cs = window.getComputedStyle ? window.getComputedStyle(prev) : null;
+      if (cs && cs.display && cs.display.indexOf("inline") !== 0) continue;
+      var jo = lm[0], rest = txt.slice(jo.length);
+      var jut = document.createElement("span");
+      jut.className = "jo-nb";
+      if (cs && cs.whiteSpace === "nowrap") {
+        jut.textContent = jo;
+        prev.appendChild(jut);
+      } else {
+        var pl = prev.lastChild;
+        while (pl && pl.nodeType !== 1 && pl.nodeType !== 3) pl = pl.previousSibling;
+        if (!pl || pl.nodeType !== 3) continue;
+        var pv = pl.nodeValue || "";
+        if (!pv) continue;
+        var closeCh = pv.charAt(pv.length - 1);
+        if (!joCloseChar(closeCh)) continue;
+        pl.nodeValue = pv.slice(0, -1);
+        jut.textContent = closeCh + jo;
+        prev.appendChild(jut);
+        if (/(^|\s)bq(\s|$)/.test(prev.className || "")) prev.className += " jo-in";
+      }
+      if (rest) n.nodeValue = rest; else p.removeChild(n);
+    }
+  }
+
+  // ============================================================
+  // 1. Time helpers
+  // ============================================================
+  function parseKST(s) { return Date.parse(s); }
+  function browserOffsetMin() { return new Date().getTimezoneOffset(); }
+  function browserIsUtc9() { return browserOffsetMin() === -540; }
+  function kstParts(ms) {
+    var d = new Date(ms + 9 * 3600000);
+    return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), hh: d.getUTCHours(), mm: d.getUTCMinutes() };
+  }
+  function pad2(n) { return n < 10 ? "0" + n : "" + n; }
+  function kstDate(ms, year) {
+    var p = kstParts(ms);
+    if (lang === "en") {
+      var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      return months[p.m - 1] + " " + p.d + (year ? ", " + p.y : "") + " " + pad2(p.hh) + ":" + pad2(p.mm);
+    }
+    return (year ? p.y + "." : "") + p.m + "/" + p.d + " " + pad2(p.hh) + ":" + pad2(p.mm);
+  }
+  function localDate(ms) {
+    var d = new Date(ms);
+    var y = d.getFullYear(), m = d.getMonth() + 1, day = d.getDate(), hh = d.getHours(), mm = d.getMinutes();
+    if (lang === "en") {
+      var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      return months[m - 1] + " " + day + " " + pad2(hh) + ":" + pad2(mm);
+    }
+    return m + "/" + day + " " + pad2(hh) + ":" + pad2(mm);
+  }
+  function dateRangeHTML(start, end, withLocal) {
+    if (lang === "en") {
+      var a = kstDate(start) + " – " + kstDate(end) + " UTC+9";
+      var html = '<span class="date">' + esc(a) + '</span>';
+      if (withLocal && !browserIsUtc9()) {
+        html += '<span class="local">Local: ' + esc(localDate(start) + " – " + localDate(end)) + '</span>';
+      }
+      return html;
+    }
+    return '<span class="date">' + esc(kstDate(start) + " – " + kstDate(end)) + '</span>';
+  }
+  function singleDateHTML(ms, withLocal) {
+    if (lang === "en") {
+      var html = '<span class="date">' + esc(kstDate(ms) + " UTC+9") + '</span>';
+      if (withLocal && !browserIsUtc9()) html += '<span class="local">Local: ' + esc(localDate(ms)) + '</span>';
+      return html;
+    }
+    return '<span class="date">' + esc(kstDate(ms)) + '</span>';
+  }
+  function ddayInfo(ms, startMode) {
+    var diff = ms - NOW;
+    if (diff <= 0) return { label: t("종료", "ENDED"), cls: "ended", num: 0 };
+    var d = Math.ceil(diff / DAY);
+    return { label: "D-" + d + (startMode ? t(" 시작", " OPEN") : ""), cls: d <= 3 ? "hot" : "", num: d };
+  }
+  function ddayShort(ms, startMode) {
+    var x = ddayInfo(ms, startMode);
+    return x.num ? "D-" + x.num : t("종료", "END");
+  }
+  function statusInfo(item) {
+    if (item.start && NOW < item.start) {
+      var sd = ddayInfo(item.start, true);
+      return { label: sd.label, cls: "upcoming" };
+    }
+    if (item.end) {
+      var ed = ddayInfo(item.end, false);
+      return { label: ed.label, cls: ed.num <= 3 ? "hot" : (ed.num ? "" : "ended") };
+    }
+    return { label: t("상시", "ALWAYS"), cls: "permanent" };
+  }
+
+  // ============================================================
+  // 2. Data
+  // ============================================================
+  var BANNERS = [
+    {
+      id: "ishmael", img: "ishmael", tag: "new",
+      kind: { ko: "000 인격", en: "000 Identity" },
+      name: { ko: "오트쿠튀르:: 르누아르 B2F 염색실 이스마엘", en: "Haute Couture::Le Noir B2F Dyehouse Ishmael" },
+      chips: [{ ko: "충전", en: "Charge" }, { ko: "진동", en: "Tremor" }],
+      affinity: { ko: "분노", en: "Wrath" }, affinityKey: "wrath",
+      dmg: { ko: "타격", en: "Blunt" },
+      faction: { ko: "르누아르 · 시지프", en: "Le Noir · Sisyphe" },
+      role: { ko: "진동 폭발 · 광역 난사", en: "Tremor Burst · AoE volley" },
+      bannerName: { ko: "신규 인격 · E.G.O 특정 추출", en: "New Identity & E.G.O Target Extraction" },
+      obtain: { ko: "추출 · 이상 200 교환 · 12/31 자판기(자아 파편 400)", en: "Extraction · Ideality 200 exchange · Dispenser from Dec 31 (400 Egoshards)" },
+      start: parseKST("2026-12-24T12:00:00+09:00"), end: parseKST("2027-01-07T10:00:00+09:00"),
+      summary: {
+        ko: "시즌 8 신규 000 인격. 보존과 신속을 쌓아 진동 폭발로 전환하고, 속도 우위와 합 승리로 코인 위력을 끌어올린다. 같은 르누아르 인격과 함께 쓸 때 보호막과 반격이 붙는다.",
+        en: "New Season 8 000 Identity. Builds Preservation and Haste, converts them into Tremor Bursts, and snowballs coin power with Speed advantage and clash wins. Gains a shield and counters alongside other Le Noir Identities."
+      },
+      bullets: [
+        { ko: "실 걸기(스킬 1): 보존을 3 소모해 최종 위력 +1, 보존 6 획득. 적중 시 진동·염색실을 부여하고 신속을 4 소모해 이 코인을 다시 쓴다.", en: "Threading (S1): Spend 3 Preservation for +1 final power and gain 6 Preservation. On hit, inflict Tremor and Dyed Thread, then spend 4 Haste to reuse the coin." },
+        { ko: "환봉과 본봉(스킬 2): 속도가 대상보다 빠르면 위력이 오른다. 합 승리 시 신속을 얻고, 글로스 미디엄 상태면 염색실을 더 부여한다.", en: "Chainstitch and Lockstitch (S2): Gains power when faster than the target. Winning a clash grants Haste, and Gloss Medium adds extra Dyed Thread." },
+        { ko: "삼봉 레인보우 오버로크(스킬 3): 광역 난사. 글로스 미디엄을 얻고 보존을 소모해 위력과 속도조절장치 가속을 쌓는다. 조건을 갖추면 모든 코인이 파괴 불가 코인이 된다.", en: "2-needle Bottom Coverstitch Rainbow Overlock (S3): Unfocused Volley. Gains Gloss Medium, spends Preservation for power and Stitch Count Regulator Acceleration, and turns every coin Unbreakable once its conditions are met." },
+        { ko: "방어 시동: 합 가능한 반격. 속도 우위와 보존 조건을 갖추면 스킬 3으로 대체해 공격한다.", en: "Revving Up (Defense): A clashable counter. With Speed advantage and enough Preservation it replaces itself with Skill 3." },
+        { ko: "패시브: 초고속 SPM은 보존을 진동 위력과 신속으로 바꾸고, 컬러 스티치는 염색실을 뿌린다. 자동 보호 모드는 보존 위력에 비례한 보호막을 주고, 르누아르 인격이 공격에 쓰러지면 스킬 1로 반격한다.", en: "Passives: Ultra-High-Speed SPM turns Preservation into Tremor potency and Haste, Color Stitch spreads Dyed Thread, and Automatic Safestitch Mode grants a shield based on Preservation and counters with Skill 1 when a Le Noir Identity is struck down." }
+      ],
+      keywords: { ko: "충전 · 진동 · 염색실 · 보존 · 신속", en: "Charge · Tremor · Dyed Thread · Preservation · Haste" },
+      status: { ko: "글로스 미디엄 · 스티치 카운트 조절기 가속", en: "Gloss Medium · Stitch Count Regulator Acceleration" },
+      periodNote: {
+        ko: "12/24 12:00 신규 특정 추출 시작. 같은 배너에서 HE E.G.O 특별 편성 : 크리스마스의 노동 돈키호테와 함께 등장한다. 시즌 8 인격이라 출시 1주 뒤인 12/31부터 자판기에서 자아 파편 400개로 교환할 수 있다.",
+        en: "New Target Extraction from Dec 24 12:00, sharing the banner with the HE E.G.O TV Special: Christmas Shift Don Quixote. As a Season 8 Identity it joins the Dispenser for 400 Ishmael Egoshards one week after release, on Dec 31."
+      },
+      pity: { ko: "200 이상 교환 대상 · 배너 종료 시 남은 이상은 실로 전환", en: "Ideality 200 exchange target · unspent Ideality converts to Thread when the banner ends" },
+      source: { ko: "Steam 2026.12.24 신규 인격·E.G.O 정보 안내 · 특정 추출 공지 · limbuscompany.tools · limbus.haneuk.com", en: "Steam Dec 24, 2026 new Identity & E.G.O notice · Target Extraction notice · limbuscompany.tools · limbus.haneuk.com" }
+    },
+    {
+      id: "don", img: "don", tag: "new",
+      kind: { ko: "HE E.G.O", en: "HE E.G.O" },
+      name: { ko: "특별 편성 : 크리스마스의 노동 돈키호테", en: "TV Special: Christmas Shift Don Quixote" },
+      chips: [{ ko: "진동", en: "Tremor" }, { ko: "호흡", en: "Poise" }],
+      affinity: { ko: "오만", en: "Pride" }, affinityKey: "pride",
+      dmg: { ko: "타격", en: "Blunt" },
+      faction: { ko: "특별 편성", en: "TV Special" },
+      role: { ko: "호흡·진동 서포터 · 휴일근로수당", en: "Poise/Tremor support · Holiday Shift Premium" },
+      bannerName: { ko: "신규 인격 · E.G.O 특정 추출", en: "New Identity & E.G.O Target Extraction" },
+      obtain: { ko: "추출 · 이상 200 교환", en: "Extraction · Ideality 200 exchange" },
+      start: parseKST("2026-12-24T12:00:00+09:00"), end: parseKST("2027-01-07T10:00:00+09:00"),
+      summary: {
+        ko: "시즌 8 HE E.G.O. 공격 전 호흡을 쌓고 진동을 폭발시키며, 아군과 적 모두에게 휴일근로수당을 부여한다. 크리스마스·홀리데이 E.G.O 5종을 환상 해석 4단계로 올리면 켜지는 시너지의 중심이다.",
+        en: "Season 8 HE E.G.O. Builds Poise before attacking, detonates Tremor, and applies Holiday Shift Premium to allies and enemies alike. It anchors the five-EGO Threadspin Tier 4 synergy that turns on the Christmas and Holiday set."
+      },
+      bullets: [
+        { ko: "각성: 편성 순서가 가장 빠른 아군(최대 공명 수)의 호흡 횟수를 4 올린다. 공격 종료 시 모든 아군 인격과 지정 가능한 모든 적에게 휴일근로수당 2를 부여한다.", en: "Awakening: Raises Poise Count by 4 on the earliest-deployed allies (up to the Reson count). At attack end, applies 2 Holiday Shift Premium to every ally and every targetable enemy." },
+        { ko: "적중 시 진동 횟수를 늘리고 진동을 부여한 뒤 진동 폭발을 일으킨다. 자신이 전장에 있던 누적 턴 수 × 5%(최대 40%)만큼 메인 타겟 피해가 오른다.", en: "On hit, raises Tremor Count, inflicts Tremor and triggers Tremor Burst. Damage to the main target rises by 5% per cumulative turn on the field, up to 40%." },
+        { ko: "침식: 대상을 무작위로 정해 공격하고 코인마다 호흡 위력 대신 기본 위력이 깎인다. 공격 종료 시 휴일근로수당을 부여하며, 코인이 깨지지 않으면 출혈과 진동 횟수를 더한다.", en: "Corrosion: Targets random enemies and loses base power per cracked coin. At attack end it applies Holiday Shift Premium and adds Bleed and Tremor Count when coins stay unbroken." },
+        { ko: "시너지 성탄절 선물과 크리스마스 트리와 우는 아이: 이 E.G.O와 홀리데이 히스클리프 · 홀리데이 오티스 · 크리스마스 악몽 이스마엘 · 크리스마스 악몽 그레고르를 모두 환상 해석 4단계까지 올리면 발동한다.", en: "Synergy Holiday Gifts, Christmas Trees, and a Bawling Child: activates when this E.G.O, Holiday Heathcliff, Holiday Outis, Christmas Nightmare Ishmael and Christmas Nightmare Gregor are all at Threadspin Tier 4." },
+        { ko: "수치: E.G.O 자원 오만 4 · 정신력 소모 25 · 침식 확률 25% · 공격 가중치 3 · 최대 위력 24.", en: "Stats: 4 Pride E.G.O resources · 25 SP cost · 25% corrosion chance · attack weight 3 · max power 24." }
+      ],
+      keywords: { ko: "진동 · 호흡 · 휴일근로수당 · 성탄절 선물과 크리스마스 트리와 우는 아이", en: "Tremor · Poise · Holiday Shift Premium · Holiday Gifts, Christmas Trees, and a Bawling Child" },
+      status: { ko: "휴일근로수당 · 선물 상자 · 울보", en: "Holiday Shift Premium · Gift Box · Crybaby" },
+      periodNote: {
+        ko: "신규 000 인격과 같은 특정 추출에 등장하며, 추출 또는 이상 200 교환으로 얻는다. 침식 스킬이 있어 정신력이 음수일 때 사용하면 확률이 25%부터 올라간다. 같은 시너지의 기존 E.G.O 4종도 12/24 업데이트로 시너지 탭이 추가됐다.",
+        en: "Shares the new 000 Identity banner and is obtained by extraction or the Ideality 200 exchange. Because it has a Corrosion, its corrosion chance starts at 25% while SP is negative. The four older E.G.O in the same synergy gained a synergy tab in the Dec 24 update."
+      },
+      pity: { ko: "200 이상 교환 대상 · 이전 시즌 E.G.O는 상시 추출 풀에 없음", en: "Ideality 200 exchange target · prior-season E.G.O is not in the standard extraction pool" },
+      source: { ko: "Steam 2026.12.24 신규 인격·E.G.O 정보 안내 · 정기 업데이트 안내 · limbuscompany.tools", en: "Steam Dec 24, 2026 new Identity & E.G.O notice · regular update notice · limbuscompany.tools" }
+    }
+  ];
+
+  var EXTRA_BANNERS = [
+    {
+      id: "outis", ord: "03", tag: "target",
+      kind: { ko: "특정 추출", en: "Target Extraction" },
+      chips: [{ ko: "오티스", en: "Outis" }],
+      obtain: { ko: "추출 · 이상 200 교환", en: "Extraction · Ideality 200 exchange" },
+      name: { ko: "특정 추출 [오티스]", en: "Target Extraction: Outis" },
+      sub: { ko: "오티스 3성 인격 9종 · E.G.O 3종 · 12/24 12:00 ~ 1/7 10:00", en: "9 Outis 3★ Identities · 3 E.G.O · Dec 24 12:00 – Jan 7 10:00" },
+      faction: { ko: "오티스 전용", en: "Outis only" },
+      role: { ko: "오티스 인격·E.G.O 풀", en: "Outis Identity & E.G.O pool" },
+      bannerName: { ko: "특정 추출 [오티스]", en: "Target Extraction: Outis" },
+      start: parseKST("2026-12-24T12:00:00+09:00"), end: parseKST("2027-01-07T10:00:00+09:00"),
+      summary: { ko: "오티스 전용 특정 추출. 오티스의 3성 인격 9종과 E.G.O 3종이 픽업된다.", en: "An Outis-only Target Extraction featuring nine Outis 3★ Identities and three E.G.O." },
+      bullets: [
+        { ko: "3성 인격 9종: 거미집 중지 아비 오티스 · LCA 우제트 선봉 3팀 팀장 오티스 · T사 3등급 강력징수직 직원 오티스 · 흑수 - 묘 오티스 · 라만차랜드 이발사 오티스 · W사 3등급 정리 요원 팀장 오티스 · 워더링하이츠 치프 버틀러 오티스 · 어금니 사무소 해결사 오티스 · 남부 세븐 협회 6과 부장 오티스.", en: "Nine 3★ Identities: The House of Spiders: The Middle Nursefather Outis, LCA Udjat Vanguard Team 3 Leader Outis, T Corp. Class 3 Collection Staff Outis, Heishou Pack - Mao Outis, La Manchaland Barber Outis, W Corp. L3 Cleanup Captain Outis, Wuthering Heights Chief Butler Outis, Molar Office Fixer Outis, and South Seven Assoc. Section 6 Director Outis." },
+        { ko: "E.G.O 3종: 차원찢개(HE) · 홀리데이(HE) · 공즉시색(TETH).", en: "Three E.G.O: Dimension Shredder (HE), Holiday (HE), and Ya Śūnyatā Tad Rūpam (TETH)." },
+        { ko: "3성 1종당 확률 0.16%. 200 이상 교환으로 원하는 3성 오티스 인격 1종을 고를 수 있다.", en: "Each 3★ appears at 0.16%. The Ideality 200 exchange lets you pick one featured Outis 3★ Identity." }
+      ],
+      keywords: { ko: "오티스 전용 특정 추출", en: "Outis-only Target Extraction" },
+      status: { ko: "팔레트 아나운서 동시 등장", en: "Palette announcer also available" },
+      periodNote: { ko: "12/24 12:00 ~ 1/7 10:00 KST. 같은 기간 팔레트 아나운서가 일반·특정 추출과 이상 교환에 등장한다.", en: "Dec 24 12:00 – Jan 7 10:00 UTC+9. The Palette announcer is also available on extraction and Ideality exchange during the same window." },
+      pity: { ko: "200 이상 교환 · 배너 종료 시 이상은 실로 전환", en: "Ideality 200 exchange · unspent Ideality converts to Thread at banner end" },
+      source: { ko: "Steam 2026.12.24 정기 업데이트 안내 · 특정 추출 공지 · haleta 정리", en: "Steam Dec 24, 2026 regular update notice · Target Extraction notice · haleta summary" }
+    },
+    {
+      id: "index", ord: "04", tag: "target",
+      kind: { ko: "특정 추출", en: "Target Extraction" },
+      chips: [{ ko: "호흡", en: "Poise" }, { ko: "침잠", en: "Sinking" }],
+      obtain: { ko: "추출 · 이상 200 교환", en: "Extraction · Ideality 200 exchange" },
+      name: { ko: "특정 추출 [검지]", en: "Target Extraction: The Index" },
+      sub: { ko: "3성 3종 · 1종당 0.48% · 12/24 12:00 ~ 1/7 10:00", en: "3 featured 3★ · 0.48% each · Dec 24 12:00 – Jan 7 10:00" },
+      faction: { ko: "검지 세력", en: "The Index" },
+      role: { ko: "호흡 · 침잠 덱", en: "Poise · Sinking team" },
+      bannerName: { ko: "특정 추출 [검지]", en: "Target Extraction: The Index" },
+      start: parseKST("2026-12-24T12:00:00+09:00"), end: parseKST("2027-01-07T10:00:00+09:00"),
+      summary: { ko: "검지 세력 특정 추출. 3성 3종이 1종당 0.48%로 픽업되며, 호흡과 침잠을 한 배너에서 함께 노릴 수 있다.", en: "An Index faction Target Extraction with three 3★ at 0.48% each, letting you chase Poise and Sinking from one banner." },
+      bullets: [
+        { ko: "거미집 검지 아비 이상: 호흡 기반의 3성 인격.", en: "The House of Spiders: The Index Nursefather Yi Sang, a Poise-based 3★ Identity." },
+        { ko: "검지 대행자 - 개화 E.G.O::대행 돈키호테: 침잠과 호흡을 함께 쓰는 3성 인격.", en: "The Index Proxy - Effloresced E.G.O::Procuration Don Quixote, a 3★ Identity blending Sinking and Poise." },
+        { ko: "검지 수행자 [쪽지] 파우스트: 3성 인격.", en: "The Index Proselyte [Paper Slip] Faust, a 3★ Identity." },
+        { ko: "200 이상 교환으로 3종 중 원하는 1종을 고른다.", en: "The Ideality 200 exchange lets you pick one of the three." }
+      ],
+      keywords: { ko: "호흡 · 침잠", en: "Poise · Sinking" },
+      status: { ko: "팔레트 아나운서 동시 등장", en: "Palette announcer also available" },
+      periodNote: { ko: "12/24 12:00 ~ 1/7 10:00 KST. 이상과 돈키호테를 함께 노리는 덱이라면 우선순위가 높다는 평가가 있다 [커뮤니티 정리].", en: "Dec 24 12:00 – Jan 7 10:00 UTC+9. Community guides rate it the strongest of the three banners for a combined Yi Sang and Don Quixote team." },
+      pity: { ko: "200 이상 교환 · 배너 종료 시 이상은 실로 전환", en: "Ideality 200 exchange · unspent Ideality converts to Thread at banner end" },
+      source: { ko: "Steam 2026.12.24 정기 업데이트 안내 · 특정 추출 공지 · GachaCalculator 정리", en: "Steam Dec 24, 2026 regular update notice · Target Extraction notice · GachaCalculator summary" }
+    }
+  ];
+
+  var UPCOMING = [
+    {
+      id: "up-dec31", tag: "next", ord: "01",
+      name: { ko: "12/31 정기 업데이트 — 도상구축 개선", en: "Dec 31 update — Schemacraft changes" },
+      sub: { ko: "점검 10:00~12:00 · 도상구축 06:00부터 입장 제한 · 점검 보상 광기 300", en: "Maintenance 10:00–12:00 · Schemacraft locked from 06:00 · 300 Lunacy" }
+    },
+    {
+      id: "up-105", tag: "next", ord: "02",
+      name: { ko: "Chapter 10.5 — Raindrops Keep Falling on My Head", en: "Chapter 10.5 — Raindrops Keep Falling on My Head" },
+      sub: { ko: "2027-01-07 12:00 ~ 02-04 10:00 KST · 인터벌로 12", en: "Jan 7 12:00 – Feb 4 10:00 UTC+9 · Intervallo 12" }
+    },
+    {
+      id: "up-jan", tag: "next", ord: "03",
+      name: { ko: "1/7 도상구축 패스 100레벨 · 1/14 정보 표시 개선", en: "Jan 7 Schemacraft Pass cap 100 · Jan 14 info display" },
+      sub: { ko: "1/14 목표: 탐험·덱 구성 정보 표시 개선 · 날짜는 공지 목표", en: "Jan 14 target: exploration and deck-building info display · dates are targets" }
+    }
+  ];
+
+  var EVENTS = [
+    {
+      id: "xmas", start: parseKST("2026-12-24T12:00:00+09:00"), end: parseKST("2027-01-21T06:00:00+09:00"),
+      title: { ko: "크리스마스 출석 이벤트", en: "Christmas Attendance Check Event" },
+      reward: { ko: "10연차 추출 티켓 1 · 추출 티켓 5 · 인격 학습 티켓 IV 75 · UI 스킨 · 오티스 외형 투영", en: "1 Decaextraction Ticket, 5 Extraction Tickets, 75 Identity Training Ticket IV, UI skin, Outis Façade" },
+      desc: {
+        ko: "14일 출석 이벤트. 매일 06:00 KST에 하루치가 열리고, 1/6 06:00에는 14일차 보상까지 전부 해금된다. 7일차에 UI 스킨, 14일차에 오티스 외형 투영을 받는다. 주요 이야기 0-4 클리어로 개방하며, 유료 광기로 출석 일수를 보충할 수 있다.",
+        en: "A 14-day login event. One day opens each day at 06:00 UTC+9 and all 14 days unlock at 06:00 on Jan 6. Day 7 gives a UI skin and day 14 gives the Outis Façade. Opens after Canto 0-4, and paid Lunacy can make up missed attendance."
+      },
+      tip: {
+        ko: "1/21 06:00 KST 전에 직접 받아야 한다. 일차별 보상: 10연차 추출 티켓 1 · 배너 · 인격 학습 티켓 IV 25 · 장식 · 추출 티켓 2 · 학습 티켓 IV 25 · UI 스킨 · E.G.O 모듈 1 · 학습 티켓 IV 25 · 특별 배너 · 추출 티켓 3 · 특별 티켓 장식 · 학습 티켓 IV 25 · 오티스 외형 투영.",
+        en: "Claim before Jan 21 06:00 UTC+9. Day list: Decaextraction Ticket, banner, Training Ticket IV ×25, deco, 2 Extraction Tickets, Ticket IV ×25, UI skin, one E.G.O module, Ticket IV ×25, special banner, 3 Extraction Tickets, special ticket deco, Ticket IV ×25, and the Outis Façade."
+      }
+    },
+    {
+      id: "bokgak", start: parseKST("2026-12-10T12:00:00+09:00"), end: parseKST("2027-01-07T10:00:00+09:00"),
+      title: { ko: "8.5장 절차탁춘 복각 (BokGak)", en: "Ch. 8.5 Spring Cultivation BokGak" },
+      reward: { ko: "지·용·인 기초 입문서 20개 → 추출 티켓 1장 (최대 20장) · 신규 배포 아나운서", en: "20 Basics manuals → 1 Extraction Ticket (up to 20) · new announcer" },
+      desc: {
+        ko: "전투 스테이지·거울 던전·육성·업적으로 지·용·인 기초 입문서를 모아 보상을 교환한다. 이벤트 기간은 1/7 10:00까지, 보상 교환 기간은 1/14 10:00까지다. Hard 난이도와 스토리 보이스가 추가됐다.",
+        en: "Collect Basics manuals from battle stages, the Mirror Dungeon, growth and achievements, and trade them for rewards. The event runs to Jan 7 10:00 and the exchange to Jan 14 10:00. Hard mode and story voice-over were added."
+      },
+      tip: {
+        ko: "특화 인격을 편성만 해도 이벤트 재화 보너스가 붙는다. 흑수 - 오 필두 이상 +40%, 흑수 - 유 싱클레어 +40%, 가주 후보 이스마엘 +40%, LCB 수감자 싱클레어 +20%. 거울 던전 5층 Hard에는 복각 테마팩이 고정으로 나온다.",
+        en: "Fielding the bonus Identities raises event currency: Heishou Pack - Wu Branch Adept Yi Sang +40%, Heishou Pack - You Branch Sinclair +40%, Family Hierarch Candidate Ishmael +40%, and LCB Sinner Sinclair +20%. Floor 5 Hard of the Mirror Dungeon guarantees the rerun theme pack."
+      }
+    },
+    {
+      id: "matchflame", start: parseKST("2026-12-10T12:00:00+09:00"), end: parseKST("2026-12-31T10:00:00+09:00"),
+      title: { ko: "성냥불 E.G.O 환상 해석 재화 우편", en: "4th Match Flame E.G.O mail" },
+      reward: { ko: "환상 해석 재화 우편 3통 + 시즌 1 배틀패스 E.G.O 선택권 3장", en: "3 mails of Threadspin materials + 3 Season 1 Pass E.G.O tickets" },
+      desc: {
+        ko: "이상의 4번째 성냥불(TETH), 료슈·로쟈의 4번째 성냥불(HE)을 환상 해석 1~5단계까지 올리는 재화(끈·자아 파편·해석사슬)와 시즌 1 배틀패스 E.G.O 선택권을 우편 3통으로 지급한다. 이상은 끈 225·자아 파편 90·해석사슬 150, 료슈와 로쟈는 각각 끈 260·자아 파편 100·해석사슬 175다.",
+        en: "Three mails deliver everything needed to raise the 4th Match Flame E.G.O of Yi Sang (TETH), Ryōshū and Rodion (HE) from Threadspin Tier 1 to 5, plus three Season 1 Pass E.G.O tickets. Yi Sang gets 225 Thread, 90 Egoshards and 150 Spinchains; Ryōshū and Rodion get 260 Thread, 100 Egoshards and 175 Spinchains each."
+      },
+      tip: {
+        ko: "12/31 10:00 KST 전에 계정을 만든 모든 관리자가 계정당 1회 받을 수 있다. 이미 보유하거나 강화했어도 구성은 같다. 우편 보관은 7일이다.",
+        en: "Every account created before Dec 31 10:00 UTC+9 receives it once, even if the E.G.O is already owned or upgraded. Each mail expires after seven days."
+      }
+    },
+    {
+      id: "mail1224", start: parseKST("2026-12-24T12:00:00+09:00"), end: parseKST("2026-12-31T10:00:00+09:00"),
+      title: { ko: "12/24 점검 · 업데이트 보상", en: "Dec 24 maintenance reward" },
+      reward: { ko: "광기 300", en: "300 Lunacy" },
+      desc: { ko: "12/24 정기 점검 보상. 게임 내 우편으로 지급되고 12/31 10:00 KST까지 받을 수 있다.", en: "The Dec 24 maintenance reward, paid by in-game mail and claimable until Dec 31 10:00 UTC+9." },
+      tip: { ko: "우편 수령 기한은 지급 후 7일. 다른 우편과 함께 12/31 10:00 전에 정리하는 편이 안전하다.", en: "Mail expires seven days after delivery. Clear it with the other mails before Dec 31 10:00." }
+    },
+    {
+      id: "mail1231", start: parseKST("2026-12-31T12:00:00+09:00"), end: parseKST("2027-01-07T10:00:00+09:00"),
+      title: { ko: "12/31 정기 점검 보상", en: "Dec 31 maintenance reward" },
+      reward: { ko: "광기 300", en: "300 Lunacy" },
+      desc: { ko: "12/31 정기 점검 및 앱 업데이트 보상. 2027-01-07 10:00 KST 이전에 계정을 만든 모든 관리자에게 12/31 12:00 KST 이후 계정당 1회 지급된다.", en: "Compensation for the Dec 31 maintenance and app update. Paid once per account after Dec 31 12:00 UTC+9 to every Manager whose account existed before Jan 7 10:00 UTC+9." },
+      tip: { ko: "우편 보관 7일, 수령 기한 1/7 10:00 KST.", en: "Mail expires after seven days; claim by Jan 7 10:00 UTC+9." }
+    },
+    {
+      id: "reflectrial", start: parseKST("2026-12-17T12:00:00+09:00"), end: null,
+      title: { ko: "사영전투][투전영사 - 절차탁춘", en: "Reflectrial][lairtcelfeR - Spring Cultivation" },
+      reward: { ko: "상시 · Normal 보스 24턴 내 처치 시 광기 150", en: "Permanent · 150 Lunacy for felling the Normal boss within 24 turns" },
+      desc: { ko: "8.5장 절차탁춘 BokGak Hard를 모두 클리어하면 여는 상시 고난도 콘텐츠. 출격 7명과 대기 5명, 최대 3개 편성, 파티당 99턴으로 진행한다.", en: "A permanent high-difficulty mode unlocked by clearing Chapter 8.5 Spring Cultivation BokGak on Hard. Seven active Sinners plus five reserves, up to three formations, 99 turns per party." },
+      tip: { ko: "12/17 12:00 KST 업데이트 이후 기간 제한이 없다. 입장 재화는 들지 않는다.", en: "Open with no time limit since the Dec 17 12:00 UTC+9 update. Entry costs no currency." }
+    }
+  ];
+
+  var EG_MD = {
+    id: "md",
+    title: { ko: "거울 던전 8 · 시지프의 거울", en: "Mirror Dungeon 8 · Mirror of Sisyphe" },
+    lead: { ko: "시즌 8 거울 던전. 2026-10-15 개방 이후 유지 중이며, 주간 보너스 3회로 광기 750을 받는다.", en: "The Season 8 Mirror Dungeon. Open since Oct 15, 2026, paying 750 Lunacy through three weekly bonuses." },
+    ddAt: parseKST("2026-12-31T06:00:00+09:00"), ddSmall: { ko: "주간 리셋", en: "WEEKLY RESET" },
+    lines: [
+      { k: { ko: "개방 · 입장", en: "Unlock & entry" }, v: { ko: "Normal은 주요 이야기 2장, Hard는 주요 이야기 9장 클리어로 개방한다. 입장은 무료이고 보상 수령 시 엔케팔린 모듈을 쓴다. 적 레벨은 65이며 Normal은 인격 레벨을 65로 맞추고 Hard는 보유 레벨을 그대로 쓴다.", en: "Normal unlocks after Canto II and Hard after Canto IX. Entry is free and claiming costs Enkephalin Modules. Enemies are Lv.65; Normal caps Identities at Lv.65 while Hard uses your real levels." } },
+      { k: { ko: "주간 보너스", en: "Weekly bonus" }, v: { ko: "주간 보너스 3회, 최대 광기 750. 매주 목요일 06:00 KST에 초기화된다. 3회를 한 번에 쓰면 패스 경험치 225, 1회씩 3번 나눠 쓰면 250이다. 모든 층을 Hard로 클리어해야 3회를 한 번에 쓸 수 있다.", en: "Three weekly bonus charges worth up to 750 Lunacy, reset Thursday 06:00 UTC+9. Spending all three at once gives 225 Pass XP; splitting them 1+1+1 gives 250. All floors must be cleared on Hard to spend all three at once." } },
+      { k: { ko: "모드", en: "Modes" }, v: { ko: "Normal·Hard와 함께 평행 중첩(6~10층), EXTREME(11~15층)이 있다. 평행 중첩과 EXTREME은 도전·투영도·업적을 위한 고난도 모드다.", en: "Alongside Normal and Hard are Parallel Superposition (floors 6–10) and Extreme (floors 11–15), hard modes aimed at challenges, Projection and achievements." } },
+      { k: { ko: "보상", en: "Rewards" }, v: { ko: "Hard 5층 클리어 기준 주간 보너스 3회 = 광기 750 · 패스 경험치 225(1+1+1이면 250) · 관리자 경험치 360. 4층 이하로 끝내면 클리어 층에 비례해 줄어든다.", en: "Hard floor 5 with three bonuses pays 750 Lunacy, 225 Pass XP (250 when split 1+1+1) and 360 Manager XP. Finishing at floor 4 or lower scales the reward down by floors cleared." } }
+    ],
+    tip: { ko: "목요일 06:00 초기화 직전에 하드 5층을 깨 두고 보상만 남겨 초기화 뒤 받는 주차가 통한다. 이번 주 분량은 12/31 06:00 KST 전에 써야 한다.", en: "Clearing Hard floor 5 before the Thursday 06:00 reset and claiming after it is the standard weekly hold. This week's charges must be spent before Dec 31 06:00 UTC+9." },
+    src: { ko: "Steam 신규 콘텐츠 - 시지프의 거울(10/12) · wiki.gg Mirror of Sisyphe · 나무위키 거울 던전", en: "Steam new content – Mirror of Sisyphe (Oct 12) · wiki.gg Mirror of Sisyphe · Namuwiki Mirror Dungeon" }
+  };
+
+  var EG_RR = {
+    id: "rr",
+    title: { ko: "거울굴절철도", en: "Refraction Railway" },
+    lead: { ko: "보스 러시. 지금은 6호선과 상시 1·2호선 복각이 열려 있고, 7호선이 열리면 6호선은 닫힌다.", en: "A boss rush. Line 6 and the permanent Line 1 and 2 reruns are open now; Line 6 closes when Line 7 opens." },
+    ddLabel: { ko: "운행 중", en: "OPEN" }, ddSmall: { ko: "6호선", en: "LINE 6" },
+    meta: { ko: "6호선 운행 중 · 상시 1·2호선 병행", en: "Line 6 open · Lines 1 & 2 permanent" },
+    lines: [
+      { k: { ko: "운행 중", en: "Open now" }, v: { ko: "6호선 - Maru no Uchi no Sanzu no Kawa. 2026-05-28 개방. 8개 역을 5구간으로 나눠 돌파한다. 7호선이 열리면 운행 종료되고 미수령 보상도 사라진다. 7호선 날짜는 미공지 [미확인].", en: "Line 6 - Maru no Uchi no Sanzu no Kawa. Opened May 28, 2026. Eight stations in five sections. It closes when Line 7 opens, taking unclaimed rewards with it. Line 7 has no date yet [unconfirmed]." } },
+      { k: { ko: "상시", en: "Permanent" }, v: { ko: "1호선 BokGak - MADNESS(13역, 주요 이야기 8-33)와 2호선 BokGak - Möbius(9역 순환, 주요 이야기 9-51)는 상시 운행한다. 4호선과 5호선은 운행 종료다.", en: "Line 1 BokGak - MADNESS (13 stations, after stage 8-33) and Line 2 BokGak - Möbius (9 stations in cycles, after stage 9-51) run permanently. Lines 4 and 5 are closed." } },
+      { k: { ko: "예정", en: "Planned" }, v: { ko: "3호선 - MirrorClock OrangeRoad 복각이 시즌 8 로드맵에 들어 있다. 날짜는 미발표 [미확인].", en: "A rerun of Line 3 - MirrorClock OrangeRoad is on the Season 8 roadmap with no date [unconfirmed]." } },
+      { k: { ko: "보상", en: "Rewards" }, v: { ko: "보상은 분실물에서 엔케팔린 모듈 25개로 1회 열면 이후로는 무료다. 1·2호선과 6호선을 합치면 10연차 추출 티켓 9장과 3성 확정 티켓 3장이 들어 있다.", en: "Rewards open once with 25 Enkephalin Modules and are free afterwards. Lines 1, 2 and 6 together hold nine Decaextraction Tickets and three 3★-guaranteed tickets." } }
+    ],
+    tip: { ko: "6호선이 7호선 개방과 함께 닫히므로 이야기 9-51까지 열었다면 6호선을 먼저. 아직이면 1호선(8-33)부터.", en: "Line 6 closes when Line 7 opens, so clear it first if you are past stage 9-51. Otherwise start with Line 1 (stage 8-33)." },
+    src: { ko: "wiki.gg Refraction Railway · GachaCalculator Refraction Railway 가이드(12/23) · 나무위키 거울굴절철도", en: "wiki.gg Refraction Railway · GachaCalculator Refraction Railway guide (Dec 23) · Namuwiki Refraction Railway" }
+  };
+
+  var EG_SCHEMA = {
+    id: "schema",
+    title: { ko: "도상구축 Beta", en: "Schemacraft Beta" },
+    lead: { ko: "자동 전투 로그라이크. 도상을 탐험하며 인격·E.G.O를 모으고, 패스 경험치로 보상을 받는다.", en: "An auto-battler roguelike. Explore Schemas, collect Identities and E.G.O, and earn Pass rewards." },
+    ddLabel: { ko: "진행 중", en: "LIVE" }, ddSmall: { ko: "Beta", en: "Beta" },
+    meta: { ko: "2026-11-26 시작 · 패스 80 → 1/7 100", en: "Since Nov 26, 2026 · Pass 80 → 100 on Jan 7" },
+    lines: [
+      { k: { ko: "12/31 개선", en: "Dec 31 changes" }, v: { ko: "E.G.O 자동 사용을 추가한다. 전투 준비에서 E.G.O별로 켜고 끌 수 있고 기본값은 꺼짐이다. 정신력 40 이상이며 침식 확률이 없는 경우에만 등급이 가장 높은 E.G.O를 쓰고, 오버클록은 자동으로 하지 않는다. 수감자별 공통 주기당 1회이며 체력 25% 이하인 일반 적은 제외하고 강한 공격에 대응할 때만 예외다.", en: "Adds E.G.O Auto-Use. It can be toggled per E.G.O in the battle prep screen and is off by default. It uses the highest-grade available E.G.O when SP is 40 or higher and only if there is no corrosion chance, never Overclocks automatically, fires once per cycle per Sinner, skips normal enemies at 25% HP or less, and makes an exception to answer strong attacks." } },
+      { k: { ko: "동기화 조각", en: "Uptie slivers" }, v: { ko: "인격 코스트에 따라 동기화 4단계까지 필요한 조각 수가 달라진다. 0코스트 3개, 1코스트 4개, 2코스트 5개, 3코스트 6개이며 4코스트 이상은 기존 8개 그대로다. 편성에서 빼거나 교체할 때 돌려받는 조각 수도 코스트에 따라 줄어든다.", en: "Slivers to reach Uptie Tier 4 now depend on Identity Cost: 3 for 0-Cost, 4 for 1-Cost, 5 for 2-Cost and 6 for 3-Cost, while 4-Cost and above stay at 8. Slivers refunded when swapping out an Identity drop with the new costs too." } },
+      { k: { ko: "지도 · 편의성", en: "Map & QoL" }, v: { ko: "지도에 지금 진행 중인 도상의 보스 위치를 표시한다(기존에는 5도상 보스만 표시). 정예 효과 길동무는 되돌림 피해를 받을 때 아군이 흐트러지지 않고 체력이 1 미만으로 줄지 않게 바뀐다. 휴식 표상의 범용 조각 사용 전후 수량, 카드 조각 아이콘 구분, 패스 레드닷, 카드 크기 조정, 긴 카드 이름 세로 표시가 들어간다.", en: "The map now shows the boss location of the Schema you are currently exploring, not just Schema 5. The elite effect Companion now prevents Stagger and keeps HP at 1 or above under recoil damage. QoL additions include before/after balance previews when spending Universal Slivers, distinct sliver icons on cards, a red dot for the Schemacraft Pass, card size fitting and vertical scrolling for long card names." } },
+      { k: { ko: "패스 · 일정", en: "Pass & schedule" }, v: { ko: "주간 패스 경험치 상한은 1,000이고 매주 목요일 06:00 KST에 초기화된다. 최대 레벨은 12/24에 80, 1/7에 100으로 확장한다 [공지 목표]. 정기 점검일에는 06:00~12:00 KST 입장이 막히고 진행 중이던 판은 종료·초기화된다.", en: "The weekly Pass XP cap is 1,000, reset Thursday 06:00 UTC+9. The level cap rises to 80 on Dec 24 and 100 on Jan 7 [target]. On maintenance days entry is locked from 06:00 to 12:00 UTC+9 and any run in progress ends and resets." } },
+      { k: { ko: "다음 개선", en: "Coming next" }, v: { ko: "1/14 정기 업데이트 목표로 전투 표상 적 정보 표시, 미보유 인격·E.G.O 표시, 시너지·성장 정보 UI 개선이 예고됐다 [공지 목표].", en: "The Jan 14 maintenance targets enemy details on combat Representations, markers for unowned Identities and E.G.O, and clearer synergy and growth UI [target]." } }
+    ],
+    tip: { ko: "12/31 06:00 KST 전에 진행 중인 도상을 끝내 두는 것이 좋다. 12/31 업데이트로 동기화 부담이 크게 줄어 저코스트 인격을 초반부터 키울 수 있다.", en: "Finish any run before Dec 31 06:00 UTC+9. The Dec 31 update cuts Uptie costs sharply, so low-Cost Identities are worth building from the start." },
+    src: { ko: "Steam 도상구축 Beta 개선 방향 및 향후 업데이트 일정 안내(12/21) · 2026.12.31 정기 업데이트 안내(12/28)", en: "Steam Schemacraft Beta improvement plan and update roadmap (Dec 21) · Dec 31, 2026 regular update notice (Dec 28)" }
+  };
+
+  var EG_REFLECT = {
+    id: "reflect",
+    title: { ko: "사영전투][투전영사 - 절차탁춘", en: "Reflectrial][lairtcelfeR - Spring Cultivation" },
+    lead: { ko: "12/17 12:00 KST에 열린 상시 고난도 콘텐츠. 8.5장 Hard 클리어로 개방한다.", en: "A permanent high-difficulty mode opened Dec 17 12:00 UTC+9. Unlocks after clearing Chapter 8.5 Hard." },
+    ddLabel: { ko: "상시", en: "OPEN" }, ddSmall: { ko: "12/17~", en: "12/17~" },
+    meta: { ko: "2026-12-17 12:00 시작 · 상시", en: "Since Dec 17 12:00 UTC+9 · permanent" },
+    lines: [
+      { k: { ko: "개방", en: "Unlock" }, v: { ko: "주요 이야기 8.5장 절차탁춘 BokGak의 Hard 스테이지를 모두 클리어하면 열린다. 입장 재화는 들지 않는다.", en: "Unlocked by clearing every Hard stage of Chapter 8.5 Spring Cultivation BokGak. Entry costs no currency." } },
+      { k: { ko: "편성 · 진행", en: "Formation & flow" }, v: { ko: "출격 7명과 대기 5명을 정하고 한 전투에 최대 3개 편성까지 이어서 쓴다. 1파티당 99턴 제한이며(절차탁춘부터 12턴에서 99턴으로 변경) 보스 키워드 위력·횟수 상한은 99다.", en: "Set seven active Sinners and five reserves and chain up to three formations in one fight. The limit is 99 turns per party (raised from 12 in this Reflectrial) and boss keyword potency and count cap at 99." } },
+      { k: { ko: "보상", en: "Rewards" }, v: { ko: "Normal 난이도에서 보스를 24턴 안에 처치하면 광기 150을 받는다. 보상 교환은 상시다.", en: "Defeating the Normal boss within 24 turns pays 150 Lunacy. Reward exchange stays open permanently." } },
+      { k: { ko: "권장", en: "Recommended" }, v: { ko: "인격 동기화 4단계·레벨 65, E.G.O 환상 해석 4단계.", en: "Identities at Uptie Tier 4 and Lv.65, E.G.O at Threadspin Tier 4." } }
+    ],
+    tip: { ko: "두 번째 편성부터는 지금까지 쓴 누적 턴에 비례해 시작 정신력이 오른다. 빼기 코인만 쓰는 인격은 음수로 적용된다.", en: "From the second formation, starting SP rises with cumulative turns used so far. Identities that only use minus coins take it as a penalty." },
+    src: { ko: "Steam 신규 콘텐츠 - 사영전투][투전영사 - 절차탁춘(12/14) · 2026.12.17 정기 업데이트 안내", en: "Steam new content – Reflectrial][lairtcelfeR – Spring Cultivation (Dec 14) · Dec 17, 2026 regular update notice" }
+  };
+
+  var EG_LIST = [EG_MD, EG_RR, EG_SCHEMA, EG_REFLECT];
+
+  var CHECKS = [
+    { id: "daily_attend", group: "daily", ko: "크리스마스 출석 보상 받기", en: "Claim the Christmas attendance reward", sub: { ko: "매일 06:00 열림 · 1/21 06:00 종료", en: "Opens daily 06:00 · ends Jan 21 06:00" } },
+    { id: "daily_mail", group: "daily", ko: "우편함 확인", en: "Check in-game mail", sub: { ko: "성냥불·12/24 점검 보상 12/31 10:00 마감", en: "Match Flame and Dec 24 mail end Dec 31 10:00" } },
+    { id: "daily_paid", group: "daily", ko: "유료 광기 13 단차 1회", en: "Daily 13 Paid Lunacy single pull", sub: { ko: "유료 광기 보유 시 · 05:00 초기화 [위키]", en: "With Paid Lunacy · resets 05:00 [wiki]" } },
+    { id: "daily_schema", group: "daily", ko: "도상구축 패스 경험치 챙기기", en: "Earn Schemacraft Pass XP", sub: { ko: "주간 한도 1,000 · 목요일 06:00 초기화", en: "Weekly cap 1,000 · resets Thu 06:00" } },
+    { id: "weekly_md", group: "weekly", ko: "거울 던전 하드 주간 보너스 3회", en: "Spend 3 Mirror Dungeon Hard weekly bonuses", sub: { ko: "광기 750 · 목요일 06:00 초기화", en: "750 Lunacy · resets Thu 06:00" } },
+    { id: "weekly_schema", group: "weekly", ko: "도상구축 주간 한도 1,000 달성", en: "Reach the 1,000 Schemacraft weekly cap", sub: { ko: "목요일 06:00 초기화", en: "Resets Thu 06:00" } },
+    { id: "weekly_bokgak", group: "weekly", ko: "절차탁춘 복각 입문서 → 추출 티켓 교환", en: "Trade Spring Cultivation manuals for tickets", sub: { ko: "최대 20장 · 교환 1/14 10:00까지", en: "Up to 20 · exchange until Jan 14 10:00" } },
+    { id: "weekly_rr", group: "weekly", ko: "거울굴절철도 6호선 보상 수령", en: "Claim Refraction Railway Line 6 rewards", sub: { ko: "7호선 개방 전에 처리", en: "Before Line 7 opens" } }
+  ];
+
+  var TIMELINE = [
+    { date: "2026-12-31T06:00:00+09:00", hot: true, title: { ko: "도상구축 입장 제한 · 진행 중 판 초기화", en: "Schemacraft locks; runs in progress reset" }, sub: { ko: "06:00~12:00 KST 입장 제한 · 점검 전에 마무리", en: "Entry locked 06:00–12:00 UTC+9 · finish before it" } },
+    { date: "2026-12-31T06:00:00+09:00", title: { ko: "거울 던전 주간 보너스 · 도상구축 주간 경험치 초기화", en: "Mirror Dungeon bonuses and Schemacraft weekly XP reset" }, sub: { ko: "매주 목요일 06:00 KST", en: "Every Thursday 06:00 UTC+9" } },
+    { date: "2026-12-31T10:00:00+09:00", hot: true, title: { ko: "성냥불 E.G.O 우편 · 12/24 점검 보상 마감 · 정기 점검 시작", en: "Match Flame and Dec 24 mail end; maintenance begins" }, sub: { ko: "점검 10:00~12:00 KST · 우편 10:00 마감", en: "Maintenance 10:00–12:00 UTC+9 · mail ends 10:00" } },
+    { date: "2026-12-31T12:00:00+09:00", hot: true, title: { ko: "12/31 정기 업데이트 적용 · 점검 보상 광기 300 지급", en: "Dec 31 update goes live · 300 Lunacy mailed" }, sub: { ko: "도상구축 개선 · 상영관 도감 · 점검 보상 1/7 10:00까지", en: "Schemacraft changes, Theater archive bestiary, mail to Jan 7 10:00" } },
+    { date: "2027-01-06T06:00:00+09:00", title: { ko: "크리스마스 출석 14일차까지 전부 해금", en: "All 14 Christmas attendance days unlock" }, sub: { ko: "1/6 06:00 KST", en: "Jan 6 06:00 UTC+9" } },
+    { date: "2027-01-07T10:00:00+09:00", hot: true, title: { ko: "이스마엘·돈키호테 · 오티스 · 검지 픽업 종료 · 절차탁춘 복각 종료", en: "Ishmael/Don Quixote, Outis and Index banners end; Spring Cultivation ends" }, sub: { ko: "12/31 점검 보상 우편도 10:00 마감", en: "Dec 31 reward mail also ends at 10:00" } },
+    { date: "2027-01-07T10:00:00+09:00", title: { ko: "도상구축 패스 최대 100레벨 확장 [공지 목표]", en: "Schemacraft Pass cap rises to 100 [target]" }, sub: { ko: "1/7 정기 업데이트 목표", en: "Jan 7 maintenance target" } },
+    { date: "2027-01-07T12:00:00+09:00", hot: true, title: { ko: "Chapter 10.5 「Raindrops Keep Falling on My Head」 개방", en: "Chapter 10.5 “Raindrops Keep Falling on My Head” opens" }, sub: { ko: "~2027-02-04 10:00 KST · 인터벌로 12", en: "To Feb 4 10:00 UTC+9 · Intervallo 12" } },
+    { date: "2027-01-14T10:00:00+09:00", title: { ko: "절차탁춘 복각 보상 교환 종료 · 도상구축 정보 표시 개선 [공지 목표]", en: "Spring Cultivation exchange ends; Schemacraft info display update [target]" }, sub: { ko: "1/14 정기 업데이트 목표", en: "Jan 14 maintenance target" } },
+    { date: "2027-01-21T06:00:00+09:00", title: { ko: "크리스마스 출석 이벤트 종료", en: "Christmas attendance event ends" }, sub: { ko: "미수령 보상 소멸", en: "Unclaimed rewards expire" } },
+    { date: "2027-02-04T10:00:00+09:00", title: { ko: "Chapter 10.5 종료", en: "Chapter 10.5 ends" }, sub: { ko: "10:00 KST", en: "10:00 UTC+9" } }
+  ];
+
+  var LINKS = [
+    { ko: "Steam 공식 뉴스 (한국어)", en: "Steam Official News (KR)", desc: { ko: "업데이트 안내 원문", en: "Original patch notices" }, url: "https://steamcommunity.com/app/1973530/announcements/?l=koreana" },
+    { ko: "Steam 공식 뉴스 (EN)", en: "Steam Official News (EN)", desc: { ko: "영문 공지", en: "English notices" }, url: "https://steamcommunity.com/app/1973530/announcements/?l=english" },
+    { ko: "공식 X @LimbusCompany_B", en: "Official X @LimbusCompany_B", desc: { ko: "신규 정보 · 배너", en: "News & banners" }, url: "https://x.com/LimbusCompany_B" },
+    { ko: "Project Moon 유튜브", en: "Project Moon YouTube", desc: { ko: "PV · 티저 · 로드맵", en: "PVs, teasers, roadmap" }, url: "https://www.youtube.com/channel/UCpqyr6h4RCXCEswHlkSjykA" },
+    { ko: "공식 홈페이지 (KR)", en: "Official Site (KR)", desc: { ko: "limbuscompany.kr", en: "limbuscompany.kr" }, url: "https://limbuscompany.kr/" },
+    { ko: "림버스 위키 (wiki.gg)", en: "Limbus Wiki (wiki.gg)", desc: { ko: "확률 · 자판기 · 시즌", en: "Rates, Dispenser, seasons" }, url: "https://limbuscompany.wiki.gg/" },
+    { ko: "코지토피디아", en: "Cogitopedia", desc: { ko: "시즌 · 인격 · E.G.O", en: "Season, Identity, E.G.O" }, url: "https://projectmoon.miraheze.org/" },
+    { ko: "Prydwen 림버스", en: "Prydwen Limbus", desc: { ko: "티어 · 가이드", en: "Tier list & guides" }, url: "https://www.prydwen.gg/limbus-company/" },
+    { ko: "단테의 달의기억", en: "limbus.haneuk.com", desc: { ko: "업데이트 변경 기록", en: "Update change records" }, url: "https://limbus.haneuk.com/updates" },
+    { ko: "limbuscompany.tools", en: "limbuscompany.tools", desc: { ko: "데이터베이스 · 합 계산기", en: "Database & clash calc" }, url: "https://www.limbuscompany.tools/kr" }
+  ];
+
+  // ============================================================
+  // 3. Static i18n
+  // ============================================================
+  var I18N_EN = {
+    brandFull: "Limbus Dashboard", brandShort: "Limbus Dashboard", brandMini: "Limbus",
+    viewSimple: "Simple", viewFull: "Full",
+    seasonPill: "Season 8 PUNCTUM · Canto X “The Gaze Bearing” · KR/GL UTC+9",
+    heroTitle: "Manager Log",
+    heroSub: "Extraction · redeem codes · Mirror Dungeon and Refraction Railway · events and Lunacy calculator in one place.",
+    nbText: "Season 8 · Ishmael & Don Quixote banners D-9 · Dec 31 06:00 Schemacraft lock · Christmas attendance live",
+    nbBtn: "Details →",
+    navAria: "Limbus Company dashboard tabs",
+    tab0: "Extraction", tab1: "Codes", tab2: "Dungeon·Rail", tab3: "Events·Check", tab4: "Schedule·Links",
+    secActive: "Live banners", secUpcoming: "Next update preview", secUpcomingMeta: "Dec 31 maintenance · Jan 7 Ch. 10.5",
+    secRules: "Extraction rules at a glance", rulesBtn: "Pity & Dispenser rules →", rulesMeta: "130 / 200 · Dispenser",
+    secExtra: "Other live target extractions", secExtraMeta: "2 banners · end Jan 7 10:00",
+    secCodes: "Redeem codes available now",
+    secEndgame: "Rotating endgame", secEndgameMeta: "As of Dec 30 04:10 UTC+9",
+    secEvents: "Live events & mail", secEventsMeta: "As of Dec 30 04:10 UTC+9",
+    secCheck: "Daily & weekly to-do", secCheckMeta: "Saved locally",
+    secCalc: "Lunacy & pull calculator", secCalcMeta: "Ideality 200 · 130 per pull",
+    secTimeline: "Unified schedule", secTimelineMeta: "Dec 30 → Feb 4",
+    secNextVer: "Next story · season", secNextVerMeta: "Ch. 10.5 official window",
+    secLinks: "Official · community · wiki", secLinksMeta: "Opens in a new tab",
+    ipNote: "Unofficial fan page, not affiliated with or endorsed by Project Moon · © Project Moon · All rights reserved · Limbus Company is a trademark of Project Moon.",
+    hubLink: "← Main Hub",
+    noticeKicker: "Limbus Dashboard · Basis", noticeTitle: "Manager Log v1.0.0", noticeSub: "As of Dec 30, 2026 04:10 UTC+9 · KR/GL scope",
+    noticeFoot: "Sources: official Steam notices, official banners, and cross-checked wikis",
+    closeBtn: "Close",
+    verLine: "v1.0.0 · As of Dec 30, 2026 04:10 UTC+9 · KR/GL UTC+9",
+    lightboxAria: "View banner enlarged"
+  };
+  var I18N_KO = {
+    brandFull: "림버스 대시보드", brandShort: "림버스 대시보드", brandMini: "Limbus",
+    viewSimple: "심플", viewFull: "전체",
+    seasonPill: "시즌 8 푼크툼(PUNCTUM) · 10장 「바라보아지는」 · KR/GL UTC+9",
+    heroTitle: "관리자 업무 일지",
+    heroSub: "추출 · 리딤코드 · 거울 던전과 굴절 철도 · 이벤트와 광기 계산기를 한 장에.",
+    nbText: "시즌 8 · 이스마엘·돈키호테 픽업 D-9 · 12/31 06:00 도상구축 점검 · 크리스마스 출석 진행 중",
+    nbBtn: "설명 →",
+    navAria: "림버스 컴퍼니 대시보드 탭",
+    tab0: "추출", tab1: "코드", tab2: "던전·철도", tab3: "이벤트·체크", tab4: "일정·링크",
+    secActive: "진행 중 추출", secUpcoming: "다음 업데이트 예고", secUpcomingMeta: "12/31 정기 점검 · 1/7 10.5",
+    secRules: "추출 규칙 한눈에", rulesBtn: "천장 · 자판기 규칙 설명 →", rulesMeta: "130 / 200 · 자판기",
+    secExtra: "함께 진행 중인 특정 추출", secExtraMeta: "2종 · 1/7 10:00 종료",
+    secCodes: "지금 쓸 수 있는 리딤코드",
+    secEndgame: "주기 엔드컨텐츠", secEndgameMeta: "12/30 04:10 KST 기준",
+    secEvents: "진행 중 이벤트 · 우편", secEventsMeta: "12/30 04:10 KST 기준",
+    secCheck: "일일 · 주간 할 일", secCheckMeta: "체크 저장됨",
+    secCalc: "광기 · 추출 계산기", secCalcMeta: "이상 200 · 1회 130 광기",
+    secTimeline: "통합 일정", secTimelineMeta: "12/30 → 2/4",
+    secNextVer: "다음 이야기 · 시즌", secNextVerMeta: "10.5 공식 기간",
+    secLinks: "공식 · 커뮤니티 · 위키", secLinksMeta: "새 창으로 열기",
+    ipNote: "비공식 팬 페이지이며 Project Moon과 제휴·후원 관계가 없습니다 · © Project Moon · All rights reserved · Limbus Company는 Project Moon의 상표입니다.",
+    hubLink: "← 종합 허브",
+    noticeKicker: "림버스 대시보드 · 기준 안내", noticeTitle: "관리자 업무 일지 v1.0.0", noticeSub: "2026-12-30 04:10 KST 기준 · KR/GL 범위",
+    noticeFoot: "출처: Steam 공식 공지 · 공식 배너 · 위키 교차 확인",
+    closeBtn: "닫기",
+    verLine: "v1.0.0 · 2026-12-30 04:10 KST 기준 · KR/GL UTC+9",
+    lightboxAria: "배너 크게 보기"
+  };
+  function applyStaticI18n() {
+    var dict = lang === "en" ? I18N_EN : I18N_KO;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n"); if (dict[k] != null) el.textContent = dict[k];
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n-aria"); if (dict[k] != null) el.setAttribute("aria-label", dict[k]);
+    });
+  }
+
+  // ============================================================
+  // 4. Render: banners, upcoming, rules
+  // ============================================================
+  function tagClass(tag) { return tag === "new" ? "new" : tag === "est" ? "est" : "rerun"; }
+  function tagLabel(tag) {
+    if (tag === "new") return t("신규", "NEW");
+    if (tag === "target") return t("특정 추출", "Target");
+    if (tag === "est") return t("예정 [추정]", "Planned [Est.]");
+    if (tag === "next") return t("예고", "Preview");
+    return t("복각", "Rerun");
+  }
+  function renderNextHero() {
+    var box = document.getElementById("nextHero");
+    if (!box) return;
+    var candidates = [];
+    candidates.push({ at: parseKST("2026-12-31T06:00:00+09:00"), title: t("도상구축 입장 제한 전 마무리", "Finish Schemacraft before the lock"), sub: t("06:00~12:00 입장 제한 · 진행 중인 판 종료·초기화 · 10:00 정기 점검", "Entry locked 06:00–12:00 · runs reset · maintenance 10:00"), tab: 2 });
+    candidates.push({ at: parseKST("2026-12-31T10:00:00+09:00"), title: t("우편 마감 · 12/31 정기 점검 시작", "Mail ends · Dec 31 maintenance starts"), sub: t("성냥불 E.G.O · 12/24 점검 보상 10:00 마감 · 점검 10:00~12:00", "Match Flame E.G.O and Dec 24 rewards end 10:00 · maintenance 10:00–12:00"), tab: 1 });
+    candidates.push({ at: parseKST("2027-01-07T10:00:00+09:00"), title: t("이스마엘·돈키호테 · 오티스 · 검지 픽업 종료", "Ishmael/Don Quixote, Outis and Index banners end"), sub: t("절차탁춘 복각 종료 · 12/31 점검 보상 마감 · 10:00 KST", "Spring Cultivation ends · Dec 31 reward mail ends · 10:00 UTC+9"), tab: 0 });
+    candidates.push({ at: parseKST("2027-01-07T12:00:00+09:00"), title: t("Chapter 10.5 개방", "Chapter 10.5 opens"), sub: t("~2027-02-04 10:00 KST · 인터벌로 12", "To Feb 4 10:00 UTC+9 · Intervallo 12"), tab: 4 });
+    candidates.push({ at: parseKST("2027-01-21T06:00:00+09:00"), title: t("크리스마스 출석 이벤트 종료", "Christmas attendance event ends"), sub: t("14일 출석 · 미수령 보상 소멸", "14-day login · unclaimed rewards expire"), tab: 3 });
+    candidates.push({ at: parseKST("2027-02-04T10:00:00+09:00"), title: t("Chapter 10.5 종료", "Chapter 10.5 ends"), sub: t("10:00 KST", "10:00 UTC+9"), tab: 4 });
+    candidates = candidates.filter(function (x) { return x.at > NOW; }).sort(function (a, b) { return a.at - b.at; });
+    var c = candidates[0] || { at: parseKST("2027-02-04T10:00:00+09:00"), title: t("다음 업데이트 [미확인]", "Next update [unconfirmed]"), sub: t("공식 공지 확인 필요", "Check official notices"), tab: 4 };
+    var dd = ddayInfo(c.at, false);
+    box.setAttribute("data-goto-tab", String(c.tab));
+    box.innerHTML = '<span class="nh-main">' +
+      '<span class="nh-kicker">' + esc(t("다음 마감", "NEXT DEADLINE")) + '</span>' +
+      '<span class="nh-title">' + esc(c.title) + '</span>' +
+      '<span class="nh-sub">' + esc(c.sub) + '</span>' +
+      '<span class="nh-date">' + singleDateHTML(c.at, true) + '</span>' +
+      '</span><span class="nh-badge"><b>' + esc(dd.label) + '</b><small>' + esc(t("남음", "LEFT")) + '</small></span>';
+    decorate(box);
+  }
+
+  function bannerCard(c) {
+    var name = L(c.name);
+    var img = asset(c.img);
+    var dd = statusInfo(c);
+    var chips = c.chips.map(function (x) { return '<span class="chip kw">' + esc(L(x)) + '</span>'; }).join("");
+    var specHead = L(c.kind) + " · " + c.chips.map(function (x) { return L(x); }).join(" · ") + " · " + t("~", "until ");
+    var specHtml = esc(specHead) + '<span class="date">' + esc(kstDate(c.end)) + '</span>';
+    return '<article class="bcard" data-id="' + c.id + '">' +
+      '<button class="bcard-media" type="button" data-zoom="' + esc(img) + '" data-cap="' + esc(name + " · " + t("공식 배너", "official art")) + '">' +
+        '<img src="' + esc(img) + '" alt="' + esc(name + " " + t("배너", "banner")) + '" loading="lazy" />' +
+        '<span class="bdgs"><span class="bdg ' + tagClass(c.tag) + '">' + esc(tagLabel(c.tag)) + '</span></span>' +
+      '</button>' +
+      '<div class="bs-foot"><div class="bs-main">' +
+        '<div class="bs-name">' + esc(name) + '<span class="chip kind">' + esc(L(c.kind)) + '</span></div>' +
+        '<div class="bs-spec">' + specHtml + '</div>' +
+      '</div><button class="bs-btn" type="button" data-info="' + c.id + '">' + esc(t("설명", "Details")) + ' <span class="bs-arrow">→</span></button></div>' +
+      '<div class="bcard-body f-only">' +
+        '<p class="b-desc">' + sentHTML(L(c.summary)) + '</p>' +
+        '<div class="meta-grid">' +
+          '<div class="meta-item"><span class="meta-k">' + esc(t("기간", "Period")) + '</span><span class="meta-v">' + dateRangeHTML(c.start, c.end, false) + '</span></div>' +
+          '<div class="meta-item"><span class="meta-k">' + esc(t("획득 경로", "How to obtain")) + '</span><span class="meta-v">' + esc(L(c.obtain)) + '</span></div>' +
+          '<div class="meta-item"><span class="meta-k">' + esc(t("분류", "Category")) + '</span><span class="meta-v">' + esc(L(c.faction) + " · " + L(c.affinity) + " · " + L(c.dmg)) + '</span></div>' +
+          '<div class="meta-item"><span class="meta-k">' + esc(t("천장 메모", "Pity note")) + '</span><span class="meta-v">' + esc(L(c.pity)) + '</span></div>' +
+        '</div>' +
+        '<div class="badge-row">' + chips + '</div>' +
+        '<p class="tiny">' + sentHTML(L(c.periodNote)) + '</p>' +
+      '</div></article>';
+  }
+
+  function renderBanners() {
+    var grid = document.getElementById("bannerGrid");
+    if (!grid) return;
+    grid.innerHTML = BANNERS.map(bannerCard).join("");
+    var am = document.getElementById("activeMeta");
+    if (am) am.textContent = lang === "en" ? "2 banners · end Jan 7 10:00" : "2종 · 1/7 10:00 종료";
+    decorate(grid);
+  }
+
+  function extraCard(c, i) {
+    return '<button class="up-card" type="button" data-info="' + c.id + '">' +
+      '<span class="up-ord">' + esc(c.ord) + '</span>' +
+      '<span class="up-main"><span class="up-name">' + esc(L(c.name)) + '<span class="chip ghost">' + esc(L(c.role)) + '</span></span><span class="up-sub">' + esc(L(c.sub)) + '</span></span>' +
+      '<span class="up-arrow">→</span></button>';
+  }
+  function renderExtra() {
+    var box = document.getElementById("extraList");
+    if (!box) return;
+    box.innerHTML = EXTRA_BANNERS.map(extraCard).join("");
+    decorate(box);
+  }
+
+  function upcomingCard(u, i) {
+    return '<button class="up-card" type="button" data-info="' + u.id + '">' +
+      '<span class="up-ord">' + esc(u.ord) + '</span>' +
+      '<span class="up-main"><span class="up-name">' + esc(L(u.name)) + '</span><span class="up-sub">' + esc(L(u.sub)) + '</span></span>' +
+      '<span class="up-arrow">→</span></button>';
+  }
+  function renderUpcoming() {
+    var box = document.getElementById("upcomingList");
+    if (!box) return;
+    box.innerHTML = UPCOMING.map(upcomingCard).join("");
+    decorate(box);
+  }
+
+  function renderRulesBox() {
+    var box = document.getElementById("rulesBox");
+    if (!box) return;
+    box.innerHTML =
+      '<div class="rule-item"><span class="mini-bdg">' + esc(t("비용 · 확률", "Cost & rates")) + '</span><p>' + sentHTML(t("1회 130 광기(또는 추출 티켓 1장), 10연차 1,300 광기. 기본 확률은 000 인격 2.9%, 00 12.8%, 0 83.0%, E.G.O 1.3%이고 10연차의 마지막 1회는 00 이상 인격 1개가 확정된다. 픽업 000은 2.9%의 50%를 나눠 갖는다(단독 픽업 1.45%).", "130 Lunacy or one Extraction Ticket per pull; 1,300 Lunacy for ten. Base rates are 2.9% for 000 Identities, 12.8% for 00, 83.0% for 0 and 1.3% for E.G.O, and the last pull of a ten-pull guarantees one 00 or higher. Featured 000s share 50% of the 2.9% (1.45% for a single featured).")) + '</p></div>' +
+      '<div class="rule-item"><span class="mini-bdg gold">' + esc(t("이상(천장) 200", "Ideality 200")) + '</span><p>' + sentHTML(t("기간 한정 배너에서 추출 1회당 이상이 1씩 쌓인다. 200이 되면 픽업 인격·E.G.O·아나운서 중 1종과 교환할 수 있다. 이상은 다음 배너로 승계되지 않으며 배너가 끝나면 남은 만큼 실로 바뀐다.", "Time-limited banners gain 1 Ideality per pull. At 200 you can exchange for one featured Identity, E.G.O or announcer. Ideality does not carry to the next banner; whatever is left converts into Thread when the banner ends.")) + '</p></div>' +
+      '<div class="rule-item"><span class="mini-bdg">' + esc(t("자판기(정가)", "Dispenser")) + '</span><p>' + sentHTML(t("000 인격 400 자아 파편, 00 인격 150, E.G.O 400 자아 파편. 시즌 인격·E.G.O는 출시 1주 뒤부터 자판기에 들어간다(이스마엘·돈키호테는 12/31부터). 지난 시즌 인격·E.G.O는 이번 시즌 동안 자판기에서 빠진다.", "400 Egoshards for a 000 Identity, 150 for 00, 400 for an E.G.O. Seasonal Identities and E.G.O enter the Dispenser one week after release (Ishmael and Don Quixote from Dec 31). Previous-season items are unavailable in the Dispenser for the season.")) + '</p></div>' +
+      '<div class="rule-item"><span class="mini-bdg muted">' + esc(t("유료 단차 · 아나운서", "Paid single & announcer")) + '</span><p>' + sentHTML(t("유료 광기 13개로 하루 1회 단차할 수 있다(일일 초기화 05:00 KST [위키]). 아나운서가 낀 배너는 아나운서가 1.3%를 차지해 0 인격 확률이 81.7%로 내려간다.", "One pull a day can cost 13 Paid Lunacy instead (resets 05:00 UTC+9 [wiki]). On banners with an announcer, the announcer takes 1.3% and the 0 Identity rate drops to 81.7%.")) + '</p></div>';
+    decorate(box);
+  }
+
+  // ============================================================
+  // 5. Render: codes
+  // ============================================================
+  var REWARDS_NO_CODE = [
+    {
+      title: { ko: "성냥불 E.G.O 환상 해석 재화 · 시즌 1 BP E.G.O 선택권", en: "4th Match Flame E.G.O Threadspin materials & Season 1 Pass E.G.O tickets" },
+      val: { ko: "우편 3통 · 선택권 3장", en: "3 mails · 3 tickets" },
+      meta: { ko: "12/10 12:00 ~ 12/31 10:00 KST", en: "Dec 10 12:00 – Dec 31 10:00 UTC+9" },
+      note: { ko: "이상·료슈·로쟈의 4번째 성냥불 E.G.O를 환상 해석 1~5단계까지 올리는 재화. 12/31 10:00 전에 계정을 만든 계정이면 보유 여부와 무관하게 1회.", en: "Materials to raise the Yi Sang, Ryōshū and Rodion 4th Match Flame E.G.O to Threadspin Tier 5. One claim per account created before Dec 31 10:00, owned or not." }
+    },
+    {
+      title: { ko: "12/24 정기 점검 · 업데이트 보상", en: "Dec 24 maintenance reward" },
+      val: { ko: "광기 300", en: "300 Lunacy" },
+      meta: { ko: "12/24 12:00 ~ 12/31 10:00 KST", en: "Dec 24 12:00 – Dec 31 10:00 UTC+9" },
+      note: { ko: "게임 내 우편. 다른 우편과 함께 12/31 10:00 전에 받아야 한다.", en: "By in-game mail. Claim it with the rest before Dec 31 10:00." }
+    },
+    {
+      title: { ko: "크리스마스 출석 이벤트", en: "Christmas Attendance Check Event" },
+      val: { ko: "10연차 추출 티켓 1 · 추출 티켓 5 · 오티스 외형 투영", en: "1 Decaextraction Ticket · 5 Extraction Tickets · Outis Façade" },
+      meta: { ko: "12/24 12:00 ~ 1/21 06:00 KST · 매일 06:00 해금", en: "Dec 24 12:00 – Jan 21 06:00 UTC+9 · opens daily 06:00" },
+      note: { ko: "7일차 UI 스킨, 14일차 오티스 외형 투영. 1/6 06:00에 14일차까지 모두 열린다.", en: "Day 7 gives a UI skin and day 14 the Outis Façade. All 14 days unlock at 06:00 on Jan 6." }
+    },
+    {
+      title: { ko: "8.5장 절차탁춘 복각 — 입문서 교환", en: "Ch. 8.5 Spring Cultivation BokGak — manual exchange" },
+      val: { ko: "추출 티켓 최대 20장", en: "Up to 20 Extraction Tickets" },
+      meta: { ko: "입문서 수집 1/7 10:00까지 · 교환 1/14 10:00까지", en: "Manuals until Jan 7 10:00 · exchange until Jan 14 10:00" },
+      note: { ko: "지·용·인 기초 입문서 20개로 추출 티켓 1장. 교환은 이벤트 페이지에서 한다.", en: "20 Basics manuals buy one Extraction Ticket on the event page." }
+    },
+    {
+      title: { ko: "12/31 정기 점검 보상", en: "Dec 31 maintenance reward" },
+      val: { ko: "광기 300", en: "300 Lunacy" },
+      meta: { ko: "12/31 12:00 ~ 1/7 10:00 KST", en: "Dec 31 12:00 – Jan 7 10:00 UTC+9" },
+      note: { ko: "점검이 끝난 뒤 우편으로 지급된다. 아직 지급 전이다.", en: "Mailed after maintenance ends. Not yet delivered." }
+    }
+  ];
+
+  function renderCodes() {
+    var wrap = document.getElementById("codesWrap");
+    if (!wrap) return;
+    var html =
+      '<div class="code-zero-card"><div class="cz-num">0<span>' + esc(t("종", "")) + '</span></div><div class="cz-txt"><b>' + esc(t("입력할 수 있는 공개 리딤코드 0종", "0 public redeem codes are live")) + '</b><p>' + sentHTML(t("2026-12-30 기준 공개적으로 입력할 수 있는 림버스 컴퍼니 리딤코드는 없다. 프로젝트문은 공용 코드를 정기적으로 배포하지 않으며, 과거 코드는 라이브러리 오브 루이나 패키지 예약 특전 같은 개인 전용 코드뿐이었다.", "As of Dec 30, 2026 there are no public Limbus Company redeem codes. Project Moon does not hand out shared codes regularly; past codes were private perks such as the Library of Ruina package pre-order.")) + '</p></div></div>' +
+      '<div class="s-head" style="margin-top:12px"><h3>' + esc(t("코드 없이 받는 보상", "Rewards without codes")) + '</h3><span class="s-head-meta">' + esc(t("우편 · 출석", "Mail · attendance")) + '</span></div>' +
+      REWARDS_NO_CODE.map(function (r) {
+        return '<article class="reward-card"><div class="reward-head"><div><h4 class="reward-title">' + esc(L(r.title)) + '</h4><div class="reward-val">' + esc(L(r.val)) + '</div></div></div>' +
+          '<div class="reward-meta">' + esc(L(r.meta)) + '</div><p class="reward-note">' + sentHTML(L(r.note)) + '</p></article>';
+      }).join("") +
+      '<details class="expired-fold"><summary><span>' + esc(t("만료된 공개 코드 보기", "Show expired public codes")) + '</span></summary><div class="expired-body"><div class="expired-item">' + esc(t("만료된 공개 공용 코드 0종 · 2024년 라이브러리 오브 루이나 패키지 예약 특전은 개인 전용 코드였고 예약 판매가 종료됐다", "0 expired public codes · the 2024 Library of Ruina package pre-order perk was a private code and its pre-order period has ended")) + '</div></div></details>' +
+      '<div class="s-head" style="margin-top:12px"><h3>' + esc(t("다음 코드 일정", "Next code window")) + '</h3><span class="s-head-meta">' + esc(t("미발표 [미확인]", "Unannounced [unconfirmed]")) + '</span></div>' +
+      '<div class="info-card"><p>' + sentHTML(t("차기 공개 코드 일정은 발표되지 않았다 [미확인]. 코드가 풀리면 공식 X(@LimbusCompany_B)와 스팀 공지, 인게임 공지에 가장 먼저 뜬다. 억지로 만든 코드 목록이나 생성기 사이트는 쓰지 않는다.", "No schedule for the next public code has been announced [unconfirmed]. When one appears it lands first on official X (@LimbusCompany_B), Steam notices and the in-game notice. Avoid generated code lists and generator sites.")) + '</p></div>';
+    wrap.innerHTML = html;
+
+    var cm = document.getElementById("codesMeta");
+    if (cm) cm.textContent = t("활성 0종 · 만료 0종", "0 active · 0 expired");
+
+    var help = document.getElementById("codeHelp");
+    if (help) {
+      help.innerHTML = '<div class="badge-row"><span class="mini-bdg">' + esc(t("쿠폰 입력 경로", "Where to enter a coupon")) + '</span><span class="mini-bdg muted">' + esc(t("계정당 1회", "Once per account")) + '</span></div>' +
+        '<p>' + sentHTML(t("공식 안내는 게임 UID와 코드를 넣는 공식 쿠폰 교환 웹페이지를 기준으로 한다. 플랫폼에 따라 게임 내 설정의 쿠폰 코드 입력 메뉴가 안내되기도 하므로, 코드를 받으면 두 경로를 모두 확인한다 [출처마다 안내가 다름].", "The official guide is the coupon exchange web page where you enter your game UID and the code. Some platforms also point to a coupon entry in the in-game settings, so check both when you get a code [guides differ].")) + '</p>' +
+        '<p style="margin-top:6px">' + sentHTML(t("코드는 영문 대문자와 숫자 조합이고 계정당 1회만 쓸 수 있다. 짧은 시간에 실패를 반복하면 입력이 잠시 막히며, 보상은 게임 내 우편으로 온다. 비밀번호를 요구하는 외부 리딤 사이트는 사칭일 수 있다.", "Codes are uppercase letters and digits and work once per account. Repeated fast failures lock entry for a while, and rewards arrive by in-game mail. Third-party sites asking for your password may be phishing.")) + '</p>';
+      decorate(help);
+    }
+    decorate(wrap);
+  }
+
+  // ============================================================
+  // 6. Render: endgame
+  // ============================================================
+  function egCard(item) {
+    var dd;
+    if (item.ddAt) { dd = ddayInfo(item.ddAt, false); }
+    else { dd = { label: L(item.ddLabel), cls: "" }; }
+    var small = L(item.ddSmall);
+    var body = item.lines.map(function (x) { return '<p class="eg-line"><b>' + esc(L(x.k)) + '</b> ' + sentHTML(L(x.v)) + '</p>'; }).join("");
+    var meta = item.meta ? L(item.meta) : (item.ddAt ? (t("매주 목요일 06:00 KST ", "Every Thursday 06:00 UTC+9 ") + ddayShort(item.ddAt)) : "");
+    return '<article class="eg-card" data-eg="' + item.id + '">' +
+      '<div class="eg-head"><div class="eg-head-main"><h4 class="eg-title">' + esc(L(item.title)) + '</h4>' +
+        '<div class="eg-meta">' + esc(meta) + '</div></div>' +
+        '<span class="eg-dday' + (dd.cls === "hot" ? " hot" : "") + '"><b>' + esc(dd.label) + '</b><small>' + esc(small) + '</small></span></div>' +
+      '<p class="eg-lead">' + sentHTML(L(item.lead)) + '</p>' +
+      '<div class="eg-detail f-only">' + body + '<p class="eg-tip">' + sentHTML(L(item.tip)) + '</p></div>' +
+      '<button class="text-btn s-only" type="button" data-info="eg-' + item.id + '">' + esc(t("상세 보기", "View details")) + ' →</button>' +
+      '</article>';
+  }
+  function renderEndgame() {
+    var wrap = document.getElementById("endgameWrap");
+    if (!wrap) return;
+    wrap.innerHTML = EG_LIST.map(egCard).join("");
+    var note = document.getElementById("endgameNote");
+    if (note) {
+      note.innerHTML = '<div class="badge-row"><span class="mini-bdg">' + esc(t("초기화 시각", "Reset times")) + '</span><span class="mini-bdg gold">' + esc(t("전부 KST", "All UTC+9")) + '</span></div>' +
+        '<p>' + sentHTML(t("거울 던전 주간 보너스와 도상구축 패스 주간 경험치(1,000)는 목요일 06:00 KST에 초기화된다. 크리스마스 출석 보상도 매일 06:00 KST에 하루치씩 열린다. 유료 단차의 일일 초기화는 05:00 KST로 안내돼 있다 [위키].", "Mirror Dungeon weekly bonuses and the 1,000 Schemacraft weekly Pass XP reset Thursday 06:00 UTC+9. Christmas attendance rewards open daily at 06:00 UTC+9 as well. The daily Paid Lunacy pull is listed as resetting at 05:00 UTC+9 [wiki].")) + '</p>';
+      decorate(note);
+    }
+    decorate(wrap);
+  }
+
+  // ============================================================
+  // 7. Render: events, checklist, calculator
+  // ============================================================
+  function eventCard(e) {
+    var st = statusInfo(e);
+    var cls = e.end == null ? "permanent" : (e.start > NOW ? "upcoming" : "");
+    return '<article class="event-card ' + cls + '">' +
+      '<div class="event-head"><div class="event-head-main"><h4 class="event-title">' + esc(L(e.title)) + '</h4>' +
+        '<div class="event-meta">' + (e.end ? dateRangeHTML(e.start, e.end, true) : singleDateHTML(e.start, true) + ' · ' + t("상시", "Always")) + '</div></div>' +
+        '<span class="mini-bdg ' + (st.cls === "hot" ? "gold" : "") + '">' + esc(st.label) + '</span></div>' +
+      '<p class="event-reward">' + esc(L(e.reward)) + '</p>' +
+      '<div class="event-body f-only"><p>' + sentHTML(L(e.desc)) + '</p><p style="margin-top:5px"><b>' + esc(t("팁", "Tip")) + '</b> ' + sentInlineHTML(L(e.tip)) + '</p></div>' +
+      '<button class="text-btn s-only" type="button" data-info="ev-' + e.id + '">' + esc(t("설명", "Details")) + ' →</button>' +
+      '</article>';
+  }
+  function renderEvents() {
+    var wrap = document.getElementById("eventsWrap");
+    if (!wrap) return;
+    wrap.innerHTML = EVENTS.map(eventCard).join("");
+    decorate(wrap);
+  }
+
+  function renderChecklist() {
+    var wrap = document.getElementById("checkWrap");
+    if (!wrap) return;
+    function group(g, title) {
+      return '<div class="s-head" style="margin-top:0"><h3>' + esc(title) + '</h3><span class="s-head-meta">' + esc(t("체크 저장됨", "Saved locally")) + '</span></div><div class="chk-grid">' +
+        CHECKS.filter(function (x) { return x.group === g; }).map(function (x) {
+          var on = getFlag("limbus_chk_" + x.id);
+          return '<button class="chk-item" type="button" data-chk="' + x.id + '" aria-pressed="' + (on ? "true" : "false") + '"><span class="chk-box" aria-hidden="true">✓</span><span class="chk-label">' + esc(lang === "en" ? x.en : x.ko) + '<span class="chk-sub">' + esc(L(x.sub)) + '</span></span></button>';
+        }).join("") + '</div>';
+    }
+    wrap.innerHTML = group("daily", t("일일", "Daily")) + '<div style="height:12px"></div>' + group("weekly", t("주간", "Weekly")) +
+      '<p class="tiny" style="margin-top:10px">' + sentHTML(t("일일 보상 해금 06:00 KST · 주간 초기화 목요일 06:00 KST. 체크는 이 브라우저의 저장 공간에만 남으며 게임 계정과 연동되지 않음.", "Daily rewards open 06:00 UTC+9; weekly resets Thursday 06:00 UTC+9. Checks stay only in this browser's storage and do not sync with the game.")) + '</p>';
+    decorate(wrap);
+  }
+  function toggleCheck(id) {
+    var next = !getFlag("limbus_chk_" + id);
+    setFlag("limbus_chk_" + id, next);
+    var btn = document.querySelector('[data-chk="' + id + '"]');
+    if (btn) btn.setAttribute("aria-pressed", next ? "true" : "false");
+  }
+
+  function calcFlag(k, def) {
+    var s = getVal("limbus_calc_" + k);
+    if (s === null) return def;
+    return s === "1";
+  }
+  function calcVals() {
+    return {
+      lunacy: Math.max(0, parseInt(getVal("limbus_calc_lunacy") || "0", 10) || 0),
+      tickets: Math.max(0, parseInt(getVal("limbus_calc_tickets") || "0", 10) || 0),
+      deca: Math.max(0, parseInt(getVal("limbus_calc_deca") || "0", 10) || 0),
+      ideality: Math.max(0, Math.min(199, parseInt(getVal("limbus_calc_ideality") || "0", 10) || 0)),
+      days: Math.max(0, Math.min(999, parseInt(getVal("limbus_calc_days") || "0", 10) || 0)),
+      weekly: calcFlag("weekly", true),
+      mail: calcFlag("mail", false),
+      monthly: calcFlag("monthly", false),
+      xmas: calcFlag("xmas", true)
+    };
+  }
+  function calcResult(v) {
+    var weeks = Math.floor(v.days / 7);
+    var weeklyIncome = (v.weekly ? 750 : 0) + (v.mail ? 300 : 0);
+    var monthlyIncome = v.monthly ? 104 * v.days : 0;
+    var income = weeklyIncome * weeks + monthlyIncome;
+    var xmasPulls = v.xmas ? 15 : 0;
+    var totalLunacy = v.lunacy + income;
+    var lunacyPulls = Math.floor(totalLunacy / 130);
+    var pulls = lunacyPulls + v.tickets + v.deca * 10 + xmasPulls;
+    var totalIdeality = v.ideality + pulls;
+    var need = Math.max(0, 200 - totalIdeality);
+    var needLunacy = need * 130;
+    var needWeeks = v.weekly ? Math.ceil(needLunacy / 750) : 0;
+    var verdict;
+    if (need <= 0) verdict = t("이상 200 도달 — 픽업 1종을 교환할 수 있다.", "Ideality 200 reached — you can exchange for one featured item.");
+    else if (need <= v.ideality + v.tickets + v.deca * 10 + xmasPulls + lunacyPulls) verdict = t("지금 보유 재화만으로 200 이상까지 " + need + "회 남았다.", "With what you already hold, " + need + " pulls remain to Ideality 200.");
+    else verdict = t("200 이상까지 " + need + "회 부족" + (v.weekly ? " · 주간 거울 던전 750 광기만으로는 약 " + needWeeks + "주" : "") + ".", need + " pulls short of Ideality 200" + (v.weekly ? " · about " + needWeeks + " weeks from Mirror Dungeon Lunacy alone" : "") + ".");
+    return { weeks: weeks, weeklyIncome: weeklyIncome, monthlyIncome: monthlyIncome, income: income, totalLunacy: totalLunacy, pulls: pulls, totalIdeality: totalIdeality, need: need, needLunacy: needLunacy, needWeeks: needWeeks, verdict: verdict };
+  }
+  function renderCalc() {
+    var wrap = document.getElementById("calcWrap");
+    if (!wrap) return;
+    var v = calcVals(), r = calcResult(v);
+    wrap.innerHTML = '<div class="calc-grid">' +
+      '<div class="calc-field"><label for="calcLunacy">' + esc(t("보유 광기", "Lunacy owned")) + '</label><input id="calcLunacy" data-calc="lunacy" type="number" inputmode="numeric" min="0" step="10" value="' + v.lunacy + '" /></div>' +
+      '<div class="calc-field"><label for="calcTickets">' + esc(t("추출 티켓 (단차)", "Extraction Tickets")) + '</label><input id="calcTickets" data-calc="tickets" type="number" inputmode="numeric" min="0" step="1" value="' + v.tickets + '" /></div>' +
+      '<div class="calc-field"><label for="calcDeca">' + esc(t("10연차 추출 티켓", "Decaextraction Tickets")) + '</label><input id="calcDeca" data-calc="deca" type="number" inputmode="numeric" min="0" step="1" value="' + v.deca + '" /></div>' +
+      '<div class="calc-field"><label for="calcIdeality">' + esc(t("현재 이상 스택 (0–199)", "Current Ideality (0–199)")) + '</label><input id="calcIdeality" data-calc="ideality" type="number" inputmode="numeric" min="0" max="199" step="1" value="' + v.ideality + '" /></div>' +
+      '<div class="calc-field"><label for="calcDays">' + esc(t("계산 기간 (일)", "Days to count")) + '</label><input id="calcDays" data-calc="days" type="number" inputmode="numeric" min="0" max="999" step="1" value="' + v.days + '" /></div>' +
+      '</div>' +
+      '<label class="calc-toggle"><input type="checkbox" id="calcWeekly" data-calc="weekly"' + (v.weekly ? " checked" : "") + ' /><span>' + esc(t("주간 거울 던전 750 광기 포함 (하드 보너스 3회)", "Include Mirror Dungeon 750 Lunacy per week (3 Hard bonuses)")) + '</span></label>' +
+      '<label class="calc-toggle"><input type="checkbox" id="calcMail" data-calc="mail"' + (v.mail ? " checked" : "") + ' /><span>' + esc(t("주간 점검 우편 300 광기 포함 [추정]", "Include ~300 Lunacy weekly maintenance mail [Est.]")) + '</span></label>' +
+      '<label class="calc-toggle"><input type="checkbox" id="calcMonthly" data-calc="monthly"' + (v.monthly ? " checked" : "") + ' /><span>' + esc(t("월정액 일일 지급 포함 (대 65 + 소 39 = 104/일)", "Include monthly pass daily Lunacy (65 + 39 = 104/day)")) + '</span></label>' +
+      '<label class="calc-toggle"><input type="checkbox" id="calcXmas" data-calc="xmas"' + (v.xmas ? " checked" : "") + ' /><span>' + esc(t("크리스마스 출석 보상 포함 (10연차 1 + 추출 티켓 5 = 15회)", "Include Christmas attendance rewards (1 Deca + 5 tickets = 15 pulls)")) + '</span></label>' +
+      '<div class="calc-result"><div class="cr-label">' + esc(t("사용 가능 추출 (이상 누적 포함)", "Available pulls (incl. Ideality)")) + '</div><div class="cr-main" id="calcPulls">' + r.pulls + '</div>' +
+        '<div class="cr-grid"><div class="cr-cell"><span class="cr-k">' + esc(t("광기 합계", "Total Lunacy")) + '</span><span class="cr-v" id="calcTotalLunacy">' + fmtNum(r.totalLunacy) + '</span></div>' +
+        '<div class="cr-cell"><span class="cr-k">' + esc(t("기간 내 수급", "Income in period")) + '</span><span class="cr-v" id="calcIncome">' + fmtNum(r.income) + '</span></div>' +
+        '<div class="cr-cell"><span class="cr-k">' + esc(t("이상 합계", "Total Ideality")) + '</span><span class="cr-v" id="calcTotalIdeality">' + r.totalIdeality + '</span></div>' +
+        '<div class="cr-cell"><span class="cr-k">' + esc(t("200까지 남은 추출", "Pulls left to 200")) + '</span><span class="cr-v" id="calcNeed">' + r.need + '</span></div></div>' +
+        '<div class="cr-verdict" id="calcVerdict">' + esc(r.verdict) + '</div></div>' +
+      '<p class="tiny">' + sentHTML(t("1회 130 광기 · 10연차 1,300 광기. 이상은 배너마다 따로 쌓이고 다음 배너로 승계되지 않는다. 점검 우편 300 광기는 매주 온다고 가정한 추정값이고, 월정액 일일 지급은 30일 구매 기준이다.", "130 Lunacy per pull; 1,300 for ten. Ideality builds only on its own banner and does not carry over. The 300 Lunacy maintenance mail is an estimate assuming it comes every week, and monthly pass daily Lunacy assumes a 30-day purchase.")) + '</p>';
+    decorate(wrap);
+  }
+  function updateCalc() {
+    var v = { lunacy: 0, tickets: 0, deca: 0, ideality: 0, days: 0, weekly: false, mail: false, monthly: false, xmas: false };
+    document.querySelectorAll("[data-calc]").forEach(function (el) {
+      var k = el.getAttribute("data-calc");
+      if (k === "weekly" || k === "mail" || k === "monthly" || k === "xmas") { v[k] = !!el.checked; setVal("limbus_calc_" + k, v[k] ? "1" : "0"); }
+      else {
+        var val = Math.max(0, parseInt(el.value || "0", 10) || 0);
+        if (k === "ideality") val = Math.min(199, val);
+        if (k === "days") val = Math.min(999, val);
+        v[k] = val; setVal("limbus_calc_" + k, String(val));
+      }
+    });
+    var r = calcResult(v);
+    var set = function (id, txt) { var e = document.getElementById(id); if (e) e.textContent = txt; };
+    set("calcPulls", String(r.pulls)); set("calcTotalLunacy", fmtNum(r.totalLunacy)); set("calcIncome", fmtNum(r.income));
+    set("calcTotalIdeality", String(r.totalIdeality)); set("calcNeed", String(r.need)); set("calcVerdict", r.verdict);
+    decorate(document.getElementById("calcWrap"));
+  }
+
+  // ============================================================
+  // 8. Render: timeline, next version, links, notice
+  // ============================================================
+  function renderTimeline() {
+    var wrap = document.getElementById("timelineWrap");
+    if (!wrap) return;
+    var items = TIMELINE.slice().sort(function (a, b) { return parseKST(a.date) - parseKST(b.date); });
+    wrap.innerHTML = items.map(function (it) {
+      var start = parseKST(it.date);
+      var dd = ddayInfo(start, false);
+      var lbl = start <= NOW ? t("진행 중", "LIVE") : dd.label;
+      var dateTxt = lang === "en" ? kstDate(start) + " UTC+9" : kstDate(start);
+      return '<div class="tl-item ' + (it.est ? "est" : (it.hot ? "hot" : "")) + '">' +
+        '<div class="tl-date">' + esc(dateTxt) + ' <span class="tl-dday">' + esc(lbl) + '</span></div>' +
+        '<div class="tl-title">' + esc(L(it.title)) + (it.est ? ' <span class="mini-bdg muted">' + esc(t("[추정]", "[Est.]")) + '</span>' : '') + '</div>' +
+        '<div class="tl-sub">' + esc(L(it.sub)) + '</div></div>';
+    }).join("");
+    decorate(wrap);
+  }
+  function renderNextVersion() {
+    var wrap = document.getElementById("nextVersionWrap");
+    if (!wrap) return;
+    wrap.innerHTML = '<article class="info-card">' +
+      '<div class="badge-row"><span class="mini-bdg gold">' + esc(t("다음 이야기", "Next story")) + '</span><span class="mini-bdg">' + esc(t("10.5 공식 기간", "Ch. 10.5 official window")) + '</span><span class="mini-bdg muted">' + esc(t("인격 2 · E.G.O 1 [로드맵]", "2 Identities · 1 E.G.O [roadmap]")) + '</span></div>' +
+      '<p><b>' + esc(t("Chapter 10.5 「Raindrops Keep Falling on My Head」 (인터벌로 12)", "Chapter 10.5 “Raindrops Keep Falling on My Head” (Intervallo 12)")) + '</b> — ' + sentHTML(t("2027-01-07 12:00 ~ 2027-02-04 10:00 KST. 12/25 공개된 공식 티저와 기간이 일치한다.", "Jan 7 12:00 – Feb 4 10:00 UTC+9. The window matches the official teaser released Dec 25.")) + '</p>' +
+      '<p style="margin-top:6px">' + sentHTML(t("로드맵 순서(11/17 방송): 10.5-1 → 발푸르기스의 밤(로보토미 코퍼레이션) → 굴절 철도 3호선 복각 → 사영전투 3호선 복각 → 하이라이트 인격 → 10.5-2 → 굴절 철도 7호선 → 다음 발푸르기스의 밤·사영전투 → 주요 이야기 11장 「돌아갈 수 없는」. 각 콘텐츠 날짜는 미발표 [미확인].", "Roadmap order (Nov 17 stream): 10.5-1 → Walpurgis Night (Lobotomy Corporation) → Refraction Railway Line 3 rerun → Reflectrial 3 rerun → highlight Identity → 10.5-2 → Refraction Railway Line 7 → next Walpurgis Night and Reflectrial → Canto XI “The Unreturning”. Dates for each are unannounced [unconfirmed].")) + '</p>' +
+      '<p style="margin-top:6px">' + sentHTML(t("시즌 8 종료일과 시즌 9 정보는 아직 공개되지 않았다 [미확인].", "The Season 8 end date and Season 9 details have not been announced [unconfirmed].")) + '</p></article>';
+    decorate(wrap);
+  }
+  function renderLinks() {
+    var wrap = document.getElementById("linksWrap");
+    if (!wrap) return;
+    wrap.innerHTML = LINKS.map(function (l) {
+      return '<a class="link-card" href="' + esc(l.url) + '" target="_blank" rel="noopener"><span class="lc-main"><span class="lc-name">' + esc(lang === "en" ? l.en : l.ko) + '</span><span class="lc-desc">' + esc(L(l.desc)) + '</span></span><span class="lc-ext" aria-hidden="true">↗</span></a>';
+    }).join("");
+    decorate(wrap);
+  }
+
+  function renderNotice() {
+    var body = document.getElementById("noticeBody");
+    if (!body) return;
+    body.innerHTML =
+      '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("현재 버전 · 픽업", "Current version & banners")) + '</div>' +
+        '<p>' + sentHTML(t("시즌 8 푼크툼(PUNCTUM) · 10장 「바라보아지는」. 진행 중 픽업은 12/24 12:00 ~ 1/7 10:00 KST의 신규 인격·E.G.O 특정 추출(이스마엘 · 돈키호테)과 특정 추출 [오티스], 특정 추출 [검지] 3종이다. 신규 인격은 오트쿠튀르:: 르누아르 B2F 염색실 이스마엘, 신규 E.G.O는 특별 편성 : 크리스마스의 노동 돈키호테다. 12/31 정기 점검은 도상구축 Beta 개선과 상영관 도감이 중심이며 신규 추출 공지는 없다. Chapter 10.5는 1/7 12:00 KST에 열린다.", "Season 8 PUNCTUM · Canto X “The Gaze Bearing”. The live banners are the Dec 24 12:00 – Jan 7 10:00 UTC+9 New Identity & E.G.O Target Extraction (Ishmael · Don Quixote) plus Target Extraction: Outis and Target Extraction: The Index. The new items are Haute Couture::Le Noir B2F Dyehouse Ishmael and TV Special: Christmas Shift Don Quixote. The Dec 31 maintenance centers on Schemacraft Beta changes and the Theater bestiary, with no new banner announced. Chapter 10.5 opens Jan 7 12:00 UTC+9.")) + '</p></div>' +
+      '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("이번 기준 핵심 숫자", "Key numbers at this snapshot")) + '</div>' +
+        '<dl class="m-kv">' +
+          '<dt>' + esc(t("공개 리딤코드", "Public codes")) + '</dt><dd>' + esc(t("0종 · 차기 일정 미발표", "0 · no schedule announced")) + '</dd>' +
+          '<dt>' + esc(t("다음 마감", "Next deadline")) + '</dt><dd>' + esc(t("12/31 06:00 도상구축 제한 · 10:00 우편 마감", "Dec 31 06:00 Schemacraft lock · 10:00 mail ends")) + '</dd>' +
+          '<dt>' + esc(t("이상(천장)", "Ideality")) + '</dt><dd>' + esc(t("200회 교환 · 승계 없음 · 1회 130 광기", "200 exchange · no carry-over · 130 Lunacy per pull")) + '</dd>' +
+          '<dt>' + esc(t("거울 던전", "Mirror Dungeon")) + '</dt><dd>' + esc(t("거울 던전 8 · 시지프의 거울 · 주간 750 광기", "Mirror Dungeon 8 · Mirror of Sisyphe · 750 Lunacy weekly")) + '</dd>' +
+          '<dt>' + esc(t("도상구축 패스", "Schemacraft Pass")) + '</dt><dd>' + esc(t("최대 80 → 1/7 100 · 주간 경험치 1,000", "Cap 80 → 100 on Jan 7 · 1,000 weekly XP")) + '</dd>' +
+          '<dt>' + esc(t("다음 이야기", "Next story")) + '</dt><dd>' + esc(t("Chapter 10.5 · 1/7 12:00 ~ 2/4 10:00 KST", "Chapter 10.5 · Jan 7 12:00 – Feb 4 10:00 UTC+9")) + '</dd>' +
+        '</dl></div>' +
+      '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("기준 · 범위", "Scope & basis")) + '</div>' +
+        '<p>' + sentHTML(t("KR/GL(한섭·글로벌) 기준이며 모든 시각은 KR 서버 시간대인 UTC+9(KST)다. 기준 시각은 2026-12-30 04:10 KST이고, 공식 공지에 없는 날짜와 수치는 [추정] 또는 [미확인]으로 표시했다.", "KR/GL scope and all times in UTC+9 (KST), the KR server timezone. Snapshot time is Dec 30, 2026 04:10 UTC+9. Dates and numbers absent from official notices are marked [Est.] or [unconfirmed].")) + '</p></div>' +
+      '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("출처 · 이미지", "Sources & images")) + '</div>' +
+        '<p>' + sentHTML(t("공식: Steam 12/31 정기 업데이트 안내(12/28), Chapter 10.5 티저(12/25), 12/24 정기 업데이트·신규 인격/E.G.O 안내(12/21·12/18), 도상구축 Beta 개선 방향 안내(12/21), 12/17 정기 업데이트·사영전투 안내(12/14), 4번째 성냥불 E.G.O 공지(12/7). 교차 확인: limbuscompany.wiki.gg, 코지토피디아, limbuscompany.tools, limbus.haneuk.com, 픽업캘린더, 하레타·카제나 정리.", "Official: Steam Dec 31 update notice (Dec 28), Chapter 10.5 teaser (Dec 25), Dec 24 update and Identity/E.G.O notices (Dec 21/18), Schemacraft Beta improvement plan (Dec 21), Dec 17 update and Reflectrial notice (Dec 14), 4th Match Flame E.G.O notice (Dec 7). Cross-checked: limbuscompany.wiki.gg, Cogitopedia, limbuscompany.tools, limbus.haneuk.com, pickup calendars, and community summaries.")) + '</p>' +
+        '<p>' + sentHTML(t("배너: KR는 공식 인격·E.G.O 일러스트, EN은 Steam 공식 정보 이미지의 상단을 16:9로 잘라 1280px 이하로 최적화했다. 네 장 모두 직접 눈으로 대조했다.", "Banners: KR uses official Identity and E.G.O art; EN uses the top of the official Steam info images cropped to 16:9 and optimized under 1280px. All four were visually checked.")) + '</p>' +
+        '<div class="m-links"><a class="m-link primary" href="https://steamcommunity.com/app/1973530/announcements/?l=koreana" target="_blank" rel="noopener">' + t("Steam 공식 뉴스 (KR) ↗", "Steam Official News (KR) ↗") + '</a><a class="m-link" href="https://steamcommunity.com/app/1973530/announcements/?l=english" target="_blank" rel="noopener">Steam News (EN) ↗</a><a class="m-link" href="https://limbuscompany.wiki.gg/wiki/Extraction" target="_blank" rel="noopener">' + t("추출 확률 위키 ↗", "Extraction wiki ↗") + '</a></div></div>' +
+      '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("앱 안내", "About this app")) + '</div>' +
+        '<p>' + sentHTML(t("오프라인에서도 열리는 페이지예요. 체크·입력 값은 이 브라우저의 저장 공간(localStorage)에만 남고 게임 계정과 연동되지 않아요.", "This page also works offline. Checks and inputs stay only in this browser's localStorage and are not linked to the game.")) + '</p></div>';
+    decorate(body);
+  }
+
+  // ============================================================
+  // 9. Render: summary rows
+  // ============================================================
+  function renderSummary() {
+    var box = document.getElementById("summaryRows");
+    if (!box) return;
+    var mdDd = ddayShort(parseKST("2026-12-31T06:00:00+09:00"), false);
+    var xmasDd = ddayShort(parseKST("2027-01-21T06:00:00+09:00"), false);
+    box.innerHTML =
+      '<button class="s-row" type="button" data-goto-tab="1"><span class="sr-main"><span class="sr-title">' + esc(t("리딤코드", "Redeem codes")) + '</span><span class="sr-sub">' + esc(t("공개 코드 없음 · 우편 보상 확인", "No public codes · check mail rewards")) + '</span></span><span class="sr-val">0</span><span class="sr-arrow">›</span></button>' +
+      '<button class="s-row" type="button" data-goto-tab="2"><span class="sr-main"><span class="sr-title">' + esc(t("거울 던전 · 도상구축", "Mirror Dungeon · Schemacraft")) + '</span><span class="sr-sub">' + esc(t("주간 보너스 목요일 06:00 · 광기 750", "Weekly bonus Thursday 06:00 · 750 Lunacy")) + '</span></span><span class="sr-val">' + esc(mdDd) + '</span><span class="sr-arrow">›</span></button>' +
+      '<button class="s-row" type="button" data-goto-tab="3"><span class="sr-main"><span class="sr-title">' + esc(t("크리스마스 출석 · 이벤트", "Christmas attendance · events")) + '</span><span class="sr-sub">' + esc(t("출석 ~1/21 06:00 · 복각 ~1/7 10:00", "Attendance to Jan 21 06:00 · BokGak to Jan 7 10:00")) + '</span></span><span class="sr-val">' + esc(xmasDd) + '</span><span class="sr-arrow">›</span></button>';
+    decorate(box);
+  }
+
+  // ============================================================
+  // 10. Info modal
+  // ============================================================
+  var infoModal = document.getElementById("infoModal");
+  var currentInfoId = null;
+  var ALL_INFO = {};
+  BANNERS.forEach(function (c) { ALL_INFO[c.id] = c; });
+  EXTRA_BANNERS.forEach(function (c) { ALL_INFO[c.id] = c; });
+
+  function infoExtra() {
+    var o = {};
+    o.rules = {
+      kicker: t("추출 규칙 · 이상 · 자판기", "Extraction rules · Ideality · Dispenser"),
+      title: t("천장 · 자판기 규칙 설명", "Pity & Dispenser rules"),
+      sub: t("1회 130 광기 · 이상 200 · 자판기 400 파편", "130 Lunacy per pull · Ideality 200 · 400 Egoshards"),
+      src: t("출처: limbuscompany.wiki.gg Extraction·Dispenser · Steam 공지", "Source: limbuscompany.wiki.gg Extraction & Dispenser · Steam notices"),
+      body: function () {
+        return '<div class="m-card"><h4>' + esc(t("비용", "Cost")) + '</h4><p>' + sentHTML(t("단차 1회 130 광기 또는 추출 티켓 1장, 10연차 1,300 광기 또는 10연차 추출 티켓 1장. 유료 광기 13개로 하루 1회 단차할 수 있다. 10연차의 마지막 1회는 00 이상 인격 1개가 확정된다.", "One pull costs 130 Lunacy or one Extraction Ticket; a ten-pull costs 1,300 Lunacy or one Decaextraction Ticket. One pull a day can cost 13 Paid Lunacy. The last pull of a ten-pull guarantees one 00 or higher Identity.")) + '</p></div>' +
+          '<div class="m-card"><h4>' + esc(t("확률", "Rates")) + '</h4><p>' + sentHTML(t("기본 확률은 000 인격 2.9%, 00 12.8%, 0 83.0%, E.G.O 1.3%다. 아나운서가 낀 배너에서는 아나운서 1.3%가 더해지고 0 인격이 81.7%로 내려간다. 10연차 마지막 1회는 00 95.8%로 바뀐다.", "Base rates are 2.9% for 000 Identities, 12.8% for 00, 83.0% for 0 and 1.3% for E.G.O. A banner with an announcer adds 1.3% for the announcer and cuts 0 Identities to 81.7%. The last pull of a ten-pull shifts to 95.8% for 00.")) + '</p><p>' + sentHTML(t("픽업 000은 2.9%의 50%를 픽업끼리 나눠 갖는다. 단독 픽업은 1.45%, 3종 픽업은 1종당 0.48%, 오티스처럼 9종이면 1종당 0.16%다.", "Featured 000s share 50% of the 2.9%. A single featured is 1.45%, three featured are 0.48% each, and nine like the Outis banner are 0.16% each.")) + '</p></div>' +
+          '<div class="m-card"><h4>' + esc(t("이상(천장) 200", "Ideality 200")) + '</h4><p>' + sentHTML(t("기간 한정 배너에서 추출 1회당 이상이 1씩 쌓인다. 200이 되면 픽업 인격·E.G.O·아나운서 중 1종을 고르거나, 이전에 추출로 나왔던 아나운서 중에서 고를 수 있다. 이상은 다음 배너로 승계되지 않고 배너가 끝나면 남은 수치만큼 실로 바뀐다.", "Time-limited banners gain 1 Ideality per pull. At 200 you may take one featured Identity, E.G.O or announcer, or an announcer previously available by extraction. Ideality does not carry over: when the banner ends, the remainder converts into Thread.")) + '</p></div>' +
+          '<div class="m-card"><h4>' + esc(t("자판기(정가) 해금", "Dispenser unlock")) + '</h4><p>' + sentHTML(t("000 인격 400 자아 파편, 00 인격 150 자아 파편, E.G.O 400 자아 파편이다. 시즌 인격·E.G.O는 출시 1주 뒤부터 자판기에 들어가며, 이스마엘과 돈키호테는 12/31부터 해금된다. 지난 시즌 인격·E.G.O는 이번 시즌 동안 자판기에서 빠진다.", "A 000 Identity costs 400 Egoshards, a 00 Identity 150 and an E.G.O 400. Seasonal Identities and E.G.O enter the Dispenser one week after release, so Ishmael and Don Quixote unlock on Dec 31. Previous-season items are held out of the Dispenser for the season.")) + '</p></div>';
+      }
+    };
+    o["up-dec31"] = {
+      kicker: t("12/31 정기 업데이트 예고", "Dec 31 update preview"),
+      title: t("2026-12-31 정기 업데이트", "2026-12-31 Scheduled Update"),
+      sub: t("점검 10:00~12:00 KST · 도상구축 06:00부터 입장 제한 · 점검 보상 광기 300", "Maintenance 10:00–12:00 UTC+9 · Schemacraft locked from 06:00 · 300 Lunacy"),
+      src: t("출처: Steam 2026.12.31 정기 업데이트 안내(12/28) · 도상구축 Beta 개선 방향 안내(12/21)", "Source: Steam 2026, Dec. 31st Scheduled Update Notice (Dec 28) · Schemacraft Beta plan (Dec 21)"),
+      body: function () {
+        return '<div class="m-card"><h4>' + esc(t("일정", "Schedule")) + '</h4><p>' + sentHTML(t("정기 점검은 12/31 10:00~12:00 KST다. 도상구축은 06:00~12:00 KST 입장이 제한되고 진행 중이던 판은 종료·초기화된다. 점검 전에는 전투와 결제를 삼가는 것이 안전하다.", "Maintenance runs Dec 31 10:00–12:00 UTC+9. Schemacraft entry is locked 06:00–12:00 UTC+9 and any run in progress ends and resets. Avoid battles and purchases before the maintenance.")) + '</p><p>' + sentHTML(t("점검 보상은 광기 300이다. 12/31 12:00 KST 이후 지급되고, 1/7 10:00 KST 전에 계정을 만든 모든 관리자가 계정당 1회 받는다. 우편 수령 기한은 1/7 10:00 KST다.", "Compensation is 300 Lunacy, delivered after Dec 31 12:00 UTC+9 to every Manager whose account existed before Jan 7 10:00 UTC+9, once per account, claimable until Jan 7 10:00 UTC+9.")) + '</p></div>' +
+          '<div class="m-card"><h4>' + esc(t("도상구축 Beta — E.G.O 자동 사용", "Schemacraft Beta — E.G.O Auto-Use")) + '</h4><p>' + sentHTML(t("전투 중 조건에 맞는 E.G.O를 자동으로 쓰는 기능이 추가된다. 수감자의 정신력이 40 이상이고, 사용 가능한 E.G.O 중 등급이 가장 높은 것을 쓰며, 침식 확률이 발생하는 경우에는 쓰지 않는다. 수감자마다 공통 주기당 1회만 쓰고 체력 25% 이하인 일반 적은 제외하되 강한 공격에 대응할 때는 예외다.", "Adds automatic E.G.O use in battle. It fires when a Sinner's SP is 40 or higher, picks the highest-grade available E.G.O, and skips any use with a corrosion chance. It fires once per common cycle per Sinner, ignores normal enemies at 25% HP or less, and makes an exception to answer strong attacks.")) + '</p><p>' + sentHTML(t("전투 준비 화면에 E.G.O 정책 항목이 생겨 E.G.O별로 자동 사용을 켜고 끌 수 있다. 기본값은 꺼짐이고 오버클록은 자동으로 하지 않는다. 설정은 다음 판에도 유지되며 기기별로 저장된다.", "The battle prep screen gains an E.G.O policy section to toggle Auto-Use per E.G.O. It is off by default and never Overclocks automatically. Settings carry to the next run and are saved per device.")) + '</p></div>' +
+          '<div class="m-card"><h4>' + esc(t("도상구축 Beta — 동기화 조각·지도·편의성", "Schemacraft Beta — slivers, map, QoL")) + '</h4><p>' + sentHTML(t("동기화 4단계까지 필요한 조각 수가 코스트에 따라 0코스트 3개, 1코스트 4개, 2코스트 5개, 3코스트 6개로 줄고 4코스트 이상은 8개 그대로다. 편성에서 빼거나 교체할 때 돌려받는 조각 수도 비례해 줄어든다.", "Uptie Tier 4 slivers now follow Cost: 3 for 0-Cost, 4 for 1-Cost, 5 for 2-Cost and 6 for 3-Cost, with 4-Cost and above staying at 8. Refunds on swapping out fall in step.")) + '</p><p>' + sentHTML(t("지도에 현재 도상의 보스 위치가 표시되고, 정예 효과 길동무는 되돌림 피해를 받을 때 아군이 흐트러지지 않고 체력이 1 미만으로 줄지 않는다. 휴식 표상의 범용 조각 사용 전후 수량, 카드 조각 아이콘 구분, 도상구축 패스 레드닷, 카드 크기 조정, 긴 카드 이름 세로 표시도 들어간다.", "The map now shows the current Schema's boss location, and the elite effect Companion prevents Stagger and keeps HP at 1 or above under recoil. Also added: before/after balances for Universal Sliver use, distinct sliver icons, a Pass red dot, card size fitting and vertical long card names.")) + '</p></div>' +
+          '<div class="m-card"><h4>' + esc(t("상영관 도감 · 그 외 수정", "Theater bestiary & other fixes")) + '</h4><p>' + sentHTML(t("상영관에서 지금까지 조우한 개체 중 도감 보기가 있는 개체의 도감을 열람할 수 있다. 업데이트 이전에 처치한 기록도 반영되며 개체마다 확인 범위가 다를 수 있다.", "The Theater lets you read the bestiary of encountered entities that have one, including kills recorded before the update; the available detail differs per entity.")) + '</p><p>' + sentHTML(t("E.G.O 특별 편성 : 크리스마스의 노동 돈키호테의 영어 패시브 문구 오역(share a Trait Keyword → share a faction)이 수정된다. 실제 발동 조건은 바뀌지 않는다. 주요 이야기 10장 일부 전투에서 특정 상황에 스킬 슬롯이 2배로 늘어나던 버그도 고쳐진다. AOS와 iOS 전투 중 메모리 사용량을 줄이기 위해 일부 인격·외형 투영·E.G.O·적의 전투 이미지가 압축된다.", "An English wording error in the passive of the E.G.O TV Special: Christmas Shift Don Quixote is fixed (share a Trait Keyword → share a faction); the actual condition does not change. A Canto X battle bug that doubled skill slots in certain situations is also fixed. Battle images for some Identities, Façades, E.G.O and enemies are compressed to cut memory use on Android and iOS.")) + '</p></div>' +
+          '<div class="m-card"><h4>' + esc(t("신규 추출 여부", "New banners?")) + '</h4><p>' + sentHTML(t("12/31 정기 업데이트 공지에는 신규 인격·E.G.O 추출 안내가 없다. 다음 신규 픽업은 1/7 Chapter 10.5와 함께 올 로드맵 순서(신규 인격 2종·E.G.O 1종)지만 공식 명단과 날짜는 아직 공개되지 않았다 [미확인].", "The Dec 31 notice announces no new Identity or E.G.O banner. The next new banner is expected with Chapter 10.5 on Jan 7 per the roadmap (two Identities, one E.G.O), but the official list and date are not yet published [unconfirmed].")) + '</p></div>';
+      }
+    };
+    o["up-105"] = {
+      kicker: t("다음 이야기 · 인터벌로 12", "Next story · Intervallo 12"),
+      title: t("Chapter 10.5 — Raindrops Keep Falling on My Head", "Chapter 10.5 — Raindrops Keep Falling on My Head"),
+      sub: t("2027-01-07 12:00 ~ 2027-02-04 10:00 KST", "Jan 7 12:00 – Feb 4 10:00 UTC+9"),
+      src: t("출처: Steam Chapter 10.5 티저(12/25) · Project Moon 유튜브 · 11/17 로드맵 방송", "Source: Steam Chapter 10.5 teaser (Dec 25) · Project Moon YouTube · Nov 17 roadmap stream"),
+      body: function () {
+        return '<div class="m-card"><h4>' + esc(t("공식 기간", "Official window")) + '</h4><p>' + sentHTML(t("12/25 공개된 공식 티저에 기간이 2027-01-07 12:00 ~ 2027-02-04 10:00 KST로 적혀 있다. 인터벌로 12에 해당하며 10장 「바라보아지는」 뒤를 잇는 첫 장간 이야기다.", "The official teaser released Dec 25 lists the window as Jan 7 12:00 – Feb 4 10:00 UTC+9. It is Intervallo 12, the first interlude after Canto X “The Gaze Bearing”.")) + '</p></div>' +
+          '<div class="m-card"><h4>' + esc(t("로드맵 내용", "From the roadmap")) + '</h4><p>' + sentHTML(t("11/17 로드맵 방송은 10.5-1에 신규 인격 2종과 E.G.O 1종이 함께 나온다고 예고했다. 명단과 픽업 구성은 아직 공개되지 않았다 [미확인].", "The Nov 17 roadmap stream said 10.5-1 arrives with two new Identities and one E.G.O. The lineup and banner layout are not yet announced [unconfirmed].")) + '</p><p>' + sentHTML(t("10.5 이후 순서는 다음 발푸르기스의 밤(로보토미 코퍼레이션) → 굴절 철도 3호선 복각 → 사영전투 3호선 복각 → 하이라이트 인격 → 10.5-2 → 굴절 철도 7호선 → 다음 발푸르기스의 밤·사영전투 → 주요 이야기 11장 「돌아갈 수 없는」이다. 날짜는 미발표 [미확인].", "After 10.5 the roadmap lists a Walpurgis Night (Lobotomy Corporation), the Refraction Railway Line 3 rerun, a Reflectrial 3 rerun, the highlight Identity, 10.5-2, Refraction Railway Line 7, another Walpurgis Night and Reflectrial, and Canto XI “The Unreturning”. No dates are published [unconfirmed].")) + '</p></div>';
+      }
+    };
+    o["up-jan"] = {
+      kicker: t("정기 업데이트 목표", "Maintenance targets"),
+      title: t("1/7 · 1/14 도상구축 패스와 정보 표시 개선", "Jan 7 and Jan 14 Schemacraft Pass and info display"),
+      sub: t("패스 상한 100(1/7) · 탐험·덱 구성 정보 표시 개선(1/14 목표)", "Pass cap 100 (Jan 7) · exploration and deck info display (Jan 14 target)"),
+      src: t("출처: Steam 도상구축 Beta 개선 방향 및 향후 업데이트 일정 안내(12/21)", "Source: Steam Schemacraft Beta improvement plan (Dec 21)"),
+      body: function () {
+        return '<div class="m-card"><h4>' + esc(t("1/7 목표", "Jan 7 target")) + '</h4><p>' + sentHTML(t("도상구축 패스 최대 레벨을 100으로 올린다. 주간 경험치 상한은 1,000이고 매주 목요일 06:00 KST에 초기화된다.", "Raises the Schemacraft Pass level cap to 100. The weekly XP cap stays 1,000, reset Thursday 06:00 UTC+9.")) + '</p></div>' +
+          '<div class="m-card"><h4>' + esc(t("1/14 목표", "Jan 14 target")) + '</h4><p>' + sentHTML(t("전투 표상의 적 정보를 표상 정보 창에 미리 표시하고, 보유하지 않은 인격·E.G.O에 별도 표시를 붙인다. 시너지와 성장 정보를 찾기 쉬운 UI 개선도 준비 중이다.", "Combat Representations will preview enemy details in the info window, and unowned Identities and E.G.O get a distinct marker. UI changes to make synergy and growth info easier to find are also in preparation.")) + '</p><p>' + sentHTML(t("검토 중인 항목으로 전투 화면 연출(초점 흐림), 보스 전투 대응 개선, 도상 탐험 구조, 덱 구성 기회 확대가 언급됐다. 확정 일정이 아니다.", "Under review are battle presentation (focus blur), boss-fight response clarity, the Schema exploration structure and more chances to build a deck. These are not scheduled.")) + '</p></div>';
+      }
+    };
+    EG_LIST.forEach(function (eg) {
+      o["eg-" + eg.id] = {
+        kicker: t("엔드컨텐츠 상세", "Endgame details"),
+        title: L(eg.title),
+        sub: L(eg.lead),
+        src: t("출처: ", "Source: ") + L(eg.src),
+        body: function () {
+          return eg.lines.map(function (x) { return '<div class="m-card"><h4>' + esc(L(x.k)) + '</h4><p>' + sentHTML(L(x.v)) + '</p></div>'; }).join("") +
+            '<div class="m-card"><h4>' + esc(t("팁", "Tip")) + '</h4><p>' + sentHTML(L(eg.tip)) + '</p></div>';
+        }
+      };
+    });
+    return o;
+  }
+  var INFO_EXTRA = infoExtra();
+
+  function renderInfoModal(id) {
+    var body = document.getElementById("infoBody"), kicker = document.getElementById("infoKicker"), title = document.getElementById("infoTitle"), sub = document.getElementById("infoSub"), src = document.getElementById("infoSrc");
+    if (!body || !title) return;
+    currentInfoId = id;
+    if (ALL_INFO[id]) {
+      var c = ALL_INFO[id];
+      kicker.textContent = tagLabel(c.tag) + " · " + L(c.kind) + " · " + L(c.faction);
+      title.textContent = L(c.name);
+      sub.innerHTML = sentHTML(L(c.role) + " · " + L(c.bannerName));
+      var period = c.start && c.end ? dateRangeHTML(c.start, c.end, true) : "";
+      body.innerHTML =
+        '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("한 줄 요약", "Summary")) + '</div><p>' + sentHTML(L(c.summary)) + '</p></div>' +
+        '<div class="modal-sec"><div class="modal-sec-title">' + esc(c.tag === "target" ? t("구성", "Lineup") : t("핵심 스킬 · 패시브", "Key skills & passives")) + '</div><ul class="m-list">' + c.bullets.map(function (b) { return '<li><div>' + sentHTML(L(b)) + '</div></li>'; }).join("") + '</ul></div>' +
+        '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("키워드 · 상태", "Keywords & status")) + '</div><div class="badge-row">' + c.chips.map(function (x) { return '<span class="chip kw">' + esc(L(x)) + '</span>'; }).join("") + '</div>' +
+          '<p>' + sentHTML(L(c.keywords) + ". " + L(c.status) + ".") + '</p></div>' +
+        '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("기간 · 획득 · 천장", "Period, obtain & pity")) + '</div><div class="m-card">' +
+          (period ? '<p><b>' + esc(t("기간", "Period")) + '</b> ' + period + '</p>' : '') +
+          '<p><b>' + esc(t("획득 경로", "Obtain")) + '</b> ' + esc(L(c.obtain)) + '</p>' +
+          '<p><b>' + esc(t("천장", "Pity")) + '</b> ' + esc(L(c.pity)) + '</p></div>' +
+          '<p style="margin-top:5px"><b>' + esc(t("운영", "Note")) + '</b></p><p>' + sentHTML(L(c.periodNote)) + '</p></div>';
+      src.textContent = t("출처: ", "Source: ") + L(c.source);
+    } else if (INFO_EXTRA[id]) {
+      var e = INFO_EXTRA[id];
+      kicker.textContent = e.kicker; title.textContent = e.title; sub.innerHTML = sentHTML(e.sub);
+      body.innerHTML = '<div class="modal-sec">' + e.body() + '</div>';
+      src.textContent = e.src;
+    } else if (id.indexOf("ev-") === 0) {
+      var ev = EVENTS.filter(function (x) { return x.id === id.slice(3); })[0];
+      if (!ev) return;
+      var st = statusInfo(ev);
+      kicker.textContent = t("이벤트 상세", "Event details");
+      title.textContent = L(ev.title);
+      sub.innerHTML = sentHTML(L(ev.reward));
+      body.innerHTML = '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("설명", "Overview")) + '</div><p>' + sentHTML(L(ev.desc)) + '</p></div>' +
+        '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("팁", "Tip")) + '</div><p>' + sentHTML(L(ev.tip)) + '</p></div>' +
+        '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("기간", "Period")) + '</div><div class="m-card"><p>' + (ev.end ? dateRangeHTML(ev.start, ev.end, true) : singleDateHTML(ev.start, true) + ' · ' + esc(t("상시", "Always"))) + '</p><p><b>' + esc(t("상태", "Status")) + '</b> ' + esc(st.label) + '</p></div></div>';
+      src.textContent = t("출처: Steam 공식 공지 · 픽업캘린더 교차 확인", "Source: official Steam notices and cross-checked pickup calendars");
+    } else {
+      return;
+    }
+    decorate(body);
+    if (infoModal) infoModal.classList.add("open");
+  }
+  function closeInfoModal() { if (infoModal) infoModal.classList.remove("open"); }
+
+  // ============================================================
+  // 11. Tabs / view / language / modals / events
+  // ============================================================
+  var activeTab = 0;
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".panel-view"));
+  function selectTab(idx, persist) {
+    if (isNaN(idx) || idx < 0 || idx >= tabBtns.length) idx = 0;
+    activeTab = idx;
+    tabBtns.forEach(function (b, i) {
+      var on = i === idx;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    panels.forEach(function (p, i) { p.classList.toggle("active", i === idx); });
+    var pn = document.getElementById("pageNo");
+    if (pn && tabBtns[idx]) pn.textContent = tabBtns[idx].getAttribute("data-no") || ("0" + (idx + 1) + " / 05");
+    if (persist) { try { sessionStorage.setItem(TAB_KEY, String(idx)); } catch (e) {} }
+  }
+  function readView() {
+    try { var s = localStorage.getItem(VIEW_KEY); if (s === "simple" || s === "full") return s; } catch (e) {}
+    return "simple";
+  }
+  var view = readView();
+  function applyView(next, persist) {
+    view = next === "full" ? "full" : "simple";
+    try { document.documentElement.setAttribute("data-view", view); } catch (e) {}
+    var btn = document.getElementById("viewModeBtn");
+    if (btn) {
+      btn.querySelectorAll(".vm-seg").forEach(function (seg) { seg.classList.toggle("on", seg.getAttribute("data-view") === view); });
+      btn.setAttribute("aria-label", lang === "en" ? (view === "simple" ? "Switch to Full view" : "Switch to Simple view") : (view === "simple" ? "전체 모드로 전환" : "심플 모드로 전환"));
+    }
+    if (persist) setVal(VIEW_KEY, view);
+    if (persist) requestAnimationFrame(function () { decorate(document.querySelector(".app")); });
+  }
+  function applyTzNote() {
+    var note = document.getElementById("tzNote");
+    if (!note) return;
+    if (lang === "en") {
+      note.hidden = false;
+      note.textContent = browserIsUtc9() ? "Times in UTC+9 (KST) · your device is UTC+9" : "Times in UTC+9 (KST) · your local time is shown in grey";
+    } else {
+      note.hidden = true; note.textContent = "";
+    }
+  }
+  function applyLang(next, persist) {
+    lang = next === "en" ? "en" : "ko";
+    try { document.documentElement.lang = lang; } catch (e) {}
+    document.title = lang === "en" ? "Limbus Company Update Dashboard" : "림버스 컴퍼니 업데이트 대시보드";
+    var lb = document.getElementById("langBtn");
+    if (lb) {
+      lb.textContent = lang === "en" ? "KR" : "EN";
+      lb.setAttribute("aria-label", lang === "en" ? "한국어로 전환" : "Switch to English");
+      lb.setAttribute("data-lang", lang);
+    }
+    applyStaticI18n();
+    applyTzNote();
+    renderNextHero();
+    renderBanners();
+    renderExtra();
+    renderUpcoming();
+    renderRulesBox();
+    renderCodes();
+    renderEndgame();
+    renderEvents();
+    renderChecklist();
+    renderCalc();
+    renderTimeline();
+    renderNextVersion();
+    renderLinks();
+    renderNotice();
+    renderSummary();
+    selectTab(activeTab, false);
+    if (infoModal && infoModal.classList.contains("open") && currentInfoId) renderInfoModal(currentInfoId);
+    applyView(view, false);
+    decorate(document.querySelector(".app"));
+    decorate(document.getElementById("noticeModal"));
+    decorate(document.getElementById("infoModal"));
+    if (persist) setVal(LANG_KEY, lang);
+    requestAnimationFrame(function () { decorate(document.querySelector(".app")); });
+  }
+
+  // Lightbox
+  var lbEl = document.getElementById("lightbox");
+  function openLightbox(src, cap) {
+    var img = document.getElementById("lightboxImg"), c = document.getElementById("lightboxCap");
+    if (!lbEl || !img) return;
+    img.setAttribute("src", src); img.setAttribute("alt", cap || "");
+    if (c) c.textContent = cap || "";
+    lbEl.classList.add("open");
+  }
+  function closeLightbox() {
+    if (!lbEl) return;
+    lbEl.classList.remove("open");
+    var img = document.getElementById("lightboxImg"); if (img) img.removeAttribute("src");
+  }
+  var noticeModal = document.getElementById("noticeModal");
+  function openNotice() { if (noticeModal) noticeModal.classList.add("open"); }
+  function closeNotice() { if (noticeModal) noticeModal.classList.remove("open"); }
+
+  // Global click delegation
+  document.addEventListener("click", function (e) {
+    var tgt = e.target; if (!tgt || !tgt.closest) return;
+    var z = tgt.closest("[data-zoom]"); if (z) { openLightbox(z.getAttribute("data-zoom"), z.getAttribute("data-cap") || ""); return; }
+    var go = tgt.closest("[data-goto-tab]"); if (go) { selectTab(Number(go.getAttribute("data-goto-tab")), true); try { window.scrollTo(0, 0); } catch (er) {} return; }
+    var no = tgt.closest("[data-open-notice]"); if (no) { openNotice(); return; }
+    var ai = tgt.closest("[data-info]"); if (ai) { renderInfoModal(ai.getAttribute("data-info")); return; }
+    var chk = tgt.closest("[data-chk]"); if (chk) { toggleCheck(chk.getAttribute("data-chk")); return; }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { closeLightbox(); closeNotice(); closeInfoModal(); }
+  });
+  document.addEventListener("input", function (e) {
+    if (e.target && e.target.hasAttribute && e.target.hasAttribute("data-calc")) updateCalc();
+  });
+  document.addEventListener("change", function (e) {
+    if (e.target && e.target.hasAttribute && e.target.hasAttribute("data-calc")) updateCalc();
+  });
+
+  // Wire static controls
+  tabBtns.forEach(function (b) { b.addEventListener("click", function () { selectTab(Number(b.getAttribute("data-tab")), true); }); });
+  var viewBtn = document.getElementById("viewModeBtn");
+  if (viewBtn) viewBtn.addEventListener("click", function () { applyView(view === "simple" ? "full" : "simple", true); });
+  var langBtn = document.getElementById("langBtn");
+  if (langBtn) langBtn.addEventListener("click", function () { applyLang(lang === "en" ? "ko" : "en", true); });
+  var nBanner = document.getElementById("noticeBanner");
+  if (nBanner) nBanner.addEventListener("click", openNotice);
+  var nX = document.getElementById("closeNoticeX"), nB = document.getElementById("closeNoticeBtn");
+  if (nX) nX.addEventListener("click", closeNotice);
+  if (nB) nB.addEventListener("click", closeNotice);
+  if (noticeModal) noticeModal.addEventListener("click", function (e) { if (e.target === noticeModal) closeNotice(); });
+  var iX = document.getElementById("closeInfoX"), iB = document.getElementById("closeInfoBtn");
+  if (iX) iX.addEventListener("click", closeInfoModal);
+  if (iB) iB.addEventListener("click", closeInfoModal);
+  if (infoModal) infoModal.addEventListener("click", function (e) { if (e.target === infoModal) closeInfoModal(); });
+  var lbX = document.getElementById("lightboxX");
+  if (lbX) lbX.addEventListener("click", closeLightbox);
+  if (lbEl) lbEl.addEventListener("click", function (e) { if (e.target === lbEl) closeLightbox(); });
+
+  // Mutation observer for every dynamically inserted text node
+  var appRoot = document.querySelector(".app");
+  var decoTimer = null;
+  if (window.MutationObserver && appRoot) {
+    var mo = new MutationObserver(function () {
+      if (decoTimer) return;
+      decoTimer = setTimeout(function () {
+        decoTimer = null;
+        decorate(appRoot);
+        decorate(document.getElementById("noticeModal"));
+        decorate(document.getElementById("infoModal"));
+      }, 20);
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+  }
+
+  // Boot
+  applyView(view, false);
+  applyLang(lang, false);
+  try {
+    var st = sessionStorage.getItem(TAB_KEY);
+    if (st !== null && !isNaN(Number(st))) selectTab(Number(st), false);
+  } catch (e) {}
+  decorate(appRoot);
+})();
+</script>
+</body>
+</html>

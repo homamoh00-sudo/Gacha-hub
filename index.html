@@ -346,7 +346,7 @@ footer{margin-top:26px;padding:18px 0 calc(30px + env(safe-area-inset-bottom));b
 
 <script>
 /* ============================================================
-   DATA (2026-12-29 14:31 KST 조사 스냅샷)
+   DATA (2026-12-30 05:10 KST 조사 스냅샷)
    ============================================================ */
 const GAMES = [
 /* ------------------------------------------------------------ 1. NIKKE */
@@ -765,7 +765,7 @@ const GAMES = [
     {code:'QYJWFB784MFL', reward:{ko:'원석 60 · 모험가의 경험×5', en:'60 Primogems · 5 Adventurer’s Experience'}, exp:null,
       note:{ko:'만료일 미표기 · 11월 등록 코드', en:'No expiry listed · listed since November'}},
     {code:'PJ2KEBRAYSRM', reward:{ko:'원석 60 · 모험가의 경험×5', en:'60 Primogems · 5 Adventurer’s Experience'},
-      exp:'2026-12-30T00:30:00+09:00', note:{ko:'오늘(12/29) 밤 만료 예정 · 21:27 KST 기준 약 3시간 남음', en:'Ends tonight (Dec 29) · about 3 hours left at 21:27 KST'}},
+      exp:'2026-12-30T00:30:00+09:00', note:{ko:'2026-12-30 00:30 KST 만료됨 (12/29 21:27 KST 조사 시점에는 약 3시간 남음)', en:'Expired Dec 30, 2026 00:30 UTC+9 (about 3 hours left at the Dec 29 21:27 KST snapshot)'}},
     {code:'GENSHINGIFT', reward:{ko:'원석 50 · 영웅의 경험×3', en:'50 Primogems · 3 Hero’s Wit'}, exp:null, always:true,
       note:{ko:'상시 코드 (간헐 소진) · gacha.gg 12/23 일시 중단 표기, GameWith는 무기한으로 기재', en:'Permanent (periodically capped) · gacha.gg listed it stopped Dec 23; GameWith keeps it as no-expiry'}},
     {code:'ULBBS93Q1I7R', reward:{ko:'모라 10,000 · 모험가의 경험×10 · 정제용 광물×5 · 생선 볶음면×5 · 절운고추 치킨×5', en:'10,000 Mora · 10 Adventurer’s Experience · 5 Fine Enhancement Ore · 5 Stir-Fried Fish Noodles · 5 Jueyun Chili Chicken'},
@@ -774,8 +774,8 @@ const GAMES = [
       note:{ko:'gachafeed 활성 목록에 있으나 보상 미확인 · ‘일부 안 됨’ 신고 · 활성 합계 제외', en:'In gachafeed’s active list but rewards unconfirmed · failure reports · excluded from the active count'}}
   ],
   codePage:{label:{ko:'공식 리딤 페이지', en:'Official redemption page'}, url:'https://genshin.hoyoverse.com/ko/gift'},
-  codeNote:{ko:'모험 등급 10 이상 필요 · 게임 내: 파이몬 메뉴 → 설정 → 계정 → 적립 코드 · 만료일 미표기는 조사 시점에 만료일이 공지되지 않은 코드입니다. 활성 11종(상시 1종 포함) · 미확인 2종은 활성 합계 제외.',
-            en:'Requires Adventure Rank 10+ · In-game: Paimon Menu → Settings → Account → Redeem Code · “No expiry listed” means no expiry was published at snapshot time. 11 active (incl. 1 always-on) · 2 unconfirmed excluded from the active count.'},
+  codeNote:{ko:'모험 등급 10 이상 필요 · 게임 내: 파이몬 메뉴 → 설정 → 계정 → 적립 코드 · 만료일 미표기는 조사 시점에 만료일이 공지되지 않은 코드입니다. 활성 10종(상시 1종 포함 · PJ2KEBRAYSRM은 2026-12-30 00:30 KST 만료) · 미확인 2종은 활성 합계 제외.',
+            en:'Requires Adventure Rank 10+ · In-game: Paimon Menu → Settings → Account → Redeem Code · “No expiry listed” means no expiry was published at snapshot time. 10 active (incl. 1 always-on; PJ2KEBRAYSRM expired Dec 30 00:30 UTC+9) · 2 unconfirmed excluded from the active count.'},
   guide:{
     points:[
       {ko:'나선·환상극·원소 반응 조합이 핵심', en:'Spiral Abyss, Imaginarium Theater, and elemental reactions are the core'},
@@ -987,6 +987,171 @@ const GAMES = [
       {label:{ko:'GachaFeed Codes', en:'GachaFeed Codes'}, url:'https://gachafeed.moe/wuwa/codes/'}
     ]
   }
+},
+/* ------------------------------------------------------------ 8. LIMBUS COMPANY */
+{
+  id:'limbus',
+  name:{ko:'림버스 컴퍼니', en:'Limbus Company'},
+  version:{ko:'v1.0.0', en:'v1.0.0'},
+  pubLine:{ko:'Project Moon · 시즌 8 PUNCTUM · KR/GL', en:'Project Moon · Season 8 PUNCTUM · KR/GL'},
+  gc:'#8E1B1B', grgb:'142,27,27', ink:'#6E1111', inkD:'#E8C168',
+  dna:{ko:'추출 · 거울 던전 · 굴절 철도 · 도상구축', en:'Extraction · Mirror Dungeon · Refraction Railway · Schemacraft'},
+  pickups:[
+    {name:{ko:'오트쿠튀르:: 르누아르 B2F 염색실 이스마엘 (000 · 신규)', en:'Haute Couture::Le Noir B2F Dyehouse Ishmael (000 · NEW)'},
+      detail:{ko:'신규 인격 · E.G.O 특정 추출 · 12/24 12:00 ~ 1/7 10:00 · 이상 200 교환 · 12/31 자판기(자아 파편 400)', en:'New Identity & E.G.O Target Extraction · Dec 24 12:00 – Jan 7 10:00 · Ideality 200 exchange · Dispenser from Dec 31 (400 Egoshards)'},
+      start:'2026-12-24T12:00:00+09:00', end:'2027-01-07T10:00:00+09:00', src:'official'},
+    {name:{ko:'[HE] 특별 편성 : 크리스마스의 노동 돈키호테 (신규 E.G.O)', en:'[HE] TV Special: Christmas Shift Don Quixote (new E.G.O)'},
+      detail:{ko:'신규 인격 · E.G.O 특정 추출 · 12/24 12:00 ~ 1/7 10:00 · 이상 200 교환', en:'New Identity & E.G.O Target Extraction · Dec 24 12:00 – Jan 7 10:00 · Ideality 200 exchange'},
+      start:'2026-12-24T12:00:00+09:00', end:'2027-01-07T10:00:00+09:00', src:'official'},
+    {name:{ko:'특정 추출 [오티스] · [검지]', en:'Target Extraction: Outis · The Index'},
+      detail:{ko:'오티스 3성 9종 · E.G.O 3종 / 검지 3성 3종(각 0.48%) · 12/24 12:00 ~ 1/7 10:00', en:'9 Outis 3★ + 3 E.G.O / 3 Index 3★ at 0.48% each · Dec 24 12:00 – Jan 7 10:00'},
+      start:'2026-12-24T12:00:00+09:00', end:'2027-01-07T10:00:00+09:00', src:'official'}
+  ],
+  updates:[
+    {name:{ko:'12/31 정기 업데이트 — 도상구축 개선', en:'Dec 31 update — Schemacraft changes'},
+      detail:{ko:'점검 10:00~12:00 KST · 도상구축 06:00부터 입장 제한·진행 중 판 초기화 · 상영관 도감·E.G.O 자동 사용 개선 · 점검 보상 광기 300', en:'Maintenance 10:00–12:00 UTC+9 · Schemacraft locked from 06:00 and runs reset · Theater bestiary and E.G.O Auto-Use · 300 Lunacy'},
+      kind:'maintenance', start:'2026-12-31T10:00:00+09:00', end:'2026-12-31T12:00:00+09:00', src:'official'},
+    {name:{ko:'Chapter 10.5 — Raindrops Keep Falling on My Head', en:'Chapter 10.5 — Raindrops Keep Falling on My Head'},
+      detail:{ko:'2027-01-07 12:00 ~ 2/4 10:00 KST · 10장 「바라보아지는」 뒤 인터벌로 12 (공식 예고)', en:'Jan 7 12:00 – Feb 4 10:00 UTC+9 · Intervallo 12 after Canto X “The Gaze Bearing” (official teaser)'},
+      start:'2027-01-07T12:00:00+09:00', end:'2027-02-04T10:00:00+09:00', src:'official'}
+  ],
+  events:[
+    {name:{ko:'크리스마스 출석 이벤트', en:'Christmas Attendance Check Event'},
+      detail:{ko:'14일 출석 · ~1/21 06:00 KST · 10연차 추출 티켓 1 · 추출 티켓 5 · UI 스킨 · 오티스 외형 투영', en:'14-day login · to Jan 21 06:00 UTC+9 · 1 Decaextraction Ticket, 5 Extraction Tickets, UI skin, Outis Façade'},
+      start:'2026-12-24T12:00:00+09:00', end:'2027-01-21T06:00:00+09:00', src:'official'},
+    {name:{ko:'8.5장 절차탁춘 복각 (BokGak)', en:'Ch. 8.5 Spring Cultivation BokGak'},
+      detail:{ko:'~1/7 10:00 (보상 교환 ~1/14 10:00) · 지·용·인 입문서 20개 → 추출 티켓 최대 20장', en:'To Jan 7 10:00 (exchange to Jan 14 10:00) · 20 manuals → up to 20 Extraction Tickets'},
+      start:'2026-12-10T12:00:00+09:00', end:'2027-01-07T10:00:00+09:00', src:'official'},
+    {name:{ko:'성냥불 E.G.O 환상 해석 재화 우편 · 12/24 점검 보상', en:'4th Match Flame E.G.O mail · Dec 24 maintenance reward'},
+      detail:{ko:'환상 해석 재화 우편 3통 + 시즌 1 배틀패스 E.G.O 선택권 3장 · 광기 300 · ~12/31 10:00 KST', en:'3 Threadspin mails + 3 Season 1 Pass E.G.O tickets · 300 Lunacy · to Dec 31 10:00 UTC+9'},
+      start:'2026-12-10T12:00:00+09:00', end:'2026-12-31T10:00:00+09:00', src:'official'},
+    {name:{ko:'12/31 정기 점검 보상', en:'Dec 31 maintenance reward'},
+      detail:{ko:'광기 300 · 12/31 12:00 ~ 1/7 10:00 KST · 계정당 1회', en:'300 Lunacy · Dec 31 12:00 – Jan 7 10:00 UTC+9 · once per account'},
+      start:'2026-12-31T12:00:00+09:00', end:'2027-01-07T10:00:00+09:00', src:'official'},
+    {name:{ko:'사영전투][투전영사 - 절차탁춘', en:'Reflectrial][lairtcelfeR - Spring Cultivation'},
+      detail:{ko:'상시 · Normal 보스 24턴 내 처치 시 광기 150 · 8.5장 Hard 클리어로 개방', en:'Permanent · 150 Lunacy for felling the Normal boss within 24 turns · unlocks after Ch. 8.5 Hard'},
+      start:'2026-12-17T12:00:00+09:00', always:true, src:'official'}
+  ],
+  codes:[],
+  codePage:null,
+  codeNote:{ko:'활성 코드 0종(2026-12-30 05:10 KST 기준). 차기 공개 코드 일정은 미발표 [미확인] — 공식 X(@LimbusCompany_B)·Steam 공지·인게임 공지에 먼저 뜹니다. 코드는 게임 UID와 함께 공식 쿠폰 교환 웹페이지 또는 게임 내 설정에서 입력하며 계정당 1회입니다.',
+            en:'0 active codes (as of Dec 30, 2026 05:10 UTC+9). No schedule for the next public code [unconfirmed] — it lands first on official X (@LimbusCompany_B), Steam notices and in-game news. Codes are entered with your game UID on the official coupon page or in the in-game settings, once per account.'},
+  guide:{
+    points:[
+      {ko:'시즌 8 인격은 출시 1주 뒤 자판기에서 자아 파편 400개로 교환', en:'Season 8 Identities join the Dispenser for 400 Egoshards one week after release'},
+      {ko:'이상 200 교환 시 원하는 픽업 1종 선택 · 배너 종료 시 이상은 실로 전환', en:'Ideality 200 exchange picks one featured item · unspent Ideality converts to Thread at banner end'},
+      {ko:'거울 던전 주간 보너스 3회(광기 750)는 목요일 06:00 KST 초기화 · 이번 주분은 12/31 06:00 전에 사용', en:'Mirror Dungeon weekly bonuses (3×, 750 Lunacy) reset Thursday 06:00 UTC+9 · use this week’s before Dec 31 06:00'}
+    ],
+    links:[
+      {label:{ko:'Steam 공식 뉴스 (KR)', en:'Steam Official News (KR)'}, url:'https://steamcommunity.com/app/1973530/announcements/?l=koreana'},
+      {label:{ko:'Steam 공식 뉴스 (EN)', en:'Steam Official News (EN)'}, url:'https://steamcommunity.com/app/1973530/announcements/?l=english'},
+      {label:{ko:'공식 X @LimbusCompany_B', en:'Official X @LimbusCompany_B'}, url:'https://x.com/LimbusCompany_B'},
+      {label:{ko:'공식 홈페이지 (KR)', en:'Official Site (KR)'}, url:'https://limbuscompany.kr/'},
+      {label:{ko:'림버스 위키 (wiki.gg)', en:'Limbus Wiki (wiki.gg)'}, url:'https://limbuscompany.wiki.gg/'},
+      {label:{ko:'Prydwen 림버스', en:'Prydwen Limbus'}, url:'https://www.prydwen.gg/limbus-company/'},
+      {label:{ko:'limbuscompany.tools', en:'limbuscompany.tools'}, url:'https://www.limbuscompany.tools/kr'}
+    ]
+  }
+},
+/* ------------------------------------------------------------ 9. SILVER PALACE */
+{
+  id:'silver-palace',
+  name:{ko:'실버 팰리스', en:'Silver Palace'},
+  version:{ko:'v1.0.0', en:'v1.0.0'},
+  pubLine:{ko:'Elementa · 1.0 「잿더미 신데렐라」 · 패치 v1.0.1.21', en:'Elementa · V1.0 “Burned to Cinders” · KR/GL'},
+  gc:'#C39A52', grgb:'195,154,82', ink:'#6A4A10', inkD:'#E7C889',
+  dna:{ko:'수사 · 가상 실험 · 호텔 · 사건 회고', en:'Investigation · Thought Experiment · Hotel · Case Review'},
+  pickups:[
+    {name:{ko:'신데렐라 (5★ · 연소·아웃로 · 기간 한정 공연)', en:'Cinderella (5★ · Ignis · Outlaw · Limited-Time Repertoire)'},
+      detail:{ko:'「잿더미 신데렐라」 · 12/14 12:00 ~ 1/4 12:59 · 100회 천장 · 픽업 0.4% · 카운트 이월', en:'“Burned to Cinders” · Dec 14 12:00 – Jan 4 12:59 · 100 hard pity · 0.4% · carries over'},
+      start:'2026-12-14T12:00:00+09:00', end:'2027-01-04T12:59:59+09:00', src:'official'},
+    {name:{ko:'돌 속의 흐르는 불 수수께끼 — 「그녀의 마음, 용광로」 (한정 5★ 모티브)', en:'The Burning Stone Mystery — “Her Heart, the Flames Within” (limited 5★ Motive)'},
+      detail:{ko:'신데렐라 전용 · 12/14 12:00 ~ 1/4 12:59 · 80회 천장 · 치명타 확률 +24%', en:'Cinderella-only · Dec 14 12:00 – Jan 4 12:59 · 80 hard pity · +24% CRIT Rate'},
+      start:'2026-12-14T12:00:00+09:00', end:'2027-01-04T12:59:59+09:00', src:'official'},
+    {name:{ko:'붉은 장미 (5★ · 연소·세이비어 · 1/4 시작)', en:'Red Rose (5★ · Ignis · Saviour · starts Jan 4)'},
+      detail:{ko:'「핏빛 성상에 피어난 장미」 · 1/4 13:00 ~ 1/25 06:59 [추정] · 4★ UP: 로른 · 구시아 · 코델리아', en:'“The Rose Upon the Rood of Blood” · Jan 4 13:00 – Jan 25 06:59 [est.] · 4★: Lorin · Gucia · Cordelia'},
+      start:'2027-01-04T13:00:00+09:00', end:'2027-01-25T06:59:00+09:00', src:'tracked'},
+    {name:{ko:'분젠 (5★ · 중력·가디언 · 1.1)', en:'Bunsen (5★ · Gravitas · Guardian · V1.1)'},
+      detail:{ko:'「황혼의 샛별」 · 1.1 「지난날의 소망과 첫눈」 · 1/25 07:00 시작 예고 [추정]', en:'“Twilight Morningstar” · V1.1 “Of Bygone Dreams and First Snow” · teased for Jan 25 07:00 [est.]'},
+      start:'2027-01-25T07:00:00+09:00', src:'official'}
+  ],
+  updates:[
+    {name:{ko:'1.0 「잿더미 신데렐라」 (패치 v1.0.1.21)', en:'V1.0 “Burned to Cinders” (patch v1.0.1.21)'},
+      detail:{ko:'2026-12-14 12:00 ~ 2027-01-25 06:59 · 24일 특별 버전 · 서버 시간(UTC+8) 공지 → KST +1시간 환산', en:'Dec 14 12:00 – Jan 25, 2027 06:59 · 24-day special version · server time (UTC+8) notices shown +1h in KST'},
+      start:'2026-12-14T12:00:00+09:00', end:'2027-01-25T06:59:00+09:00', src:'official'},
+    {name:{ko:'1.1 「지난날의 소망과 첫눈」 [추정]', en:'V1.1 “Of Bygone Dreams and First Snow” [Est.]'},
+      detail:{ko:'1/25 07:00 업데이트 ~ 2/18 [추정] · 분젠 · 소망 없는 귀로 · 마음꽃 피는 밤', en:'Update Jan 25 07:00 – Feb 18 [est.] · Bunsen · Neither Longing nor Belonging · A Night in Full Bloom'},
+      start:'2027-01-25T07:00:00+09:00', end:'2027-02-18T23:59:59+09:00', src:'est'}
+  ],
+  events:[
+    {name:{ko:'스튜디오 편지 보상 · 탄환 30발', en:'Studio Letter · 30 Shots'},
+      detail:{ko:'판별 탄환 ×10 · 추리 탄환 ×10 · 재연의 탄환 ×10 · ~1/25 06:59 KST (우편 30일)', en:'Judgement Shot ×10 · Deduction Shot ×10 · Simulation Shot ×10 · to Jan 25 06:59 UTC+9 (mail 30 days)'},
+      start:'2026-12-19T19:00:00+09:00', end:'2027-01-25T06:59:00+09:00', src:'official'},
+    {name:{ko:'5★ 캐릭터 · 모티브 선택권 2종', en:'5★ Character & Motive Selectors'},
+      detail:{ko:'상시 5★ 캐릭터 5명 중 1명 + 상시 5★ 모티브 5종 중 1종 · 신데렐라 제외 · 조건 ~1/25 06:59 KST', en:'1 of 5 standard 5★ characters + 1 of 5 standard 5★ Motives · Cinderella excluded · eligibility to Jan 25 06:59 UTC+9'},
+      start:'2026-12-19T19:00:00+09:00', end:'2027-01-25T06:59:00+09:00', src:'official'},
+    {name:{ko:'별을 줍는 밤', en:'Starlight Gleaning'},
+      detail:{ko:'LS 말 [밤의 질주] · 외형 [마법의 하룻밤] · 판별 탄환 ×10 · 재연·추리 탄환 각 ×5 등 10종 · ~1/25 06:59', en:'LS Horse [Night’s Gallop] · outfit [A Magical Night] · Judgment Shot ×10 · Simulation/Deduction Shot ×5 each, 10 items · to Jan 25 06:59'},
+      start:'2026-12-14T12:00:00+09:00', end:'2027-01-25T06:59:00+09:00', src:'official'},
+    {name:{ko:'v1.0.1.21 패치 보상 · 리액터 결정 100', en:'v1.0.1.21 Compensation · 100 Crystals'},
+      detail:{ko:'리액터 결정 ×100 · ~1/22 06:59 [추정] · 우편함에서 남은 기간 확인', en:'Reactor Crystal ×100 · to Jan 22 06:59 [est.] · check remaining days in mail'},
+      start:'2026-12-24T00:00:00+09:00', end:'2027-01-22T06:59:00+09:00', src:'official'},
+    {name:{ko:'탐정을 위한 환영 선물', en:'A Welcome Gift for Detectives'},
+      detail:{ko:'판별 탄환 ×20 · 추리 탄환 ×10 · ~1/25 06:59 KST (우편 30일)', en:'Judgement Shot ×20 · Deduction Shot ×10 · to Jan 25 06:59 UTC+9 (mail 30 days)'},
+      start:'2026-12-15T11:00:00+09:00', end:'2027-01-25T06:59:00+09:00', src:'official'},
+    {name:{ko:'14일 추론 · 무료 5★ 신시아 2세', en:'Fortnight of Deduction · Free 5★ Cynthia II'},
+      detail:{ko:'14일 접속(연속 불필요) · 신시아 2세 · 한낮의 꿈 수수께끼 · LS 말 [제퍼] · 탄환 30발', en:'14-day login (no streak) · Cynthia II · The Daydream Mystery · LS Horse [Zephyr] · 30 Shots'},
+      start:'2026-12-14T12:00:00+09:00', always:true, src:'official'},
+    {name:{ko:'탐정의 지령 · 배틀 패스', en:'Truthfinder’s Warrant · Battle Pass'},
+      detail:{ko:'무료 트랙 재연의 탄환 ×5 · 유료 트랙 리액터 결정 ×680 · ~2/17 04:59 KST', en:'Free track Simulation Shot ×5 · paid track Reactor Crystal ×680 · to Feb 17 04:59 UTC+9'},
+      start:'2026-12-14T12:00:00+09:00', end:'2027-02-17T04:59:59+09:00', src:'official'},
+    {name:{ko:'Twitch Drops', en:'Twitch Drops'},
+      detail:{ko:'온스 ×25,000 · 기교의 블루스틸 책갈피 ×5 · 리액터 결정 ×50 등 · ~1/4 13:00 KST', en:'Ounces ×25,000 · Blue Steel Bookmark ×5 · Reactor Crystal ×50 and more · to Jan 4 13:00 UTC+9'},
+      start:'2026-12-14T12:00:00+09:00', end:'2027-01-04T13:00:00+09:00', src:'official'},
+    {name:{ko:'가벼운 여행 가이드', en:'Handbook to Short Jaunts'},
+      detail:{ko:'리액터 결정 ×120 · 12/31 ~ 1/17', en:'Reactor Crystal ×120 · Dec 31 – Jan 17'},
+      start:'2026-12-31T00:00:00+09:00', end:'2027-01-17T23:59:59+09:00', src:'official'},
+    {name:{ko:'마음꽃 피는 밤 · 1.1', en:'A Night in Full Bloom · 1.1'},
+      detail:{ko:'아르젠타이드 축제 테마 이벤트 · 1/25 ~ 2/18 · 보상 [미확인]', en:'Argentide festival themed event · Jan 25 – Feb 18 · rewards [unverified]'},
+      start:'2027-01-25T00:00:00+09:00', end:'2027-02-18T23:59:59+09:00', src:'official'}
+  ],
+  codes:[
+    {code:'SHIBUYA', reward:{ko:'온스 ×20,000 · 『만물 연구』 확장편 ×2 · 재연의 도금 책갈피 ×2', en:'Ounces ×20,000 · The Science of All Things: Expanded ×2 · Gilded Bookmark of Simulation ×2'}, exp:null,
+      note:{ko:'12/26 전후로 보도된 최신 코드 · 커뮤니티 제보로 작동 확인 · 공식 만료일 미공지 [미검증]', en:'Newest code reported around Dec 26 · community-reported working · no official expiry [not independently tested]'}},
+    {code:'SP1214', reward:{ko:'온스 ×20,000 · 『만물 연구』 확장편 ×2 · 재연의 도금 책갈피 ×2', en:'Ounces ×20,000 · The Science of All Things: Expanded ×2 · Gilded Bookmark of Simulation ×2'}, exp:null,
+      note:{ko:'출시일 코드 · 12/14 게임 내 사용 확인 · 만료일 미공지 [미검증]', en:'Launch-day code · verified in game Dec 14 · no expiry announced [not independently tested]'}},
+    {code:'SP777', reward:{ko:'온스 ×20,000 · 『만물 연구』 확장편 ×2 · 재연의 도금 책갈피 ×2', en:'Ounces ×20,000 · The Science of All Things: Expanded ×2 · Gilded Bookmark of Simulation ×2'}, exp:null,
+      note:{ko:'출시일 코드 · 커뮤니티 제보로 작동 확인 · 만료일 미공지 [미검증]', en:'Launch-day code · community-reported working · no expiry announced [not independently tested]'}},
+    {code:'SP888', reward:{ko:'온스 ×20,000 · 『만물 연구』 확장편 ×2 · 재연의 도금 책갈피 ×2', en:'Ounces ×20,000 · The Science of All Things: Expanded ×2 · Gilded Bookmark of Simulation ×2'}, exp:null,
+      note:{ko:'출시일 코드 · 커뮤니티 제보로 작동 확인 · 만료일 미공지 [미검증]', en:'Launch-day code · community-reported working · no expiry announced [not independently tested]'}},
+    {code:'SILVERGIFT', reward:{ko:'온스 ×20,000 · 『만물 연구』 확장편 ×2 · 재연의 도금 책갈피 ×2', en:'Ounces ×20,000 · The Science of All Things: Expanded ×2 · Gilded Bookmark of Simulation ×2'}, exp:null,
+      note:{ko:'출시일 코드 · 커뮤니티 제보로 작동 확인 · 만료일 미공지 [미검증]', en:'Launch-day code · community-reported working · no expiry announced [not independently tested]'}},
+    {code:'JPOOH', reward:{ko:'온스 ×20,000 · 『만물 연구』 확장편 ×2 · 재연의 도금 책갈피 ×2', en:'Ounces ×20,000 · The Science of All Things: Expanded ×2 · Gilded Bookmark of Simulation ×2'}, exp:null, status:'unconfirmed',
+      note:{ko:'12/20 사용 확인 · 12/22~23 이후 여러 추적 사이트가 만료로 표시, 일부 목록은 아직 작동 표기 · 활성 합계 제외 [미확인]', en:'Worked Dec 20 · several trackers marked it expired after Dec 22–23 while others still list it · excluded from the active count [unverified]'}},
+    {code:'SILVERPALACESPB', reward:{ko:'온스 ×20,000 · 『만물 연구』 확장편 ×3 · 재연의 도금 책갈피 ×3 (추적 사이트 표기)', en:'Ounces ×20,000 · Expanded ×3 · Gilded Bookmark ×3 (per trackers)'}, exp:null, status:'unconfirmed',
+      note:{ko:'미주 서버 제한설과 만료 표기가 섞임 · 12/20 사용 확인 사례 있음 · 활성 합계 제외 [미확인]', en:'Reports mix an Americas-server restriction with expiry listings · a Dec 20 success reported · excluded from the active count [unverified]'}}
+  ],
+  codePage:{label:{ko:'공식 리딤 교환 페이지', en:'Official redemption page'}, url:'https://silverpalace.elementagames.com/special/gift/'},
+  codeNote:{ko:'게임 내: 설정 → 계정 → 리딤코드 또는 공식 웹 교환 페이지 · 캐릭터 생성 후 캐릭터당 1회 · 대소문자 자동 변환 · 보상 우편 30일 · 활성 5종(SHIBUYA · SP1214 · SP777 · SP888 · SILVERGIFT) · 미확인 2종과 만료 1종(SILVERPALACE1214, 12/22 00:59 만료)은 활성 합계 제외.',
+            en:'In game: Settings → Account → Redemption Code, or the official web page · one use per character after creating one · case auto-converted · rewards by mail for 30 days · 5 active (SHIBUYA · SP1214 · SP777 · SP888 · SILVERGIFT) · 2 unconfirmed and 1 expired (SILVERPALACE1214, expired Dec 22 00:59) excluded from the active count.'},
+  guide:{
+    points:[
+      {ko:'기간 한정 공연 천장 100회 · 픽업 0.4% · 카운트는 다음 기간 한정 공연으로 이월', en:'Limited-Time Repertoire 100 hard pity · 0.4% · the counter carries over to the next limited banner'},
+      {ko:'모티브는 별도 80회 천장 · 신데렐라 전용 모티브는 1/4 12:59 종료', en:'Motives have a separate 80 pity · Cinderella’s Motive ends Jan 4 12:59'},
+      {ko:'1.0 종료 1/25 06:59 → 1.1 「지난날의 소망과 첫눈」 (분젠) 07:00 시작 [추정]', en:'V1.0 ends Jan 25 06:59 → V1.1 “Of Bygone Dreams and First Snow” (Bunsen) starts 07:00 [est.]'}
+    ],
+    links:[
+      {label:{ko:'공식 홈페이지 (KR)', en:'Official Site (KR)'}, url:'https://silverpalace.elementagames.com/ko-kr/home'},
+      {label:{ko:'공식 뉴스 (KR)', en:'Official News (KR)'}, url:'https://silverpalace.elementagames.com/ko-kr/news'},
+      {label:{ko:'Official News (EN)', en:'Official News (EN)'}, url:'https://silverpalace.elementagames.com/en-us/news'},
+      {label:{ko:'공식 리딤 교환', en:'Official Code Redemption'}, url:'https://silverpalace.elementagames.com/special/gift/'},
+      {label:{ko:'공식 X (KR)', en:'Official X (KR)'}, url:'https://x.com/SilverPalace_ko'},
+      {label:{ko:'Official X (EN)', en:'Official X (EN)'}, url:'https://x.com/SilverPalace_EN'},
+      {label:{ko:'Prydwen', en:'Prydwen'}, url:'https://www.prydwen.gg/silver-palace/'},
+      {label:{ko:'Game8', en:'Game8'}, url:'https://game8.co/games/Silver-Palace'},
+      {label:{ko:'Tooltip.GG', en:'Tooltip.GG'}, url:'https://tooltip.gg/silver-palace/'}
+    ]
+  }
 }
 ];
 
@@ -1018,6 +1183,8 @@ const EMBLEMS = {
   hsr: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M16 3.6l3.3 8.7 9.2.5-7.2 5.8 2.5 8.9L16 22.2l-7.8 5.3 2.5-8.9L3.5 12.8l9.2-.5z" fill="currentColor"/><circle cx="26.4" cy="6.2" r="1.7" fill="currentColor"/></svg>',
   wuwa: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M4 20.5c3.4 0 3.4-3.1 6.8-3.1s3.4 3.1 6.8 3.1 3.4-3.1 6.8-3.1 3.4 3.1 3.6 3.1" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M4 13.3c3.4 0 3.4-3.1 6.8-3.1s3.4 3.1 6.8 3.1 3.4-3.1 6.8-3.1 3.4 3.1 3.6 3.1" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>',
   ak: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M16 4.2l11 22.2H5z" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="M16 12.4v8.4M12.4 16.8h7.2" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>'
+  ,limbus: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><circle cx="16" cy="16" r="11.2" stroke="currentColor" stroke-width="2.8"/><path d="M16 9.2v7l4.8 2.8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  ,'silver-palace': '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><circle cx="14" cy="14" r="8.2" stroke="currentColor" stroke-width="2.8"/><path d="M20.3 20.3L27.2 27.2" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>'
 };
 const SVG_EXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
 const SVG_CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
@@ -1439,7 +1606,21 @@ const BANNERS = [
     alt:{ ko:'명조 픽업 배너 — 안나', en:'Wuthering Waves pickup banner — Anna' },
     title:{ ko:'4.0 · 안나 · 에이메스 · 모니에 · 루시/레베카', en:'4.0 · Anna · Aemeath · Mornye · Lucy/Rebecca' },
     aria:{ ko:'명조 전용 대시보드 열기', en:'Open Wuthering Waves dashboard' },
-    dday:{ iso:'2027-01-14T10:59:00+09:00', label:{ ko:'1단계', en:'Phase I' } } }
+    dday:{ iso:'2027-01-14T10:59:00+09:00', label:{ ko:'1단계', en:'Phase I' } } },
+  { id:'limbus', href:'./limbus/', ext:false,
+    accent:'#8E1B1B', accentInk:'#FFF3E0',
+    img:{ ko:'./limbus/assets/kr_ishmael.jpg', en:'./limbus/assets/en_ishmael.jpg' },
+    alt:{ ko:'림버스 컴퍼니 추출 배너 — 오트쿠튀르:: 르누아르 B2F 염색실 이스마엘', en:'Limbus Company extraction banner — Haute Couture::Le Noir B2F Dyehouse Ishmael' },
+    title:{ ko:'시즌 8 · 이스마엘 · 크리스마스의 노동 돈키호테', en:'Season 8 · Ishmael · Christmas Shift Don Quixote' },
+    aria:{ ko:'림버스 컴퍼니 전용 대시보드 열기', en:'Open Limbus Company dashboard' },
+    dday:{ iso:'2027-01-07T10:00:00+09:00', label:{ ko:'1/7 10:00', en:'To Jan 7' } } },
+  { id:'silver-palace', href:'./silver-palace/', ext:false,
+    accent:'#C39A52', accentInk:'#1F2937',
+    img:{ ko:'./silver-palace/assets/kr_cinderella.jpg', en:'./silver-palace/assets/en_cinderella.jpg' },
+    alt:{ ko:'실버 팰리스 픽업 배너 — 신데렐라', en:'Silver Palace pickup banner — Cinderella' },
+    title:{ ko:'1.0 · 신데렐라 · 「그녀의 마음, 용광로」', en:'1.0 · Cinderella · Her Heart, the Flames Within' },
+    aria:{ ko:'실버 팰리스 전용 대시보드 열기', en:'Open Silver Palace dashboard' },
+    dday:{ iso:'2027-01-04T12:59:59+09:00', label:{ ko:'~1/4', en:'To Jan 4' } } }
 ];
 const DASH = {
   nikke:   { href:'https://nikke-dashboard.kimhoma.workers.dev/', ext:true, label:{ ko:'니케 전용 대시보드', en:'NIKKE dashboard' } },
@@ -1448,7 +1629,9 @@ const DASH = {
   ba:      { href:'./blue-archive/', label:{ ko:'블루 아카이브 전용 대시보드', en:'Blue Archive dashboard' } },
   genshin: { href:'./genshin/', label:{ ko:'원신 전용 대시보드', en:'Genshin Impact dashboard' } },
   hsr:     { href:'./hsr/', label:{ ko:'붕괴: 스타레일 전용 대시보드', en:'Honkai: Star Rail dashboard' } },
-  wuwa:    { href:'./wuwa/', label:{ ko:'명조 전용 대시보드', en:'Wuthering Waves dashboard' } }
+  wuwa:    { href:'./wuwa/', label:{ ko:'명조 전용 대시보드', en:'Wuthering Waves dashboard' } },
+  limbus:  { href:'./limbus/', label:{ ko:'림버스 컴퍼니 전용 대시보드', en:'Limbus Company dashboard' } },
+  'silver-palace': { href:'./silver-palace/', label:{ ko:'실버 팰리스 전용 대시보드', en:'Silver Palace dashboard' } }
 };
 function activeCodeCount(g){ return g.codes.filter(function(c){ return c.status !== 'unconfirmed' && !isExpired(c); }).length; }
 function ddayPill(d){
@@ -1485,7 +1668,7 @@ function renderOverview(){
     return g ? bannerHTML(b, g) : '';
   }).join('');
   el.innerHTML =
-    '<div class="sec-head ov-head"><h2>' + t('대시보드 허브', 'Dashboard Hub') + '</h2><p>' + t('7종', '7 ready') + '</p></div>' +
+    '<div class="sec-head ov-head"><h2>' + t('대시보드 허브', 'Dashboard Hub') + '</h2><p>' + t('9종', '9 ready') + '</p></div>' +
     '<div class="banners">' + bannerItems + '</div>';
 }
 
@@ -1676,8 +1859,8 @@ function renderGuides(){
   const el = document.getElementById('view-guides');
   let html = '<div class="note-card">' +
     '<h2>' + t('게임별 공략 DNA 비교', 'Guide DNA at a glance') + '</h2>' +
-    '<p>' + escRich(t('7개 게임이 각자 무엇을 우선해 봐야 하는지 한눈에 정리했습니다. 2단계에서는 게임별 심화 공략 페이지(픽업별 셋팅·파티·주간 숙제)를 추가할 예정입니다.',
-      'What each of the seven games asks you to focus on. Phase 2 will add per-game deep guides (per-banner builds, teams, weekly chores).')) + '</p>' +
+    '<p>' + escRich(t('9개 게임이 각자 무엇을 우선해 봐야 하는지 한눈에 정리했습니다. 2단계에서는 게임별 심화 공략 페이지(픽업별 셋팅·파티·주간 숙제)를 추가할 예정입니다.',
+      'What each of the nine games asks you to focus on. Phase 2 will add per-game deep guides (per-banner builds, teams, weekly chores).')) + '</p>' +
   '</div><div class="grid">';
   GAMES.forEach(function(g){
     const points = g.guide.points.map(function(p){ return '<li>' + escRich(L(p)) + '</li>'; }).join('');
@@ -1712,13 +1895,15 @@ function renderFooter(){
     '© 2021 NEXON Korea Corp. &amp; NEXON Games Co., Ltd. ' + nw('All Rights Reserved.'),
     '© HoYoverse. All rights reserved. Genshin Impact is a trademark of HoYoverse.',
     'Copyright © COGNOSPHERE. ' + nw('All Rights Reserved.'),
-    '© KURO GAMES. All rights reserved. Wuthering Waves is a trademark of Kuro Games.'
+    '© KURO GAMES. All rights reserved. Wuthering Waves is a trademark of Kuro Games.',
+    '© Project Moon. All rights reserved. Limbus Company is a trademark of Project Moon.',
+    '© Elementa. All rights reserved. Silver Palace is a trademark of Elementa.'
   ];
   el.innerHTML =
     '<p class="foot-strong">' + t('비공식 팬 프로젝트입니다. 각 게임의 로고·이미지·공지 원문의 저작권은 원 권리자에게 있습니다.',
       'Unofficial fan project. All game logos, images, and notices belong to their respective rights holders.') + '</p>' +
     '<p class="foot-copy">' + notices.map(function(x){ return '<span>' + x + '</span>'; }).join(' ') + '</p>' +
-    '<div class="foot-meta"><span><b>' + t('최종 확인', 'Last verified') + ': 2026-12-29</b> ' + escRich('(' + t('기준 시각 2026-12-29 23:55 KST', 'snapshot 2026-12-29 23:55 KST') + ')') + '</span>' +
+    '<div class="foot-meta"><span><b>' + t('최종 확인', 'Last verified') + ': 2026-12-30</b> ' + escRich('(' + t('기준 시각 2026-12-30 05:10 KST', 'snapshot 2026-12-30 05:10 KST') + ')') + '</span>' +
     '<span>' + t('리딤코드는 기준 시각에 활성으로 보도된 값이며, 실제 교환·만료 여부는 게임 내에서 확인하세요.',
       'Codes were reported active at the snapshot time; actual validity can change in-game.') + '</span></div>';
 }
