@@ -37,6 +37,9 @@ body{
 }
 html[lang="en"] body{word-break:normal}
 .nw{white-space:nowrap}
+.nb{white-space:nowrap}
+.ttl-br{display:inline-block;margin-left:-.42em}
+html[lang="en"] .ttl-br{margin-left:-.14em}
 h1,h2,h3{text-wrap:balance}
 p,li,blockquote{text-wrap:pretty}
 .note-box,.foot-copy,.foot-strong,.t-sub,.t-title,.bname,.bmeta,.code-reward,.code-note,.cc-sum{text-wrap:pretty}
@@ -850,7 +853,15 @@ function t(ko, en){ return lang === 'en' ? en : ko; }
 function L(x){ if (x == null) return ''; return typeof x === 'string' ? x : (lang === 'en' ? (x.en != null ? x.en : x.ko) : x.ko); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
 const NW_RE = /(?:\d{4}[.\-]\d{1,2}[.\-]\d{1,2}(?:[T ]\d{2}:\d{2}(?::\d{2})?)?|\d{1,2}[.\-]\d{1,2} \d{2}:\d{2}|~?\d{1,2}\/\d{1,2}(?: \d{2}:\d{2})?|\bD-\d+|\d{2}:\d{2}(?::\d{2})?)/g;
-function escRich(s){ return esc(s).replace(NW_RE, function(m){ return '<span class="nw">' + m + '</span>'; }).replace(/ · /g, '\u00A0· '); }
+function escRich(s){
+  const raw = s == null ? '' : String(s);
+  let first = /^[「“]/.test(raw);
+  return esc(raw).replace(NW_RE, function(m){ return '<span class="nw">' + m + '</span>'; }).replace(/ · /g, '\u00A0· ').replace(/「[^」]+」|“[^”]+”/g, function(m){
+    const cls = first ? 'nb ttl-br' : 'nb';
+    first = false;
+    return '<span class="' + cls + '">' + m + '</span>';
+  });
+}
 function pad2(n){ return n < 10 ? '0' + n : '' + n; }
 function byId(id){ for (let i = 0; i < GAMES.length; i++) if (GAMES[i].id === id) return GAMES[i]; return null; }
 
@@ -1018,7 +1029,7 @@ const BANNERS = [
     dday:{ iso:'2027-01-12T03:59:00+09:00', label:{ ko:'커널', en:'Kernel' } } },
   { id:'zzz', href:'./zzz/',
     accent:'#C8F900', accentInk:'#111315',
-    img:{ ko:'./zzz/assets/robin.jpg', en:'./zzz/assets/robin.jpg' },
+    img:{ ko:'./zzz/assets/kr_robin.jpg', en:'./zzz/assets/robin.jpg' },
     alt:{ ko:'젠존제 픽업 배너 — 로빈', en:'Zenless Zone Zero pickup banner — Robin' },
     title:{ ko:'태양을 가져온 자 · 로빈(무료)', en:'Sunbringer · Robin (free)' },
     aria:{ ko:'젠존제 전용 대시보드 열기', en:'Open Zenless Zone Zero dashboard' },
