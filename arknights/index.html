@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  명일방주 업데이트 대시보드 v1.3.0 (웹 배포본)
+  명일방주 업데이트 대시보드 v1.3.1 (웹 배포본)
   - 외부 요청 0 (CSS/JS/폰트/이미지 모두 내장 · assets/ 상대경로)
   - 한섭 · 글로벌(KR/GL) 기준
   - #hubLink: 종합 허브(../)로 이동하는 상대경로 링크
@@ -296,6 +296,27 @@
     .e-list.notes li::before { background: var(--line-2); }
     .e-src { font-size: 10.5px; color: var(--muted); line-height: 1.4; }
 
+    /* ---------- v1.3.1 Event material farming (AD-6~8) ---------- */
+    .farm-sec { margin-top: 2px; border: 1px solid var(--line); border-radius: 12px; background: var(--card-2); padding: 9px 8px 8px; }
+    .farm-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin: 0 2px 7px; }
+    .farm-head b { font-size: 12px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; display: inline-flex; align-items: center; gap: 6px; }
+    .farm-head b::before { content: ""; width: 6px; height: 6px; background: var(--amber); transform: rotate(45deg); flex: 0 0 auto; }
+    .farm-head span { font-family: var(--font-cond); font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: .04em; white-space: nowrap; }
+    .farm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .farm-cell { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; min-width: 0; padding: 7px 3px 7px; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+    .farm-top { display: flex; flex-direction: column; align-items: center; line-height: 1.15; }
+    .farm-code { font-family: var(--font-cond); font-size: 17px; font-weight: 800; letter-spacing: .02em; color: var(--ink); }
+    .farm-san { font-size: 10px; font-weight: 700; color: var(--muted); }
+    .farm-ico { width: 54px; height: 54px; margin: 3px auto 2px; border-radius: 50%; border: 2px solid #5E9AD6; background: radial-gradient(circle at 50% 36%, #FFFFFF 0%, #E8F1FA 100%); box-shadow: 0 0 0 2px rgba(94, 154, 214, .16); display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+    .farm-ico img { width: 44px; height: 44px; object-fit: contain; display: block; }
+    .farm-name { font-size: 11.5px; font-weight: 800; color: var(--ink); line-height: 1.25; word-break: keep-all; }
+    .farm-en { font-size: 9.5px; color: var(--muted); line-height: 1.2; }
+    .farm-rate { display: inline-block; margin-top: 2px; font-size: 9.5px; font-weight: 800; line-height: 1.3; padding: 1px 5px; border-radius: 5px; background: var(--amber-soft); color: var(--amber-ink); border: 1px solid var(--amber-line); white-space: nowrap; }
+    .farm-note { margin: 7px 2px 0; font-size: 10.5px; color: var(--ink-2); line-height: 1.4; }
+    .farm-src { margin: 1px 2px 0; font-size: 10px; color: var(--muted); line-height: 1.35; }
+    html[data-view="full"] .farm-ico { width: 50px; height: 50px; }
+    html[data-view="full"] .farm-ico img { width: 40px; height: 40px; }
+
     /* ---------- Generic cards ---------- */
     .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
     .card-pad { padding: 12px 14px; }
@@ -568,7 +589,7 @@
       </div>
 
       <button class="s-row s-only" type="button" id="eventsRow" data-goto-tab="1">
-        <span class="sr-main"><span class="sr-title" data-i18n="rowEventsTitle">이벤트 · 파밍 보너스</span><span class="sr-sub" data-i18n="rowEventsSub">붉게 물든 벨벳 · 영롱한 소원</span></span>
+        <span class="sr-main"><span class="sr-title" data-i18n="rowEventsTitle">이벤트 · 파밍 보너스</span><span class="sr-sub" data-i18n="rowEventsSub">붉게 물든 벨벳 AD-6~8 파밍 · 영롱한 소원</span></span>
         <span class="sr-val">02</span><span class="sr-arrow" aria-hidden="true">→</span>
       </button>
 
@@ -680,7 +701,7 @@
       </div>
       <div class="footer-row">
         <span class="footer-src" data-i18n="footerSrc">출처: 공식 카페 · 공식 X · Global 공식 뉴스 · Terra Wiki 외</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.3.0 · 공지·출처 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.3.1 · 공지·출처 ↗</button>
       </div>
       <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2026-12-29 · 한섭 · 글로벌(KR/GL) 기준</div>
       <div class="footer-ip" data-i18n="footerIp">비공식 팬 페이지 · 원작: © HYPERGRYPH © Yostar (제휴 · 후원 관계 없음)</div>
@@ -700,7 +721,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmTitle">공지 · 출처 안내</h3>
-          <p class="cmodal-sub" data-i18n="nmSub">v1.3.0 · 확인 2026-12-29</p>
+          <p class="cmodal-sub" data-i18n="nmSub">v1.3.1 · 확인 2026-12-29</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
       </div>
@@ -838,7 +859,7 @@
         rowUpSub: "Jan 1 Tippi · Reed rerun · Jan 5 Kernel Angelina · Mizuki (est.)",
         rowUpVal: "2 unconfirmed",
         rowEventsTitle: "Events & farming bonuses",
-        rowEventsSub: "Act or Die · A Wish of Delicate Grace",
+        rowEventsSub: "Act or Die AD-6–8 farming · A Wish of Delicate Grace",
         rowRecTitle: "Recruitment guarantee calculator",
         secUpcoming: "Upcoming · tracked",
         secUpcomingMeta: "Estimated · unconfirmed",
@@ -877,13 +898,13 @@
         linksRowSub: "12 sites (KR · Global · wiki)",
         hubLink: "← Hub",
         footerSrc: "Sources: official cafe · official X · Global news · Terra Wiki, etc.",
-        footerVerBtn: "v1.3.0 · Notice & sources ↗",
+        footerVerBtn: "v1.3.1 · Notice & sources ↗",
         footerMeta: "Last updated: 2026-12-29 · KR / Global basis",
         footerIp: "Unofficial fan page · Original work: © HYPERGRYPH © Yostar (no affiliation or endorsement)",
         closeBtn: "Close",
         lbAria: "View image in HD",
         nmTitle: "Notice · sources",
-        nmSub: "v1.3.0 · checked 2026-12-29",
+        nmSub: "v1.3.1 · checked 2026-12-29",
         nmSecNotice: "Latest notice summary",
         nmRow1K: "Today",
         nmRow1V: "12/29 04:00 Kernel Headhunting rotation — Hellagur · Mudrock",
@@ -1317,6 +1338,17 @@
             en: ["Lightweight rerun — previous stage progress & first-clear rewards carry over", "Repeated non-repeatable rewards convert to Intelligence Certificates (see in-event conversion rules)", "Stages join Score permanently after the event (Global notice: Jan 9 04:00 UTC-7)"]
           },
           srcNote: { ko: "공식 Global 뉴스 5435 (12-23) · 공식 X · 가게더", en: "Global news 5435 (Dec 23) · official X · gagether" },
+          farm: {
+            title: { ko: "주요 재료 파밍", en: "Key material farming" },
+            meta: { ko: "AD-6 · AD-7 · AD-8", en: "AD-6 · AD-7 · AD-8" },
+            note: { ko: "추천: 이벤트 종료 전 상점 교환 외 남는 이성은 위 3곳 파밍", en: "Tip: before the event ends, spend leftover Sanity after the shop exchange on these three stages" },
+            src: { ko: "출처: arknights.wiki.gg · 펭귄 통계", en: "Source: arknights.wiki.gg · Penguin Statistics" },
+            items: [
+              { code: "AD-6", sanity: 21, img: "assets/mat_ad6.png", name: { ko: "리뉴얼 장치", en: "Integrated Device" }, rate: { ko: "보통 확률 ~62%", en: "Medium ~62%" } },
+              { code: "AD-7", sanity: 21, img: "assets/mat_ad7.png", name: { ko: "폴리에스테르 번들", en: "Polyester Pack" }, rate: { ko: "높은 확률 ~97%", en: "High ~97%" } },
+              { code: "AD-8", sanity: 21, img: "assets/mat_ad8.png", name: { ko: "열합금", en: "Incandescent Alloy" }, rate: { ko: "높은 확률 ~82%", en: "High ~82%" } }
+            ]
+          },
           link: "https://www.arknights.global/news/5435"
         },
         {
@@ -1393,7 +1425,8 @@
         { tag: { ko: "정보", en: "CERT" }, text: { ko: "정보 증명서 상점은 이벤트 시작과 함께 기존 아이템 재고가 보충되고 신규 아이템이 추가돼요.", en: "The Intelligence Certificate shop restocks existing items and adds new ones when the event starts." } },
         { tag: { ko: "통합", en: "IS" }, text: { ko: "통합전략 「침몰자의 블랙 플로우」는 상시 개방 — 12월 레어 보상 ★6 메커니스트를 확인하세요.", en: "Integrated Strategies “Black Flow” is permanent — check the December rare reward, ★6 Mechanist." } },
         { tag: { ko: "무료", en: "FREE" }, text: { ko: "「영롱한 소원」은 로그인만으로 보상이 들어와요 (1/2 03:59까지). 메일 보관 기간도 확인하세요.", en: "“A Wish of Delicate Grace” rewards arrive just by logging in (until Jan 2 03:59). Check mail expiry too." } },
-        { tag: { ko: "주의", en: "NOTE" }, text: { ko: "「확정적 혼돈」(아프리사)은 12/31 03:59, 일반 헤드헌팅(무에나 · 나란투야)은 1/1 03:59 마감 — 배너 교체 시각을 확인하세요.", en: "“Deterministic Chaos” (Aphrissa) ends Dec 31 03:59 and the standard banner (Młynar · Narantuya) Jan 1 03:59 — mind the rotation times." } }
+        { tag: { ko: "주의", en: "NOTE" }, text: { ko: "「확정적 혼돈」(아프리사)은 12/31 03:59, 일반 헤드헌팅(무에나 · 나란투야)은 1/1 03:59 마감 — 배너 교체 시각을 확인하세요.", en: "“Deterministic Chaos” (Aphrissa) ends Dec 31 03:59 and the standard banner (Młynar · Narantuya) Jan 1 03:59 — mind the rotation times." } },
+        { tag: { ko: "파밍", en: "FARM" }, text: { ko: "「붉게 물든 벨벳」 AD-6 · AD-7 · AD-8 — 남는 이성이 있다면 리뉴얼 장치(보통 ~62%) · 폴리에스테르 번들(높은 ~97%) · 열합금(높은 ~82%) 파밍. 모두 21 이성.", en: "Act or Die AD-6 · AD-7 · AD-8 — with spare Sanity, farm Integrated Device (medium ~62%), Polyester Pack (high ~97%) and Incandescent Alloy (high ~82%). All cost 21 Sanity." } }
       ];
 
       var CHECK_GROUPS = [
@@ -1764,6 +1797,25 @@
       // ============================================================
       // 9. Renderers — events
       // ============================================================
+      function farmBlockHTML(f) {
+        var cells = f.items.map(function (m) {
+          var nm = L(m.name);
+          return '<div class="farm-cell">' +
+            '<div class="farm-top"><span class="farm-code">' + esc(m.code) + '</span><span class="farm-san">' + esc(t(m.sanity + " 이성", m.sanity + " Sanity")) + "</span></div>" +
+            '<span class="farm-ico"><img src="' + esc(m.img) + '" alt="' + esc(m.code + " " + nm) + '" width="44" height="44" loading="lazy" /></span>' +
+            '<div class="farm-name">' + esc(nm) + "</div>" +
+            (lang === "en" ? "" : '<div class="farm-en">' + esc(m.name.en) + "</div>") +
+            '<span class="farm-rate">' + esc(L(m.rate)) + "</span>" +
+          "</div>";
+        }).join("");
+        return '<div class="farm-sec" role="group" aria-label="' + esc(L(f.title)) + '">' +
+          '<div class="farm-head"><b>' + esc(L(f.title)) + "</b><span>" + esc(L(f.meta)) + "</span></div>" +
+          '<div class="farm-grid">' + cells + "</div>" +
+          '<div class="farm-note">' + esc(L(f.note)) + "</div>" +
+          '<div class="farm-src">' + esc(L(f.src)) + "</div>" +
+        "</div>";
+      }
+
       function eventCardHTML(e) {
         var dd = ddOf(e.start, e.end, e.always);
         var bdgs = '<span class="bdgs"><span class="bdg' + (dd.kind === "ended" ? " gray" : "") + '">' + esc(dd.label) + "</span>" +
@@ -1789,6 +1841,7 @@
             (e.end2 ? '<div class="e-row"><span class="k">' + Q(esc(L(e.end2Label))) + "</span><span>" + rangeHTML(null, e.end2) + "</span></div>" : "") +
             '<ul class="e-list">' + rewards.map(function (r) { return "<li>" + Q(esc(r)) + "</li>"; }).join("") + "</ul>" +
             (notes.length ? '<ul class="e-list notes">' + notes.map(function (n) { return "<li>" + Q(esc(n)) + "</li>"; }).join("") + "</ul>" : "") +
+            (e.farm ? farmBlockHTML(e.farm) : "") +
             '<div class="e-src">' + esc(t("출처", "Source")) + ": " + Q(esc(L(e.srcNote))) +
               (e.link ? ' · <a href="' + esc(e.link) + '" target="_blank" rel="noopener">' + esc(t("공지 보기", "Notice")) + " ↗</a>" : "") + "</div>" +
           "</div></article>";
