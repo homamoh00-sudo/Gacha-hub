@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
-  젠레스 존 제로 업데이트 대시보드 v1.1.0 (웹 배포본)
-  - v1.1.0: 픽업 에이전트 4명 스킬·특징 설명 모달(에이전트 설명 ↗) · word-break: keep-all 가독성 줄바꿈
+  젠레스 존 제로 업데이트 대시보드 v1.1.1 (웹 배포본)
+  - v1.1.1: 픽업 에이전트 4명 스킬·특징 설명 모달 · keep-all 줄바꿈 · KR/EN 배너 자동 전환 · 「」 괄호 왼쪽 정렬·줄바꿈 그룹화
   - 외부 요청 0 (CSS/JS/폰트/이미지 모두 내장 · assets/ 상대경로)
   - 글로벌(Asia) 서버 · UTC+9(KST) 기준
   - #hubLink: 종합 허브(../)로 이동하는 상대경로 링크
@@ -461,7 +461,7 @@
     .toast { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px); background: var(--ink); color: var(--lime); font-size: 12.5px; font-weight: 700; padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; z-index: 95; max-width: 88vw; text-align: center; }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    /* ---------- Agent info button & modal (v1.1.0) ---------- */
+    /* ---------- Agent info button & modal (v1.1.1) ---------- */
     .b-agent-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: -1px; }
     .agent-info-btn { display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-height: 36px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--ink); background: var(--lime); color: var(--ink); font-size: 11.5px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; cursor: pointer; white-space: nowrap; }
     .agent-info-btn .ai-arrow { font-family: var(--font-cond); font-size: 13px; font-weight: 800; line-height: 1; }
@@ -493,9 +493,13 @@
     .amodal-foot { flex: 0 0 auto; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: #fff; }
     .amodal-src { font-size: 10.5px; color: var(--muted); line-height: 1.45; margin-bottom: 8px; }
 
-    /* ---------- Readability: keep-all line breaks & balanced titles (v1.1.0) ---------- */
+    /* ---------- Readability: keep-all line breaks & balanced titles (v1.1.1) ---------- */
     .hero h1, .s-head h3, .b-title, .e-title, .cmodal-title, .amodal-title, .chk-title, .amodal-sec-title, .rc-boss, .adv-boss, .link-cat-label { text-wrap: balance; }
     p, .b-rate, .b-cond, .cmodal-note, .amodal-list li, .amodal-tagline p, .rule-list li, .tl-title, .tl-note, .rc-buff, .rc-bring, .rc-bonus, .rc-attrs, .hero-sub, .muted-p, .cc-reward, .cc-note, .chk-sub, .lc-desc, .e-sub, .e-list li, .amodal-src { text-wrap: pretty; }
+    .nb { white-space: nowrap; }
+    .ttl-br { display: inline-block; margin-left: -0.42em; }
+    html[lang="en"] .ttl-br { margin-left: -0.14em; }
+    .b-agent-name { white-space: nowrap; }
 
     @media (prefers-reduced-motion: reduce) {
       .panel-view.active { animation: none; }
@@ -697,7 +701,7 @@
       </div>
       <div class="footer-row">
         <span class="footer-src" data-i18n="footerSrc">출처: 공식 3.4 업데이트 공지 · 공식 뉴스 · HoYoLAB · zenlesscodes · gacha.gg · gachafeed</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.1.0 · 공지·출처 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.1.1 · 공지·출처 ↗</button>
       </div>
       <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2026-12-29 · 글로벌(Asia) · UTC+9 기준</div>
       <div class="footer-ip" data-i18n="footerIp">비공식 팬 페이지 · Zenless Zone Zero © HOYOVERSE / COGNOSPHERE (제휴 · 후원 관계 없음)</div>
@@ -717,7 +721,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmTitle">공지 · 출처 안내</h3>
-          <p class="cmodal-sub" data-i18n="nmSub">v1.1.0 · 확인 2026-12-29</p>
+          <p class="cmodal-sub" data-i18n="nmSub">v1.1.1 · 확인 2026-12-29</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
       </div>
@@ -749,7 +753,7 @@
           <div class="nmodal-list">
             <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmSrcK1">공식</span><span class="nmodal-v" data-i18n="nmSrcV1">3.4 업데이트 공지(zenless.hoyoverse.com/ko-kr/news/167559) · 공식 뉴스 · 공식 X @ZZZ_EN · HoYoLAB</span></div>
             <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmSrcK2">추적 · 위키</span><span class="nmodal-v" data-i18n="nmSrcV2">zenlesscodes · gacha.gg · bannerhistory · gachafeed · Prydwen · Zenless Zone Zero Wiki(Fandom)</span></div>
-            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmSrcK3">이미지</span><span class="nmodal-v" data-i18n="nmSrcV3">공식 채널 변조 배너(위키 미러) · 카프카 공식 포트레이트 합성 (1280×720 편집)</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmSrcK3">이미지</span><span class="nmodal-v" data-i18n="nmSrcV3">공식 채널 변조 배너(한국어·영문) · 카프카는 공식 포트레이트 + 한국어 타이틀 합성 (1280×720 편집)</span></div>
           </div>
           <div class="cmodal-note" data-i18n="nmIp">비공식 팬 페이지 · Zenless Zone Zero © HOYOVERSE / COGNOSPHERE (제휴 · 후원 관계 없음). 로고 · 캐릭터 이미지 · 공지 원문의 저작권은 원 권리자에게 있습니다.</div>
           <div class="cmodal-links">
@@ -809,6 +813,41 @@
         return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
           return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
         });
+      }
+
+      function titleHTML(s) {
+        var str = String(s == null ? "" : s);
+        var m = /^([「“][^」”]+[」”])\s*([\s\S]*)$/.exec(str);
+        if (m) return '<span class="nb ttl-br">' + esc(m[1]) + "</span>" + (m[2] ? " " + esc(m[2]) : "");
+        return esc(str);
+      }
+      function decorateQuotes(root) {
+        if (!root || !document.createTreeWalker) return;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+        var nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        for (var i = 0; i < nodes.length; i++) {
+          var n = nodes[i];
+          var p = n.parentNode;
+          if (!p || (p.classList && p.classList.contains("nb"))) continue;
+          var txt = n.nodeValue || "";
+          if (txt.indexOf("「") < 0 && txt.indexOf("“") < 0) continue;
+          var re = /「[^」]+」|“[^”]+”/g;
+          if (!re.test(txt)) continue;
+          re.lastIndex = 0;
+          var frag = document.createDocumentFragment();
+          var last = 0, m;
+          while ((m = re.exec(txt))) {
+            if (m.index > last) frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
+            var sp = document.createElement("span");
+            sp.className = "nb";
+            sp.textContent = m[0];
+            frag.appendChild(sp);
+            last = m.index + m[0].length;
+          }
+          if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+          p.replaceChild(frag, n);
+        }
       }
       function getVal(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
       function setVal(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -887,13 +926,13 @@
         linksRowSub: "13 sites (official · trackers · wiki)",
         hubLink: "← Hub",
         footerSrc: "Sources: official 3.4 update notice · official news · HoYoLAB · zenlesscodes · gacha.gg · gachafeed",
-        footerVerBtn: "v1.1.0 · Notice & sources ↗",
+        footerVerBtn: "v1.1.1 · Notice & sources ↗",
         footerMeta: "Last updated: 2026-12-29 · Global (Asia) · UTC+9 basis",
         footerIp: "Unofficial fan page · Zenless Zone Zero © HOYOVERSE / COGNOSPHERE (no affiliation or endorsement)",
         closeBtn: "Close",
         lbAria: "View image larger",
         nmTitle: "Notice · sources",
-        nmSub: "v1.1.0 · checked 2026-12-29",
+        nmSub: "v1.1.1 · checked 2026-12-29",
         nmSecNotice: "Latest notice summary",
         nmRow1K: "NEW",
         nmRow1V: "Dec 27 redeem code SEASUNBRINGER — W-Engine Energy Module ×1 · 20,000 Dennies",
@@ -916,7 +955,7 @@
         nmSrcK2: "Trackers · wiki",
         nmSrcV2: "zenlesscodes · gacha.gg · bannerhistory · gachafeed · Prydwen · Zenless Zone Zero Wiki (Fandom)",
         nmSrcK3: "Images",
-        nmSrcV3: "Official channel banners (wiki mirror) · composed from the official Kafka portrait (1280×720 edits)",
+        nmSrcV3: "Official channel banners (KR · EN) · Kafka composed from the official portrait with Korean title (1280×720 edits)",
         nmIp: "Unofficial fan page · Zenless Zone Zero © HOYOVERSE / COGNOSPHERE (no affiliation or endorsement). Logos, character images and notice text belong to their respective rights holders.",
         nmLink4: "HoYoLAB ↗",
         nmLink5: "Official X @ZZZ_EN ↗",
@@ -1092,7 +1131,7 @@
 
       var BANNERS = [
         {
-          id: "sunbringer", img: "assets/sunbringer.jpg", live: true, src: "official",
+          id: "sunbringer", img: "assets/sunbringer.jpg", imgKo: "assets/kr_sunbringer.jpg", live: true, src: "official",
           name: { ko: "「밤을 태워 이룬 낮」 채널 변조", en: "“Burning Night Into Day” Channel" },
           agent: { ko: "태양을 가져온 자", en: "Sunbringer" },
           agentChips: [
@@ -1106,7 +1145,7 @@
           link: "https://zenless.hoyoverse.com/ko-kr/news/167559"
         },
         {
-          id: "robin", img: "assets/robin.jpg", live: true, src: "official", freeBadge: true,
+          id: "robin", img: "assets/robin.jpg", imgKo: "assets/kr_robin.jpg", live: true, src: "official", freeBadge: true,
           name: { ko: "「빛에 실린 맑은 선율」 채널 변조", en: "“Radiant Timbre” Channel" },
           agent: { ko: "로빈", en: "Robin" },
           agentChips: [
@@ -1120,7 +1159,7 @@
           link: "https://zenless.hoyoverse.com/ko-kr/news/167559"
         },
         {
-          id: "kafka", img: "assets/kafka.jpg", upcoming: true, src: "official",
+          id: "kafka", img: "assets/kafka.jpg", imgKo: "assets/kr_kafka.jpg", upcoming: true, src: "official",
           name: { ko: "「종막을 향한 야상곡」 채널 변조", en: "“Final Act's Nocturne” Channel" },
           agent: { ko: "카프카", en: "Kafka" },
           agentChips: [
@@ -1133,8 +1172,8 @@
           srcNote: { ko: "3.4 업데이트 공지 · zenlesscodes 배너(12-29) · bannerhistory", en: "3.4 update notice · zenlesscodes banners (Dec 29) · bannerhistory" }
         },
         {
-          id: "alice", img: "assets/alice.jpg", upcoming: true, src: "official",
-          name: { ko: "「Sworn to Noble Courage」 채널 변조 (복각)", en: "“Sworn to Noble Courage” Channel (rerun)" },
+          id: "alice", img: "assets/alice.jpg", imgKo: "assets/kr_alice.jpg", upcoming: true, src: "official",
+          name: { ko: "「고결한 백리향의 맹세」 채널 변조 (복각)", en: "“Sworn to Noble Courage” Channel (rerun)" },
           agent: { ko: "앨리스 타임필드", en: "Alice Thymefield" },
           agentChips: [
             { ko: "S급", en: "S-RANK" }, { ko: "물리 · 이상", en: "Physical · Anomaly" }, { ko: "복각", en: "RERUN" }
@@ -1148,7 +1187,7 @@
       ];
 
       // ============================================================
-      // 4b. Agent info (v1.1.0) — 에이전트 설명 모달
+      // 4b. Agent info (v1.1.1) — 에이전트 설명 모달
       // ============================================================
       var AGENT_INFO = {
         sunbringer: {
@@ -1708,7 +1747,7 @@
         { at: "2026-12-27", kind: "start", title: { ko: "신규 리딤코드 SEASUNBRINGER 공개", en: "New redeem code SEASUNBRINGER" }, note: { ko: "W-엔진 에너지 모듈×1 · 데니×20,000", en: "W-Engine Energy Module ×1 · 20,000 Dennies" } },
         { at: "2027-01-01T05:00:00+09:00", kind: "end", title: { ko: "위험한 강습전 2기 종료 · 3기 시작", en: "Deadly Assault Phase 2 ends · Phase 3 begins" }, note: { ko: "서버 04:00 리셋 · 3기: 쿠사리쿠 · 티폰 「디스트로이어」 · 트루비아", en: "Server 04:00 reset · Phase 3: Kusarikku · Typhon Destroyer · Truvia" }, unc: false },
         { at: "2027-01-01T11:00:00+09:00", kind: "start", title: { ko: "「서프라이즈 배송 중」 시작", en: "“Surprises Are on the Way” starts" }, note: { ko: "7일 로그인 폴리크롬 1,600 (~1/12 04:59)", en: "7-day login: 1,600 Polychrome (to Jan 12 04:59)" } },
-        { at: "2027-01-01T13:00:00+09:00", kind: "start", title: { ko: "카프카 · 앨리스 타임필드 변조 오픈", en: "Kafka & Alice Thymefield channels open" }, note: { ko: "서버 시간 12:00 · 카프카 「종막을 향한 야상곡」 · 앨리스 「Sworn to Noble Courage」", en: "Server time 12:00 · Kafka “Final Act's Nocturne” · Alice “Sworn to Noble Courage”" } },
+        { at: "2027-01-01T13:00:00+09:00", kind: "start", title: { ko: "카프카 · 앨리스 타임필드 변조 오픈", en: "Kafka & Alice Thymefield channels open" }, note: { ko: "서버 시간 12:00 · 카프카 「종막을 향한 야상곡」 · 앨리스 「고결한 백리향의 맹세」", en: "Server time 12:00 · Kafka “Final Act's Nocturne” · Alice “Sworn to Noble Courage”" } },
         { at: "2027-01-02T00:59:00+09:00", kind: "end", title: { ko: "문제 수정 보상 수령 마감", en: "Issue fix compensation claim deadline" }, note: { ko: "공지 표기 2027/01/01 24:59(KST) 그대로 · 폴리크롬 300", en: "Notice reads 2027/01/01 24:59 KST · 300 Polychrome" } },
         { at: "2027-01-04T04:59:00+09:00", kind: "end", title: { ko: "「다과회에선 마음껏 털어놓자!」 · 「알 수 없는 마음!」 종료", en: "“Tea Party” & “An Unknown Heart!” end" }, note: { ko: "다과회 명함 · 마음 편지 보상", en: "Tea Party namecard · Heart Letter rewards" } },
         { at: "2027-01-08T05:00:00+09:00", kind: "end", title: { ko: "시유 방어전 2기 종료 · 3기 시작", en: "Shiyu Defense Phase 2 ends · Phase 3 begins" }, note: { ko: "서버 04:00 리셋 · 3기 버프는 공식, 적 구성은 미확인", en: "Server 04:00 reset · Phase 3 buffs official, enemies unconfirmed" }, unc: true },
@@ -1795,6 +1834,7 @@
       // 8. Renderers — banners & rules
       // ============================================================
       function bannerCardHTML(b) {
+        var imgSrc = (lang === "ko" && b.imgKo) ? b.imgKo : b.img;
         var dd = ddOf(b.start, b.end, b.always);
         var wish = getVal("zzz_wish_" + b.id) || "";
         var ddCls = dd.kind === "ended" ? " gray" : (b.upcoming && dd.kind === "upcoming" ? " soon" : "");
@@ -1805,9 +1845,9 @@
           "</span>";
         var srcTag = '<span class="src-tag">' + esc(L(SRC[b.src])) + "</span>";
         var media;
-        if (b.img) {
-          media = '<button class="bcard-media" type="button" data-zoom="' + esc(b.img) + '" data-cap="' + esc(L(b.name)) + '" aria-label="' + esc(t("크게 보기: ", "View larger: ") + L(b.name)) + '">' +
-            '<img src="' + esc(b.img) + '" alt="' + esc(L(b.agent) + " — " + L(b.name)) + '" loading="lazy" />' + bdgs + srcTag + "</button>";
+        if (imgSrc) {
+          media = '<button class="bcard-media" type="button" data-zoom="' + esc(imgSrc) + '" data-cap="' + esc(L(b.name)) + '" aria-label="' + esc(t("크게 보기: ", "View larger: ") + L(b.name)) + '">' +
+            '<img src="' + esc(imgSrc) + '" alt="' + esc(L(b.agent) + " — " + L(b.name)) + '" loading="lazy" />' + bdgs + srcTag + "</button>";
         } else {
           media = '<div class="bcard-ph">' + PH_EMBLEM + '<span class="ph-big" aria-hidden="true">S</span>' + bdgs +
             '<div class="ph-r">' + esc(t("예고", "UPCOMING")) + "</div>" +
@@ -1819,8 +1859,8 @@
         }).join("");
         return '<article class="bcard' + (b.upcoming && b.extra ? " extra" : "") + '">' + media +
           '<div class="bcard-body">' +
-            '<h3 class="b-title">' + esc(L(b.name)) + "</h3>" +
-            '<div class="b-agent">' + esc(L(b.agent)) + " " + chips + "</div>" +
+            '<h3 class="b-title">' + titleHTML(L(b.name)) + "</h3>" +
+            '<div class="b-agent"><span class="b-agent-name">' + esc(L(b.agent)) + "</span> " + chips + "</div>" +
             (AGENT_INFO[b.id] ? '<div class="b-agent-actions"><button class="agent-info-btn" type="button" data-agent-info="' + esc(b.id) + '" aria-label="' + esc(t("에이전트 설명 보기: ", "View agent info: ") + L(b.agent)) + '">' + esc(t("에이전트 설명", "Agent Info")) + ' <span class="ai-arrow" aria-hidden="true">↗</span></button></div>' : "") +
             '<div class="b-rate">' + esc(L(b.rates)) + "</div>" +
             '<div class="b-rate"><b>' + esc(L(b.wengine)) + "</b></div>" +
@@ -1856,6 +1896,7 @@
         });
         var ws = document.getElementById("wishSumVal");
         if (ws) ws.textContent = t("위시 ", "Wish ") + wc + " · " + t("스킵 ", "Skip ") + sc;
+        decorateQuotes(aEl); decorateQuotes(uS); decorateQuotes(uF);
       }
 
       function toggleWish(id, val) {
@@ -1871,6 +1912,7 @@
         el.innerHTML = RULES.map(function (r) {
           return '<li><span class="fi">' + esc(L(r.tag)) + "</span><span>" + L(r.text) + "</span></li>";
         }).join("");
+        decorateQuotes(el);
       }
 
       // ============================================================
@@ -1898,6 +1940,7 @@
         if (uel) uel.innerHTML = CODE_UNCONF.map(function (c) { return codeCardHTML(c, true); }).join("");
         var ex = document.getElementById("expiredList");
         if (ex) ex.innerHTML = CODE_EXPIRED.map(function (c) { return '<span class="expired-code">' + esc(c) + "</span>"; }).join("");
+        decorateQuotes(el); decorateQuotes(uel);
         updateCodeSummary();
       }
 
@@ -2009,6 +2052,7 @@
         renderSpecGrid();
         renderAttrSpecButtons();
         applyFilter();
+        decorateQuotes(document.getElementById("tab-2"));
       }
       // ---- filter ----
       var filterAttr = null;
@@ -2091,6 +2135,7 @@
           if (filterSpec === "defense") rows.push('<div class="fr-row"><span class="fr-k">' + esc(t("팁", "TIP")) + '</span><span class="fr-t">' + esc(t("로빈(에테르 · 방어) — 무료 배포(~2/24). 「특별한 손님」으로 바로 받을 수 있어요.", "Robin (Ether · Defense) — free via “Special Visitor” (until Feb 24).")) + "</span></div>");
         }
         fr.innerHTML = rows.join("");
+        decorateQuotes(fr);
       }
 
       function toggleFilterAttr(id) {
@@ -2119,7 +2164,7 @@
         var notes = (e.notes ? (lang === "en" ? e.notes.en : e.notes.ko) : []);
         return '<article class="ecard">' + media +
           '<div class="ecard-body">' +
-            '<h3 class="e-title">' + esc(L(e.title)) + "</h3>" +
+            '<h3 class="e-title">' + titleHTML(L(e.title)) + "</h3>" +
             '<div class="e-sub">' + esc(L(e.sub)) + "</div>" +
             '<div class="e-row"><span class="k">' + esc(t("기간", "Period")) + "</span><span>" + rangeHTML(e.start, e.end) + "</span></div>" +
             '<ul class="e-list">' + rewards.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul>" +
@@ -2136,6 +2181,7 @@
         if (moreEl) moreEl.innerHTML = EVENTS.filter(function (e) { return !e.main; }).map(eventCardHTML).join("");
         var cn = document.getElementById("compNote");
         if (cn) cn.textContent = t("3.4 점검 보상 폴리크롬×300 (버전 종료 전까지) + 문제 수정 보상 폴리크롬×300 (공지 표기 2027/01/01 24:59 KST까지 로그인 수령 · 메일 보관 30일).", "3.4 update compensation: 300 Polychrome (until the version ends) + issue fix compensation: 300 Polychrome (claim by logging in before the notice's 2027/01/01 24:59 KST · mail holds 30 days).");
+        decorateQuotes(document.getElementById("tab-3"));
       }
 
       function renderChecklist() {
@@ -2169,6 +2215,7 @@
           renderChecklist();
           toast(t("일일 체크를 초기화했어요", "Daily checks reset"));
         });
+        decorateQuotes(wrap);
         updateChkProgress();
       }
       function updateChkProgress() {
@@ -2208,13 +2255,14 @@
           }
           return '<div class="tl-row' + (past ? " past" : "") + '">' +
             '<div class="tl-date">' + esc(dateTxt) + (timeTxt ? '<span class="tl-time">' + esc(timeTxt) + "</span>" : "") + (localTxt ? '<span class="tz-local">' + esc(localTxt) + "</span>" : "") + "</div>" +
-            '<div class="tl-body"><div class="tl-title">' + esc(L(x.title)) + "</div>" +
+            '<div class="tl-body"><div class="tl-title">' + titleHTML(L(x.title)) + "</div>" +
               (x.note ? '<div class="tl-note">' + esc(L(x.note)) + "</div>" : "") +
               '<div class="tl-badges"><span class="tl-chip ' + (x.kind === "end" ? "end" : "start") + '">' + esc(x.kind === "end" ? t("마감", "Ends") : t("시작", "Starts")) + "</span>" +
                 (x.unc ? '<span class="tl-chip unc">' + esc(t("미확인 · 추정", "Unconfirmed · est.")) + "</span>" : "") +
                 (past ? '<span class="tl-chip">' + esc(t("지남", "Passed")) + "</span>" : "") +
               "</div></div></div>";
         }).join("");
+        decorateQuotes(el);
       }
 
       function renderLinks() {
@@ -2227,6 +2275,7 @@
               return '<a class="link-card" href="' + esc(l.url) + '" target="_blank" rel="noopener"><span class="lc-main"><span class="lc-name">' + esc(L(l.label)) + '</span><span class="lc-desc">' + esc(L(l.desc)) + "</span></span>" + ICON_EXT + "</a>";
             }).join("") + "</div></div>";
         }).join("");
+        decorateQuotes(el);
       }
 
       // ============================================================
@@ -2304,6 +2353,7 @@
         renderLinks();
         if (agentModalId) renderAgentModal();
         applyView(view, false);
+        decorateQuotes(document.querySelector(".app"));
         if (persist) setVal(LANG_KEY, lang);
       }
 
@@ -2330,7 +2380,7 @@
       function openNoticeModal() { if (noticeModal) noticeModal.classList.add("open"); }
       function closeNoticeModal() { if (noticeModal) noticeModal.classList.remove("open"); }
 
-      // ---- agent info modal (v1.1.0) ----
+      // ---- agent info modal (v1.1.1) ----
       var agentModal = document.getElementById("agentModal");
       var agentModalId = null;
       function agentListHTML(items) {
@@ -2352,7 +2402,7 @@
           return '<span class="amodal-badge' + (c.rank ? " rank" : "") + '">' + esc(L(c)) + '</span>';
         }).join('');
         var en = document.getElementById("agentModalEngine");
-        if (en) en.textContent = L(a.engine);
+        if (en) { en.innerHTML = esc(L(a.engine)); decorateQuotes(en); }
         var body = document.getElementById("agentModalBody");
         if (body) {
           body.innerHTML =
@@ -2365,6 +2415,7 @@
         }
         var src = document.getElementById("agentModalSrc");
         if (src) src.textContent = L(a.src);
+        decorateQuotes(body); decorateQuotes(bg);
       }
       function openAgentModal(id) {
         if (!AGENT_INFO[id]) return;
