@@ -1,6 +1,7 @@
 <!doctype html>
 <!--
-  젠레스 존 제로 업데이트 대시보드 v1.1.2 (웹 배포본)
+  젠레스 존 제로 업데이트 대시보드 v1.2.0 (웹 배포본)
+  - v1.2.0: 심플 모드 다이어트(1줄 히어로 · 다음 마감 D 배지 카드 · 컴팩트 배너 + 설명 → · 하단 요약 행 3개 · 상단 공지 띠/시즌 배지/부제/D-day 칩/카운터 숨김) · 에이전트 모달에 채널·기간·A급·조건·출처 추가 (전체 모드는 기존 정보 100% 유지)
   - v1.1.2: 픽업 에이전트 4명 스킬·특징 설명 모달 · keep-all 줄바꿈 · KR/EN 배너 자동 전환 · 「」 괄호 정렬 · 히어로 제목 ‘로프꾼 의뢰판’
   - 외부 요청 0 (CSS/JS/폰트/이미지 모두 내장 · assets/ 상대경로)
   - 글로벌(Asia) 서버 · UTC+9(KST) 기준
@@ -150,9 +151,46 @@
     .s-row .sr-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
     .sr-title { font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; }
     .sr-sub { font-size: 11.5px; color: var(--muted); }
-    .sr-val { font-family: var(--font-cond); font-size: 14px; font-weight: 800; color: var(--lime-ink); white-space: nowrap; }
-    .sr-arrow { color: var(--muted); font-size: 12px; transition: transform .15s ease; flex: 0 0 auto; }
-    .s-row[aria-expanded="true"] .sr-arrow { transform: rotate(180deg); }
+    .sr-val { font-family: var(--font-cond); font-size: 15px; font-weight: 800; color: var(--ink); white-space: nowrap; letter-spacing: .01em; display: inline-flex; align-items: baseline; gap: 3px; flex: 0 0 auto; }
+    .sr-arrow { color: inherit; font-family: var(--font-cond); font-size: 14px; font-weight: 800; transition: transform .15s ease; flex: 0 0 auto; }
+    .s-row[aria-expanded="true"] .sr-arrow { transform: rotate(90deg); }
+
+    /* ---------- v1.2.0 Simple-mode diet (Full mode keeps everything) ---------- */
+    html[data-view="simple"] .page-no,
+    html[data-view="simple"] .notice-banner { display: none; }
+    html[data-view="simple"] .hero .season-pill,
+    html[data-view="simple"] .hero .tz-note,
+    html[data-view="simple"] .hero .hero-sub,
+    html[data-view="simple"] .hero .dday-strip { display: none !important; }
+    html[data-view="simple"] .hero { padding: 0 2px; }
+    html[data-view="simple"] .hero-line { margin-top: 0; }
+    html[data-view="simple"] .hero h1 { font-size: 22px; }
+    html[data-view="simple"] .tabs { margin: 8px 0 10px; }
+
+    /* Simple next-event hero card */
+    html[data-view="simple"] .next-card { padding: 0; border: 0; background: none; box-shadow: none; }
+    .next-hero { width: 100%; display: flex; align-items: center; gap: 11px; padding: 12px 12px 12px 15px; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); text-align: left; cursor: pointer; }
+    .next-hero:active { filter: brightness(.98); }
+    .nh-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .nh-kicker { font-size: 11.5px; font-weight: 800; color: var(--lime-ink); letter-spacing: .01em; line-height: 1.3; }
+    .nh-title { font-size: 14px; font-weight: 800; color: var(--ink); line-height: 1.32; letter-spacing: -.015em; text-wrap: balance; }
+    .nh-sub { font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.35; }
+    .nh-date { font-family: var(--font-cond); font-size: 12.5px; font-weight: 800; color: var(--ink-2); letter-spacing: .02em; }
+    .nh-badge { flex: 0 0 auto; min-width: 58px; padding: 8px 9px 7px; border-radius: 13px; background: var(--ink); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; text-align: center; }
+    .nh-badge b { font-family: var(--font-cond); font-size: 22px; font-weight: 800; letter-spacing: .02em; color: var(--lime); }
+    .nh-badge small { font-size: 10px; font-weight: 700; color: #C9CEC5; margin-top: 3px; }
+
+    /* Simple banner footer: one compact row + small explain pill */
+    html[data-view="simple"] .bcard-body { display: none; }
+    html[data-view="full"] .bs-foot { display: none; }
+    .bs-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 12px 12px 14px; }
+    .bs-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .bs-name { font-size: 16px; font-weight: 800; letter-spacing: -.015em; line-height: 1.25; color: var(--ink); }
+    .bs-spec { font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.35; }
+    .bs-btn { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; padding: 0 13px; border-radius: 12px; border: 1px solid var(--ink); background: var(--lime); color: var(--ink); font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; cursor: pointer; white-space: nowrap; }
+    .bs-btn:active { transform: translateY(1px); }
+    .bs-btn:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
+    .bs-btn .bs-arrow { font-family: var(--font-cond); font-size: 14px; font-weight: 800; line-height: 1; }
 
     .wish-sum { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 9px 12px; margin-top: 8px; background: var(--ink); color: #F2F3F0; border-radius: 14px; font-size: 12px; }
     .wish-sum b { font-family: var(--font-cond); font-size: 15px; color: var(--lime); letter-spacing: .02em; }
@@ -188,6 +226,15 @@
     .b-agent .rank { font-family: var(--font-cond); font-weight: 800; background: var(--ink); color: var(--lime); border-radius: 5px; padding: 1px 5px; font-size: 12px; letter-spacing: .02em; }
     .b-rate { font-size: 12px; color: var(--muted); line-height: 1.4; }
     .b-rate b { color: var(--ink-2); }
+    .b-rate .rate-k { display: block; font-family: var(--font-cond); font-size: 9.5px; font-weight: 800; letter-spacing: .05em; color: var(--lime-ink); line-height: 1.3; }
+    .b-rate .rate-v { display: block; }
+    .b-rate .rate-n { display: inline; }
+    .b-rate .rate-sep { color: var(--muted); }
+    .b-title .bt-name { white-space: nowrap; }
+    .b-title .bt-sep { color: var(--muted); font-weight: 700; }
+    .b-agent .b-dd { font-family: var(--font-cond); font-weight: 800; background: var(--ink); color: var(--lime); border-radius: 5px; padding: 1px 5px; font-size: 12px; letter-spacing: .02em; white-space: nowrap; line-height: 1.4; }
+    html[data-view="full"] .b-agent .b-dd { font-size: 9.5px; padding: 1px 4px; }
+    html[data-view="full"] .bcard .bdgs { display: none; }
     .chip { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 800; border: 1px solid var(--line-2); color: var(--ink-2); background: #fff; white-space: nowrap; line-height: 1.5; }
     .chip.lime { background: var(--lime); border-color: var(--lime); color: var(--ink); }
     .chip.dark { background: var(--ink); border-color: var(--ink); color: var(--lime); }
@@ -212,7 +259,7 @@
     html[data-view="full"] .b-period { font-size: 10px; }
     html[data-view="full"] .b-period .k { display: none; }
     html[data-view="full"] .b-cond { font-size: 9.5px; padding: 3px 5px; }
-    html[data-view="full"] .b-src { display: none; }
+    html[data-view="full"] .b-src { font-size: 8.5px; line-height: 1.35; }
     html[data-view="full"] .b-meta .tz-local { font-size: 9px; }
     html[data-view="full"] .b-actions { margin-top: 4px; gap: 4px; }
     html[data-view="full"] .wish-btn { min-height: 44px; font-size: 10.5px; gap: 3px; padding: 0 2px; border-radius: 9px; }
@@ -235,7 +282,7 @@
 
     /* ---------- Rules card ---------- */
     .rule-list { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
-    .rule-list li { display: flex; gap: 8px; font-size: 12.5px; line-height: 1.45; color: var(--ink-2); }
+    .rule-list li { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; font-size: 12.5px; line-height: 1.45; color: var(--ink-2); }
     .rule-list .fi { flex: 0 0 auto; font-family: var(--font-cond); font-weight: 800; font-size: 11px; color: var(--ink); background: var(--lime); border-radius: 5px; padding: 0 6px; height: 20px; display: inline-flex; align-items: center; letter-spacing: .03em; white-space: nowrap; }
     .rule-list b { color: var(--ink); }
 
@@ -300,7 +347,7 @@
     .rc-bring { font-size: 11px; color: var(--muted); line-height: 1.4; }
     .rc-bonus { font-size: 11px; color: var(--ink-2); line-height: 1.4; }
     .da-buffs { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
-    .da-buff { display: flex; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; font-size: 11.5px; line-height: 1.42; color: var(--ink-2); box-shadow: var(--shadow); }
+    .da-buff { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; font-size: 11.5px; line-height: 1.42; color: var(--ink-2); box-shadow: var(--shadow); }
     .da-buff .nm { flex: 0 0 auto; font-weight: 800; font-size: 11.5px; color: var(--ink); background: var(--lime-soft); border: 1px solid var(--lime-line); border-radius: 6px; padding: 1px 7px; height: 22px; display: inline-flex; align-items: center; white-space: nowrap; }
     .adv-card { background: var(--ink); color: #F2F3F0; border-radius: 14px; padding: 11px 12px; margin-top: 8px; box-shadow: var(--shadow); }
     .adv-card h4 { margin: 0 0 4px; font-size: 13px; font-weight: 800; color: var(--lime); display: flex; align-items: center; gap: 6px; }
@@ -324,9 +371,9 @@
     .fbtn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--lime); }
     .fresult { margin-top: 9px; border-radius: 10px; background: var(--ink); color: #F2F3F0; padding: 9px 11px; font-size: 12px; line-height: 1.5; }
     .fresult b { color: var(--lime); }
-    .fresult .fr-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: baseline; margin-top: 3px; }
+    .fresult .fr-row { display: flex; flex-direction: column; gap: 1px; margin-top: 4px; }
     .fresult .fr-k { flex: 0 0 auto; font-family: var(--font-cond); font-size: 11.5px; font-weight: 800; letter-spacing: .04em; color: var(--lime); }
-    .fresult .fr-t { flex: 1; min-width: 0; }
+    .fresult .fr-t { min-width: 0; }
     .fresult .fr-empty { color: #AEB3AB; }
     .spec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 8px; }
     @media (min-width: 760px) { .spec-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -351,7 +398,7 @@
     .ecard-body { padding: 11px 13px 13px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .e-title { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -.015em; line-height: 1.3; }
     .e-sub { font-size: 11.5px; color: var(--muted); margin-top: -3px; }
-    .e-row { font-size: 12px; color: var(--ink-2); line-height: 1.45; display: flex; gap: 6px; align-items: baseline; }
+    .e-row { font-size: 12px; color: var(--ink-2); line-height: 1.45; display: flex; flex-direction: column; gap: 1px; }
     .e-row .k { flex: 0 0 auto; font-size: 10.5px; font-weight: 800; color: var(--lime-ink); }
     .e-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
     .e-list li { position: relative; padding-left: 12px; font-size: 12px; color: var(--ink-2); line-height: 1.4; }
@@ -449,9 +496,9 @@
     .nmodal-sec-title { font-size: 12.5px; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
     .nmodal-sec-title::before { content: ""; width: 7px; height: 7px; background: var(--lime); border: 1.5px solid var(--ink); }
     .nmodal-list { display: flex; flex-direction: column; gap: 6px; }
-    .nmodal-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 12px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card-2); }
+    .nmodal-row { display: flex; flex-direction: column; gap: 2px; font-size: 12px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card-2); }
     .nmodal-k { color: var(--muted); flex: 0 0 auto; font-weight: 700; }
-    .nmodal-v { text-align: right; font-weight: 700; color: var(--ink-2); }
+    .nmodal-v { text-align: left; font-weight: 700; color: var(--ink-2); }
     .cmodal-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .cmodal-link { display: inline-flex; align-items: center; min-height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--ink); background: #fff; font-size: 12px; font-weight: 800; text-decoration: none; color: var(--ink); }
     .cmodal-link.primary { background: var(--lime); border-color: var(--ink); color: var(--ink); }
@@ -492,13 +539,21 @@
     .amodal-list li b { display: block; font-size: 12.5px; color: var(--ink); margin-bottom: 1px; }
     .amodal-foot { flex: 0 0 auto; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: #fff; }
     .amodal-src { font-size: 10.5px; color: var(--muted); line-height: 1.45; margin-bottom: 8px; }
+    .amodal-binfo { border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 2px 12px; }
+    .amodal-binfo .bi-row { display: flex; flex-direction: column; gap: 2px; padding: 7px 0; border-top: 1px dashed var(--line); font-size: 12px; line-height: 1.45; color: var(--ink-2); }
+    .amodal-binfo .bi-row:first-child { border-top: 0; }
+    .amodal-binfo .bi-k { flex: 0 0 auto; font-size: 11px; font-weight: 800; color: var(--lime-ink); }
+    .amodal-binfo .bi-v { min-width: 0; }
+    .amodal-binfo .bi-v a { color: var(--info); text-decoration: underline; text-underline-offset: 2px; }
 
     /* ---------- Readability: keep-all line breaks & balanced titles (v1.1.2) ---------- */
     .hero h1, .s-head h3, .b-title, .e-title, .cmodal-title, .amodal-title, .chk-title, .amodal-sec-title, .rc-boss, .adv-boss, .link-cat-label { text-wrap: balance; }
-    p, .b-rate, .b-cond, .cmodal-note, .amodal-list li, .amodal-tagline p, .rule-list li, .tl-title, .tl-note, .rc-buff, .rc-bring, .rc-bonus, .rc-attrs, .hero-sub, .muted-p, .cc-reward, .cc-note, .chk-sub, .lc-desc, .e-sub, .e-list li, .amodal-src { text-wrap: pretty; }
+    p, .b-rate, .b-cond, .cmodal-note, .amodal-list li, .amodal-tagline p, .amodal-binfo .bi-v, .rule-list li, .tl-title, .tl-note, .rc-buff, .rc-bring, .rc-bonus, .rc-attrs, .hero-sub, .muted-p, .cc-reward, .cc-note, .chk-sub, .lc-desc, .e-sub, .e-list li, .amodal-src { text-wrap: pretty; }
     .nb { white-space: nowrap; }
-    .ttl-br { display: inline-block; margin-left: -0.42em; }
-    html[lang="en"] .ttl-br { margin-left: -0.14em; }
+    .nb.bq { display: inline-block; margin-left: -0.30em; margin-right: -0.30em; }
+    .nb.bq.bq-p { margin-right: 0; }
+    .ttl-br { display: inline-block; margin-left: -0.42em; margin-right: -0.30em; }
+    html[lang="en"] .ttl-br { margin-left: -0.14em; margin-right: 0; }
     .b-agent-name { white-space: nowrap; }
 
     @media (prefers-reduced-motion: reduce) {
@@ -557,8 +612,8 @@
       <div class="banners" id="bannersActive"></div>
 
       <button class="s-row s-only" type="button" id="upcomingRow" aria-expanded="false">
-        <span class="sr-main"><span class="sr-title" data-i18n="rowUpTitle">1/1 13:00 오픈 예정 2종</span><span class="sr-sub" data-i18n="rowUpSub">카프카 · 앨리스 타임필드 (복각)</span></span>
-        <span class="sr-val" id="rowUpVal" data-i18n="rowUpVal">D-3 시작</span><span class="sr-arrow" aria-hidden="true">▾</span>
+        <span class="sr-main"><span class="sr-title" data-i18n="rowUpTitle">카프카 · 앨리스 복각</span><span class="sr-sub" data-i18n="rowUpSub">1/1 13:00 시작 · 탭해서 확인</span></span>
+        <span class="sr-val"><span id="rowUpVal">D-3</span> <span class="sr-arrow" aria-hidden="true">→</span></span>
       </button>
 
       <div class="s-only" id="upWrap">
@@ -566,7 +621,17 @@
         <div class="banners" id="bannersUpcomingSimple"></div>
       </div>
 
-      <div class="wish-sum s-only" role="status">
+      <button class="s-row s-only" type="button" id="sumCodesRow" data-goto-tab="1">
+        <span class="sr-main"><span class="sr-title" data-i18n="sumCodesTitle">사용 가능한 리딤코드</span><span class="sr-sub" data-i18n="sumCodesSub">활성 8종 · 탭해서 코드 보기</span></span>
+        <span class="sr-val"><span id="sumCodesVal" data-i18n="sumCodesVal">8</span> <span class="sr-arrow" aria-hidden="true">→</span></span>
+      </button>
+
+      <button class="s-row s-only" type="button" id="sumEndgameRow" data-goto-tab="2">
+        <span class="sr-main"><span class="sr-title" data-i18n="sumEndgameTitle">강습전 · 시유 약점</span><span class="sr-sub" data-i18n="sumEndgameSub">현재 시즌 보스 · 약점 속성</span></span>
+        <span class="sr-val"><span data-i18n="sumEndgameVal">보기</span> <span class="sr-arrow" aria-hidden="true">→</span></span>
+      </button>
+
+      <div class="wish-sum f-only" role="status">
         <span><b id="wishSumVal">위시 0 · 스킵 0</b><br /><span class="ws-sub" data-i18n="wishSumSub">배너 카드의 위시 · 스킵으로 표시</span></span>
         <span class="ws-sub" data-i18n="wishSumTitle">위시리스트</span>
       </div>
@@ -701,7 +766,7 @@
       </div>
       <div class="footer-row">
         <span class="footer-src" data-i18n="footerSrc">출처: 공식 3.4 업데이트 공지 · 공식 뉴스 · HoYoLAB · zenlesscodes · gacha.gg · gachafeed</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.1.2 · 공지·출처 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.2.0 · 공지·출처 ↗</button>
       </div>
       <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2026-12-29 · 글로벌(Asia) · UTC+9 기준</div>
       <div class="footer-ip" data-i18n="footerIp">비공식 팬 페이지 · Zenless Zone Zero © HOYOVERSE / COGNOSPHERE (제휴 · 후원 관계 없음)</div>
@@ -721,7 +786,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmTitle">공지 · 출처 안내</h3>
-          <p class="cmodal-sub" data-i18n="nmSub">v1.1.2 · 확인 2026-12-29</p>
+          <p class="cmodal-sub" data-i18n="nmSub">v1.2.0 · 확인 2026-12-29</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
       </div>
@@ -840,7 +905,13 @@
           while ((m = re.exec(txt))) {
             if (m.index > last) frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
             var sp = document.createElement("span");
-            sp.className = "nb";
+            var qcls = "nb";
+            if (m[0].charAt(0) === "「") {
+              qcls += " bq";
+              var afterCh = txt.charAt(m.index + m[0].length);
+              if (afterCh && /[:：,，.。)）;；]/.test(afterCh)) qcls += " bq-p";
+            }
+            sp.className = qcls;
             sp.textContent = m[0];
             frag.appendChild(sp);
             last = m.index + m[0].length;
@@ -878,9 +949,14 @@
         tab4: "Schedule",
         secActive: "Live now",
         secActiveMeta: "2 channels",
-        rowUpTitle: "2 channels opening Jan 1, 13:00",
-        rowUpSub: "Kafka · Alice Thymefield (rerun)",
-        rowUpVal: "Starts in 3 days",
+        rowUpTitle: "Kafka · Alice rerun",
+        rowUpSub: "Jan 1 13:00 start · tap to check",
+        sumCodesTitle: "Redeem codes available",
+        sumCodesSub: "8 active · tap to view codes",
+        sumCodesVal: "8",
+        sumEndgameTitle: "Assault · Shiyu weakness",
+        sumEndgameSub: "Current season bosses · weak elements",
+        sumEndgameVal: "View",
         secUpcoming: "Opening Jan 1",
         secUpcomingMeta: "D-day auto",
         wishSumSub: "Mark banners with Wish / Skip on each card",
@@ -926,13 +1002,13 @@
         linksRowSub: "13 sites (official · trackers · wiki)",
         hubLink: "← Hub",
         footerSrc: "Sources: official 3.4 update notice · official news · HoYoLAB · zenlesscodes · gacha.gg · gachafeed",
-        footerVerBtn: "v1.1.2 · Notice & sources ↗",
+        footerVerBtn: "v1.2.0 · Notice & sources ↗",
         footerMeta: "Last updated: 2026-12-29 · Global (Asia) · UTC+9 basis",
         footerIp: "Unofficial fan page · Zenless Zone Zero © HOYOVERSE / COGNOSPHERE (no affiliation or endorsement)",
         closeBtn: "Close",
         lbAria: "View image larger",
         nmTitle: "Notice · sources",
-        nmSub: "v1.1.2 · checked 2026-12-29",
+        nmSub: "v1.2.0 · checked 2026-12-29",
         nmSecNotice: "Latest notice summary",
         nmRow1K: "NEW",
         nmRow1V: "Dec 27 redeem code SEASUNBRINGER — W-Engine Energy Module ×1 · 20,000 Dennies",
@@ -1821,18 +1897,60 @@
           .sort(function (a, b) { return new Date(normIso(a.at, true)) - new Date(normIso(b.at, true)); });
         var starts = TIMELINE.filter(function (x) { return x.kind === "start" && new Date(normIso(x.at, false)).getTime() > now; })
           .sort(function (a, b) { return new Date(normIso(a.at, false)) - new Date(normIso(b.at, false)); });
-        var rows = [];
-        if (ends[0]) rows.push({ k: t("다음 마감", "NEXT END"), x: ends[0], dd: ddOf(null, ends[0].at, false) });
-        if (starts[0]) rows.push({ k: t("다음 시작", "NEXT START"), x: starts[0], dd: ddOf(starts[0].at, null, false) });
-        el.innerHTML = rows.map(function (r) {
-          var dt = lang === "en" ? enPointShort(r.x.at) : koPointShort(r.x.at);
-          return '<button class="next-row" type="button" data-goto-tab="4"><span class="next-k">' + esc(r.k) + '</span><span class="next-t">' + esc(L(r.x.title)) + '</span><span class="next-d">' + esc(dt) + ' · ' + esc(r.dd.label) + '</span></button>';
-        }).join("");
+        var item = ends[0] || starts[0] || null;
+        if (!item) { el.innerHTML = ""; el.style.display = "none"; return; }
+        var isEnd = item.kind === "end";
+        var dd = ddOf(isEnd ? null : item.at, isEnd ? item.at : null, false);
+        var dlabel = dd.label.replace(/\s*(시작|START)$/i, "");
+        var dt = lang === "en" ? enPointShort(item.at) : koPointShort(item.at);
+        el.innerHTML = '<button class="next-hero" type="button" data-open-notice aria-label="' + esc(t("다음 일정 공지·출처 보기", "Open next schedule notice & sources")) + '">' +
+          '<span class="nh-main">' +
+            '<span class="nh-kicker">' + esc(isEnd ? t("다음 마감", "NEXT END") : t("다음 시작", "NEXT START")) + '</span>' +
+            '<span class="nh-title">' + titleHTML(L(item.title)) + '</span>' +
+            '<span class="nh-sub"><b class="nh-date">' + esc(dt) + '</b> · ' + esc(t("탭해서 일정·공지·코드 보기", "Tap for schedule · notice · codes")) + '</span>' +
+          '</span>' +
+          '<span class="nh-badge"><b>' + esc(dlabel) + '</b><small>' + esc(isEnd ? t("마감", "to end") : t("시작", "starts")) + '</small></span>' +
+        '</button>';
+        decorateQuotes(el);
       }
 
       // ============================================================
       // 8. Renderers — banners & rules
       // ============================================================
+      // 「…」括弧や ()括弧の中身を 行内で割らないためのスパン
+      function nbText(str) {
+        var s = esc(str);
+        s = s.replace(/「[^」]+」/g, function (m) { return '<span class="nb bq">' + m + "</span>"; });
+        s = s.replace(/“[^”]+”/g, function (m) { return '<span class="nb">' + m + "</span>"; });
+        s = s.replace(/\([^)]+\)/g, function (m) { return '<span class="nb">' + m + "</span>"; });
+        return s;
+      }
+      function splitRates(rates) {
+        var s = String(rates || "");
+        var m = /^(A급 확률 UP|A-Rank rate-up)\s*[:：]\s*([\s\S]*)$/.exec(s);
+        if (m) return { label: m[1], value: m[2] };
+        return { label: "", value: s };
+      }
+      function ratesHTML(b) {
+        var r = splitRates(L(b.rates));
+        var out = "";
+        if (r.label) out += '<span class="rate-k">' + esc(r.label) + "</span>";
+        var isUnknown = /미확인|unconfirmed/i.test(r.value);
+        if (r.label && !isUnknown && r.value.indexOf(" · ") >= 0) {
+          out += '<span class="rate-v">' + r.value.split(" · ").map(function (n) { return '<span class="nb rate-n">' + esc(n) + "</span>"; }).join('<span class="rate-sep" aria-hidden="true"> · </span>') + "</span>";
+        } else {
+          out += '<span class="rate-v">' + nbText(r.value) + "</span>";
+        }
+        return out;
+      }
+      function bannerTitleParts(name) {
+        var s = String(name || "");
+        var m = /^([「“][^」”]+[」”])\s*([\s\S]*)$/.exec(s);
+        var ch = m ? m[1] : "";
+        var rest = m ? m[2] : s;
+        rest = rest.replace(/\s*(?:채널\s*변조|Channel)\s*/gi, " ").replace(/\s*[（(](?:복각|rerun)[)）]\s*/gi, " ").replace(/\s+/g, " ").trim();
+        return { ch: ch, rest: rest };
+      }
       function bannerCardHTML(b) {
         var imgSrc = (lang === "ko" && b.imgKo) ? b.imgKo : b.img;
         var dd = ddOf(b.start, b.end, b.always);
@@ -1857,13 +1975,21 @@
           var cls = i === 0 ? "chip dark" : (c.ko === "무료 배포" || c.ko === "신규" || c.ko === "신규 · 스타레일 콜라보" || c.ko === "복각" ? "chip lime" : "chip");
           return '<span class="' + cls + '">' + esc(L(c)) + "</span>";
         }).join("");
+        var specLine = (b.agentChips || []).map(function (c) { return L(c); }).join(" · ");
+        var compactFoot = '<div class="bs-foot"><div class="bs-main"><div class="bs-name">' + esc(L(b.agent)) + '</div><div class="bs-spec">' + esc(specLine) + '</div></div>' +
+          (AGENT_INFO[b.id] ? '<button class="bs-btn" type="button" data-agent-info="' + esc(b.id) + '" aria-label="' + esc(t("에이전트 설명 보기: ", "View agent info: ") + L(b.agent)) + '"><span>' + esc(t("설명", "Info")) + '</span><span class="bs-arrow" aria-hidden="true">→</span></button>' : "") +
+          '</div>';
+        var tp = bannerTitleParts(L(b.name));
+        var titleMain = tp.ch ? titleHTML(tp.ch) + (tp.rest ? ' <span class="bt-name">' + esc(tp.rest) + "</span>" : "") : titleHTML(tp.rest);
+        var titleHTMLStr = '<h3 class="b-title">' + titleMain + ' <span class="bt-name"><span class="bt-sep" aria-hidden="true">·</span> <span class="b-agent-name">' + esc(L(b.agent)) + "</span></span></h3>";
+        var ddChip = '<span class="b-dd">' + esc(dd.label) + "</span>";
         return '<article class="bcard' + (b.upcoming && b.extra ? " extra" : "") + '">' + media +
           '<div class="bcard-body">' +
-            '<h3 class="b-title">' + titleHTML(L(b.name)) + "</h3>" +
-            '<div class="b-agent"><span class="b-agent-name">' + esc(L(b.agent)) + "</span> " + chips + "</div>" +
+            titleHTMLStr +
+            '<div class="b-agent">' + ddChip + chips + "</div>" +
             (AGENT_INFO[b.id] ? '<div class="b-agent-actions"><button class="agent-info-btn" type="button" data-agent-info="' + esc(b.id) + '" aria-label="' + esc(t("에이전트 설명 보기: ", "View agent info: ") + L(b.agent)) + '">' + esc(t("에이전트 설명", "Agent Info")) + ' <span class="ai-arrow" aria-hidden="true">↗</span></button></div>' : "") +
-            '<div class="b-rate">' + esc(L(b.rates)) + "</div>" +
-            '<div class="b-rate"><b>' + esc(L(b.wengine)) + "</b></div>" +
+            '<div class="b-rate">' + ratesHTML(b) + "</div>" +
+            '<div class="b-rate"><b>' + nbText(L(b.wengine)) + "</b></div>" +
             '<div class="b-meta">' +
               '<div class="b-period"><span class="k">' + esc(t("기간", "Period")) + "</span><span>" + rangeHTML(b.start, b.end) + "</span></div>" +
               (b.cond ? '<div class="b-cond">' + esc(L(b.cond)) + "</div>" : "") +
@@ -1874,7 +2000,7 @@
               '<button class="wish-btn wish" type="button" data-wish="' + b.id + '" data-val="wish" aria-pressed="' + (wish === "wish" ? "true" : "false") + '" aria-label="' + esc(t("위시", "Wish") + ": " + L(b.agent)) + '">' + ICON_STAR + "<span>" + esc(t("위시", "Wish")) + "</span></button>" +
               '<button class="wish-btn skip" type="button" data-wish="' + b.id + '" data-val="skip" aria-pressed="' + (wish === "skip" ? "true" : "false") + '" aria-label="' + esc(t("스킵", "Skip") + ": " + L(b.agent)) + '">' + ICON_MINUS + "<span>" + esc(t("스킵", "Skip")) + "</span></button>" +
             "</div>" +
-          "</div></article>";
+          "</div>" + compactFoot + "</article>";
       }
 
       function renderBanners() {
@@ -1887,7 +2013,7 @@
         if (uS) uS.innerHTML = upcoming.map(bannerCardHTML).join("");
         if (uF) uF.innerHTML = upcoming.map(bannerCardHTML).join("");
         var rv = document.getElementById("rowUpVal");
-        if (rv && upcoming[0]) rv.textContent = ddOf(upcoming[0].start, upcoming[0].end, false).label;
+        if (rv && upcoming[0]) rv.textContent = ddOf(upcoming[0].start, upcoming[0].end, false).label.replace(/\s*(시작|START)$/i, "");
         var wc = 0, sc = 0;
         BANNERS.forEach(function (b) {
           var w = getVal("zzz_wish_" + b.id);
@@ -1948,6 +2074,8 @@
         var done = CODE_ACTIVE.filter(function (c) { return getFlag("zzz_code_" + c.code); }).length;
         var pill = document.getElementById("codeDonePill");
         if (pill) pill.textContent = t("입력 완료 ", "Used ") + done + " / " + CODE_ACTIVE.length;
+        var sv = document.getElementById("sumCodesVal");
+        if (sv) sv.textContent = String(CODE_ACTIVE.length);
       }
 
       function toggleCode(code) {
@@ -2403,10 +2531,24 @@
         }).join('');
         var en = document.getElementById("agentModalEngine");
         if (en) { en.innerHTML = esc(L(a.engine)); decorateQuotes(en); }
+        var binfo = "";
+        if (b) {
+          var rr = splitRates(L(b.rates));
+          var rList = (rr.label && !/미확인|unconfirmed/i.test(rr.value) && rr.value.indexOf(" · ") >= 0)
+            ? rr.value.split(" · ").map(function (n) { return '<span class="nb">' + esc(n) + "</span>"; }).join(" · ")
+            : nbText(rr.value);
+          var biRows = '<div class="bi-row"><span class="bi-k">' + esc(t("채널", "Channel")) + '</span><span class="bi-v">' + titleHTML(L(b.name)) + '</span></div>' +
+            '<div class="bi-row"><span class="bi-k">' + esc(t("기간", "Period")) + '</span><span class="bi-v">' + rangeHTML(b.start, b.end) + '</span></div>' +
+            '<div class="bi-row"><span class="bi-k">' + esc(rr.label || t("혜택 · 확률 UP", "Rate-up / perk")) + '</span><span class="bi-v">' + rList + '</span></div>' +
+            (b.cond ? '<div class="bi-row"><span class="bi-k">' + esc(t("조건 · 메모", "Notes")) + '</span><span class="bi-v">' + esc(L(b.cond)) + '</span></div>' : "") +
+            '<div class="bi-row"><span class="bi-k">' + esc(t("출처", "Source")) + '</span><span class="bi-v">' + esc(L(b.srcNote)) + (b.link ? ' · <a href="' + esc(b.link) + '" target="_blank" rel="noopener">' + esc(t("공지", "notice")) + " ↗</a>" : "") + '</span></div>';
+          binfo = '<div class="amodal-sec"><h4 class="amodal-sec-title">' + esc(t("채널 · 픽업 정보", "CHANNEL & BANNER INFO")) + '</h4><div class="amodal-binfo">' + biRows + '</div></div>';
+        }
         var body = document.getElementById("agentModalBody");
         if (body) {
           body.innerHTML =
             '<div class="amodal-tagline"><span class="k">' + esc(t("한 줄 특징 · 어떤 에이전트인가요?", "AT A GLANCE · WHO IS SHE?")) + '</span><p>' + esc(L(a.tagline)) + '</p></div>' +
+            binfo +
             '<div class="amodal-sec"><h4 class="amodal-sec-title">' + esc(t("핵심 패시브 · 고유 메커니즘", "CORE PASSIVE & MECHANICS")) + '</h4>' + agentListHTML(a.passives) + '</div>' +
             '<div class="amodal-sec"><h4 class="amodal-sec-title">' + esc(t("주력 스킬", "KEY SKILLS")) + '</h4>' + agentListHTML(a.skills) + '</div>' +
             '<div class="amodal-sec"><h4 class="amodal-sec-title">' + esc(t("잘 맞는 상황 & 파티 팁", "WHERE THEY FIT & TEAM TIPS")) + '</h4>' + agentListHTML(a.fits) + '</div>' +
@@ -2436,6 +2578,8 @@
         if (!tgt || !tgt.closest) return;
         var z = tgt.closest("[data-zoom]");
         if (z) { openLightbox(z.getAttribute("data-zoom"), z.getAttribute("data-cap") || ""); return; }
+        var no = tgt.closest("[data-open-notice]");
+        if (no) { openNoticeModal(); return; }
         var ai = tgt.closest("[data-agent-info]");
         if (ai) { openAgentModal(ai.getAttribute("data-agent-info")); return; }
         var wb = tgt.closest("[data-wish]");
@@ -2449,7 +2593,7 @@
         var fs = tgt.closest("[data-fspec]");
         if (fs) { toggleFilterSpec(fs.getAttribute("data-fspec")); return; }
         var gt = tgt.closest("[data-goto-tab]");
-        if (gt) { selectTab(Number(gt.getAttribute("data-goto-tab")), true); return; }
+        if (gt) { selectTab(Number(gt.getAttribute("data-goto-tab")), true); try { window.scrollTo(0, 0); } catch (e) {} return; }
       });
 
       document.addEventListener("keydown", function (e) {
