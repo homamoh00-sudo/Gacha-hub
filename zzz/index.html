@@ -1,6 +1,7 @@
 <!doctype html>
 <!--
-  젠레스 존 제로 업데이트 대시보드 v1.0.0 (웹 배포본)
+  젠레스 존 제로 업데이트 대시보드 v1.1.0 (웹 배포본)
+  - v1.1.0: 픽업 에이전트 4명 스킬·특징 설명 모달(에이전트 설명 ↗) · word-break: keep-all 가독성 줄바꿈
   - 외부 요청 0 (CSS/JS/폰트/이미지 모두 내장 · assets/ 상대경로)
   - 글로벌(Asia) 서버 · UTC+9(KST) 기준
   - #hubLink: 종합 허브(../)로 이동하는 상대경로 링크
@@ -49,8 +50,9 @@
       overflow-x: hidden;
       -webkit-text-size-adjust: 100%;
       word-break: keep-all;
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
     }
+    html[lang="en"] body { word-break: normal; }
 
     button { font: inherit; color: inherit; }
     a { color: inherit; }
@@ -459,6 +461,42 @@
     .toast { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px); background: var(--ink); color: var(--lime); font-size: 12.5px; font-weight: 700; padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; z-index: 95; max-width: 88vw; text-align: center; }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+    /* ---------- Agent info button & modal (v1.1.0) ---------- */
+    .b-agent-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: -1px; }
+    .agent-info-btn { display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-height: 36px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--ink); background: var(--lime); color: var(--ink); font-size: 11.5px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; cursor: pointer; white-space: nowrap; }
+    .agent-info-btn .ai-arrow { font-family: var(--font-cond); font-size: 13px; font-weight: 800; line-height: 1; }
+    .agent-info-btn:active { transform: translateY(1px); }
+    .agent-info-btn:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
+    html[data-view="full"] .agent-info-btn { min-height: 30px; padding: 0 7px; font-size: 9.5px; gap: 2px; }
+    html[data-view="full"] .agent-info-btn .ai-arrow { font-size: 10.5px; }
+
+    .amodal-backdrop { z-index: 88; }
+    .amodal { max-width: 600px; max-height: 88vh; max-height: 88dvh; overflow: hidden; }
+    .amodal-head { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 14px 16px 13px; background: var(--ink); color: #F2F3F0; border-bottom: 4px solid var(--lime); }
+    .amodal-head-main { min-width: 0; }
+    .amodal-kicker { display: block; font-family: var(--font-cond); font-size: 11px; font-weight: 800; letter-spacing: .1em; color: var(--lime); }
+    .amodal-title { margin: 2px 0 0; font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; color: #fff; }
+    .amodal-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .amodal-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .08); color: #F2F3F0; font-size: 11px; font-weight: 800; line-height: 1.5; white-space: nowrap; }
+    .amodal-badge.rank { background: var(--lime); border-color: var(--lime); color: var(--ink); font-family: var(--font-cond); letter-spacing: .03em; }
+    .amodal-engine { margin: 8px 0 0; font-size: 11.5px; font-weight: 600; line-height: 1.45; color: #D7DBD4; }
+    .amodal-x { width: 40px; height: 40px; flex: 0 0 auto; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .4); background: rgba(255, 255, 255, .08); color: #fff; font-size: 21px; line-height: 1; cursor: pointer; }
+    .amodal-body { flex: 1 1 auto; overflow: auto; -webkit-overflow-scrolling: touch; padding: 14px 16px 8px; gap: 13px; }
+    .amodal-tagline { background: var(--lime-soft); border: 1px solid var(--lime-line); border-radius: 12px; padding: 10px 12px; }
+    .amodal-tagline .k { display: block; font-family: var(--font-cond); font-size: 11px; font-weight: 800; letter-spacing: .05em; color: var(--lime-ink); margin-bottom: 3px; }
+    .amodal-tagline p { margin: 0; font-size: 13.5px; font-weight: 700; line-height: 1.5; color: var(--ink); }
+    .amodal-sec-title { margin: 0 0 6px; font-size: 12.5px; font-weight: 800; display: flex; align-items: center; gap: 6px; color: var(--ink); }
+    .amodal-sec-title::before { content: ""; width: 7px; height: 7px; flex: 0 0 auto; background: var(--lime); border: 1.5px solid var(--ink); }
+    .amodal-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .amodal-list li { font-size: 12.5px; line-height: 1.55; color: var(--ink-2); background: var(--card-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+    .amodal-list li b { display: block; font-size: 12.5px; color: var(--ink); margin-bottom: 1px; }
+    .amodal-foot { flex: 0 0 auto; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: #fff; }
+    .amodal-src { font-size: 10.5px; color: var(--muted); line-height: 1.45; margin-bottom: 8px; }
+
+    /* ---------- Readability: keep-all line breaks & balanced titles (v1.1.0) ---------- */
+    .hero h1, .s-head h3, .b-title, .e-title, .cmodal-title, .amodal-title, .chk-title, .amodal-sec-title, .rc-boss, .adv-boss, .link-cat-label { text-wrap: balance; }
+    p, .b-rate, .b-cond, .cmodal-note, .amodal-list li, .amodal-tagline p, .rule-list li, .tl-title, .tl-note, .rc-buff, .rc-bring, .rc-bonus, .rc-attrs, .hero-sub, .muted-p, .cc-reward, .cc-note, .chk-sub, .lc-desc, .e-sub, .e-list li, .amodal-src { text-wrap: pretty; }
+
     @media (prefers-reduced-motion: reduce) {
       .panel-view.active { animation: none; }
       .p-fill, .sr-arrow, .toast { transition: none; }
@@ -659,7 +697,7 @@
       </div>
       <div class="footer-row">
         <span class="footer-src" data-i18n="footerSrc">출처: 공식 3.4 업데이트 공지 · 공식 뉴스 · HoYoLAB · zenlesscodes · gacha.gg · gachafeed</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.0.0 · 공지·출처 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.1.0 · 공지·출처 ↗</button>
       </div>
       <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2026-12-29 · 글로벌(Asia) · UTC+9 기준</div>
       <div class="footer-ip" data-i18n="footerIp">비공식 팬 페이지 · Zenless Zone Zero © HOYOVERSE / COGNOSPHERE (제휴 · 후원 관계 없음)</div>
@@ -679,7 +717,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmTitle">공지 · 출처 안내</h3>
-          <p class="cmodal-sub" data-i18n="nmSub">v1.0.0 · 확인 2026-12-29</p>
+          <p class="cmodal-sub" data-i18n="nmSub">v1.1.0 · 확인 2026-12-29</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
       </div>
@@ -726,6 +764,25 @@
       </div>
       <div class="cmodal-foot">
         <button class="btn-mini" type="button" id="closeNoticeModalBtn" data-i18n="closeBtn">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cmodal-backdrop amodal-backdrop" id="agentModal" role="dialog" aria-modal="true" aria-labelledby="agentModalTitle">
+    <div class="cmodal amodal">
+      <div class="amodal-head">
+        <div class="amodal-head-main">
+          <span class="amodal-kicker" id="agentModalKicker"></span>
+          <h3 class="amodal-title" id="agentModalTitle"></h3>
+          <div class="amodal-badges" id="agentModalBadges"></div>
+          <p class="amodal-engine" id="agentModalEngine"></p>
+        </div>
+        <button class="amodal-x" type="button" id="closeAgentModalX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
+      </div>
+      <div class="cmodal-body amodal-body" id="agentModalBody"></div>
+      <div class="cmodal-foot amodal-foot">
+        <div class="amodal-src" id="agentModalSrc"></div>
+        <button class="btn-mini" type="button" id="closeAgentModalBtn" data-i18n="closeBtn">닫기</button>
       </div>
     </div>
   </div>
@@ -830,13 +887,13 @@
         linksRowSub: "13 sites (official · trackers · wiki)",
         hubLink: "← Hub",
         footerSrc: "Sources: official 3.4 update notice · official news · HoYoLAB · zenlesscodes · gacha.gg · gachafeed",
-        footerVerBtn: "v1.0.0 · Notice & sources ↗",
+        footerVerBtn: "v1.1.0 · Notice & sources ↗",
         footerMeta: "Last updated: 2026-12-29 · Global (Asia) · UTC+9 basis",
         footerIp: "Unofficial fan page · Zenless Zone Zero © HOYOVERSE / COGNOSPHERE (no affiliation or endorsement)",
         closeBtn: "Close",
         lbAria: "View image larger",
         nmTitle: "Notice · sources",
-        nmSub: "v1.0.0 · checked 2026-12-29",
+        nmSub: "v1.1.0 · checked 2026-12-29",
         nmSecNotice: "Latest notice summary",
         nmRow1K: "NEW",
         nmRow1V: "Dec 27 redeem code SEASUNBRINGER — W-Engine Energy Module ×1 · 20,000 Dennies",
@@ -1083,12 +1140,198 @@
             { ko: "S급", en: "S-RANK" }, { ko: "물리 · 이상", en: "Physical · Anomaly" }, { ko: "복각", en: "RERUN" }
           ],
           rates: { ko: "A급 확률 UP: 미확인 (복각 채널 공지 미게시)", en: "A-Rank rate-up: unconfirmed (rerun channel notice not posted)" },
-          wengine: { ko: "W-엔진 「Practiced Perfection」 (이상 · 복각)", en: "W-Engine “Practiced Perfection” (Anomaly · rerun)" },
+          wengine: { ko: "W-엔진 「완벽하게 단조된 별」 (이상 · 복각)", en: "W-Engine “Practiced Perfection” (Anomaly · rerun)" },
           start: "2027-01-01T13:00:00+09:00", end: "2027-01-12T15:59:00+09:00",
           cond: { ko: "1/1 13:00 오픈 (서버 시간 12:00) · 카프카와 같은 시각 시작, 1/12 종료", en: "Opens Jan 1 13:00 KST (12:00 server) · starts with Kafka, ends Jan 12" },
           srcNote: { ko: "zenlesscodes 배너(12-29) · gacha.gg · bannerhistory", en: "zenlesscodes banners (Dec 29) · gacha.gg · bannerhistory" }
         }
       ];
+
+      // ============================================================
+      // 4b. Agent info (v1.1.0) — 에이전트 설명 모달
+      // ============================================================
+      var AGENT_INFO = {
+        sunbringer: {
+          badges: [
+            { ko: "S급", en: "S-RANK", rank: true },
+            { ko: "요원 · 단조", en: "Genesis Flare · Armorer" },
+            { ko: "신규", en: "NEW" }
+          ],
+          engine: { ko: "전용 W-엔진 「몽환의 흑염」 (단조) — 치명타 확률 +20%, 강화 특수 스킬·교전 시 25초간 불 속성 피해 +20% · 불 속성 예리 피해 +10%", en: "Signature W-Engine “Dragonfire Mirage” (Armorer) — CRIT Rate +20%; after an EX Special or entering combat, Fire DMG +20% and Fire Sharp DMG +10% for 25s" },
+          tagline: { ko: "세 자매 엘드레다·린드베른·드라케나가 한 명처럼 교대하며 싸우는 요원 속성·단조 폭딜러. 방어력을 딜 계수로 쓰는 예리 피해와 적 HP를 즉시 깎는 고정 피해 [화형]이 핵심이에요.", en: "A Genesis Flare Armorer burst dealer — Eldreda, Lindverne and Dracaene fight as one unit. Her DEF-scaling Sharp DMG and the fixed-damage Emberburst are the core." },
+          passives: [
+            { t: { ko: "핵심 패시브 · 몽현·원질 재구축", en: "Core Passive · Dream Manifestation = Genesis Reconstruction" },
+              d: { ko: "모든 피해가 방어력 계수인 예리 피해로 바뀌고, 잔흔(최대 3스택)을 소모해 범위 [파상]을 터뜨려요. 팀이 파상을 발동하면 [염원의 불]이 쌓여(최대 160) 120이 되면 ‘깃발을 든 자·모인 칼날’로 바로 출전해요. 치명타가 터지면 초과 치명타 확률로 예리 피해를 한 번 더 판정하고, 치명타 피해 1%마다 초기 치명타 확률 +0.35%예요.", en: "All damage becomes Sharp DMG that scales with DEF; consuming Gash (up to 3 stacks) triggers AoE Maim. Squad Maim builds Wishfire (max 160); at 120 she can use Basic Attack: Flagbearer – Gathering Blades. On a CRIT, excess CRIT Rate rolls Laceration again, and each 1% of initial CRIT DMG gives +0.35% initial CRIT Rate." } },
+            { t: { ko: "고유 메커니즘 · 화흔 → 화형", en: "Mechanic · Embermark → Emberburst" },
+              d: { ko: "일부 스킬과 팀의 파상이 적에게 [화흔]을 쌓아요. 엘드레다의 강화 특수 스킬 또는 두 번째 궁극기의 종결타가 화흔을 전부 제거해, 제거한 양만큼 적 HP를 즉시 깎는 [화형]을 발동해요. 파티에 다른 [단조]가 있으면 ‘리더의 증표’로 팀 전체 절상 피해가 올라요.", en: "Her skills and squad Maim stack Embermark. Eldreda's EX Special finisher or her second Ultimate removes all Embermark to trigger Emberburst, directly deducting that much HP. With another Armorer, Mark of a Leader raises the squad's Laceration DMG." } }
+          ],
+          skills: [
+            { t: { ko: "강화 특수 스킬 · 불타는 밤·긴 어둠의 끝 / 등불을 켜다·영원한 횃불", en: "EX Special · Nightburn – Eternal Darkness's Demise / Kindled Light – Torch of Eternal Day" },
+              d: { ko: "사슬 톱니·깃발 명령을 소모해 세 자매가 협동 공격해요. 후자의 종결타는 화흔을 제거해 [화형]을 터뜨려요.", en: "Spend Chain Teeth or Flag Order for a three-sister joint attack; the latter's finisher removes Embermark to trigger Emberburst." } },
+            { t: { ko: "일반 공격 · 깃발을 든 자·모인 칼날", en: "Basic Attack · Flagbearer – Gathering Blades" },
+              d: { ko: "염원의 불 120을 소모해 엘드레다로 교체해 공격해요. 팀이 파상을 발동하면 빠른 지원으로 바로 들어와 이 기술을 쓸 수 있어요.", en: "Spends 120 Wishfire to switch to Eldreda and strike; a squad Maim triggers a Quick Assist straight into it." } },
+            { t: { ko: "궁극기 · 「여정, 함께 나아가리」 → 「소원, 만상을 다시 빚어내리」", en: "Ultimate · “Face the Road Ahead, Together” → “This Wish, Shall Reshape the World”" },
+              d: { ko: "두 단계 궁극기예요. 두 번째 궁극기의 종결타가 화흔을 제거해 [화형]을 터뜨리고, 그로기 상태인 적의 그로기 지속 시간도 늘려요.", en: "A two-stage Ultimate; the second finisher removes Embermark to trigger Emberburst and extends the Stun duration of stunned enemies." } }
+          ],
+          fits: [
+            { t: { ko: "3.4 시유 2기 2번 방", en: "Shiyu Phase 2 · Room 2" },
+              d: { ko: "불·전기 약점에 [단조] 강화 특수 스킬 후 방어력 +10%·예리 피해 +20% 버프 — 태양을 가져온 자의 주 무대예요.", en: "Fire/Electric weak with an Armorer EX Special buff (DEF +10%, Sharp DMG +20%) — her home ground." } },
+            { t: { ko: "3.4 강습전 1번 시련 Newborn Chain", en: "Deadly Assault Trial 1 · Newborn Chain" },
+              d: { ko: "불 약점에 추천 버프 Pierce([단조]) — 파상 발동 시 10초마다 300 데시벨까지 챙겨요.", en: "Fire-weak with the recommended Pierce (Armorer) buff — triggering Maim also grants 300 Decibels every 10s." } },
+            { t: { ko: "추천 파티 · 태양을 가져온 자 + 로빈 + 격파(노르마·록시·트리거 등)", en: "Team · Sunbringer + Robin + a Stunner (Norma, Roxy, Trigger, etc.)" },
+              d: { ko: "로빈이 예리 회복·실드·방어력·피해 버프를 얹고, 격파가 파상을 자주 터뜨려 염원의 불을 채워 줘요. 3.4 시유 3기(1/8~) 1번 방도 방어력·예리·[단조] 버프라 이어서 활약해요.", en: "Robin adds Sharpness, shields, DEF and DMG buffs, and the Stunner feeds Wishfire with frequent Maim. Shiyu Phase 3 (from Jan 8) Room 1 also buffs DEF, Sharp DMG and Armorer." } }
+          ],
+          cautions: [
+            { t: { ko: "전용 엔진 의존도", en: "Signature dependence" },
+              d: { ko: "딜이 방어력·치명타 확률에 묶여 있어 「몽환의 흑염」의 가치가 커요. 대체 단조 엔진이 마땅치 않아 형상 돌파보다 전용 엔진을 먼저 챙기라는 평가가 많아요.", en: "Her damage is tied to DEF and CRIT Rate, so Dragonfire Mirage is worth a lot; with few alternative Armorer engines, guides usually put it ahead of Mindscapes." } },
+            { t: { ko: "조작 난도", en: "Rotation" },
+              d: { ko: "잔흔 3스택, 염원의 불, 깃발 명령·사슬 톱니를 번갈아 관리해야 해서 세 자매를 제대로 굴리는 난도가 높은 편이에요.", en: "You juggle Gash stacks, Wishfire and Flag Order / Chain Teeth, so piloting all three sisters takes practice." } },
+            { t: { ko: "속성 표기", en: "Attribute label" },
+              d: { ko: "속성은 ‘요원’으로 따로 표기돼요. 전용 엔진과 3.4 시유 [단조] 버프가 모두 불 속성 피해·불 속성 저항 기준이라 불 관련 버프와 함께 운용돼요.", en: "Her attribute is listed as Genesis Flare; her engine and the 3.4 Shiyu Armorer buffs all reference Fire, so she is played with Fire buffs." } }
+          ],
+          recommend: [
+            { t: { ko: "이런 분께 추천", en: "Pull if…" },
+              d: { ko: "불 약점에 [단조] 버프 방(시유 2기 2번 방 등)을 맡길 딜러가 필요하거나, 로빈과 새 단조 파티를 만들고 싶을 때 좋아요.", en: "you need a carry for Fire-weak, Armorer-buffed rooms like Shiyu Phase 2 Room 2, or want to build a new Armorer squad around Robin." } },
+            { t: { ko: "기한 · 한정", en: "Limited" },
+              d: { ko: "1/12 15:59까지 한정 채널이며, 끝나면 상시 채널 ‘인기 출연진’에는 추가되지 않아요.", en: "Limited until Jan 12 15:59 — she won't be added to the Star-Studded Cast Stable Channel afterwards." } }
+          ],
+          src: { ko: "출처: 3.4 공식 업데이트 공지 · Zenless Zone Zero Wiki · Prydwen · 카노위키 · 나무위키 (2026-12-29 확인)", en: "Sources: 3.4 official update notice · Zenless Zone Zero Wiki · Prydwen · KanoWiki · NamuWiki (checked Dec 29, 2026)" }
+        },
+        robin: {
+          badges: [
+            { ko: "S급", en: "S-RANK", rank: true },
+            { ko: "에테르 · 방어", en: "Ether · Defense" },
+            { ko: "무료 배포", en: "FREE" }
+          ],
+          engine: { ko: "전용 W-엔진 「은하의 운율」 (방어) — 실드량 +15%, 실드를 줄 때 파티 절상 피해 +15%(20초), 여진 공격 시 파티 피해 +8.5%(최대 2스택)", en: "Signature W-Engine “Iridescent Starsong” (Defense) — shields +15%; granting a shield gives squad Laceration DMG +15% (20s); Aftershocks give squad DMG +8.5% (up to 2 stacks)" },
+          tagline: { ko: "무대 뒤에서 노래하며 파티 전체에 실드·방어력·피해 증가를 얹는 에테르·방어 서포터. [단조] 에이전트의 예리 회복까지 맡아요.", en: "An Ether Defense support who sings from backstage, giving the whole squad shields, DEF and DMG buffs — and restoring Sharpness for Armorer Agents." },
+          passives: [
+            { t: { ko: "핵심 패시브 · 폴리포닉 공명", en: "Core Passive · Polyphonic Resonance" },
+              d: { ko: "스킬로 [화음 실드](최대 초기 HP의 12%)를 주면 받은 캐릭터가 [격앙된 아리아]로 주는 피해 +10~20%(20초). 특수 스킬 후 [무대 뒤 협주] 80초에 들어가 파티 방어력 [수호의 아리아](HP 16,000 초과 1,000마다 +80, 최대 +800)를 유지하고, 전방 캐릭터가 공격할 때마다 [조화로운 노래] 여진 공격이 터져요.", en: "Skills grant a Harmonic Shield (up to 12% of her initial Max HP) and [Rousing Aria]: DMG +10–20% for 20s. After her Special she enters Backstage Concerto for 80s: the squad holds Guardian Aria (DEF +80 per 1,000 HP above 16,000, up to +800) and the active Agent's hits trigger Songs in Harmony Aftershocks." } },
+            { t: { ko: "고유 메커니즘 · 성채 게이지 & 강세 박자", en: "Mechanics · Starglow & Accent Beat" },
+              d: { ko: "여진 공격으로 성채 게이지를 모아 120이 되면 [등장 스킬: 별빛의 순간]으로 다시 무대에 올라 큰 피해와 실드를 줘요. [강세 박자]를 소모하면 [수호의 아리아] 방어력 증가가 25% 커지고, 팀이 [파상]을 발동할 때마다 에너지 15pt를 회복해요.", en: "Aftershocks build Starglow to 160; at 120 she can re-enter with Entry Skill: Moment of Starglow for big Ether DMG and a shield. Spending Accent Beat boosts Guardian Aria's DEF bonus by 25%, and every squad Maim restores 15 Energy to her." } }
+          ],
+          skills: [
+            { t: { ko: "특수 스킬 · 만물이 나와 노래하네 → [무대 뒤 협주]", en: "Special Attack · All Voices Sing With Me → Backstage Concerto" },
+              d: { ko: "에테르 충격파를 터뜨린 뒤 무대 뒤로 물러나 실드·방어력 지원을 시작해요.", en: "An Ether shockwave, then she steps backstage to start shielding and buffing." } },
+            { t: { ko: "강화 특수 스킬 · 음률의 공명", en: "EX Special Attack · Seismic Chorus" },
+              d: { ko: "에너지 40이 있으면 [조화로운 노래]가 강화돼 초기 HP 계수 피해와 8% [화음 실드]를 줘요.", en: "With 40 Energy, Songs in Harmony upgrades for Max-HP-scaling DMG and an 8% Harmonic Shield." } },
+            { t: { ko: "궁극기 · 별의 협주곡", en: "Ultimate · Stellar Concerto" },
+              d: { ko: "대량 에테르 피해와 함께 [단조] 에이전트의 예리를 20pt 회복하고, 추가 능력으로 파티의 모든 [격파] 에이전트 공격력을 최대 +800 올려요.", en: "Big Ether DMG, restores 20 Sharpness to Armorer Agents, and her Additional Ability grants every Stun Agent up to +800 ATK." } }
+          ],
+          fits: [
+            { t: { ko: "3.4 시유 2기 2번 방 · 강습전 1번 시련", en: "Shiyu Phase 2 · Room 2 & Deadly Assault Trial 1" },
+              d: { ko: "[단조] 딜러 파티의 최적 서포터 — 로빈 + 태양을 가져온 자 + 격파(노르마·트리거 등) 조합이 대표적이에요.", en: "The best support for Armorer carries — Robin + Sunbringer + a Stunner (Norma, Trigger, etc.) is the standard squad." } },
+            { t: { ko: "3.4 강습전 절망 모드", en: "Deadly Assault · Adversity" },
+              d: { ko: "불·전기 약점에 Maim으로 Gash를 제거하면 파티 예리 피해 +40% — 로빈의 실드·방어력 버프와 파상 지원이 그대로 겹쳐요.", en: "Fire/Electric weak; removing Gash with Maim gives squad Sharp DMG +40% — her shields, DEF buff and Maim support all stack with it." } },
+            { t: { ko: "추가 능력 조건", en: "Additional Ability" },
+              d: { ko: "[단조] 또는 [격파] 에이전트가 있으면 발동하고, 전장 진입 시 데시벨 3,000을 얻어 시작부터 궁극기를 쓸 수 있어요.", en: "Activates with an Armorer or Stun teammate and grants 3,000 Decibels on entry, so her Ultimate is ready right away." } }
+          ],
+          cautions: [
+            { t: { ko: "HP 세팅 필수", en: "HP build required" },
+              d: { ko: "실드와 방어력 버프가 모두 로빈의 초기 최대 HP에 비례해요. HP%를 챙기지 않으면 서포팅 수치가 크게 떨어져요.", en: "Both her shields and DEF buff scale with her initial Max HP — without HP% her support numbers drop sharply." } },
+            { t: { ko: "복귀 경로와 전용 엔진", en: "Return paths & engine" },
+              d: { ko: "[무대 뒤 협주] 중에는 등장 스킬·궁극기·반격 지원·콤보 패링으로만 복귀할 수 있어요. 전용 엔진 「은하의 운율」은 별도 W-엔진 채널 변조라 폴리크롬이 들어요.", en: "During Backstage Concerto she can only return via Entry Skill, Ultimate, Counter Assist or Chain Parry. Her engine Iridescent Starsong sits on its own W-Engine channel, so it costs Polychrome." } }
+          ],
+          recommend: [
+            { t: { ko: "무료 배포 — 일단 받기", en: "Free — claim it" },
+              d: { ko: "로그인만 하면 「특별한 손님」으로 1명 + 40레벨 육성 보급 + 추천 디스크 세트를 받아요(~2027-02-24 06:59). 기본 1명은 누구나 확보해 두길 권해요.", en: "Logging in grants one copy via “Special Visitor”, plus a Lv.40 growth supply and recommended Drive Discs (until Feb 24 06:59). Everyone should claim the free copy." } },
+            { t: { ko: "돌파 · 전념 여부", en: "Mindscapes & investing" },
+              d: { ko: "형상 1단계는 [협률의 비호]로 실드를 한 번 더 막아 주고 방어 무시 20%가 붙어 효율이 좋아요. 다만 무료 1명만으로 실드·방어력·피해 버프가 다 들어가니, 돌파나 전용 엔진에 폴리크롬을 쓸지는 [단조] 딜러를 얼마나 굴릴지에 맞춰 정하세요.", en: "Mindscape 1 adds extra shield charges and 20% DEF ignore — strong value. Still, the free copy already brings the full shield, DEF and DMG support, so decide whether to spend Polychrome on Mindscapes or her engine based on how much you use Armorer carries." } }
+          ],
+          src: { ko: "출처: 3.4 공식 업데이트 공지 · 공식 메커니즘 소개 · 카노위키 · Prydwen · Zenless Zone Zero Wiki (2026-12-29 확인)", en: "Sources: 3.4 official update notice · official mechanics intro · KanoWiki · Prydwen · Zenless Zone Zero Wiki (checked Dec 29, 2026)" }
+        },
+        kafka: {
+          badges: [
+            { ko: "S급", en: "S-RANK", rank: true },
+            { ko: "전기 · 이상", en: "Electric · Anomaly" },
+            { ko: "신규 · 스타레일 콜라보", en: "NEW · HSR collab" }
+          ],
+          engine: { ko: "전용 W-엔진 「거미가 남긴 악장」 (이상) — 기본 공격력 713 · 에너지 자동 회복 60%, 전기 속성 강화 특수 스킬마다 이상 장악력 +30(최대 3스택, 30초), 3스택 시 피해 +35% · 혼돈 피해 +15%", en: "Signature W-Engine “Requiem Araneae” (Anomaly) — 713 ATK, 60% Energy Regen; Electric EX Specials give +30 Anomaly Proficiency (up to 3 stacks, 30s each); at 3 stacks DMG +35% and Disorder DMG +15%" },
+          tagline: { ko: "전기 이상과 [혼돈] 피해를 몰아주는 필드형 이상 딜러. [사냥의 서곡]에서 베기(레치타티보)와 사격(아리아)을 골라 쓰고, [벼락불]·[극성 혼돈]으로 지속 피해를 넣어요.", en: "A field-hogging Electric Anomaly carry built on Disorder. In Hunter's Overture she picks slashes (Recitative) or shots (Aria) and keeps [Lightning Surge] and [Polarity Disorder] rolling." },
+          passives: [
+            { t: { ko: "핵심 패시브 · 종말의 소나타", en: "Core Passive · Terminating Sonata" },
+              d: { ko: "이상 마스터리 +90. 강화 특수 스킬마다 [즉흥 연주] 15pt(최대 120). 속성 이상에 걸린 적이 공격하면 [벼락불]이 터져 [혼돈] 피해를 주고 최대 3회 튕겨요. 팀 전체의 [혼돈] 피해에는 그로기 전에도 +35% 특수 그로기 약체화 배율이 붙어요.", en: "Anomaly Proficiency +90; each EX Special grants 15 Improvised Performance (max 120). An enemy with an Attribute Anomaly that attacks triggers Lightning Surge (Disorder DMG, bounces up to 3 times). Any squad Disorder DMG gets a +35% special Stun DMG Multiplier bonus even before Stun." } },
+            { t: { ko: "추가 능력 · 자비와 무관한 용서", en: "Additional Ability · Mercy Is Not Forgiveness" },
+              d: { ko: "[지원] 또는 다른 [이상] 캐릭터와 편성하면 감전 지속 시간 +3초, [무질서한 메아리]의 감전 연장은 최대 13초. 초기 에너지 자동 회복 1.2를 넘는 0.12pt마다 이상 장악력 +10(최대 +140, 30초).", en: "With a Support or another Anomaly Agent: Shock lasts +3s and Discordant Echo can extend it to 13s. Every 0.12 Energy Regen above 1.2 gives +10 Anomaly Mastery (up to +140, 30s)." } }
+          ],
+          skills: [
+            { t: { ko: "특수 스킬 · 황혼의 사냥곡·광상 → [사냥의 서곡]", en: "Special · Nocturne Hunt – Delirium → Hunter's Overture" },
+              d: { ko: "에너지가 충분할 때 진입해 강화 특수 스킬을 최대 3회 연속으로 써요.", en: "Enter with enough Energy to chain up to 3 EX Specials." } },
+            { t: { ko: "강화 특수 스킬 · 레치타티보(일반 공격 버튼) / 아리아(특수 버튼)", en: "EX Special · Recitative (Basic button) / Aria (Special button)" },
+              d: { ko: "레치타티보는 이상에 걸린 적에게 [벼락불]을 터뜨리고, 아리아는 전기 이상이 없는 적에게 이상 축적 효율 +50%예요.", en: "Recitative triggers Lightning Surge on an afflicted enemy; Aria builds Anomaly 50% faster on enemies without Electric Anomaly." } },
+            { t: { ko: "일반 공격 · 무질서한 메아리(홀드) / 궁극기 · 어제에 바치는 만가", en: "Basic · Discordant Echo (hold) / Ultimate · Requiem for Yesterday" },
+              d: { ko: "[즉흥 연주] 90을 소모하거나 궁극기의 마지막 일격이 속성 이상 상태인 적에게 맞으면 [극성 혼돈]이 발동해, 기존 이상을 지우지 않고 추가 [혼돈] 피해를 줘요.", en: "Spending 90 Improvised Performance or landing the Ultimate's last hit on an afflicted enemy triggers Polarity Disorder: extra Disorder DMG without removing the existing Anomaly." } }
+          ],
+          fits: [
+            { t: { ko: "3.4 시유 2기 1번 방 · 3기 2번 방", en: "Shiyu Phase 2 · Room 1 & Phase 3 · Room 2" },
+              d: { ko: "1번 방은 전기 이상 부여 시 파티 혼돈 피해 +40%(물리·에테르 약점), 3기 2번 방은 전기 이상 부여 시 혼돈 피해 +25% — 카프카의 전기 이상과 정확히 맞아요.", en: "Room 1 gives squad Disorder DMG +40% on Electric Anomaly (Physical/Ether weak); Phase 3 Room 2 gives Disorder DMG +25% on Electric Anomaly — an exact match." } },
+            { t: { ko: "3.4 강습전 3번 시련 Girtablullu · 절망 모드", en: "Deadly Assault Trial 3 Girtablullu · Adversity" },
+              d: { ko: "이상 팀 추천 버프 Reverse Surge(이상 2명 시 공격력 +10%, 3명 시 +20%)와 절망 모드의 이상 부여 버프가 붙어요. 이상 파티원(유즈하·비비안 등)과 함께 굴려요.", en: "Pairs with the Anomaly buff Reverse Surge (ATK +10% for 2 Anomaly, +20% for 3) and Adversity's Anomaly buffs. Run her with Anomaly partners such as Yuzuha or Vivian." } },
+            { t: { ko: "그로기 없이도 딜 각", en: "No Stunner needed" },
+              d: { ko: "팀 전체의 혼돈 피해에 그로기 전에도 약체화 배율 보너스가 적용돼, 격파를 넣기 어려운 이상 파티에서도 딜이 나와요.", en: "The squad-wide Disorder bonus applies even before Stun, so she deals damage in Anomaly squads without a Stunner." } }
+          ],
+          cautions: [
+            { t: { ko: "에너지 소모와 조작", en: "Energy & controls" },
+              d: { ko: "에너지 소모가 커서 에너지 자동 회복 세팅이 중요하고, [사냥의 서곡] 중 버튼을 잘못 누르거나 홀드하면 조기에 풀려요.", en: "She is Energy-hungry, so Energy Regen matters; a wrong button or a hold ends Hunter's Overture early." } },
+            { t: { ko: "마지막 일격 조건", en: "Finisher condition" },
+              d: { ko: "강화 일반 공격·궁극기의 마지막 일격이 닿을 때 적에게 속성 이상이 남아 있어야 [극성 혼돈]이 발동해요. 적이 움직이면 마지막 타가 빗나갈 수 있어요.", en: "Polarity Disorder only triggers if the target still has an Attribute Anomaly when the last hit lands — a moving enemy can dodge the finisher." } },
+            { t: { ko: "출시 전 수치", en: "Pre-release numbers" },
+              d: { ko: "1/1 13:00 오픈 전이라 세부 배율은 출시 후 바뀔 수 있어요. 여기 적은 내용은 공식 메커니즘 소개와 위키의 메커니즘·역할 중심이에요.", en: "She opens Jan 1 13:00, so fine multipliers may change at release; this summary sticks to mechanics and roles from the official intro and wikis." } }
+          ],
+          recommend: [
+            { t: { ko: "이런 분께 추천", en: "Pull if…" },
+              d: { ko: "전기·이상 또는 다른 이상 딜러(비비안·유즈하 등)를 이미 키워 혼돈 파티를 굴리고 있다면 최우선 추천. 팀 전체 [혼돈] 피해 보너스가 있어 기존 이상 파티의 완성도를 크게 올려요.", en: "Top pick if you already run a Disorder/Anomaly team (Vivian, Yuzuha, etc.): her squad-wide Disorder bonus lifts existing Anomaly teams." } },
+            { t: { ko: "기한 · 한정", en: "Limited" },
+              d: { ko: "1/1 13:00 ~ 1/21 15:59 한정 채널이며 상시 채널에는 추가되지 않아요. 시사회 답례의 W-엔진 선택권으로 「거미가 남긴 악장」을 고를 수도 있어요.", en: "Limited to Jan 1 13:00 – Jan 21 15:59 and not added to the Stable Channel. Kafka's engine can also be picked from the Filmgoer Thank-You Gift W-Engine selector." } }
+          ],
+          src: { ko: "출처: 3.4 공식 업데이트 공지 · 공식 메커니즘 소개(12-28) · 카노위키 · 나무위키 · Game8 · timesaver.gg (2026-12-29 확인)", en: "Sources: 3.4 official update notice · official mechanics intro (Dec 28) · KanoWiki · NamuWiki · Game8 · timesaver.gg (checked Dec 29, 2026)" }
+        },
+        alice: {
+          badges: [
+            { ko: "S급", en: "S-RANK", rank: true },
+            { ko: "물리 · 이상", en: "Physical · Anomaly" },
+            { ko: "복각", en: "RERUN" }
+          ],
+          engine: { ko: "전용 W-엔진 「완벽하게 단조된 별」 (이상) — 이상 장악력 +60(★5 +96), 강타 발동 시 20초간 물리 피해 +20%(최대 2스택), 교전 시 2스택 즉시 획득", en: "Signature W-Engine “Practiced Perfection” (Anomaly) — Anomaly Mastery +60 (+96 at Phase 5); inflicting Assault gives Physical DMG +20% for 20s (up to 2 stacks), and entering combat grants 2 stacks immediately" },
+          tagline: { ko: "검의를 모아 3단 차지 [별빛 원무곡]으로 [극성 강타]를 터뜨리는 물리 이상 딜러. 강타 축적을 무시하고 물리 이상을 포함한 어떤 이상과도 [혼돈]을 결산할 수 있어요.", en: "A Physical Anomaly carry who builds Blade Etiquette and fires Polarized Assault from a 3-stage Starshine Waltz — triggering Disorder with any Anomaly, including Physical, without needing buildup." },
+          passives: [
+            { t: { ko: "핵심 패시브 · 쌍둥이 무지개의 검심", en: "Core Passive · Twin Rainbows of the Swordheart" },
+              d: { ko: "검의(최대 300pt, 100pt=1칸)를 모아 3단 차지 종결타로 [극성 강타]를 발동해요. 물리 이상에 [혼돈]을 터뜨리면 남은 시간 1초마다 혼돈 배율 +18%(최대 +180%), 물리 이상이 지속되는 동안 0.95초마다 원래 피해의 2.5%를 추가로 줘요. 강타 발동 시 물리 이상 축적 효율 +12.5%(30초).", en: "Blade Etiquette (max 300, 100 per bar) powers the 3-stage finisher Polarized Assault. Disorder on a Physical Anomaly gets +18% per remaining second (up to +180%), plus an extra 2.5% tick every 0.95s; triggering Assault raises Physical Buildup Rate by 12.5% for 30s." } },
+            { t: { ko: "추가 능력 · 기묘한 곳을 찾아서", en: "Additional Ability · Mystery Hunt" },
+              d: { ko: "다른 [이상] 또는 [지원] 캐릭터가 있으면 [혼돈] 발동 시 검의 +30pt, 이상 장악력 140 초과 1pt마다 이상 마스터리 +1.6, 전장 진입 시 검의 300pt(3단 차지 즉시 가능).", en: "With another Anomaly or Support Agent: Disorder restores 30 Blade Etiquette; each Anomaly Mastery above 140 gives +1.6 Anomaly Proficiency; entering the field grants 300 Blade Etiquette." } }
+          ],
+          skills: [
+            { t: { ko: "일반 공격 · 별빛 원무곡(홀드)", en: "Basic Attack · Starshine Waltz (hold)" },
+              d: { ko: "검의를 1~3칸 소모해 차지 베기를 해요. 3단 차지 종결타가 [극성 강타]를 발동해 기존 강타의 100% 피해를 축적 없이 1회 주고, 다른 이상과 [혼돈]을 결산해요.", en: "Charges by spending 1–3 Blade Etiquette bars. The 3-stage finisher triggers Polarized Assault: 100% of a normal Assault with no buildup, and can trigger Disorder with any Anomaly." } },
+            { t: { ko: "특수 스킬 · 여명 찌르기 / 강화 특수 스킬 · 오로라 찌르기", en: "Special · Piercing Dawn / EX Special · Aurora Thrust" },
+              d: { ko: "둘 다 극한 회피 판정이 있고, 강화 특수 스킬(북십자성·남십자성)은 검의를 10pt 회복해요.", en: "Both have Perfect Dodge frames, and the EX Special (Northern Cross / Southern Cross) restores 10 Blade Etiquette." } },
+            { t: { ko: "궁극기 · 별빛 피날레", en: "Ultimate · Starfall Finale" },
+              d: { ko: "넓은 범위를 베어 대량의 물리 피해를 주고 검의를 200pt 회복해 3단 차지를 바로 이어갈 수 있어요.", en: "Wide slashes for massive Physical DMG, then restores 200 Blade Etiquette so the next 3-stage charge is ready." } }
+          ],
+          fits: [
+            { t: { ko: "3.4 시유 2기 1번 방", en: "Shiyu Phase 2 · Room 1" },
+              d: { ko: "물리·에테르 약점에 전기 이상 버프 — 물리 이상으로 [강타]를 걸고, 전기 이상 동료와 함께 두 색 [혼돈]을 노려요.", en: "Physical/Ether weak with an Electric Anomaly buff — apply Physical Anomaly and trigger two-element Disorder with an Electric Anomaly partner." } },
+            { t: { ko: "3.4 강습전 3번 시련 Girtablullu · 절망 모드", en: "Deadly Assault Trial 3 Girtablullu · Adversity" },
+              d: { ko: "이상 팀 추천 버프 Reverse Surge와 절망 모드의 이상 부여 버프가 어울려요. 강습 1·2번 시련처럼 불·전기 약점이 아니어도 이상 팀의 한 축으로 쓸 수 있어요.", en: "Fits the Anomaly buff Reverse Surge and Adversity's Anomaly buffs. Even where she isn't on a weakness (Trials 1–2), she can still anchor an Anomaly squad." } }
+          ],
+          cautions: [
+            { t: { ko: "검의 관리", en: "Blade Etiquette" },
+              d: { ko: "차지 중에는 검의가 쌓이지 않고, 3단 차지가 아니면 [극성 강타]가 나오지 않아요. 궁극기·교대 진입·혼돈으로 검의를 채우는 흐름을 익혀야 해요.", en: "It doesn't build during a charge, and only a 3-stage finisher fires Polarized Assault. Learn to refill it via Ultimate, entry and Disorder." } },
+            { t: { ko: "전용 엔진 의존도", en: "Signature dependence" },
+              d: { ko: "이상 장악력 +60과 물리 피해 2스택이 커서 「완벽하게 단조된 별」의 가치가 높아요. 대체 엔진은 약 14~22% 뒤진다는 평가예요.", en: "Its +60 Anomaly Mastery and 2 Physical DMG stacks are big, so Practiced Perfection matters; alternatives are rated about 14–22% behind." } },
+            { t: { ko: "스탯 방향", en: "Stats" },
+              d: { ko: "치명타 능력치는 대부분 낭비예요. 공격력·이상 장악력·이상 마스터리를 챙기고, 이상 장악력 140을 넘기도록 세팅하세요.", en: "CRIT stats are mostly wasted — build ATK, Anomaly Mastery and Anomaly Proficiency, and get Anomaly Mastery above 140." } }
+          ],
+          recommend: [
+            { t: { ko: "이런 분께 추천", en: "Pull if…" },
+              d: { ko: "물리 이상·혼돈 파티를 이미 굴리거나 비비안·유즈하 같은 이상 동료가 있다면 복각에서 노려볼 만해요. 디스크를 새로 맞춰야 하는 점은 감안하세요.", en: "Worth pulling on her rerun if you already run Physical Anomaly/Disorder or own Anomaly partners like Vivian or Yuzuha — budget a new disc set." } },
+            { t: { ko: "기한 · 단독 복각", en: "Limited rerun" },
+              d: { ko: "2.1 첫 픽업 이후 513일 만의 단독 복각 — 1/1 13:00 ~ 1/12 15:59 한정이며 상시 채널에는 추가되지 않아요.", en: "Her first solo rerun in 513 days since 2.1 — only Jan 1 13:00 to Jan 12 15:59, and not added to the Stable Channel." } }
+          ],
+          src: { ko: "출처: 3.4 공식 업데이트 공지 · HoYoverse 3.4 프레스 · 카노위키 · Prydwen · Zenless Zone Zero Wiki (2026-12-29 확인)", en: "Sources: 3.4 official update notice · HoYoverse 3.4 press release · KanoWiki · Prydwen · Zenless Zone Zero Wiki (checked Dec 29, 2026)" }
+        }
+      };
 
       var STRIP = [
         { label: { ko: "강습전 리셋", en: "Assault reset" }, end: "2027-01-01T05:00:00+09:00" },
@@ -1578,6 +1821,7 @@
           '<div class="bcard-body">' +
             '<h3 class="b-title">' + esc(L(b.name)) + "</h3>" +
             '<div class="b-agent">' + esc(L(b.agent)) + " " + chips + "</div>" +
+            (AGENT_INFO[b.id] ? '<div class="b-agent-actions"><button class="agent-info-btn" type="button" data-agent-info="' + esc(b.id) + '" aria-label="' + esc(t("에이전트 설명 보기: ", "View agent info: ") + L(b.agent)) + '">' + esc(t("에이전트 설명", "Agent Info")) + ' <span class="ai-arrow" aria-hidden="true">↗</span></button></div>' : "") +
             '<div class="b-rate">' + esc(L(b.rates)) + "</div>" +
             '<div class="b-rate"><b>' + esc(L(b.wengine)) + "</b></div>" +
             '<div class="b-meta">' +
@@ -2058,6 +2302,7 @@
         renderChecklist();
         renderTimeline();
         renderLinks();
+        if (agentModalId) renderAgentModal();
         applyView(view, false);
         if (persist) setVal(LANG_KEY, lang);
       }
@@ -2085,12 +2330,63 @@
       function openNoticeModal() { if (noticeModal) noticeModal.classList.add("open"); }
       function closeNoticeModal() { if (noticeModal) noticeModal.classList.remove("open"); }
 
+      // ---- agent info modal (v1.1.0) ----
+      var agentModal = document.getElementById("agentModal");
+      var agentModalId = null;
+      function agentListHTML(items) {
+        return '<ul class="amodal-list">' + items.map(function (it) {
+          return '<li><b>' + esc(L(it.t)) + '</b>' + esc(L(it.d)) + '</li>';
+        }).join('') + '</ul>';
+      }
+      function renderAgentModal() {
+        if (!agentModalId || !AGENT_INFO[agentModalId]) return;
+        var a = AGENT_INFO[agentModalId];
+        var b = null;
+        for (var i = 0; i < BANNERS.length; i++) if (BANNERS[i].id === agentModalId) { b = BANNERS[i]; break; }
+        var titleEl = document.getElementById("agentModalTitle");
+        if (titleEl) titleEl.textContent = b ? L(b.agent) : agentModalId;
+        var kick = document.getElementById("agentModalKicker");
+        if (kick) kick.textContent = t("에이전트 설명 · 3.4 픽업", "AGENT INFO · 3.4 PICKUP");
+        var bg = document.getElementById("agentModalBadges");
+        if (bg) bg.innerHTML = (a.badges || []).map(function (c) {
+          return '<span class="amodal-badge' + (c.rank ? " rank" : "") + '">' + esc(L(c)) + '</span>';
+        }).join('');
+        var en = document.getElementById("agentModalEngine");
+        if (en) en.textContent = L(a.engine);
+        var body = document.getElementById("agentModalBody");
+        if (body) {
+          body.innerHTML =
+            '<div class="amodal-tagline"><span class="k">' + esc(t("한 줄 특징 · 어떤 에이전트인가요?", "AT A GLANCE · WHO IS SHE?")) + '</span><p>' + esc(L(a.tagline)) + '</p></div>' +
+            '<div class="amodal-sec"><h4 class="amodal-sec-title">' + esc(t("핵심 패시브 · 고유 메커니즘", "CORE PASSIVE & MECHANICS")) + '</h4>' + agentListHTML(a.passives) + '</div>' +
+            '<div class="amodal-sec"><h4 class="amodal-sec-title">' + esc(t("주력 스킬", "KEY SKILLS")) + '</h4>' + agentListHTML(a.skills) + '</div>' +
+            '<div class="amodal-sec"><h4 class="amodal-sec-title">' + esc(t("잘 맞는 상황 & 파티 팁", "WHERE THEY FIT & TEAM TIPS")) + '</h4>' + agentListHTML(a.fits) + '</div>' +
+            '<div class="amodal-sec"><h4 class="amodal-sec-title">' + esc(t("주의점", "THINGS TO KNOW")) + '</h4>' + agentListHTML(a.cautions) + '</div>' +
+            '<div class="amodal-sec"><h4 class="amodal-sec-title">' + esc(t("뽑기 추천 대상", "SHOULD YOU PULL?")) + '</h4>' + agentListHTML(a.recommend) + '</div>';
+        }
+        var src = document.getElementById("agentModalSrc");
+        if (src) src.textContent = L(a.src);
+      }
+      function openAgentModal(id) {
+        if (!AGENT_INFO[id]) return;
+        agentModalId = id;
+        renderAgentModal();
+        if (agentModal) agentModal.classList.add("open");
+        var body = document.getElementById("agentModalBody");
+        if (body) body.scrollTop = 0;
+      }
+      function closeAgentModal() {
+        if (agentModal) agentModal.classList.remove("open");
+        agentModalId = null;
+      }
+
       // ---- global click delegation ----
       document.addEventListener("click", function (e) {
         var tgt = e.target;
         if (!tgt || !tgt.closest) return;
         var z = tgt.closest("[data-zoom]");
         if (z) { openLightbox(z.getAttribute("data-zoom"), z.getAttribute("data-cap") || ""); return; }
+        var ai = tgt.closest("[data-agent-info]");
+        if (ai) { openAgentModal(ai.getAttribute("data-agent-info")); return; }
         var wb = tgt.closest("[data-wish]");
         if (wb) { toggleWish(wb.getAttribute("data-wish"), wb.getAttribute("data-val")); return; }
         var sc = tgt.closest("[data-select-code]");
@@ -2106,7 +2402,7 @@
       });
 
       document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") { closeLightbox(); closeNoticeModal(); }
+        if (e.key === "Escape") { closeLightbox(); closeNoticeModal(); closeAgentModal(); }
       });
 
       // ============================================================
@@ -2151,6 +2447,13 @@
       if (nCloseX) nCloseX.addEventListener("click", closeNoticeModal);
       if (nCloseB) nCloseB.addEventListener("click", closeNoticeModal);
       if (noticeModal) noticeModal.addEventListener("click", function (e) { if (e.target === noticeModal) closeNoticeModal(); });
+
+      // agent info modal
+      var aCloseX = document.getElementById("closeAgentModalX");
+      var aCloseB = document.getElementById("closeAgentModalBtn");
+      if (aCloseX) aCloseX.addEventListener("click", closeAgentModal);
+      if (aCloseB) aCloseB.addEventListener("click", closeAgentModal);
+      if (agentModal) agentModal.addEventListener("click", function (e) { if (e.target === agentModal) closeAgentModal(); });
 
       // ============================================================
       // 15. Boot
