@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  명일방주 업데이트 대시보드 v1.2.0 (웹 배포본)
+  명일방주 업데이트 대시보드 v1.3.0 (웹 배포본)
   - 외부 요청 0 (CSS/JS/폰트/이미지 모두 내장 · assets/ 상대경로)
   - 한섭 · 글로벌(KR/GL) 기준
   - #hubLink: 종합 허브(../)로 이동하는 상대경로 링크
@@ -162,8 +162,36 @@
     .sr-title { font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; }
     .sr-sub { font-size: 11.5px; color: var(--muted); }
     .sr-val { font-family: var(--font-cond); font-size: 14px; font-weight: 800; color: var(--amber-ink); white-space: nowrap; }
-    .sr-arrow { color: var(--muted); font-size: 12px; transition: transform .15s ease; flex: 0 0 auto; }
-    .s-row[aria-expanded="true"] .sr-arrow { transform: rotate(180deg); }
+    .sr-arrow { color: var(--muted); font-size: 12.5px; font-weight: 800; transition: transform .15s ease; flex: 0 0 auto; }
+    .s-row[aria-expanded="true"] .sr-arrow { transform: rotate(90deg); }
+
+    /* ---------- v1.3.0 Simple diet (Nikke-style) ---------- */
+    html[data-view="simple"] .page-no { display: none !important; }
+    html[data-view="simple"] .notice-banner { display: none !important; }
+    html[data-view="simple"] .hero { padding: 0 2px; }
+    html[data-view="simple"] .hero .season-pill,
+    html[data-view="simple"] .hero .tz-note,
+    html[data-view="simple"] .hero .hero-sub,
+    html[data-view="simple"] .hero .dday-strip { display: none !important; }
+    html[data-view="simple"] .hero-line { margin-top: 0; }
+
+    /* 1-line deadline hero card */
+    .next-hero { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 62px; padding: 11px 13px; margin: 2px 0 2px; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); cursor: pointer; text-align: left; }
+    .next-hero:active { filter: brightness(.98); }
+    .nh-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .nh-title { font-size: 14.5px; font-weight: 800; letter-spacing: -.015em; line-height: 1.3; color: var(--ink); }
+    html[lang="en"] .nh-title { font-size: 12.5px; letter-spacing: -.01em; }
+    .nh-sub { font-size: 11px; font-weight: 600; color: var(--muted); line-height: 1.3; }
+    .nh-pill { flex: 0 0 auto; min-width: 52px; padding: 7px 10px; border-radius: 12px; background: var(--charcoal); color: var(--amber-2); font-family: var(--font-cond); font-size: 19px; font-weight: 800; letter-spacing: .01em; line-height: 1.05; text-align: center; white-space: nowrap; }
+
+    /* simple banner card compact footer */
+    .b-simple { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-width: 0; }
+    .bs-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .bs-name { font-size: 15px; font-weight: 800; letter-spacing: -.015em; line-height: 1.3; color: var(--ink); }
+    .bs-spec { font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.35; }
+    .bs-btn { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--amber-line); background: var(--amber-soft); color: var(--amber-ink); font-size: 12px; font-weight: 800; white-space: nowrap; cursor: pointer; line-height: 1.2; }
+    .bs-btn:active { filter: brightness(.96); }
+    html[data-view="simple"] .bcard-body { padding: 11px 13px 12px; gap: 0; }
 
     .wish-sum { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 9px 12px; margin-top: 8px; background: var(--charcoal); color: #fff; border-radius: 14px; font-size: 12px; }
     .wish-sum b { font-family: var(--font-cond); font-size: 15px; color: var(--amber-2); letter-spacing: .02em; }
@@ -515,9 +543,10 @@
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="4" data-no="05 / 05"><span class="num">05</span><span class="lbl" data-i18n="tab4">일정·링크</span></button>
     </nav>
 
+    <button class="s-only next-hero" type="button" id="nextCard" aria-label="탭해서 일정·공지 보기"></button>
+
     <!-- ===== TAB 01 : 헤드헌팅 ===== -->
     <section class="panel-view active" id="tab-0" role="tabpanel">
-      <div class="s-only next-card" id="nextCard"></div>
 
       <div class="s-head s-only"><h3 data-i18n="secActive">지금 진행 중</h3><span class="s-head-meta" data-i18n="secActiveMeta">배너 4종</span></div>
       <div class="s-head f-only"><h3 data-i18n="secActive">지금 진행 중</h3><span class="s-head-meta" data-i18n="secActiveMeta">배너 4종</span></div>
@@ -525,12 +554,12 @@
 
       <button class="s-row s-only" type="button" id="moreBannersRow" aria-expanded="false">
         <span class="sr-main"><span class="sr-title" data-i18n="rowMoreTitle">진행 중 배너 나머지 2종</span><span class="sr-sub" data-i18n="rowMoreSub">트라고디아 · 무에나 · 나란투야</span></span>
-        <span class="sr-val" id="rowMoreVal">D-11 · D-3</span><span class="sr-arrow" aria-hidden="true">▾</span>
+        <span class="sr-val" id="rowMoreVal">D-11 · D-3</span><span class="sr-arrow" aria-hidden="true">→</span>
       </button>
 
       <button class="s-row s-only" type="button" id="upcomingRow" aria-expanded="false">
-        <span class="sr-main"><span class="sr-title" data-i18n="rowUpTitle">예정 · 추적 배너 2종</span><span class="sr-sub" data-i18n="rowUpSub">1/1 티티·리드 복각 · 1/5 커널 안젤리나·미즈키 (추정)</span></span>
-        <span class="sr-val" data-i18n="rowUpVal">미확인 2</span><span class="sr-arrow" aria-hidden="true">▾</span>
+        <span class="sr-main"><span class="sr-title" data-i18n="rowUpTitle">예정 · 추정 배너 2종</span><span class="sr-sub" data-i18n="rowUpSub">1/1 티티·리드 복각 · 1/5 커널 안젤리나·미즈키 (추정)</span></span>
+        <span class="sr-val" id="rowUpVal" data-i18n="rowUpVal">미확인 2</span><span class="sr-arrow" aria-hidden="true">→</span>
       </button>
 
       <div class="s-only" id="upWrap">
@@ -538,7 +567,17 @@
         <div class="banners" id="bannersUpcomingSimple"></div>
       </div>
 
-      <div class="wish-sum s-only" role="status">
+      <button class="s-row s-only" type="button" id="eventsRow" data-goto-tab="1">
+        <span class="sr-main"><span class="sr-title" data-i18n="rowEventsTitle">이벤트 · 파밍 보너스</span><span class="sr-sub" data-i18n="rowEventsSub">붉게 물든 벨벳 · 영롱한 소원</span></span>
+        <span class="sr-val">02</span><span class="sr-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <button class="s-row s-only" type="button" id="recruitRow" data-goto-tab="2">
+        <span class="sr-main"><span class="sr-title" data-i18n="rowRecTitle">공개모집 확정 계산기</span><span class="sr-sub" id="rowRecSub">64개 조합</span></span>
+        <span class="sr-val">03</span><span class="sr-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <div class="wish-sum f-only" role="status">
         <span><b id="wishSumVal">위시 0 · 스킵 0</b><br /><span class="ws-sub" data-i18n="wishSumSub">배너 카드의 위시 · 스킵으로 표시</span></span>
         <span class="ws-sub" data-i18n="wishSumTitle">위시리스트</span>
       </div>
@@ -554,7 +593,7 @@
 
       <button class="s-row s-only" type="button" id="eventsMoreRow" aria-expanded="false">
         <span class="sr-main"><span class="sr-title" data-i18n="eventsMoreRowTitle">통합전략 · 7주년 · 파밍 메모 · 콜라보</span><span class="sr-sub" data-i18n="eventsMoreRowSub">12/30 임시 업데이트(미확인) 포함</span></span>
-        <span class="sr-val" data-i18n="eventsMoreRowVal">더 보기</span><span class="sr-arrow" aria-hidden="true">▾</span>
+        <span class="sr-val" data-i18n="eventsMoreRowVal">더 보기</span><span class="sr-arrow" aria-hidden="true">→</span>
       </button>
 
       <div id="eventsMore">
@@ -630,7 +669,7 @@
 
       <button class="s-row s-only" type="button" id="linksRow" aria-expanded="false">
         <span class="sr-main"><span class="sr-title" data-i18n="linksRowTitle">공식 · 위키 · 통계 링크</span><span class="sr-sub" data-i18n="linksRowSub">12개 사이트 (한섭 · 글로벌 · 위키)</span></span>
-        <span class="sr-arrow" aria-hidden="true">▾</span>
+        <span class="sr-arrow" aria-hidden="true">→</span>
       </button>
       <div class="links-panel" id="linksPanel"></div>
     </section>
@@ -641,7 +680,7 @@
       </div>
       <div class="footer-row">
         <span class="footer-src" data-i18n="footerSrc">출처: 공식 카페 · 공식 X · Global 공식 뉴스 · Terra Wiki 외</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.2.0 · 공지·출처 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.3.0 · 공지·출처 ↗</button>
       </div>
       <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2026-12-29 · 한섭 · 글로벌(KR/GL) 기준</div>
       <div class="footer-ip" data-i18n="footerIp">비공식 팬 페이지 · 원작: © HYPERGRYPH © Yostar (제휴 · 후원 관계 없음)</div>
@@ -661,7 +700,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmTitle">공지 · 출처 안내</h3>
-          <p class="cmodal-sub" data-i18n="nmSub">v1.2.0 · 확인 2026-12-29</p>
+          <p class="cmodal-sub" data-i18n="nmSub">v1.3.0 · 확인 2026-12-29</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
       </div>
@@ -795,9 +834,12 @@
         rowMoreTitle: "2 more live banners",
         rowMoreSub: "Tragodia · Młynar · Narantuya",
         opTabsAria: "Choose an Operator on this banner",
-        rowUpTitle: "2 upcoming / tracked banners",
+        rowUpTitle: "2 upcoming / estimated banners",
         rowUpSub: "Jan 1 Tippi · Reed rerun · Jan 5 Kernel Angelina · Mizuki (est.)",
         rowUpVal: "2 unconfirmed",
+        rowEventsTitle: "Events & farming bonuses",
+        rowEventsSub: "Act or Die · A Wish of Delicate Grace",
+        rowRecTitle: "Recruitment guarantee calculator",
         secUpcoming: "Upcoming · tracked",
         secUpcomingMeta: "Estimated · unconfirmed",
         wishSumSub: "Mark banners with Wish / Skip on each card",
@@ -835,13 +877,13 @@
         linksRowSub: "12 sites (KR · Global · wiki)",
         hubLink: "← Hub",
         footerSrc: "Sources: official cafe · official X · Global news · Terra Wiki, etc.",
-        footerVerBtn: "v1.2.0 · Notice & sources ↗",
+        footerVerBtn: "v1.3.0 · Notice & sources ↗",
         footerMeta: "Last updated: 2026-12-29 · KR / Global basis",
         footerIp: "Unofficial fan page · Original work: © HYPERGRYPH © Yostar (no affiliation or endorsement)",
         closeBtn: "Close",
         lbAria: "View image in HD",
         nmTitle: "Notice · sources",
-        nmSub: "v1.2.0 · checked 2026-12-29",
+        nmSub: "v1.3.0 · checked 2026-12-29",
         nmSecNotice: "Latest notice summary",
         nmRow1K: "Today",
         nmRow1V: "12/29 04:00 Kernel Headhunting rotation — Hellagur · Mudrock",
@@ -1176,7 +1218,9 @@
       var BANNERS = [
         {
           id: "kernel", img: "assets/kernel.jpg", hero: true, badge: "rotated", src: "officialCite",
-          name: { ko: "커널 · 헬라그 · 머드락", en: "Kernel · Hellagur · Mudrock" },
+          name: { ko: "커널", en: "Kernel" },
+          spec: { ko: "커널 · 가드·디펜더", en: "Kernel · Guard · Defender" },
+          endLabel: { ko: "커널 헤드헌팅 헬라그 · 머드락", en: "Kernel Headhunting Hellagur · Mudrock" },
           six: { ko: "헬라그 · 머드락", en: "Hellagur · Mudrock" },
           sixRole: { ko: "가드 · 디펜더", en: "Guard · Defender" },
           five: { ko: "안드레아나 · 이스티나 · 프틸롭시스", en: "Andreana · Istina · Ptilopsis" },
@@ -1188,6 +1232,8 @@
         {
           id: "aphrissa", imgKo: "assets/kr_aphrissa.jpg", imgEn: "assets/en_aphrissa.jpg", hero: true, src: "official",
           name: { ko: "「확정적 혼돈」", en: "“Deterministic Chaos”" },
+          spec: { ko: "신규 · 「확정적 혼돈」", en: "NEW · “Deterministic Chaos”" },
+          endLabel: { ko: "아프리사 「확정적 혼돈」", en: "Aphrissa “Deterministic Chaos”" },
           six: { ko: "아프리사", en: "Aphrissa" },
           sixRole: { ko: "신규", en: "NEW" },
           five: { ko: "페드로 · 케언", en: "Pedro · Cairn" },
@@ -1199,6 +1245,8 @@
         {
           id: "tragodia", imgKo: "assets/kr_tragodia.jpg", imgEn: "assets/en_tragodia.jpg", extra: true, src: "official",
           name: { ko: "「내려지지 않는 막」", en: "“Dithyramb Unending”" },
+          spec: { ko: "복각 · 「내려지지 않는 막」", en: "RERUN · “Dithyramb Unending”" },
+          endLabel: { ko: "트라고디아 「내려지지 않는 막」", en: "Tragodia “Dithyramb Unending”" },
           six: { ko: "트라고디아", en: "Tragodia" },
           sixRole: { ko: "복각", en: "RERUN" },
           five: { ko: "티피 · 울페나이트", en: "Tippi · Wulfenite" },
@@ -1209,7 +1257,9 @@
         },
         {
           id: "standard", imgKo: "assets/kr_standard.jpg", imgEn: "assets/en_standard.jpg", extra: true, src: "official",
-          name: { ko: "일반 · 무에나 · 나란투야", en: "Standard · Młynar · Narantuya" },
+          name: { ko: "일반 픽업", en: "Standard banner" },
+          spec: { ko: "일반 픽업 · ★6 2종 확률 UP", en: "Standard banner · two ★6 rate-ups" },
+          endLabel: { ko: "일반 헤드헌팅 무에나 · 나란투야", en: "Standard headhunting Młynar · Narantuya" },
           six: { ko: "무에나 · 나란투야", en: "Młynar · Narantuya" },
           sixRole: { ko: "★6 2종", en: "★6 ×2" },
           five: { ko: "벤델라 · 베이스라인 · 워미", en: "Vendela · Bassline · Warmy" },
@@ -1221,6 +1271,7 @@
         {
           id: "tippi", upcoming: true, unconf: true, src: "tracked",
           name: { ko: "(추정) 티티 · 리드", en: "(Est.) Tippi · Reed" },
+          spec: { ko: "복각 (추정) · 1/1~1/15", en: "Rerun (est.) · Jan 1–15" },
           six: { ko: "티티 · 리드 더 플레임 섀도우", en: "Tippi · Reed the Flame Shadow" },
           sixRole: { ko: "복각 (추적)", en: "Rerun (tracked)" },
           start: "2027-01-01", end: "2027-01-15",
@@ -1230,6 +1281,7 @@
         {
           id: "angelina", upcoming: true, unconf: true, src: "est",
           name: { ko: "(추정) 커널 · 안젤리나 · 미즈키", en: "(Est.) Kernel · Angelina · Mizuki" },
+          spec: { ko: "커널 교체 (추정) · 1/5 04:00", en: "Kernel rotation (est.) · Jan 5 04:00" },
           six: { ko: "안젤리나 · 미즈키", en: "Angelina · Mizuki" },
           sixRole: { ko: "커널 교체 (추정)", en: "Kernel rotation (est.)" },
           five: { ko: "플래티넘 · 브로카 · 플린트", en: "Platinum · Broca · Flint" },
@@ -1614,17 +1666,17 @@
         var el = document.getElementById("nextCard");
         if (!el) return;
         var now = Date.now();
-        var ends = TIMELINE.filter(function (x) { return x.kind === "end" && new Date(normIso(x.at, true)).getTime() >= now; })
-          .sort(function (a, b) { return new Date(normIso(a.at, true)) - new Date(normIso(b.at, true)); });
-        var starts = TIMELINE.filter(function (x) { return x.kind === "start" && new Date(normIso(x.at, false)).getTime() > now; })
-          .sort(function (a, b) { return new Date(normIso(a.at, false)) - new Date(normIso(b.at, false)); });
-        var rows = [];
-        if (ends[0]) rows.push({ k: t("다음 마감", "NEXT END"), x: ends[0], dd: ddOf(null, ends[0].at, false) });
-        if (starts[0]) rows.push({ k: t("다음 시작", "NEXT START"), x: starts[0], dd: ddOf(starts[0].at, null, false) });
-        el.innerHTML = rows.map(function (r) {
-          var dt = lang === "en" ? enPointShort(r.x.at) : koPointShort(r.x.at);
-          return '<button class="next-row" type="button" data-goto-tab="4"><span class="next-k">' + esc(r.k) + '</span><span class="next-t">' + Q(esc(L(r.x.title))) + '</span><span class="next-d">' + esc(dt) + ' · ' + esc(r.dd.label) + '</span></button>';
-        }).join("");
+        var ends = BANNERS.filter(function (b) { return !b.upcoming && b.end && new Date(normIso(b.end, true)).getTime() >= now; })
+          .sort(function (a, b) { return new Date(normIso(a.end, true)) - new Date(normIso(b.end, true)); });
+        var b = ends[0];
+        if (!b) { el.style.display = "none"; return; }
+        var dd = ddOf(b.start, b.end, b.always);
+        var dt = lang === "en" ? enPointShort(b.end) : koPointShort(b.end);
+        var who = L(b.endLabel || b.six);
+        var tail = t(" 마감 · ", " ends · ");
+        el.innerHTML = '<span class="nh-main"><span class="nh-title">' + Q(esc(who + tail + dt)) + '</span><span class="nh-sub">' + esc(t("탭해서 일정·공지 보기", "Tap for schedule & notice")) + '</span></span>' +
+          '<span class="nh-pill" aria-hidden="true">' + esc(dd.label) + "</span>";
+        el.setAttribute("aria-label", who + tail + dt + " — " + t("일정·공지 보기", "Schedule & notice"));
       }
 
       // ============================================================
@@ -1650,20 +1702,23 @@
             '<div class="ph-n">' + esc(L(b.six)) + "</div></div>";
         }
         var cls = "bcard" + (b.extra ? " extra" : "");
+        var simpleBtn = b.ops ? '<button class="bs-btn" type="button" data-op-banner="' + b.id + '" aria-label="' + esc(t("오퍼레이터 설명", "Operator Info") + ": " + L(b.six)) + '">' + esc(t("설명 →", "Info →")) + "</button>" : "";
         return '<article class="' + cls + '">' + media +
           '<div class="bcard-body">' +
-            '<h3 class="b-title">' + Q(esc(L(b.name))) + "</h3>" +
-            '<div class="b-six"><span class="stars">★6</span><span' + (L(b.six).replace(/\s/g, "").length <= 10 ? ' class="nm"' : "") + '>' + Q(esc(L(b.six))) + "</span>" +
+            '<div class="b-simple s-only"><div class="bs-main"><div class="bs-name">' + Q(esc(L(b.six))) + '</div>' +
+              (b.spec ? '<div class="bs-spec">' + Q(esc(L(b.spec))) + "</div>" : "") + "</div>" + simpleBtn + "</div>" +
+            '<h3 class="b-title f-only">' + Q(esc(L(b.name))) + "</h3>" +
+            '<div class="b-six f-only"><span class="stars">★6</span><span' + (L(b.six).replace(/\s/g, "").length <= 10 ? ' class="nm"' : "") + '>' + Q(esc(L(b.six))) + "</span>" +
               (b.sixRole ? '<span class="chip amber">' + esc(L(b.sixRole)) + "</span>" : "") + "</div>" +
-            (b.ops ? '<button class="op-btn" type="button" data-op-banner="' + b.id + '" aria-label="' + esc(t("오퍼레이터 설명", "Operator Info") + ": " + L(b.six)) + '"><span>' + esc(t("오퍼레이터 설명 ↗", "Operator Info ↗")) + "</span></button>" : "") +
-            (b.five ? '<div class="b-five"><span class="stars">★5</span> ' + esc(L(b.five)) + "</div>" : "") +
-            '<div class="b-meta">' +
+            (b.ops ? '<button class="op-btn f-only" type="button" data-op-banner="' + b.id + '" aria-label="' + esc(t("오퍼레이터 설명", "Operator Info") + ": " + L(b.six)) + '"><span>' + esc(t("오퍼레이터 설명 ↗", "Operator Info ↗")) + "</span></button>" : "") +
+            (b.five ? '<div class="b-five f-only"><span class="stars">★5</span> ' + esc(L(b.five)) + "</div>" : "") +
+            '<div class="b-meta f-only">' +
               '<div class="b-period"><span class="k">' + esc(t("기간", "Period")) + "</span><span>" + rangeHTML(b.start, b.end) + "</span></div>" +
               (b.cond ? '<div class="b-cond">' + Q(esc(L(b.cond))) + "</div>" : "") +
               '<div class="b-src">' + esc(t("출처", "Source")) + ": " + esc(L(b.srcNote)) +
                 (b.link ? ' · <a href="' + esc(b.link) + '" target="_blank" rel="noopener">' + esc(t("바로가기", "open")) + " ↗</a>" : "") + "</div>" +
             "</div>" +
-            '<div class="b-actions">' +
+            '<div class="b-actions f-only">' +
               '<button class="wish-btn wish" type="button" data-wish="' + b.id + '" data-val="wish" aria-pressed="' + (wish === "wish" ? "true" : "false") + '" aria-label="' + esc(t("위시", "Wish") + ": " + L(b.name)) + '">' + ICON_STAR + "<span>" + esc(t("위시", "Wish")) + "</span></button>" +
               '<button class="wish-btn skip" type="button" data-wish="' + b.id + '" data-val="skip" aria-pressed="' + (wish === "skip" ? "true" : "false") + '" aria-label="' + esc(t("스킵", "Skip") + ": " + L(b.name)) + '">' + ICON_MINUS + "<span>" + esc(t("스킵", "Skip")) + "</span></button>" +
             "</div>" +
@@ -1683,6 +1738,11 @@
         var rm = document.getElementById("rowMoreVal");
         if (rm) {
           rm.textContent = active.filter(function (b) { return b.extra; }).map(function (b) { return ddOf(b.start, b.end, b.always).label; }).join(" · ");
+        }
+        var ruv = document.getElementById("rowUpVal");
+        if (ruv) {
+          var uc = upcoming.filter(function (b) { return b.unconf; }).length;
+          ruv.textContent = t("미확인 " + uc, uc + " unconfirmed");
         }
         var wc = 0, sc = 0;
         BANNERS.forEach(function (b) {
@@ -2045,6 +2105,8 @@
           lb.setAttribute("data-lang", lang);
         }
         applyStaticI18n();
+        var rrs = document.getElementById("rowRecSub");
+        if (rrs) rrs.textContent = t(RULES.length + "개 조합", RULES.length + " combos");
         applyTzNote();
         selectTab(activeTab, false);
         renderDdays();
@@ -2217,6 +2279,8 @@
       var nCloseB = document.getElementById("closeNoticeModalBtn");
       if (nBtn) nBtn.addEventListener("click", openNoticeModal);
       if (nBanner) nBanner.addEventListener("click", openNoticeModal);
+      var nCard = document.getElementById("nextCard");
+      if (nCard) nCard.addEventListener("click", openNoticeModal);
       if (nCloseX) nCloseX.addEventListener("click", closeNoticeModal);
       if (nCloseB) nCloseB.addEventListener("click", closeNoticeModal);
       if (noticeModal) noticeModal.addEventListener("click", function (e) { if (e.target === noticeModal) closeNoticeModal(); });
