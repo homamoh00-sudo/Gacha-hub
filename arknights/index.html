@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  명일방주 업데이트 대시보드 v1.3.1 (웹 배포본)
+  명일방주 업데이트 대시보드 v1.3.2 (웹 배포본)
   - 외부 요청 0 (CSS/JS/폰트/이미지 모두 내장 · assets/ 상대경로)
   - 한섭 · 글로벌(KR/GL) 기준
   - #hubLink: 종합 허브(../)로 이동하는 상대경로 링크
@@ -61,6 +61,10 @@
     .cq { margin-left: -0.34em; }
     .cqr { margin-right: -0.28em; }
     .nm { white-space: nowrap; }
+
+    /* Full-width (...) groups: the whole parenthesis drops to the next line as one unit */
+    .paren-nb { display: inline-block; max-width: 100%; word-break: keep-all; overflow-wrap: break-word; }
+    .paren-nb .pt { white-space: nowrap; }
 
     /* ---------- Readability: balanced titles, pretty paragraphs ---------- */
     h1, h2, h3, .b-title, .b-six, .e-title, .e-sub, .cmodal-title, .tl-title, .chk-label,
@@ -701,7 +705,7 @@
       </div>
       <div class="footer-row">
         <span class="footer-src" data-i18n="footerSrc">출처: 공식 카페 · 공식 X · Global 공식 뉴스 · Terra Wiki 외</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.3.1 · 공지·출처 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.3.2 · 공지·출처 ↗</button>
       </div>
       <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2026-12-29 · 한섭 · 글로벌(KR/GL) 기준</div>
       <div class="footer-ip" data-i18n="footerIp">비공식 팬 페이지 · 원작: © HYPERGRYPH © Yostar (제휴 · 후원 관계 없음)</div>
@@ -721,7 +725,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmTitle">공지 · 출처 안내</h3>
-          <p class="cmodal-sub" data-i18n="nmSub">v1.3.1 · 확인 2026-12-29</p>
+          <p class="cmodal-sub" data-i18n="nmSub">v1.3.2 · 확인 2026-12-29</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
       </div>
@@ -812,8 +816,34 @@
         if (lang === "en") return o.imgEn || o.img || o.imgKo || "";
         return o.imgKo || o.img || o.imgEn || "";
       }
+      function parenNB(s) {
+        // Wrap each (...) group in an inline-block so it drops to the next line whole instead of splitting mid-paren.
+        // Hyphen/tilde tokens inside (UTC-7, 12-11) stay unbroken even when a group is wider than the line.
+        if (s.indexOf("(") < 0) return s;
+        var out = "", i = 0, n = s.length;
+        while (i < n) {
+          if (s.charAt(i) === "(") {
+            var depth = 0, j = i, close = -1;
+            for (; j < n; j++) {
+              if (s.charAt(j) === "(") depth++;
+              else if (s.charAt(j) === ")") { depth--; if (depth === 0) { close = j; break; } }
+            }
+            if (close > i) {
+              var inner = s.slice(i + 1, close).replace(/[^\s<&][^\s<&]*[-~][^\s<&]*/g, function (tok) { return '<span class="pt">' + tok + "</span>"; });
+              out += '<span class="paren-nb">(' + inner + ")</span>";
+              i = close + 1;
+              continue;
+            }
+          }
+          out += s.charAt(i);
+          i++;
+        }
+        return out;
+      }
       function Q(s) {
-        return String(s == null ? "" : s).replace(/「([^」]{1,40})」/g, function (m, inner) {
+        s = String(s == null ? "" : s);
+        if (s.indexOf("(") >= 0) s = parenNB(s);
+        return s.replace(/「([^」]{1,40})」/g, function (m, inner) {
           var tight = inner.replace(/\s/g, "").length <= 8;
           return '<span class="qg' + (tight ? "" : " long") + '"><span class="cq">「</span>' + inner + '<span class="cqr">」</span></span>';
         });
@@ -898,13 +928,13 @@
         linksRowSub: "12 sites (KR · Global · wiki)",
         hubLink: "← Hub",
         footerSrc: "Sources: official cafe · official X · Global news · Terra Wiki, etc.",
-        footerVerBtn: "v1.3.1 · Notice & sources ↗",
+        footerVerBtn: "v1.3.2 · Notice & sources ↗",
         footerMeta: "Last updated: 2026-12-29 · KR / Global basis",
         footerIp: "Unofficial fan page · Original work: © HYPERGRYPH © Yostar (no affiliation or endorsement)",
         closeBtn: "Close",
         lbAria: "View image in HD",
         nmTitle: "Notice · sources",
-        nmSub: "v1.3.1 · checked 2026-12-29",
+        nmSub: "v1.3.2 · checked 2026-12-29",
         nmSecNotice: "Latest notice summary",
         nmRow1K: "Today",
         nmRow1V: "12/29 04:00 Kernel Headhunting rotation — Hellagur · Mudrock",
@@ -940,7 +970,7 @@
       }
       function setI18nText(el, v) {
         v = String(v == null ? "" : v);
-        if (v.indexOf("「") >= 0) el.innerHTML = Q(esc(v));
+        if (v.indexOf("「") >= 0 || v.indexOf("(") >= 0) el.innerHTML = Q(esc(v));
         else el.textContent = v;
       }
       function applyStaticI18n() {
@@ -1048,11 +1078,11 @@
       function rangeHTML(start, end) {
         if (lang === "en") {
           var r = enRange(start, end);
-          var html = esc(r.kst);
+          var html = Q(esc(r.kst));
           if (r.local) html += '<span class="tz-local">' + esc(r.local) + '</span>';
           return html;
         }
-        return esc(koRange(start, end));
+        return Q(esc(koRange(start, end)));
       }
       function koPointShort(iso) {
         if (isDateOnly(iso)) { var k0 = kstParts(normIso(iso, false)); return k0.m + "/" + k0.d; }
@@ -1742,13 +1772,13 @@
               (b.spec ? '<div class="bs-spec">' + Q(esc(L(b.spec))) + "</div>" : "") + "</div>" + simpleBtn + "</div>" +
             '<h3 class="b-title f-only">' + Q(esc(L(b.name))) + "</h3>" +
             '<div class="b-six f-only"><span class="stars">★6</span><span' + (L(b.six).replace(/\s/g, "").length <= 10 ? ' class="nm"' : "") + '>' + Q(esc(L(b.six))) + "</span>" +
-              (b.sixRole ? '<span class="chip amber">' + esc(L(b.sixRole)) + "</span>" : "") + "</div>" +
+              (b.sixRole ? '<span class="chip amber">' + Q(esc(L(b.sixRole))) + "</span>" : "") + "</div>" +
             (b.ops ? '<button class="op-btn f-only" type="button" data-op-banner="' + b.id + '" aria-label="' + esc(t("오퍼레이터 설명", "Operator Info") + ": " + L(b.six)) + '"><span>' + esc(t("오퍼레이터 설명 ↗", "Operator Info ↗")) + "</span></button>" : "") +
-            (b.five ? '<div class="b-five f-only"><span class="stars">★5</span> ' + esc(L(b.five)) + "</div>" : "") +
+            (b.five ? '<div class="b-five f-only"><span class="stars">★5</span> ' + Q(esc(L(b.five))) + "</div>" : "") +
             '<div class="b-meta f-only">' +
               '<div class="b-period"><span class="k">' + esc(t("기간", "Period")) + "</span><span>" + rangeHTML(b.start, b.end) + "</span></div>" +
               (b.cond ? '<div class="b-cond">' + Q(esc(L(b.cond))) + "</div>" : "") +
-              '<div class="b-src">' + esc(t("출처", "Source")) + ": " + esc(L(b.srcNote)) +
+              '<div class="b-src">' + esc(t("출처", "Source")) + ": " + Q(esc(L(b.srcNote))) +
                 (b.link ? ' · <a href="' + esc(b.link) + '" target="_blank" rel="noopener">' + esc(t("바로가기", "open")) + " ↗</a>" : "") + "</div>" +
             "</div>" +
             '<div class="b-actions f-only">' +
@@ -1803,16 +1833,16 @@
           return '<div class="farm-cell">' +
             '<div class="farm-top"><span class="farm-code">' + esc(m.code) + '</span><span class="farm-san">' + esc(t(m.sanity + " 이성", m.sanity + " Sanity")) + "</span></div>" +
             '<span class="farm-ico"><img src="' + esc(m.img) + '" alt="' + esc(m.code + " " + nm) + '" width="44" height="44" loading="lazy" /></span>' +
-            '<div class="farm-name">' + esc(nm) + "</div>" +
+            '<div class="farm-name">' + Q(esc(nm)) + "</div>" +
             (lang === "en" ? "" : '<div class="farm-en">' + esc(m.name.en) + "</div>") +
-            '<span class="farm-rate">' + esc(L(m.rate)) + "</span>" +
+            '<span class="farm-rate">' + Q(esc(L(m.rate))) + "</span>" +
           "</div>";
         }).join("");
         return '<div class="farm-sec" role="group" aria-label="' + esc(L(f.title)) + '">' +
-          '<div class="farm-head"><b>' + esc(L(f.title)) + "</b><span>" + esc(L(f.meta)) + "</span></div>" +
+          '<div class="farm-head"><b>' + Q(esc(L(f.title))) + "</b><span>" + Q(esc(L(f.meta))) + "</span></div>" +
           '<div class="farm-grid">' + cells + "</div>" +
-          '<div class="farm-note">' + esc(L(f.note)) + "</div>" +
-          '<div class="farm-src">' + esc(L(f.src)) + "</div>" +
+          '<div class="farm-note">' + Q(esc(L(f.note))) + "</div>" +
+          '<div class="farm-src">' + Q(esc(L(f.src))) + "</div>" +
         "</div>";
       }
 
@@ -1869,9 +1899,9 @@
         wrap.innerHTML = TAG_GROUPS.map(function (g) {
           var btns = g.list.map(function (x) {
             var cls = "tag-btn" + (g.key === "quals" ? " qual" : "");
-            return '<button class="' + cls + '" type="button" data-tag="' + x.id + '" aria-pressed="false">' + esc(L(x)) + "</button>";
+            return '<button class="' + cls + '" type="button" data-tag="' + x.id + '" aria-pressed="false">' + Q(esc(L(x))) + "</button>";
           }).join("");
-          return '<div class="tag-group"><div class="tag-group-label">' + esc(L(g.label)) + '</div><div class="tag-grid">' + btns + "</div></div>";
+          return '<div class="tag-group"><div class="tag-group-label">' + Q(esc(L(g.label))) + '</div><div class="tag-grid">' + btns + "</div></div>";
         }).join("");
       }
 
@@ -2001,7 +2031,7 @@
           return '<div class="cls-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + c.icon + "</svg>" +
             '<span class="cls-name">' + esc(L(c.name)) + "</span>" +
             '<span class="cls-en">' + esc(c.name.en) + "</span>" +
-            '<span class="cls-desc">' + esc(L(c.desc)) + "</span></div>";
+            '<span class="cls-desc">' + Q(esc(L(c.desc))) + "</span></div>";
         }).join("");
       }
 
@@ -2021,7 +2051,7 @@
             var on = getFlag("ak_chk_" + it.id);
             html += '<button class="chk-item" type="button" data-chk="' + it.id + '" aria-pressed="' + (on ? "true" : "false") + '">' +
               '<span class="chk-box">' + ICON_CHECK + "</span>" +
-              '<span class="chk-txt"><span class="chk-label">' + Q(esc(L(it.t))) + '</span><span class="chk-sub">' + esc(L(it.sub)) + "</span></span></button>";
+              '<span class="chk-txt"><span class="chk-label">' + Q(esc(L(it.t))) + '</span><span class="chk-sub">' + Q(esc(L(it.sub))) + "</span></span></button>";
           });
           html += "</div></div>";
         });
@@ -2090,9 +2120,9 @@
         if (!el) return;
         el.innerHTML = LINK_CATS.map(function (c) {
           var items = LINKS.filter(function (l) { return l.cat === c.key; });
-          return '<div class="link-cat"><div class="link-cat-label">' + esc(L(c.label)) + '</div><div class="links-grid">' +
+          return '<div class="link-cat"><div class="link-cat-label">' + Q(esc(L(c.label))) + '</div><div class="links-grid">' +
             items.map(function (l) {
-              return '<a class="link-card" href="' + esc(l.url) + '" target="_blank" rel="noopener"><span class="lc-main"><span class="lc-name">' + esc(L(l.label)) + '</span><span class="lc-desc">' + esc(L(l.desc)) + "</span></span>" + ICON_EXT + "</a>";
+              return '<a class="link-card" href="' + esc(l.url) + '" target="_blank" rel="noopener"><span class="lc-main"><span class="lc-name">' + Q(esc(L(l.label))) + '</span><span class="lc-desc">' + Q(esc(L(l.desc))) + "</span></span>" + ICON_EXT + "</a>";
             }).join("") + "</div></div>";
         }).join("");
       }
@@ -2140,7 +2170,8 @@
         if (!note) return;
         if (lang === "en") {
           note.hidden = false;
-          note.textContent = browserIsUtc9() ? "Times in UTC+9" : ("Times in UTC+9 · Local: " + (localTzAbbr() || "your time") + " (local times in grey)");
+          var tzTxt = browserIsUtc9() ? "Times in UTC+9" : ("Times in UTC+9 · Local: " + (localTzAbbr() || "your time") + " (local times in grey)");
+          if (tzTxt.indexOf("(") >= 0) note.innerHTML = Q(esc(tzTxt)); else note.textContent = tzTxt;
         } else {
           note.hidden = true;
           note.textContent = "";
@@ -2205,20 +2236,20 @@
         var title = document.getElementById("opModalTitle");
         if (title) title.textContent = L(op.name);
         var cls = document.getElementById("opClass");
-        if (cls) cls.innerHTML = '<span class="op-badge">' + esc(L(op.cls)) + "</span>";
+        if (cls) cls.innerHTML = '<span class="op-badge">' + Q(esc(L(op.cls))) + "</span>";
         var body = document.getElementById("opBody");
         if (body) {
-          var tal = (op.talents || []).map(function (x) { return "<li><b>" + esc(L(x.n)) + "</b>" + esc(L(x.d)) + "</li>"; }).join("");
-          var sk = (op.skills || []).map(function (x) { return "<li><b>" + esc(L(x.n)) + "</b>" + esc(L(x.d)) + "</li>"; }).join("");
+          var tal = (op.talents || []).map(function (x) { return "<li><b>" + Q(esc(L(x.n))) + "</b>" + Q(esc(L(x.d))) + "</li>"; }).join("");
+          var sk = (op.skills || []).map(function (x) { return "<li><b>" + Q(esc(L(x.n))) + "</b>" + Q(esc(L(x.d))) + "</li>"; }).join("");
           body.innerHTML =
-            '<div class="op-sec"><div class="op-k">' + esc(t("어떤 캐릭터인가요?", "In one line")) + '</div><p class="op-sum">' + esc(L(op.summary)) + "</p></div>" +
+            '<div class="op-sec"><div class="op-k">' + esc(t("어떤 캐릭터인가요?", "In one line")) + '</div><p class="op-sum">' + Q(esc(L(op.summary))) + "</p></div>" +
             (tal ? '<div class="op-sec"><div class="op-k">' + esc(t("핵심 재능", "Key talents")) + '</div><ul class="op-list">' + tal + "</ul></div>" : "") +
             (sk ? '<div class="op-sec"><div class="op-k">' + esc(t("주력 스킬", "Main skills")) + '</div><ul class="op-list">' + sk + "</ul></div>" : "") +
             '<div class="op-sec op-pair">' +
-              '<div class="op-box good"><div class="op-k">' + esc(t("잘 맞는 상황", "Good to have")) + "</div><p>" + esc(L(op.good)) + "</p></div>" +
-              '<div class="op-box warn"><div class="op-k">' + esc(t("주의점", "Watch out")) + "</div><p>" + esc(L(op.caution)) + "</p></div>" +
+              '<div class="op-box good"><div class="op-k">' + esc(t("잘 맞는 상황", "Good to have")) + "</div><p>" + Q(esc(L(op.good))) + "</p></div>" +
+              '<div class="op-box warn"><div class="op-k">' + esc(t("주의점", "Watch out")) + "</div><p>" + Q(esc(L(op.caution))) + "</p></div>" +
             "</div>" +
-            '<div class="op-sec op-rec"><div class="op-k">' + esc(t("뽑기 추천 대상", "Who should pull")) + "</div><p>" + esc(L(op.rec)) + "</p></div>";
+            '<div class="op-sec op-rec"><div class="op-k">' + esc(t("뽑기 추천 대상", "Who should pull")) + "</div><p>" + Q(esc(L(op.rec))) + "</p></div>";
         }
         var src = document.getElementById("opSrc");
         if (src) src.textContent = t("출처 · ", "Sources · ") + (lang === "en" ? OP_SOURCES_EN : OP_SOURCES);
