@@ -35,6 +35,11 @@ body{
   font-variant-numeric:tabular-nums; word-break:keep-all; overflow-wrap:break-word;
   -webkit-tap-highlight-color:transparent; line-height:1.45; font-size:14px;
 }
+html[lang="en"] body{word-break:normal}
+.nw{white-space:nowrap}
+h1,h2,h3{text-wrap:balance}
+p,li,blockquote{text-wrap:pretty}
+.note-box,.foot-copy,.foot-strong,.t-sub,.t-title,.bname,.bmeta,.code-reward,.code-note,.cc-sum{text-wrap:pretty}
 body.no-scroll{overflow:hidden}
 a{color:inherit}
 button{color:inherit}
@@ -122,6 +127,50 @@ nav.tabs button[aria-selected="true"]::after{content:"";position:absolute;left:1
 .seg-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .seg-row .seg-label{font-size:11px;color:var(--quiet);font-weight:600}
 
+/* ---------- overview · banners ---------- */
+.ov-head{margin:4px 0 10px}
+.ov-head + .ov-head,.banners + .ov-head{margin-top:22px}
+.ov-head p{white-space:nowrap}
+.banners{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media (min-width:880px){ .banners{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px} }
+.bwrap{min-width:0;display:flex;flex-direction:column;gap:5px}
+.banner{position:relative;display:block;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#111315;color:#fff;text-decoration:none;isolation:isolate;box-shadow:0 1px 2px rgba(15,23,42,.10),0 10px 26px rgba(15,23,42,.16);transition:transform .16s ease-out,box-shadow .16s ease-out}
+.banner:active{transform:scale(.985)}
+@media (hover:hover){ .banner:hover{box-shadow:0 2px 4px rgba(15,23,42,.12),0 16px 36px rgba(15,23,42,.24)} .banner:hover .bn-img{transform:scale(1.035)} }
+.bn-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .35s ease-out}
+.bwrap[data-game="nikke"] .bn-img{object-position:72% 42%}
+.bwrap[data-game="zzz"] .bn-img{object-position:64% 42%}
+.bwrap[data-game="ak"] .bn-img{object-position:58% 42%}
+.bn-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(6,8,12,.52) 0%,rgba(6,8,12,.14) 18%,rgba(6,8,12,0) 32%),linear-gradient(to top,rgba(6,8,12,.98) 0%,rgba(6,8,12,.93) 18%,rgba(6,8,12,.66) 38%,rgba(6,8,12,.28) 56%,rgba(6,8,12,0) 74%)}
+.bn-top,.bn-bot{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 11px}
+.bn-top{top:0;padding-top:10px}
+.bn-bot{bottom:0;padding-bottom:10px}
+.bn-brand{display:inline-flex;align-items:center;gap:5px;background:var(--bn-accent);color:var(--bn-ink);font-size:11.5px;font-weight:800;letter-spacing:.01em;border-radius:999px;padding:3px 10px 3px 8px;line-height:1.5;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.28)}
+.bn-brand .emblem{width:14px;height:14px;color:inherit}
+.bn-pill{display:inline-flex;align-items:center;background:rgba(9,11,15,.72);color:#fff;border:1px solid rgba(255,255,255,.24);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 10px;line-height:1.5;white-space:nowrap}
+.bn-title{flex:1;min-width:0;font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.bn-cta{flex-shrink:0;display:inline-flex;align-items:center;gap:3px;background:rgba(255,255,255,.95);color:#111315;font-size:12px;font-weight:800;border-radius:999px;padding:5px 10px 5px 11px;line-height:1.4;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.bn-cta svg{width:12px;height:12px}
+.bn-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px;font-size:12px;color:var(--quiet);line-height:1.3;min-height:24px}
+.bn-meta b{color:var(--text);font-weight:800}
+.bn-more{appearance:none;border:0;background:transparent;color:var(--ink);font:inherit;font-size:12px;font-weight:800;padding:0 3px;min-height:28px;cursor:pointer;display:inline-flex;align-items:center;gap:1px;white-space:nowrap}
+.bn-more svg{width:13px;height:13px}
+.ccards{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media (min-width:720px){ .ccards{grid-template-columns:repeat(3,minmax(0,1fr))} }
+.ccard{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:11px 10px 11px 12px;min-width:0;cursor:pointer;transition:transform .15s ease-out,box-shadow .15s ease-out;text-align:left}
+.ccard:active{transform:scale(.985)}
+@media (hover:hover){ .ccard:hover{box-shadow:0 4px 18px rgba(15,23,42,.07)} }
+.ccard .emblem{width:24px;height:24px;flex-shrink:0}
+.cc-body{flex:1;min-width:0}
+.cc-head{display:flex;align-items:center;gap:5px;flex-wrap:wrap;row-gap:2px}
+.cc-head .ver{padding:2px 5px}
+.cc-head .badge{padding:2px 7px;font-size:10.5px}
+.cc-name{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+.cc-head .badge{margin-left:2px}
+.cc-sum{margin:3px 0 0;font-size:12.5px;color:var(--quiet);line-height:1.45;font-weight:600}
+.cc-l1,.cc-l2{display:block}
+.cc-l2{margin-top:1px;font-size:11.5px;opacity:.92}
+
 /* ---------- schedule ---------- */
 .tz-note{font-size:11.5px;color:var(--quiet);margin:0 0 14px;display:flex;gap:6px;align-items:flex-start}
 .tz-note svg{width:14px;height:14px;flex-shrink:0;margin-top:1px}
@@ -191,6 +240,8 @@ nav.tabs button[aria-selected="true"]::after{content:"";position:absolute;left:1
 footer{margin-top:26px;padding:18px 0 calc(30px + env(safe-area-inset-bottom));border-top:1px solid var(--border);color:var(--quiet);font-size:11.5px;line-height:1.6}
 .foot-strong{color:var(--text);font-weight:700;font-size:12px;margin:0 0 6px}
 .foot-copy{margin:0 0 8px}
+@media (min-width:720px){ .foot-copy > span{display:inline-block} .foot-copy > span:not(:last-child)::after{content:"·";margin-left:6px;margin-right:2px;color:var(--faint)} }
+@media (max-width:719px){ .foot-copy > span{display:block} .foot-copy > span + span{margin-top:3px} }
 .foot-meta{display:flex;flex-direction:column;gap:2px;margin:0}
 .foot-meta b{color:var(--text);font-weight:700}
 
@@ -798,6 +849,8 @@ let toastTimer = null;
 function t(ko, en){ return lang === 'en' ? en : ko; }
 function L(x){ if (x == null) return ''; return typeof x === 'string' ? x : (lang === 'en' ? (x.en != null ? x.en : x.ko) : x.ko); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+const NW_RE = /(?:\d{4}[.\-]\d{1,2}[.\-]\d{1,2}(?:[T ]\d{2}:\d{2}(?::\d{2})?)?|\d{1,2}[.\-]\d{1,2} \d{2}:\d{2}|~?\d{1,2}\/\d{1,2}(?: \d{2}:\d{2})?|\bD-\d+|\d{2}:\d{2}(?::\d{2})?)/g;
+function escRich(s){ return esc(s).replace(NW_RE, function(m){ return '<span class="nw">' + m + '</span>'; }).replace(/ · /g, '\u00A0· '); }
 function pad2(n){ return n < 10 ? '0' + n : '' + n; }
 function byId(id){ for (let i = 0; i < GAMES.length; i++) if (GAMES[i].id === id) return GAMES[i]; return null; }
 
@@ -898,7 +951,7 @@ function srcBadge(src){
   if (!src) return '';
   const s = SRC[src]; if (!s) return '';
   const cls = src === 'official' || src === 'officialCite' ? 'b-green' : (src === 'tracked' ? 'b-soft' : (src === 'global' ? 'b-blue' : 'b-amber'));
-  return '<span class="badge ' + cls + '">' + esc(L(s)) + '</span>';
+  return '<span class="badge ' + cls + '">' + escRich(L(s)) + '</span>';
 }
 function dayBadge(iso){
   const n = daysFromTodayKst(iso);
@@ -948,97 +1001,99 @@ function showView(id){
 /* ============================================================
    RENDER · OVERVIEW
    ============================================================ */
-function cardRows(g){
-  const id = g.id;
-  if (id === 'nikke') return [
-    {k:{ko:'픽업', en:'Pickup'}, v: t('키리 ~12/31 → <b>도로시·스화 1/1~1/22</b>', '키리 to 12/31 → <b>도로시 · 스화 1/1–1/22</b>')},
-    {k:{ko:'점검', en:'Patch'}, v: t('12/31 11:00–18:00 ', '12/31 11:00–18:00 ') + dayBadge('2026-12-31T11:00:00+09:00')},
-    {k:{ko:'코드', en:'Codes'}, v: t('<b>5</b> · 신년 코드 ~1/27', '<b>5</b> · New Year codes to 1/27')}
-  ];
-  if (id === 'genshin') return [
-    {k:{ko:'픽업', en:'Pickup'}, v: t('아나스타샤·다니카 ~1/5 → <b>니콜·바르카</b>', '아나스타샤 · 다니카 to 1/5 → <b>니콜 · 바르카</b>')},
-    {k:{ko:'다음', en:'Next'}, v: t('7.4 · 1/27 07:00 ', '7.4 · Jan 27 07:00 ') + '<span class="badge b-amber">' + t('추정','Est.') + '</span>'},
-    {k:{ko:'이벤트', en:'Event'}, v: t('무료 4★ 양손검 12/31~', 'Free 4★ claymore from 12/31')},
-    {k:{ko:'코드', en:'Codes'}, v: t('<b>11</b> ', '<b>11</b> ') + '<span class="badge b-red mono">' + t('오늘 만료', 'Expires today') + ' PJ2KEBRAYSRM</span>'}
-  ];
-  if (id === 'ba'){
-    if (baRegion === 'jp') return [
-      {k:{ko:'픽업', en:'Pickup'}, v: t('이쿠미·마미 ~1/6 → <b>리콜렉트 12/30~1/6</b>', '이쿠미 · 마미 to 1/6 → <b>Recollect 12/30–1/6</b>')},
-      {k:{ko:'점검', en:'Patch'}, v: t('1/6 11:00 ', 'Jan 6 11:00 ') + '<span class="badge b-amber">' + t('추정','Est.') + '</span>'},
-      {k:{ko:'이벤트', en:'Event'}, v: t('총력전 예로니무스 12/30~', 'Total Assault 예로니무스 from 12/30')},
-      {k:{ko:'코드', en:'Codes'}, v: 'SNOWYTEAPARTY26 ' + '<span class="badge b-amber">' + t('JP 미확인','JP unconf.') + '</span>'}
-    ];
-    return [
-      {k:{ko:'픽업', en:'Pickup'}, v: t('카스미(수영복) 신규 + 복각 4종 ~1/5 10:59', '카스미 (수영복) new + 4 reruns to 1/5 10:59')},
-      {k:{ko:'점검', en:'Patch'}, v: t('1/5 11:00 정기점검 ', 'Jan 5 11:00 maintenance ') + dayBadge('2027-01-05T11:00:00+09:00')},
-      {k:{ko:'이벤트', en:'Event'}, v: t('「여름 하늘의 프로미스」 복각 ~1/5', 'Rerun 「여름 하늘의 프로미스」 to 1/5')},
-      {k:{ko:'코드', en:'Codes'}, v: '<b>1</b> · SNOWYTEAPARTY26 <span class="badge b-amber">~12/31</span>'}
-    ];
-  }
-  if (id === 'zzz') return [
-    {k:{ko:'픽업', en:'Pickup'}, v: t('로빈·태양 ~1/12 → <b>카프카·앨리스 1/1~</b>', '로빈 · 태양 to 1/12 → <b>카프카 · 앨리스 1/1–</b>')},
-    {k:{ko:'전환', en:'Next'}, v: t('3.5 전환 1/13 07:00 ', '3.5 on Jan 13 07:00 ') + '<span class="badge b-soft">' + t('3.4 종료 시각 기준','3.4 end time') + '</span>'},
-    {k:{ko:'무료', en:'Free'}, v: t('로빈 (~2/24) · 카프카 1/1 13:00', '로빈 (to 2/24) · 카프카 1/1 13:00')},
-    {k:{ko:'코드', en:'Codes'}, v: t('<b>8</b> · 신규 SEASUNBRINGER', '<b>8</b> · new SEASUNBRINGER')}
-  ];
-  if (id === 'hi3') return [
-    {k:{ko:'보급', en:'Supply'}, v: t('비타 협력 보급 ~2/5 12:00', 'Vita AstralOp supply to 2/5 12:00')},
-    {k:{ko:'다음', en:'Next'}, v: t('9.3 · 2/25 (9.2 공식 종료일)', '9.3 · Feb 25 (9.2 official end)')},
-    {k:{ko:'이벤트', en:'Event'}, v: t('「스페셜 공연 대작전」 ~1/7 04:00', '「스페셜 공연 대작전」 to 1/7 04:00')},
-    {k:{ko:'코드', en:'Codes'}, v: t('<b>KR 없음</b> · Global 전용 <b>5</b> ', '<b>No KR codes</b> · Global only <b>5</b> ') + '<span class="badge b-red">' + t('오늘 만료 1', 'Expires today 1') + '</span>'}
-  ];
-  if (id === 'ak') return [
-    {k:{ko:'이벤트', en:'Event'}, v: t('붉게 물든 벨벳(무료 ★5) ~1/5 · 영롱한 소원 ~1/2', '붉게 물든 벨벳 (free ★5) to 1/5 · 영롱한 소원 to 1/2')},
-    {k:{ko:'헤드', en:'Headhunt'}, v: t('커널 헬라그·머드락 <b>오늘 시작</b> ~1/12 · 일반 무에나·나란투야 ~1/1', 'Kernel 헬라그 · 머드락 <b>starts today</b> to 1/12 · Standard 무에나 · 나란투야 to 1/1')},
-    {k:{ko:'7주년', en:'7th anniv.'}, v: t('Global 1/11 ', 'Global Jan 11 ') + '<span class="badge b-amber">' + t('KR 미확인','KR unconf.') + '</span>'},
-    {k:{ko:'코드', en:'Codes'}, v: t('<b>0</b> · 활성 코드 없음 (정상)', '<b>0</b> · no active codes (normal)')}
-  ];
-  return [];
+const BANNERS = [
+  { id:'nikke', href:'https://nikke-dashboard.kimhoma.workers.dev/', ext:true,
+    accent:'#FF4D6D', accentInk:'#210910',
+    img:{ ko:'./assets/banner_nikke.jpg', en:'./assets/banner_nikke_en.jpg' },
+    alt:{ ko:'니케 신년 픽업 배너 — 도로시: 갓데스', en:'NIKKE New Year pickup banner — Dorothy: Goddess' },
+    title:{ ko:'도로시: 갓데스 · 스화 재픽업', en:'Dorothy: Goddess · Snow White rerun' },
+    aria:{ ko:'니케 전용 대시보드 열기', en:'Open NIKKE dashboard' },
+    dday:{ iso:'2027-01-01T00:00:00+09:00', label:{ ko:'1/1 오픈', en:'Jan 1' } } },
+  { id:'ak', href:'./arknights/',
+    accent:'#FFC857', accentInk:'#1A1408',
+    img:{ ko:'./arknights/assets/kernel.jpg', en:'./arknights/assets/kernel.jpg' },
+    alt:{ ko:'명일방주 커널 헤드헌팅 배너 — 헬라그 · 머드락', en:'Arknights Kernel headhunting banner — Hellagur · Mudrock' },
+    title:{ ko:'헬라그 · 머드락 · 아프리사', en:'Hellagur · Mudrock · Aphrissa' },
+    aria:{ ko:'명일방주 전용 대시보드 열기', en:'Open Arknights dashboard' },
+    dday:{ iso:'2027-01-12T03:59:00+09:00', label:{ ko:'커널', en:'Kernel' } } },
+  { id:'zzz', href:'./zzz/',
+    accent:'#C8F900', accentInk:'#111315',
+    img:{ ko:'./zzz/assets/robin.jpg', en:'./zzz/assets/robin.jpg' },
+    alt:{ ko:'젠존제 픽업 배너 — 로빈', en:'Zenless Zone Zero pickup banner — Robin' },
+    title:{ ko:'태양을 가져온 자 · 로빈(무료)', en:'Sunbringer · Robin (free)' },
+    aria:{ ko:'젠존제 전용 대시보드 열기', en:'Open Zenless Zone Zero dashboard' },
+    dday:{ iso:'2027-01-12T15:59:00+09:00', label:{ ko:'태양·로빈', en:'Sunbringer · Robin' } } }
+];
+const PENDING_IDS = ['ba', 'genshin', 'hi3'];
+const PENDING_SUM = {
+  ba: { ko:['카스미(수영복) 신규 + 복각 4종 ~1/5', '일섭 미래시 · 활성 코드 {code}'], en:['Kasumi (Swimsuit) new + 4 reruns to 1/5', 'JP future · {code}'] },
+  genshin: { ko:['아나스타샤·다니카 ~1/5 → 니콜·바르카', '활성 코드 {code}'], en:['Anastasia · Danica to 1/5 → Nicole · Varka', '{code}'] },
+  hi3: { ko:['비타 협력 보급 ~2/5', 'Global 전용 · 활성 코드 {code}'], en:['Vita AstralOp supply to 2/5', 'Global only · {code}'] }
+};
+function activeCodeCount(g){ return g.codes.filter(function(c){ return c.status !== 'unconfirmed' && !isExpired(c); }).length; }
+function ddayPill(d){
+  const n = daysFromTodayKst(d.iso);
+  const lab = L(d.label);
+  if (n > 0) return lab + ' · D-' + n;
+  if (n === 0) return lab + ' · ' + t('오늘', 'Today');
+  return lab + ' · ' + t('진행 중', 'Live');
 }
-function cardFoot(g){
-  const parts = [];
-  const urg = g.codes.filter(function(c){ const e = codeExpiry(c); return e.urgent && c.status !== 'unconfirmed'; });
+function bannerHTML(b, g){
+  const src = lang === 'en' ? (b.img.en || b.img.ko) : b.img.ko;
+  const link = ' href="' + esc(b.href) + '"' + (b.ext ? ' target="_blank" rel="noopener"' : '');
+  return '<div class="bwrap" data-game="' + g.id + '" style="' + gameVars(g) + ';--bn-accent:' + b.accent + ';--bn-ink:' + b.accentInk + '">' +
+    '<a class="banner" data-banner="' + g.id + '"' + link + ' aria-label="' + esc(L(b.aria)) + '">' +
+      '<img class="bn-img" src="' + esc(src) + '" alt="' + esc(L(b.alt)) + '" width="1280" height="720" decoding="async"' + (b.id === 'nikke' ? ' fetchpriority="high"' : '') + '>' +
+      '<span class="bn-scrim" aria-hidden="true"></span>' +
+      '<span class="bn-top">' +
+        '<span class="bn-brand">' + emblemHTML(g) + escRich(L(g.name)) + '</span>' +
+        '<span class="bn-pill">' + escRich(ddayPill(b.dday)) + '</span>' +
+      '</span>' +
+      '<span class="bn-bot">' +
+        '<span class="bn-title">' + escRich(L(b.title)) + '</span>' +
+        '<span class="bn-cta">' + t('열기', 'Open') + SVG_EXT + '</span>' +
+      '</span>' +
+    '</a>' +
+    '<div class="bn-meta"><span>' + t('활성 코드', 'Active codes') + ' <b>' + activeCodeCount(g) + '</b></span>' +
+      '<button type="button" class="bn-more" data-open-game="' + g.id + '">' + t('상세 보기', 'Details') + SVG_CHEV + '</button></div>' +
+  '</div>';
+}
+function pendingBadge(g){
+  const urg = g.codes.filter(function(c){ if (c.status === 'unconfirmed') return false; const e = codeExpiry(c); return e.urgent && !e.expired; });
   const today = urg.filter(function(c){ return codeExpiry(c).d === 0; });
-  if (g.id === 'nikke'){
-    parts.push('<a class="card-link" href="https://nikke-dashboard.kimhoma.workers.dev/" target="_blank" rel="noopener" data-stop>' + t('니케 전용 대시보드', 'NIKKE dashboard') + SVG_EXT + '</a>');
-  }
-  if (g.id === 'ak'){
-    parts.push('<a class="card-link" href="./arknights/" data-stop>' + t('명일방주 전용 대시보드', 'Arknights dashboard') + SVG_EXT + '</a>');
-  }
-  if (g.id === 'zzz'){
-    parts.push('<a class="card-link" href="./zzz/" data-stop>' + t('젠존제 전용 대시보드', 'Zenless Zone Zero dashboard') + SVG_EXT + '</a>');
-  }
-  if (g.id === 'ba'){
-    parts.push('<div class="seg-row"><div class="seg" role="group" aria-label="' + esc(t('블루 아카이브 서버', 'Blue Archive region')) + '">' +
-      '<button type="button" data-ba-region="kr" aria-pressed="' + (baRegion === 'kr') + '">' + t('한섭·GL', 'KR · GL') + '</button>' +
-      '<button type="button" data-ba-region="jp" aria-pressed="' + (baRegion === 'jp') + '">' + t('일섭 미래시', 'JP future') + '</button></div></div>');
-  }
-  if (today.length) parts.push('<span class="badge b-red">' + t('오늘 만료 ', 'Expires today ') + today.length + '</span>');
-  else if (urg.length) parts.push('<span class="badge b-amber">' + t('만료 임박 ', 'Expiring soon ') + urg.length + '</span>');
-  if (g.id === 'hi3') parts.push('<span class="badge b-blue">' + t('Global 전용 5', 'Global only 5') + '</span>');
-  if (g.id === 'zzz') parts.push('<span class="badge b-amber">' + t('미확인 코드 1', 'Unconfirmed 1') + '</span>');
-  if (g.id === 'genshin') parts.push('<span class="badge b-amber">' + t('미확인 코드 1', 'Unconfirmed 1') + '</span>');
-  if (g.id === 'ba') parts.push('<span class="badge b-amber">' + t('JP 적용 미확인 [추정]', 'JP use unconfirmed [est.]') + '</span>');
-  parts.push('<span class="badge b-soft">' + t('상세 보기', 'Details') + '</span>');
-  return parts.join('');
+  if (today.length) return '<span class="badge b-red">' + t('오늘 만료 ', 'Expires today ') + today.length + '</span>';
+  if (urg.length) return '<span class="badge b-amber">' + t('만료 임박 ', 'Expiring soon ') + urg.length + '</span>';
+  return '';
+}
+function pendingHTML(g){
+  const n = activeCodeCount(g);
+  const pair = lang === 'en' ? PENDING_SUM[g.id].en : PENDING_SUM[g.id].ko;
+  const codePhrase = lang === 'en' ? (n + (n === 1 ? ' active code' : ' active codes')) : (n + '종');
+  const l2 = pair[1].replace('{code}', codePhrase);
+  return '<article class="ccard" data-game="' + g.id + '" style="' + gameVars(g) + '" data-open-game="' + g.id + '" tabindex="0" role="button" aria-label="' + esc(L(g.name) + ' ' + t('상세 보기', 'details')) + '">' +
+    emblemHTML(g) +
+    '<div class="cc-body">' +
+      '<div class="cc-head"><h3 class="cc-name">' + escRich(L(g.name)) + '</h3><span class="ver">' + escRich(L(g.version)) + '</span>' + pendingBadge(g) + '</div>' +
+      '<p class="cc-sum"><span class="cc-l1">' + escRich(pair[0]) + '</span><span class="cc-l2">' + escRich(l2) + '</span></p>' +
+    '</div>' +
+    '<span class="chev">' + SVG_CHEV + '</span>' +
+  '</article>';
 }
 function renderOverview(){
   const el = document.getElementById('view-overview');
-  el.innerHTML = '<div class="grid">' + GAMES.map(function(g){
-    const rows = cardRows(g).map(function(r){
-      return '<div class="gc-row"><span class="k">' + esc(L(r.k)) + '</span><span class="v">' + r.v + '</span></div>';
-    }).join('');
-    return '<article class="gcard" data-game="' + g.id + '" style="' + gameVars(g) + '" data-open-game="' + g.id + '" tabindex="0" role="button" aria-label="' + esc(L(g.name) + ' ' + t('상세 보기', 'details')) + '">' +
-      '<div class="gc-head">' + emblemHTML(g) +
-        '<div class="gc-title"><div class="gc-name"><h3>' + esc(L(g.name)) + '</h3><span class="ver">' + esc(L(g.version)) + '</span></div>' +
-        '<p class="gc-pub">' + esc(L(g.pubLine)) + '</p></div>' +
-        '<span class="chev">' + SVG_CHEV + '</span>' +
-      '</div>' +
-      '<p class="gc-dna">' + esc(L(g.dna)) + '</p>' +
-      '<div class="gc-rows">' + rows + '</div>' +
-      '<div class="gc-foot">' + cardFoot(g) + '</div>' +
-    '</article>';
-  }).join('') + '</div>';
+  const bannerItems = BANNERS.map(function(b){
+    const g = byId(b.id);
+    return g ? bannerHTML(b, g) : '';
+  }).join('');
+  const pendingItems = PENDING_IDS.map(function(id){
+    const g = byId(id);
+    return g ? pendingHTML(g) : '';
+  }).join('');
+  el.innerHTML =
+    '<div class="sec-head ov-head"><h2>' + t('바로 열기 · 전용 대시보드', 'Open now · Dashboards') + '</h2><p>' + t('완성 3종', '3 ready') + '</p></div>' +
+    '<div class="banners">' + bannerItems + '</div>' +
+    '<div class="sec-head ov-head"><h2>' + t('준비 중 · 곧 추가', 'Coming soon') + '</h2><p>' + t('블루 아카이브 · 원신 · 붕괴3rd', 'Blue Archive · Genshin · HI3') + '</p></div>' +
+    '<div class="ccards">' + pendingItems + '</div>';
 }
 
 /* ============================================================
@@ -1073,11 +1128,11 @@ function schedItemHTML(it){
   }
   const date = fmtRange(it.start, it.end);
   return '<div class="titem' + (st === 'ended' ? ' ended' : '') + '">' +
-    '<div class="t-top"><span class="kind">' + esc(L(KIND[it.kind] || KIND.notice)) + '</span>' +
+    '<div class="t-top"><span class="kind">' + escRich(L(KIND[it.kind] || KIND.notice)) + '</span>' +
       '<span class="badge ' + stCls + '">' + stLabel + '</span>' + dday + srcBadge(it.src) + '</div>' +
-    '<p class="t-title">' + esc(L(it.name)) + '</p>' +
-    (it.detail ? '<p class="t-sub">' + esc(L(it.detail)) + '</p>' : '') +
-    (date ? '<p class="t-date">' + SVG_CLOCK + esc(date) + '</p>' : '') +
+    '<p class="t-title">' + escRich(L(it.name)) + '</p>' +
+    (it.detail ? '<p class="t-sub">' + escRich(L(it.detail)) + '</p>' : '') +
+    (date ? '<p class="t-date">' + SVG_CLOCK + escRich(date) + '</p>' : '') +
   '</div>';
 }
 function sortedItems(list){
@@ -1093,7 +1148,7 @@ function sortedItems(list){
 }
 function scheduleGroupHTML(g){
   let html = '<div class="tgroup" data-game="' + g.id + '" style="' + gameVars(g) + '">' +
-    '<div class="tgroup-head">' + emblemHTML(g, 'sm') + '<h3>' + esc(L(g.name)) + '</h3><span class="ver">' + esc(L(g.version)) + '</span></div>';
+    '<div class="tgroup-head">' + emblemHTML(g, 'sm') + '<h3>' + escRich(L(g.name)) + '</h3><span class="ver">' + escRich(L(g.version)) + '</span></div>';
   const items = sortedItems(combineItems(g));
   html += '<div class="tlist">' + items.map(schedItemHTML).join('') + '</div>';
   if (g.id === 'ba' && g.jp){
@@ -1137,15 +1192,15 @@ function codeRowHTML(g, c){
     '<button type="button" class="chk" role="checkbox" aria-checked="' + checked + '" data-chk="' + esc(key) + '" aria-label="' + esc(c.code + ' ' + t('사용 완료 체크', 'mark as used')) + '"><span class="box"></span></button>' +
     '<div class="code-main">' +
       '<div class="code-line"><code class="code-pill" data-pill>' + esc(c.code) + '</code>' + badges + '</div>' +
-      '<p class="code-reward">' + esc(L(c.reward)) + '</p>' +
-      (c.note ? '<p class="code-note">' + esc(L(c.note)) + '</p>' : '') +
+      '<p class="code-reward">' + escRich(L(c.reward)) + '</p>' +
+      (c.note ? '<p class="code-note">' + escRich(L(c.note)) + '</p>' : '') +
     '</div>' +
   '</div>';
 }
 function codePageLink(g, page){
   const p = page || g.codePage;
   if (!p || !p.url) return '';
-  return '<a class="link-btn" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(L(p.label)) + SVG_EXT + '</a>';
+  return '<a class="link-btn" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + escRich(L(p.label)) + SVG_EXT + '</a>';
 }
 function groupCountText(g, list){
   const codes = list || g.codes;
@@ -1184,11 +1239,11 @@ function renderCodes(){
     const cnt = groupCountText(g, list);
     html += '<div class="code-group" data-game="' + g.id + '" style="' + gameVars(g) + '">' +
       '<div class="cg-head">' + emblemHTML(g) +
-        '<div class="cg-title"><div class="cg-name"><h3>' + esc(L(g.name)) + '</h3><span class="ver">' + esc(L(g.version)) + '</span></div>' +
+        '<div class="cg-title"><div class="cg-name"><h3>' + escRich(L(g.name)) + '</h3><span class="ver">' + escRich(L(g.version)) + '</span></div>' +
         '<p class="cg-cnt" data-group-count="' + g.id + '">' + esc(cnt) + '</p></div>' +
         codePageLink(g) +
       '</div>';
-    if (g.codeNote) html += '<div class="note-box">' + esc(L(g.codeNote)) + '</div>';
+    if (g.codeNote) html += '<div class="note-box">' + escRich(L(g.codeNote)) + '</div>';
     if (!list.length && !g.codeNote) html += '<div class="note-box">' + t('활성 코드 없음', 'No active codes') + '</div>';
     if (list.length) html += list.map(function(c){ return codeRowHTML(g, c); }).join('');
     html += '</div>';
@@ -1232,16 +1287,16 @@ function renderGuides(){
       'What each of the six games asks you to focus on. Phase 2 will add per-game deep guides (per-banner builds, teams, weekly chores).') + '</p>' +
   '</div><div class="grid">';
   GAMES.forEach(function(g){
-    const points = g.guide.points.map(function(p){ return '<li>' + esc(L(p)) + '</li>'; }).join('');
+    const points = g.guide.points.map(function(p){ return '<li>' + escRich(L(p)) + '</li>'; }).join('');
     const links = g.guide.links.map(function(l){
-      return '<a class="link-chip" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(L(l.label)) + SVG_EXT + '</a>';
+      return '<a class="link-chip" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + escRich(L(l.label)) + SVG_EXT + '</a>';
     }).join('');
     html += '<article class="gcard static" data-game="' + g.id + '" style="' + gameVars(g) + '">' +
       '<div class="gc-head">' + emblemHTML(g) +
-        '<div class="gc-title"><div class="gc-name"><h3>' + esc(L(g.name)) + '</h3><span class="ver">' + esc(L(g.version)) + '</span></div>' +
-        '<p class="gc-pub">' + esc(L(g.pubLine)) + '</p></div>' +
+        '<div class="gc-title"><div class="gc-name"><h3>' + escRich(L(g.name)) + '</h3><span class="ver">' + escRich(L(g.version)) + '</span></div>' +
+        '<p class="gc-pub">' + escRich(L(g.pubLine)) + '</p></div>' +
       '</div>' +
-      '<p class="gc-dna">' + esc(L(g.dna)) + '</p>' +
+      '<p class="gc-dna">' + escRich(L(g.dna)) + '</p>' +
       '<ul class="gpoints">' + points + '</ul>' +
       '<div class="glinks">' + links + '</div>' +
     '</article>';
@@ -1255,10 +1310,20 @@ function renderGuides(){
    ============================================================ */
 function renderFooter(){
   const el = document.getElementById('appFooter');
+  const nw = function(x){ return '<span class="nw">' + x + '</span>'; };
+  const notices = [
+    '© SHIFT UP Corp. ' + nw('All Rights Reserved.'),
+    '© HoYoverse. All rights reserved. Genshin Impact is a trademark of HoYoverse.',
+    'Zenless Zone Zero © HOYOVERSE. ' + nw('All rights reserved.'),
+    'Copyright © COGNOSPHERE. ' + nw('All Rights Reserved.'),
+    '© 2021 NEXON Korea Corp. &amp; NEXON Games Co., Ltd. ' + nw('All Rights Reserved.'),
+    '© HYPERGRYPH © Yostar',
+    '© 2017 Hypergryph Co., Ltd. © 2019 YOSTAR LIMITED. ' + nw('All Rights Reserved.')
+  ];
   el.innerHTML =
     '<p class="foot-strong">' + t('비공식 팬 프로젝트입니다. 각 게임의 로고·이미지·공지 원문의 저작권은 원 권리자에게 있습니다.',
       'Unofficial fan project. All game logos, images, and notices belong to their respective rights holders.') + '</p>' +
-    '<p class="foot-copy">© SHIFT UP Corp. All Rights Reserved. · © HoYoverse. All rights reserved. Genshin Impact is a trademark of HoYoverse. · Zenless Zone Zero © HOYOVERSE. All rights reserved. · Copyright © COGNOSPHERE. All Rights Reserved. · © 2021 NEXON Korea Corp. &amp; NEXON Games Co., Ltd. All Rights Reserved. · © HYPERGRYPH © Yostar · © 2017 Hypergryph Co., Ltd. © 2019 YOSTAR LIMITED. All Rights Reserved.</p>' +
+    '<p class="foot-copy">' + notices.map(function(x){ return '<span>' + x + '</span>'; }).join(' ') + '</p>' +
     '<div class="foot-meta"><span><b>' + t('최종 확인', 'Last verified') + ': 2026-12-29</b> (' + t('조사 기준 시각 14:31 KST', 'snapshot 14:31 KST') + ')</span>' +
     '<span>' + t('리딤코드는 기준 시각에 활성으로 보도된 값이며, 실제 교환·만료 여부는 게임 내에서 확인하세요.',
       'Codes were reported active at the snapshot time; actual validity can change in-game.') + '</span></div>';
@@ -1275,9 +1340,9 @@ function modalItems(obj, listName){
     const date = fmtRange(it.start, it.end);
     return '<div class="brow">' +
       '<div class="btop"><span class="badge ' + stCls + '">' + stLabel + '</span>' + srcBadge(it.src) + '</div>' +
-      '<p class="bname">' + esc(L(it.name)) + '</p>' +
-      (it.detail ? '<p class="bmeta">' + esc(L(it.detail)) + '</p>' : '') +
-      (date ? '<p class="bdate">' + esc(date) + '</p>' : '') +
+      '<p class="bname">' + escRich(L(it.name)) + '</p>' +
+      (it.detail ? '<p class="bmeta">' + escRich(L(it.detail)) + '</p>' : '') +
+      (date ? '<p class="bdate">' + escRich(date) + '</p>' : '') +
     '</div>';
   }).join('');
 }
@@ -1309,15 +1374,15 @@ function modalBodyHTML(g){
   html += '<div class="m-section"><div class="m-h"><span>' + t('이벤트 · 무료 보상', 'Events · Free rewards') + '</span></div>' +
     '<div class="m-list">' + (modalItems(obj, 'events') || '') + '</div></div>';
   html += '<div class="m-section"><div class="m-h"><span>' + t('리딤코드', 'Redemption codes') + '</span>' + codePageLink(g, page) + '</div>';
-  if (g.codeNote) html += '<div class="note-box">' + esc(L(g.codeNote)) + '</div>';
+  if (g.codeNote) html += '<div class="note-box">' + escRich(L(g.codeNote)) + '</div>';
   if (codes.length) html += '<div class="m-codes">' + codes.map(function(c){ return codeRowHTML(g, c); }).join('') + '</div>';
   else html += '<div class="note-box">' + t('활성 코드 없음', 'No active codes') + '</div>';
   html += '</div>';
   html += '<div class="m-section"><div class="m-h"><span>' + t('공략 포인트', 'Guide points') + '</span></div>' +
-    '<div class="m-guide"><ul class="gpoints">' + g.guide.points.map(function(p){ return '<li>' + esc(L(p)) + '</li>'; }).join('') + '</ul></div></div>';
+    '<div class="m-guide"><ul class="gpoints">' + g.guide.points.map(function(p){ return '<li>' + escRich(L(p)) + '</li>'; }).join('') + '</ul></div></div>';
   html += '<div class="m-section"><div class="m-h"><span>' + t('공식 · 신뢰 링크', 'Official · trusted links') + '</span></div>' +
     '<div class="m-links">' + g.guide.links.map(function(l){
-      return '<a class="link-chip" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(L(l.label)) + SVG_EXT + '</a>';
+      return '<a class="link-chip" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + escRich(L(l.label)) + SVG_EXT + '</a>';
     }).join('') + '</div></div>';
   return html;
 }
@@ -1328,8 +1393,8 @@ function renderModal(){
   sheet.setAttribute('style', gameVars(g));
   const title = document.getElementById('modalTitle');
   title.innerHTML = emblemHTML(g) +
-    '<div class="st-text"><h2 id="modalTitleText">' + esc(L(g.name)) + ' <span class="ver">' + esc(L(g.version)) + '</span></h2>' +
-    '<p>' + esc(L(g.pubLine)) + '</p></div>';
+    '<div class="st-text"><h2 id="modalTitleText">' + escRich(L(g.name)) + ' <span class="ver">' + escRich(L(g.version)) + '</span></h2>' +
+    '<p>' + escRich(L(g.pubLine)) + '</p></div>';
   document.getElementById('modalBody').innerHTML = modalBodyHTML(g);
 }
 function openModal(id){
