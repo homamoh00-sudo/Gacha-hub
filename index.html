@@ -1005,6 +1005,9 @@ function cardFoot(g){
   if (g.id === 'ak'){
     parts.push('<a class="card-link" href="./arknights/" data-stop>' + t('명일방주 전용 대시보드', 'Arknights dashboard') + SVG_EXT + '</a>');
   }
+  if (g.id === 'zzz'){
+    parts.push('<a class="card-link" href="./zzz/" data-stop>' + t('젠존제 전용 대시보드', 'Zenless Zone Zero dashboard') + SVG_EXT + '</a>');
+  }
   if (g.id === 'ba'){
     parts.push('<div class="seg-row"><div class="seg" role="group" aria-label="' + esc(t('블루 아카이브 서버', 'Blue Archive region')) + '">' +
       '<button type="button" data-ba-region="kr" aria-pressed="' + (baRegion === 'kr') + '">' + t('한섭·GL', 'KR · GL') + '</button>' +
@@ -1295,6 +1298,9 @@ function modalBodyHTML(g){
   }
   if (g.id === 'ak'){
     html += '<div class="m-section"><a class="dash-btn" href="./arknights/" data-stop>' + t('명일방주 전용 대시보드', 'Arknights dashboard') + SVG_EXT + '</a></div>';
+  }
+  if (g.id === 'zzz'){
+    html += '<div class="m-section"><a class="dash-btn" href="./zzz/" data-stop>' + t('젠존제 전용 대시보드', 'Zenless Zone Zero dashboard') + SVG_EXT + '</a></div>';
   }
   html += '<div class="m-section"><div class="m-h"><span>' + t('픽업', 'Pickup banners') + '</span>' + (isBA && baRegion === 'jp' ? '<span class="m-h-sub">' + t('일섭(JP) 미래시', 'JP future sight') + '</span>' : '') + '</div>' +
     '<div class="m-list">' + (modalItems(obj, 'pickups') || '') + '</div></div>';

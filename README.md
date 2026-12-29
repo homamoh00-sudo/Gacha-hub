@@ -1,8 +1,8 @@
-# Gacha Update Hub · Arknights Dashboard
+# Gacha Update Hub · Arknights & Zenless Zone Zero Dashboards
 
-Unofficial fan project — a single-page hub that gathers pickup banners, maintenance, events and redemption codes for six subculture gacha games (NIKKE · Genshin Impact · Blue Archive · Zenless Zone Zero · Honkai Impact 3rd · Arknights), plus a dedicated Arknights dashboard.
+Unofficial fan project — a single-page hub that gathers pickup banners, maintenance, events and redemption codes for six subculture gacha games (NIKKE · Genshin Impact · Blue Archive · Zenless Zone Zero · Honkai Impact 3rd · Arknights), plus dedicated Arknights and Zenless Zone Zero dashboards.
 
-비공식 팬 프로젝트입니다. 서브컬처 게임 6종(니케 · 원신 · 블루 아카이브 · 젠존제 · 붕괴3rd · 명일방주)의 픽업 · 점검 · 이벤트 · 리딤코드를 한 화면에 정리한 허브와, 명일방주 전용 대시보드를 제공합니다.
+비공식 팬 프로젝트입니다. 서브컬처 게임 6종(니케 · 원신 · 블루 아카이브 · 젠존제 · 붕괴3rd · 명일방주)의 픽업 · 점검 · 이벤트 · 리딤코드를 한 화면에 정리한 허브와, 명일방주 · 젠레스 존 제로 전용 대시보드를 제공합니다.
 
 ## Structure
 
@@ -11,6 +11,8 @@ Unofficial fan project — a single-page hub that gathers pickup banners, mainte
 | `index.html` | 종합 허브 (Hub) — overview, schedule, redemption codes, guides |
 | `arknights/index.html` | 명일방주 업데이트 대시보드 v1.0.0 (KR · Global) |
 | `arknights/assets/` | 명일방주 배너 · 오퍼레이터 이미지 7장 |
+| `zzz/index.html` | 젠레스 존 제로 업데이트 대시보드 v1.0.0 (Global · Asia) |
+| `zzz/assets/` | 젠존제 배너 이미지 4장 |
 | `wrangler.jsonc` | Cloudflare Workers Static Assets 설정 |
 
 ## Deploy

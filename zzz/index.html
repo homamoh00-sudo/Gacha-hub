@@ -1,0 +1,2168 @@
+<!doctype html>
+<!--
+  젠레스 존 제로 업데이트 대시보드 v1.0.0 (웹 배포본)
+  - 외부 요청 0 (CSS/JS/폰트/이미지 모두 내장 · assets/ 상대경로)
+  - 글로벌(Asia) 서버 · UTC+9(KST) 기준
+  - #hubLink: 종합 허브(../)로 이동하는 상대경로 링크
+-->
+<html lang="ko" data-wide data-view="simple">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>젠레스 존 제로 업데이트 대시보드</title>
+  <style>
+    :root {
+      --bg: #F2F3F0;
+      --bg-2: #E7E9E3;
+      --card: #FFFFFF;
+      --card-2: #F7F8F4;
+      --ink: #111315;
+      --ink-2: #2A2E33;
+      --muted: #565C63;
+      --line: #DDE0DA;
+      --line-2: #C3C8BF;
+      --lime: #C8F900;
+      --lime-ink: #354500;
+      --lime-soft: #F1FCC4;
+      --lime-line: #C4DE63;
+      --ok: #146C43;
+      --ok-soft: #E4F3EA;
+      --info: #1F5A86;
+      --danger: #A8221A;
+      --shadow: 0 1px 2px rgba(17, 19, 21, .06), 0 5px 16px rgba(17, 19, 21, .07);
+      --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --font-cond: "Barlow Condensed", "Pretendard", -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: linear-gradient(180deg, #F8F9F6 0%, var(--bg) 30%, var(--bg-2) 100%);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.38;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    button { font: inherit; color: inherit; }
+    a { color: inherit; }
+    img { max-width: 100%; }
+
+    .app {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 10px 12px calc(30px + env(safe-area-inset-bottom));
+    }
+    @media (min-width: 900px) {
+      html[data-view="simple"] .app { max-width: 820px; }
+      html[data-view="full"] .app { max-width: 1180px; }
+    }
+
+    html[data-view="full"] .s-only { display: none !important; }
+    html[data-view="simple"] .f-only { display: none !important; }
+
+    /* ---------- Header ---------- */
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 0 6px; }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-mark { width: 24px; height: 24px; flex: 0 0 auto; border-radius: 6px; }
+    .brand-short { display: none; }
+    .brand-mini { display: none; }
+    @media (max-width: 430px) {
+      .brand-full { display: none; }
+      .brand-short { display: inline; }
+      html[lang="en"] .brand-short { display: none; }
+      html[lang="en"] .brand-mini { display: inline; }
+    }
+    .topbar-right { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+    .view-chip { display: inline-flex; align-items: center; border: 1px solid var(--ink); background: #fff; border-radius: 999px; padding: 3px; gap: 2px; cursor: pointer; min-height: 44px; }
+    .vm-seg { padding: 0 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; color: var(--muted); line-height: 1.3; min-height: 36px; display: inline-flex; align-items: center; }
+    .vm-seg.on { background: var(--ink); color: var(--lime); }
+    .lang-chip { min-width: 44px; height: 44px; padding: 0 8px; border-radius: 999px; border: 1px solid var(--ink); background: #fff; font-family: var(--font-cond); font-weight: 800; font-size: 14px; letter-spacing: .04em; cursor: pointer; }
+    .page-no { font-family: var(--font-cond); font-size: 13px; font-weight: 800; color: var(--ink-2); letter-spacing: .05em; min-width: 46px; text-align: right; }
+
+    /* ---------- Notice banner (street dark bar) ---------- */
+    .notice-banner { width: 100%; display: flex; align-items: center; gap: 8px; padding: 8px 12px; min-height: 42px; margin: 2px 0 8px; border: 1px solid var(--ink); background: var(--ink); border-radius: 12px; font-size: 12px; font-weight: 700; color: #F2F3F0; cursor: pointer; text-align: left; }
+    .notice-dot { width: 8px; height: 8px; background: var(--lime); flex: 0 0 auto; transform: rotate(45deg); }
+    .notice-badge { font-family: var(--font-cond); font-weight: 800; background: var(--lime); color: var(--ink); border-radius: 5px; padding: 1px 7px; font-size: 12px; line-height: 1.4; flex: 0 0 auto; letter-spacing: .04em; }
+    .notice-txt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .notice-chev { font-size: 11px; color: var(--lime); flex: 0 0 auto; font-weight: 800; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 2px 2px; }
+    .season-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: var(--lime-soft); border: 1px solid var(--lime-line); color: var(--lime-ink); font-size: 11px; font-weight: 800; max-width: 100%; line-height: 1.35; }
+    .season-pill::before { content: ""; width: 7px; height: 7px; background: var(--ink); transform: rotate(45deg); flex: 0 0 auto; }
+    .tz-note { display: block; font-size: 11px; color: var(--muted); margin-top: 5px; line-height: 1.4; }
+    .tz-local { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 1px; letter-spacing: 0; }
+    .hero-line { display: flex; align-items: baseline; gap: 8px; margin-top: 7px; }
+    .hero h1 { margin: 0; font-size: 23px; line-height: 1.2; letter-spacing: -.03em; font-weight: 800; }
+    .hero h1 .hl { background: var(--lime); color: var(--ink); padding: 0 5px; border-radius: 5px; }
+    @media (min-width: 700px) { .hero h1 { font-size: 29px; } }
+    .hero-sub { margin: 4px 0 0; font-size: 12px; color: var(--muted); line-height: 1.42; }
+    .dday-strip { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 9px; }
+    .dd-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; min-height: 28px; border-radius: 999px; background: #fff; border: 1px solid var(--line-2); font-size: 11px; font-weight: 700; color: var(--ink-2); }
+    .dd-chip b { font-family: var(--font-cond); font-size: 13.5px; color: var(--ink); letter-spacing: .03em; }
+    .dd-chip.hot { background: var(--ink); border-color: var(--ink); color: #F2F3F0; }
+    .dd-chip.hot b { color: var(--lime); }
+    .dd-chip.ended { opacity: .5; }
+
+    /* ---------- Tabs ---------- */
+    .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 2px solid var(--ink); margin: 11px 0 12px; position: sticky; top: 0; z-index: 20; background: rgba(242, 243, 240, .95); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .tab-btn { appearance: none; border: 0; background: none; border-bottom: 4px solid transparent; margin-bottom: -2px; padding: 7px 2px 7px; min-height: 52px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--ink-2); min-width: 0; }
+    .tab-btn .num { font-family: var(--font-cond); font-size: 11px; letter-spacing: .08em; color: var(--muted); font-weight: 800; line-height: 1.1; padding: 0 5px; border-radius: 4px; }
+    .tab-btn .lbl { font-size: 11px; font-weight: 700; line-height: 1.2; white-space: nowrap; letter-spacing: -.02em; }
+    html[lang="en"] .tab-btn .lbl { font-size: 9.5px; letter-spacing: 0; }
+    .tab-btn.active { color: var(--ink); border-bottom-color: var(--lime); }
+    .tab-btn.active .num { background: var(--ink); color: var(--lime); }
+    .tab-btn.active .lbl { font-weight: 800; }
+
+    .panel-view { display: none; }
+    .panel-view.active { display: block; animation: fade .16s ease; }
+    @keyframes fade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+    /* ---------- Section heads ---------- */
+    .s-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 14px 2px 8px; }
+    .s-head:first-child { margin-top: 4px; }
+    .s-head h3 { margin: 0; font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; display: flex; align-items: center; gap: 7px; }
+    .s-head h3::before { content: ""; width: 8px; height: 8px; background: var(--lime); border: 1.5px solid var(--ink); flex: 0 0 auto; }
+    .s-head-meta { font-family: var(--font-cond); font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: .04em; white-space: nowrap; }
+
+    /* ---------- Next card (simple) ---------- */
+    .next-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 2px 12px; margin-top: 2px; box-shadow: var(--shadow); }
+    .next-row { display: flex; align-items: center; gap: 9px; padding: 8px 0; min-height: 46px; cursor: pointer; width: 100%; border: 0; background: none; text-align: left; }
+    .next-row + .next-row { border-top: 1px dashed var(--line); }
+    .next-k { font-family: var(--font-cond); font-size: 11px; font-weight: 800; letter-spacing: .05em; color: var(--ink); background: var(--lime); border-radius: 5px; padding: 2px 6px; flex: 0 0 auto; white-space: nowrap; }
+    .next-t { flex: 1; min-width: 0; font-size: 12.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .next-d { font-family: var(--font-cond); font-size: 13px; font-weight: 800; color: var(--ink); flex: 0 0 auto; white-space: nowrap; }
+
+    /* ---------- Summary rows ---------- */
+    .s-row { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 10px 12px; margin-top: 8px; background: #fff; border: 1px solid var(--line); border-radius: 14px; cursor: pointer; text-align: left; box-shadow: var(--shadow); }
+    .s-row .sr-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .sr-title { font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; }
+    .sr-sub { font-size: 11.5px; color: var(--muted); }
+    .sr-val { font-family: var(--font-cond); font-size: 14px; font-weight: 800; color: var(--lime-ink); white-space: nowrap; }
+    .sr-arrow { color: var(--muted); font-size: 12px; transition: transform .15s ease; flex: 0 0 auto; }
+    .s-row[aria-expanded="true"] .sr-arrow { transform: rotate(180deg); }
+
+    .wish-sum { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 9px 12px; margin-top: 8px; background: var(--ink); color: #F2F3F0; border-radius: 14px; font-size: 12px; }
+    .wish-sum b { font-family: var(--font-cond); font-size: 15px; color: var(--lime); letter-spacing: .02em; }
+    .wish-sum .ws-sub { color: #B9BEC3; font-size: 11px; }
+
+    /* ---------- Banner cards ---------- */
+    .banners { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+    html[data-view="full"] .banners { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    @media (min-width: 760px) { html[data-view="full"] .banners { gap: 12px; } }
+
+    .bcard { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; min-width: 0; }
+    .bcard-media { position: relative; aspect-ratio: 16 / 9; background: var(--ink); overflow: hidden; cursor: zoom-in; border: 0; padding: 0; display: block; width: 100%; }
+    .bcard-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .bcard-ph { aspect-ratio: 16 / 9; position: relative; background: radial-gradient(120% 130% at 100% 0%, #3D4A00 0%, #1B1E22 52%, #111315 100%); color: #fff; padding: 12px 14px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+    .ph-emblem { position: absolute; right: -14px; top: -10px; width: 130px; height: 130px; opacity: .2; color: var(--lime); }
+    .ph-big { position: absolute; left: 14px; top: 50%; transform: translateY(-64%); font-family: var(--font-cond); font-weight: 800; font-size: 104px; line-height: 1; color: rgba(200, 249, 0, .14); letter-spacing: .02em; pointer-events: none; }
+    html[data-view="full"] .ph-big { font-size: 58px; left: 8px; }
+    .ph-r { position: relative; font-family: var(--font-cond); font-size: 12px; font-weight: 800; color: var(--lime); letter-spacing: .1em; }
+    .ph-n { position: relative; font-size: 17px; font-weight: 800; letter-spacing: -.01em; margin-top: 2px; line-height: 1.25; text-shadow: 0 1px 8px rgba(0,0,0,.4); }
+
+    .bdgs { position: absolute; left: 8px; top: 8px; display: flex; gap: 5px; flex-wrap: wrap; z-index: 2; max-width: calc(100% - 16px); }
+    .bdg { display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-cond); font-weight: 800; font-size: 13px; letter-spacing: .02em; line-height: 1; padding: 5px 8px; border-radius: 7px; background: var(--lime); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.28); white-space: nowrap; }
+    .bdg.new { background: var(--ink); color: var(--lime); border: 1px solid var(--lime); }
+    .bdg.free { background: var(--ink); color: var(--lime); border: 1px solid var(--lime); }
+    .bdg.soon { background: #fff; color: var(--ink); border: 1px solid var(--ink); }
+    .bdg.unc { background: #fff; color: var(--lime-ink); font-size: 11.5px; border: 1px solid var(--lime-line); box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+    .bdg.gray { background: #565C63; color: #fff; }
+    .src-tag { position: absolute; right: 8px; top: 8px; z-index: 2; font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 999px; background: rgba(255, 255, 255, .92); color: var(--ink); line-height: 1.3; }
+
+    .bcard-body { padding: 11px 13px 13px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+    .b-title { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -.015em; line-height: 1.3; }
+    .b-agent { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 15px; font-weight: 800; line-height: 1.3; }
+    .b-agent .rank { font-family: var(--font-cond); font-weight: 800; background: var(--ink); color: var(--lime); border-radius: 5px; padding: 1px 5px; font-size: 12px; letter-spacing: .02em; }
+    .b-rate { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .b-rate b { color: var(--ink-2); }
+    .chip { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 800; border: 1px solid var(--line-2); color: var(--ink-2); background: #fff; white-space: nowrap; line-height: 1.5; }
+    .chip.lime { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+    .chip.dark { background: var(--ink); border-color: var(--ink); color: var(--lime); }
+    .b-meta { display: flex; flex-direction: column; gap: 4px; margin-top: 2px; }
+    .b-period { display: flex; gap: 6px; align-items: baseline; font-size: 12.5px; font-weight: 700; color: var(--ink-2); line-height: 1.4; }
+    .b-period .k { font-size: 10.5px; font-weight: 800; color: var(--lime-ink); flex: 0 0 auto; }
+    .b-cond { font-size: 11.5px; color: var(--ink-2); background: var(--lime-soft); border: 1px solid var(--lime-line); border-radius: 8px; padding: 5px 8px; line-height: 1.38; }
+    .b-src { font-size: 10.5px; color: var(--muted); line-height: 1.4; }
+    .b-src a, .e-src a { color: var(--info); text-decoration: underline; text-underline-offset: 2px; }
+    .b-actions { display: flex; gap: 6px; margin-top: 6px; }
+    .wish-btn { flex: 1; min-height: 44px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; border: 1px solid var(--line-2); background: #fff; border-radius: 11px; font-size: 12.5px; font-weight: 800; color: var(--ink-2); cursor: pointer; }
+    .wish-btn svg { width: 15px; height: 15px; flex: 0 0 auto; }
+    .wish-btn.wish[aria-pressed="true"] { background: var(--lime); border-color: var(--ink); color: var(--ink); }
+    .wish-btn.skip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+    /* Full view: poster density (2x2 grid even on phone) */
+    html[data-view="full"] .bcard-body { padding: 8px 9px 9px; gap: 3px; }
+    html[data-view="full"] .b-title { font-size: 11.5px; line-height: 1.28; }
+    html[data-view="full"] .b-agent { font-size: 11.5px; gap: 4px; }
+    html[data-view="full"] .b-agent .rank { font-size: 9.5px; padding: 0 4px; }
+    html[data-view="full"] .b-rate { font-size: 10px; }
+    html[data-view="full"] .b-period { font-size: 10px; }
+    html[data-view="full"] .b-period .k { display: none; }
+    html[data-view="full"] .b-cond { font-size: 9.5px; padding: 3px 5px; }
+    html[data-view="full"] .b-src { display: none; }
+    html[data-view="full"] .b-meta .tz-local { font-size: 9px; }
+    html[data-view="full"] .b-actions { margin-top: 4px; gap: 4px; }
+    html[data-view="full"] .wish-btn { min-height: 44px; font-size: 10.5px; gap: 3px; padding: 0 2px; border-radius: 9px; }
+    html[data-view="full"] .wish-btn svg { width: 12px; height: 12px; }
+    html[data-view="full"] .bdgs { left: 6px; top: 6px; gap: 3px; }
+    html[data-view="full"] .bdg { font-size: 11px; padding: 3px 5px; border-radius: 6px; }
+    html[data-view="full"] .bdg.unc { font-size: 9.5px; }
+    html[data-view="full"] .src-tag { font-size: 8px; padding: 2px 5px; right: 6px; top: 6px; }
+    html[data-view="full"] .chip { font-size: 9px; padding: 0 4px; }
+    html[data-view="full"] .ph-r { font-size: 10px; }
+    html[data-view="full"] .ph-n { font-size: 13px; }
+    html[data-view="full"] .bcard-ph { padding: 8px 9px; }
+    html[data-view="full"] .ph-emblem { width: 84px; height: 84px; }
+
+    html[data-view="simple"] .bcard.extra { display: none; }
+    html[data-view="simple"] #bannersUpcoming.s-open .bcard { display: flex; }
+    #upWrap { display: none; }
+    #upWrap.s-open { display: block; }
+    html[data-view="full"] #upWrap { display: none !important; }
+
+    /* ---------- Rules card ---------- */
+    .rule-list { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .rule-list li { display: flex; gap: 8px; font-size: 12.5px; line-height: 1.45; color: var(--ink-2); }
+    .rule-list .fi { flex: 0 0 auto; font-family: var(--font-cond); font-weight: 800; font-size: 11px; color: var(--ink); background: var(--lime); border-radius: 5px; padding: 0 6px; height: 20px; display: inline-flex; align-items: center; letter-spacing: .03em; white-space: nowrap; }
+    .rule-list b { color: var(--ink); }
+
+    /* ---------- Codes ---------- */
+    .code-status { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .code-zero { font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+    .code-pill { font-family: var(--font-cond); font-weight: 800; font-size: 12.5px; background: var(--lime-soft); color: var(--lime-ink); border: 1px solid var(--lime-line); border-radius: 999px; padding: 3px 10px; letter-spacing: .03em; }
+    .code-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 10px; }
+    @media (min-width: 700px) { .code-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .code-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px 11px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .code-card.new { border-color: var(--ink); box-shadow: 0 0 0 2px var(--lime), var(--shadow); }
+    .code-card.used { background: var(--card-2); }
+    .code-card.used .code-pill { opacity: .55; text-decoration: line-through; }
+    .cc-top { display: flex; align-items: center; gap: 8px; justify-content: space-between; flex-wrap: wrap; }
+    .code-btn { border: 0; background: var(--ink); color: var(--lime); font-family: var(--font-mono); font-weight: 700; font-size: 14px; letter-spacing: .01em; border-radius: 9px; padding: 0 11px; min-height: 44px; display: inline-flex; align-items: center; cursor: text; user-select: all; -webkit-user-select: all; }
+    .code-check { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line-2); background: #fff; font-size: 12px; font-weight: 800; cursor: pointer; color: var(--ink-2); }
+    .code-check .chk-box { width: 20px; height: 20px; border-radius: 6px; border: 1.6px solid var(--line-2); display: inline-flex; align-items: center; justify-content: center; color: transparent; }
+    .code-check[aria-pressed="true"] { border-color: var(--ink); background: var(--lime); color: var(--ink); }
+    .code-check[aria-pressed="true"] .chk-box { background: var(--ink); border-color: var(--ink); color: var(--lime); }
+    .chk-box svg { width: 13px; height: 13px; }
+    .cc-reward { font-size: 12px; color: var(--ink-2); line-height: 1.4; }
+    .cc-note { font-size: 11px; color: var(--muted); line-height: 1.4; }
+    .cc-badge { display: inline-flex; align-items: center; font-family: var(--font-cond); font-size: 11.5px; font-weight: 800; padding: 1px 7px; border-radius: 6px; background: var(--ink); color: var(--lime); letter-spacing: .03em; }
+    .cc-badge.unc { background: #fff; color: var(--lime-ink); border: 1px solid var(--lime-line); }
+    .warn-box { margin-top: 8px; background: var(--lime-soft); border: 1px solid var(--lime-line); border-radius: 10px; padding: 8px 10px; font-size: 12px; color: var(--ink-2); line-height: 1.45; }
+    .warn-box b { display: block; font-size: 12.5px; margin-bottom: 2px; color: var(--ink); }
+    .btn-link { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--ink); color: var(--lime); font-size: 13px; font-weight: 800; text-decoration: none; }
+    .btn-link svg { width: 15px; height: 15px; }
+    .expired-box { margin-top: 10px; }
+    .expired-box summary { cursor: pointer; font-size: 12px; font-weight: 800; color: var(--ink-2); min-height: 44px; display: flex; align-items: center; gap: 6px; }
+    .expired-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+    .expired-code { font-family: var(--font-mono); font-size: 11px; color: var(--muted); background: var(--card-2); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; text-decoration: line-through; }
+
+    /* ---------- Generic cards ---------- */
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+    .card-pad { padding: 12px 14px; }
+    .cmodal-note { font-size: 11.5px; color: var(--muted); line-height: 1.5; margin-top: 6px; }
+
+    /* ---------- Endgame ---------- */
+    .cycle-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 7px; }
+    .cycle-tag { font-family: var(--font-cond); font-weight: 800; font-size: 13px; background: var(--ink); color: var(--lime); padding: 3px 8px; border-radius: 6px; letter-spacing: .03em; }
+    .cycle-dates { font-family: var(--font-cond); font-size: 13px; font-weight: 800; color: var(--ink-2); letter-spacing: .02em; }
+    .cycle-left { font-family: var(--font-cond); font-size: 13px; font-weight: 800; color: var(--lime-ink); background: var(--lime-soft); border: 1px solid var(--lime-line); border-radius: 999px; padding: 2px 9px; }
+    .room-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    @media (min-width: 820px) { html[data-view="full"] .room-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } html[data-view="simple"] .room-grid.wide { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .room-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px 11px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px; min-width: 0; transition: border-color .15s ease, opacity .15s ease; }
+    .room-card.hit-weak { border-color: var(--ink); box-shadow: 0 0 0 2px var(--lime), var(--shadow); }
+    .room-card.hit-res { opacity: .45; }
+    .rc-no { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .rc-no .n { font-family: var(--font-cond); font-size: 12.5px; font-weight: 800; letter-spacing: .04em; color: var(--ink); background: var(--lime); padding: 2px 7px; border-radius: 5px; }
+    .rc-no .mode { font-family: var(--font-cond); font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: .04em; }
+    .rc-boss { font-size: 14px; font-weight: 800; letter-spacing: -.01em; line-height: 1.3; }
+    .rc-boss small { display: block; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 0; }
+    .rc-attrs { display: flex; flex-direction: column; gap: 4px; }
+    .attr-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 11px; }
+    .attr-row .k { font-size: 10.5px; font-weight: 800; color: var(--muted); width: 28px; flex: 0 0 auto; }
+    .achip { display: inline-flex; align-items: center; border-radius: 5px; padding: 1px 6px; font-size: 11px; font-weight: 800; line-height: 1.5; white-space: nowrap; border: 1px solid var(--line-2); background: #fff; color: var(--ink-2); }
+    .achip.weak { background: var(--lime); border-color: var(--ink); color: var(--ink); }
+    .achip.resist { background: #ECEEEA; border-color: var(--line-2); color: var(--muted); text-decoration: line-through; }
+    .rc-buff { font-size: 11.5px; line-height: 1.45; color: var(--ink-2); background: var(--card-2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+    .rc-buff b { display: block; font-size: 10.5px; font-weight: 800; color: var(--lime-ink); margin-bottom: 1px; }
+    .rc-bring { font-size: 11px; color: var(--muted); line-height: 1.4; }
+    .rc-bonus { font-size: 11px; color: var(--ink-2); line-height: 1.4; }
+    .da-buffs { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+    .da-buff { display: flex; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; font-size: 11.5px; line-height: 1.42; color: var(--ink-2); box-shadow: var(--shadow); }
+    .da-buff .nm { flex: 0 0 auto; font-weight: 800; font-size: 11.5px; color: var(--ink); background: var(--lime-soft); border: 1px solid var(--lime-line); border-radius: 6px; padding: 1px 7px; height: 22px; display: inline-flex; align-items: center; white-space: nowrap; }
+    .adv-card { background: var(--ink); color: #F2F3F0; border-radius: 14px; padding: 11px 12px; margin-top: 8px; box-shadow: var(--shadow); }
+    .adv-card h4 { margin: 0 0 4px; font-size: 13px; font-weight: 800; color: var(--lime); display: flex; align-items: center; gap: 6px; }
+    .adv-card .adv-boss { font-size: 14px; font-weight: 800; }
+    .adv-card .adv-note { font-size: 11.5px; color: #C9CEC5; line-height: 1.45; margin-top: 4px; }
+    .plain-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px; }
+    .plain-card h4 { margin: 0; font-size: 13.5px; font-weight: 800; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .plain-card p { margin: 0; font-size: 12px; line-height: 1.5; color: var(--ink-2); }
+    .plain-card ul { margin: 0; padding-left: 16px; font-size: 12px; line-height: 1.5; color: var(--ink-2); }
+    .muted-p { font-size: 11px; color: var(--muted) !important; line-height: 1.45 !important; }
+    .next-rot { font-size: 11.5px; color: var(--ink-2); line-height: 1.45; }
+    .next-rot b { color: var(--ink); }
+
+    /* filter */
+    .filter-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px 11px; box-shadow: var(--shadow); }
+    .fgroup { margin-top: 8px; }
+    .fgroup:first-child { margin-top: 0; }
+    .flabel { font-family: var(--font-cond); font-size: 12px; font-weight: 800; letter-spacing: .06em; color: var(--ink); margin: 0 2px 5px; }
+    .fgrid { display: flex; flex-wrap: wrap; gap: 5px; }
+    .fbtn { min-height: 44px; padding: 0 11px; border-radius: 10px; border: 1px solid var(--line-2); background: #fff; font-size: 12.5px; font-weight: 800; color: var(--ink-2); cursor: pointer; }
+    .fbtn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--lime); }
+    .fresult { margin-top: 9px; border-radius: 10px; background: var(--ink); color: #F2F3F0; padding: 9px 11px; font-size: 12px; line-height: 1.5; }
+    .fresult b { color: var(--lime); }
+    .fresult .fr-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: baseline; margin-top: 3px; }
+    .fresult .fr-k { flex: 0 0 auto; font-family: var(--font-cond); font-size: 11.5px; font-weight: 800; letter-spacing: .04em; color: var(--lime); }
+    .fresult .fr-t { flex: 1; min-width: 0; }
+    .fresult .fr-empty { color: #AEB3AB; }
+    .spec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 8px; }
+    @media (min-width: 760px) { .spec-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .spec-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 1px; }
+    .spec-card .sn { font-size: 13px; font-weight: 800; }
+    .spec-card .se { font-family: var(--font-cond); font-size: 11px; font-weight: 800; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
+    .spec-card .sd { font-size: 11px; color: var(--muted); line-height: 1.35; }
+
+    /* ---------- Event cards ---------- */
+    .ecards { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 760px) { html[data-view="full"] .ecards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .ecard { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; min-width: 0; }
+    .ecard-media { aspect-ratio: 16 / 9; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 12px 14px; overflow: hidden; color: #F2F3F0; }
+    .ecard-ph.dark { background: radial-gradient(120% 130% at 0% 0%, #2B3300 0%, #1A1D20 55%, #111315 100%); }
+    .ecard-ph.lime { background: linear-gradient(125deg, #C8F900 0%, #DDFF4D 55%, #F1FCC4 100%); color: var(--ink); }
+    .ecard-ph.steel { background: linear-gradient(125deg, #1C222B 0%, #2C3642 55%, #48566A 100%); }
+    .ecard-ph .ph-emblem { color: currentColor; }
+    .ecard-ph .ph-big { color: rgba(200, 249, 0, .16); }
+    .ecard-ph.lime .ph-big { color: rgba(17, 19, 21, .12); }
+    .ecard-ph .ph-k { position: relative; font-family: var(--font-cond); font-weight: 800; font-size: 13px; letter-spacing: .1em; opacity: .92; }
+    .ecard-ph .ph-t { position: relative; font-size: 19px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; margin-top: 2px; }
+    .ecard-body { padding: 11px 13px 13px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .e-title { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -.015em; line-height: 1.3; }
+    .e-sub { font-size: 11.5px; color: var(--muted); margin-top: -3px; }
+    .e-row { font-size: 12px; color: var(--ink-2); line-height: 1.45; display: flex; gap: 6px; align-items: baseline; }
+    .e-row .k { flex: 0 0 auto; font-size: 10.5px; font-weight: 800; color: var(--lime-ink); }
+    .e-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+    .e-list li { position: relative; padding-left: 12px; font-size: 12px; color: var(--ink-2); line-height: 1.4; }
+    .e-list li::before { content: ""; position: absolute; left: 1px; top: 6px; width: 5px; height: 5px; background: var(--lime); border: 1px solid var(--ink); }
+    .e-list.notes li { font-size: 11px; color: var(--muted); }
+    .e-list.notes li::before { background: var(--line-2); border-color: var(--line-2); }
+    .e-src { font-size: 10.5px; color: var(--muted); line-height: 1.4; }
+
+    #eventsMore { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+    html[data-view="simple"] #eventsMore { display: none; }
+    html[data-view="simple"] #eventsMore.s-open { display: flex; }
+    html[data-view="full"] #eventsMore { margin-top: 12px; }
+    html[data-view="full"] #eventsMoreCards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    #eventsMoreCards { display: flex; flex-direction: column; gap: 10px; }
+
+    /* ---------- Checklist ---------- */
+    .chk-progress-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .chk-title { margin: 0; font-size: 14.5px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
+    .chk-title::before { content: ""; width: 8px; height: 8px; background: var(--lime); border: 1.5px solid var(--ink); }
+    .chk-num { font-family: var(--font-cond); font-size: 17px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+    .p-track { height: 8px; border-radius: 999px; background: #E7E9E3; overflow: hidden; margin-top: 8px; border: 1px solid var(--line); }
+    .p-fill { height: 100%; width: 0%; background: var(--lime); border-radius: 999px; transition: width .2s ease; }
+    .chk-group { margin-top: 12px; }
+    .chk-ghead { display: flex; align-items: center; gap: 8px; margin: 0 2px 6px; }
+    .chk-ghead h4 { flex: 1; margin: 0; font-size: 12.5px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .chk-ghead h4::before { content: ""; width: 7px; height: 7px; background: var(--lime); border: 1.5px solid var(--ink); flex: 0 0 auto; }
+    .chk-gmeta { font-family: var(--font-cond); font-size: 12.5px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+    .chk-list { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+    .chk-item { width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 12px; min-height: 56px; background: #fff; border: 0; border-top: 1px solid var(--line); cursor: pointer; text-align: left; }
+    .chk-item:first-child { border-top: 0; }
+    .chk-box2 { width: 24px; height: 24px; border-radius: 7px; border: 1.6px solid var(--line-2); flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; color: transparent; background: #fff; }
+    .chk-item[aria-pressed="true"] .chk-box2 { background: var(--lime); border-color: var(--ink); color: var(--ink); }
+    .chk-box2 svg { width: 14px; height: 14px; }
+    .chk-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+    .chk-label { font-size: 13.5px; font-weight: 700; line-height: 1.32; }
+    .chk-item[aria-pressed="true"] .chk-label { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line-2); }
+    .chk-sub { font-size: 11px; color: var(--muted); }
+    .mini-link { background: none; border: 0; color: var(--info); font-size: 11.5px; font-weight: 800; cursor: pointer; padding: 0 2px; min-height: 36px; }
+
+    /* ---------- Timeline & links ---------- */
+    .timeline { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 2px 12px; box-shadow: var(--shadow); }
+    .tl-row { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); align-items: start; }
+    .tl-row:first-child { border-top: 0; }
+    .tl-row.past { opacity: .5; }
+    .tl-date { font-family: var(--font-cond); font-weight: 800; font-size: 16px; color: var(--ink); line-height: 1.1; letter-spacing: .01em; }
+    .tl-time { display: block; font-family: var(--font-cond); font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: .02em; margin-top: 2px; }
+    .tl-title { font-size: 13px; font-weight: 700; line-height: 1.35; color: var(--ink); }
+    .tl-note { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+    .tl-badges { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+    .tl-chip { font-family: var(--font-cond); font-size: 11px; font-weight: 800; border-radius: 6px; padding: 1px 6px; border: 1px solid var(--line-2); color: var(--muted); letter-spacing: .02em; line-height: 1.5; }
+    .tl-chip.end { background: #ECEEEA; color: #3E454C; border-color: #D9DDD4; }
+    .tl-chip.start { background: var(--lime-soft); color: var(--lime-ink); border-color: var(--lime-line); }
+    .tl-chip.unc { background: #fff; color: var(--lime-ink); border-color: var(--lime-line); }
+
+    .links-panel { margin-top: 10px; }
+    html[data-view="simple"] .links-panel { display: none; }
+    html[data-view="simple"] .links-panel.s-open { display: block; }
+    .link-cat { margin-top: 12px; }
+    .link-cat:first-child { margin-top: 0; }
+    .link-cat-label { font-family: var(--font-cond); font-size: 12.5px; font-weight: 800; letter-spacing: .06em; color: var(--ink); margin: 0 2px 6px; }
+    .links-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; }
+    @media (min-width: 620px) { .links-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .link-card { display: flex; align-items: center; gap: 9px; min-height: 54px; padding: 8px 11px; background: #fff; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; }
+    .link-card .lc-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+    .lc-name { font-size: 12.5px; font-weight: 800; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lc-desc { font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .link-card svg { width: 14px; height: 14px; color: var(--muted); flex: 0 0 auto; }
+
+    /* ---------- Footer ---------- */
+    .footer { margin-top: 20px; padding-top: 14px; border-top: 2px solid var(--ink); display: flex; flex-direction: column; gap: 8px; }
+    .footer-cta { display: flex; }
+    .hub-link { flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 12px; border-radius: 12px; background: var(--ink); border: 1px solid var(--ink); font-size: 13px; font-weight: 800; color: #F2F3F0; text-decoration: none; white-space: nowrap; cursor: pointer; }
+    .hub-note { font-size: 11.5px; color: var(--lime-ink); background: var(--lime-soft); border: 1px solid var(--lime-line); border-radius: 10px; padding: 7px 10px; line-height: 1.45; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .footer-src { font-size: 11px; color: var(--muted); flex: 1; min-width: 0; }
+    .footer-ver-btn { border: 1px solid var(--ink); background: #fff; border-radius: 999px; padding: 0 12px; min-height: 40px; font-family: var(--font-cond); font-size: 13px; font-weight: 800; letter-spacing: .02em; color: var(--ink); cursor: pointer; }
+    .footer-meta { font-size: 11px; color: var(--muted); }
+    .footer-ip { font-size: 10.5px; color: var(--muted); line-height: 1.45; }
+
+    /* ---------- Lightbox / modal / toast ---------- */
+    .lightbox { position: fixed; inset: 0; background: rgba(10, 11, 14, .93); z-index: 90; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 16px; gap: 10px; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 72vh; max-height: 72dvh; object-fit: contain; border-radius: 10px; box-shadow: 0 10px 40px rgba(0, 0, 0, .5); }
+    .lightbox-cap { color: #E6E8EC; font-size: 12px; text-align: center; line-height: 1.4; max-width: 640px; }
+    .lightbox-close { min-height: 46px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .08); color: #fff; font-size: 13px; font-weight: 800; cursor: pointer; }
+
+    .cmodal-backdrop { position: fixed; inset: 0; background: rgba(10, 11, 14, .6); z-index: 85; display: none; align-items: center; justify-content: center; padding: 14px; }
+    .cmodal-backdrop.open { display: flex; }
+    .cmodal { width: 100%; max-width: 560px; max-height: 86vh; max-height: 86dvh; overflow: auto; background: #fff; border-radius: 18px; box-shadow: 0 16px 50px rgba(0, 0, 0, .35); display: flex; flex-direction: column; }
+    .cmodal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 15px 16px 10px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: #fff; z-index: 2; }
+    .cmodal-title { margin: 0; font-size: 16px; font-weight: 800; }
+    .cmodal-sub { margin: 2px 0 0; font-family: var(--font-cond); font-size: 12.5px; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
+    .cmodal-x { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-2); background: #fff; font-size: 21px; line-height: 1; color: var(--ink-2); cursor: pointer; flex: 0 0 auto; }
+    .cmodal-body { padding: 12px 16px 6px; display: flex; flex-direction: column; gap: 14px; }
+    .nmodal-sec-title { font-size: 12.5px; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+    .nmodal-sec-title::before { content: ""; width: 7px; height: 7px; background: var(--lime); border: 1.5px solid var(--ink); }
+    .nmodal-list { display: flex; flex-direction: column; gap: 6px; }
+    .nmodal-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 12px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card-2); }
+    .nmodal-k { color: var(--muted); flex: 0 0 auto; font-weight: 700; }
+    .nmodal-v { text-align: right; font-weight: 700; color: var(--ink-2); }
+    .cmodal-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .cmodal-link { display: inline-flex; align-items: center; min-height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--ink); background: #fff; font-size: 12px; font-weight: 800; text-decoration: none; color: var(--ink); }
+    .cmodal-link.primary { background: var(--lime); border-color: var(--ink); color: var(--ink); }
+    .cmodal-foot { padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); position: sticky; bottom: 0; background: #fff; }
+    .btn-mini { width: 100%; min-height: 46px; border-radius: 12px; border: 1px solid var(--ink); background: var(--ink); color: var(--lime); font-size: 13px; font-weight: 800; cursor: pointer; }
+
+    .toast { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px); background: var(--ink); color: var(--lime); font-size: 12.5px; font-weight: 700; padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; z-index: 95; max-width: 88vw; text-align: center; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .panel-view.active { animation: none; }
+      .p-fill, .sr-arrow, .toast { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#111315"/><path d="M18.6 5.2L9.6 17.4h5.4l-1.6 9.4 9.6-13h-5.6z" fill="#C8F900"/></svg>
+        <span class="brand-full" data-i18n="brandFull">젠레스 존 제로 업데이트 대시보드</span>
+        <span class="brand-short" data-i18n="brandShort">젠존제 대시보드</span>
+        <span class="brand-mini" data-i18n="brandMini">ZZZ 대시보드</span>
+      </div>
+      <div class="topbar-right">
+        <button class="view-chip" type="button" id="viewModeBtn" aria-label="전체 모드로 전환">
+          <span class="vm-seg on" data-view="simple" data-i18n="viewSimple">심플</span>
+          <span class="vm-seg" data-view="full" data-i18n="viewFull">전체</span>
+        </button>
+        <button class="lang-chip" type="button" id="langBtn" aria-label="Switch to English">EN</button>
+        <div class="page-no" id="pageNo">01 / 05</div>
+      </div>
+    </header>
+
+    <button class="notice-banner" type="button" id="noticeBanner" aria-label="공지·출처 안내 열기">
+      <span class="notice-dot" aria-hidden="true"></span>
+      <span class="notice-badge" data-i18n="nbBadge">NEW</span>
+      <span class="notice-txt" data-i18n="nbText">12/27 신규 코드 SEASUNBRINGER · 카프카·앨리스 1/1 13:00 오픈</span>
+      <span class="notice-chev" data-i18n="nbChev">공지 ↗</span>
+    </button>
+
+    <section class="hero">
+      <div class="season-pill" data-i18n="seasonPill">3.4 「긴 나날의 끝자락」 · 글로벌(Asia) · UTC+9</div>
+      <span class="tz-note" id="tzNote" hidden></span>
+      <div class="hero-line"><h1 id="heroTitle" data-i18n="heroTitle">변조 · 리딤코드 · 시유·강습전</h1></div>
+      <p class="hero-sub" data-i18n="heroSub">지금 열린 변조와 1/1 카프카·앨리스, 활성 리딤코드, 시유·강습전 약점까지 한눈에 (이미지를 누르면 크게 열려요)</p>
+      <div class="dday-strip" id="ddayStrip"></div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="젠레스 존 제로 대시보드 탭" data-i18n-aria="navAria">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="0" data-no="01 / 05"><span class="num">01</span><span class="lbl" data-i18n="tab0">변조</span></button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="1" data-no="02 / 05"><span class="num">02</span><span class="lbl" data-i18n="tab1">리딤코드</span></button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="2" data-no="03 / 05"><span class="num">03</span><span class="lbl" data-i18n="tab2">시유·강습전</span></button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="3" data-no="04 / 05"><span class="num">04</span><span class="lbl" data-i18n="tab3">이벤트·체크</span></button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="4" data-no="05 / 05"><span class="num">05</span><span class="lbl" data-i18n="tab4">일정·링크</span></button>
+    </nav>
+
+    <!-- ===== TAB 01 : 변조 ===== -->
+    <section class="panel-view active" id="tab-0" role="tabpanel">
+      <div class="s-only next-card" id="nextCard"></div>
+
+      <div class="s-head"><h3 data-i18n="secActive">지금 진행 중</h3><span class="s-head-meta" data-i18n="secActiveMeta">채널 변조 2종</span></div>
+      <div class="banners" id="bannersActive"></div>
+
+      <button class="s-row s-only" type="button" id="upcomingRow" aria-expanded="false">
+        <span class="sr-main"><span class="sr-title" data-i18n="rowUpTitle">1/1 13:00 오픈 예정 2종</span><span class="sr-sub" data-i18n="rowUpSub">카프카 · 앨리스 타임필드 (복각)</span></span>
+        <span class="sr-val" id="rowUpVal" data-i18n="rowUpVal">D-3 시작</span><span class="sr-arrow" aria-hidden="true">▾</span>
+      </button>
+
+      <div class="s-only" id="upWrap">
+        <div class="s-head"><h3 data-i18n="secUpcoming">1/1 오픈 예정</h3><span class="s-head-meta" data-i18n="secUpcomingMeta">D-day 자동 계산</span></div>
+        <div class="banners" id="bannersUpcomingSimple"></div>
+      </div>
+
+      <div class="wish-sum s-only" role="status">
+        <span><b id="wishSumVal">위시 0 · 스킵 0</b><br /><span class="ws-sub" data-i18n="wishSumSub">배너 카드의 위시 · 스킵으로 표시</span></span>
+        <span class="ws-sub" data-i18n="wishSumTitle">위시리스트</span>
+      </div>
+
+      <div class="s-head f-only" style="margin-top:16px"><h3 data-i18n="secUpcoming">1/1 오픈 예정</h3><span class="s-head-meta" data-i18n="secUpcomingMeta">D-day 자동 계산</span></div>
+      <div class="banners f-only" id="bannersUpcomingFull"></div>
+
+      <div class="s-head"><h3 data-i18n="secRules">변조 핵심 규칙</h3><span class="s-head-meta" data-i18n="secRulesMeta">천장 · 확정</span></div>
+      <div class="card card-pad">
+        <ul class="rule-list" id="ruleList"></ul>
+        <p class="cmodal-note" data-i18n="ruleNote">한정 에이전트 채널과 W-엔진 채널은 천장·확정 카운트를 각각 공유해 다음 같은 종류의 채널로 승계돼요. 소프트 천장 시작 지점은 공식 비공개라 여기 적지 않았어요.</p>
+      </div>
+    </section>
+
+    <!-- ===== TAB 02 : 리딤코드 ===== -->
+    <section class="panel-view" id="tab-1" role="tabpanel">
+      <div class="s-head"><h3 data-i18n="secCodes">리딤코드</h3><span class="s-head-meta" data-i18n="secCodesMeta">2026-12-29 기준 · 활성 8종</span></div>
+      <div class="card card-pad">
+        <div class="code-status">
+          <span class="code-zero" id="codeZero">활성 8종</span>
+          <span class="code-pill" data-i18n="codePill">만료일 미표기</span>
+          <span class="code-pill" id="codeDonePill">입력 완료 0 / 8</span>
+        </div>
+        <p class="cmodal-note" data-i18n="codeNote">2026-12-29 기준 추적 사이트에서 활성으로 보도된 코드 8종이에요. 모두 만료일이 표기되지 않았고, 실제 게임 내 교환은 검증하지 않았어요(이미 사용한 계정·지역에 따라 실패할 수 있어요).</p>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn-link" href="https://zenless.hoyoverse.com/redemption" target="_blank" rel="noopener"><span data-i18n="codeBtn">공식 리딤 페이지 열기</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+        <div class="warn-box">
+          <b data-i18n="codeWarnT">입력 방법 · 주의</b>
+          <span data-i18n="codeWarnB">게임 내: 메뉴 → 더보기 → 리딤 코드 (또는 공식 리딤 페이지에서 로그인·서버 선택). 코드를 누르면 선택돼요 — 길게 눌러 복사한 뒤 입력하세요. 만료·소진된 코드는 실패할 수 있어요.</span>
+        </div>
+      </div>
+
+      <div class="code-list" id="codeList"></div>
+
+      <div class="s-head" style="margin-top:16px"><h3 data-i18n="secUnconfCodes">미확인 1종</h3><span class="s-head-meta" data-i18n="secUnconfMeta">활성 합계 제외</span></div>
+      <div class="code-list" id="codeUnconfList"></div>
+      <p class="cmodal-note" data-i18n="unconfNote">이 코드는 gachafeed 활성 목록에는 없지만 만료 처리되지도 않은 코드예요. 시도해 볼 수는 있지만 유효 여부는 미확인이라 활성 합계에서 뺐어요.</p>
+
+      <details class="expired-box">
+        <summary data-i18n="expiredTitle">이미 만료된 코드 보기</summary>
+        <div class="expired-list" id="expiredList"></div>
+        <p class="cmodal-note" data-i18n="expiredNote">추적 사이트(zenlesscodes · gachafeed)가 만료로 분류한 코드예요.</p>
+      </details>
+    </section>
+
+    <!-- ===== TAB 03 : 시유·강습전 ===== -->
+    <section class="panel-view" id="tab-2" role="tabpanel">
+      <div class="s-head"><h3 data-i18n="secShiyu">시유 방어전</h3><span class="s-head-meta" data-i18n="secShiyuMeta">Shiyu Defense · 2기</span></div>
+      <div class="cycle-head" id="shiyuCycle"></div>
+      <div class="room-grid" id="shiyuRooms"></div>
+      <div class="plain-card" style="margin-top:8px">
+        <p class="muted-p" id="shiyuFoot"></p>
+      </div>
+
+      <div class="s-head"><h3 data-i18n="secShiyuNext">시유 방어전 3기</h3><span class="s-head-meta" data-i18n="secShiyuNextMeta">1/8 05:00부터 · 버프만 공식</span></div>
+      <div class="plain-card" id="shiyuPhase3"></div>
+
+      <div class="s-head"><h3 data-i18n="secDeadly">위험한 강습전</h3><span class="s-head-meta" data-i18n="secDeadlyMeta">Deadly Assault · 2기</span></div>
+      <div class="cycle-head" id="deadlyCycle"></div>
+      <div class="da-buffs" id="deadlyBuffs"></div>
+      <div class="room-grid" id="deadlyRooms"></div>
+      <div class="adv-card" id="deadlyAdversity"></div>
+      <div class="plain-card" style="margin-top:8px">
+        <p class="muted-p" id="deadlyScoring"></p>
+        <p class="next-rot" id="deadlyNext"></p>
+      </div>
+
+      <div class="s-head"><h3 data-i18n="secHollow">제로 공동 · 기이한 미궁</h3><span class="s-head-meta" data-i18n="secHollowMeta">3.4 시즌</span></div>
+      <div id="hollowCards" style="display:flex;flex-direction:column;gap:8px"></div>
+
+      <div class="s-head"><h3 data-i18n="secFilter">특성 · 속성 빠른 가이드</h3><span class="s-head-meta" data-i18n="secFilterMeta">눌러서 약점·버프 확인</span></div>
+      <div class="filter-card">
+        <div class="fgroup">
+          <div class="flabel" data-i18n="fAttrLabel">속성</div>
+          <div class="fgrid" id="attrBtns"></div>
+        </div>
+        <div class="fgroup">
+          <div class="flabel" data-i18n="fSpecLabel">특성</div>
+          <div class="fgrid" id="specBtns"></div>
+        </div>
+        <div class="fresult" id="filterResult" role="status"></div>
+      </div>
+      <div class="spec-grid" id="specGrid"></div>
+    </section>
+
+    <!-- ===== TAB 04 : 이벤트·체크 ===== -->
+    <section class="panel-view" id="tab-3" role="tabpanel">
+      <div class="s-head"><h3 data-i18n="secEvents">3.4 주요 이벤트</h3><span class="s-head-meta" data-i18n="secEventsMeta">D-day 자동 계산</span></div>
+      <div class="ecards" id="eventsMain"></div>
+
+      <button class="s-row s-only" type="button" id="eventsMoreRow" aria-expanded="false">
+        <span class="sr-main"><span class="sr-title" data-i18n="eventsMoreRowTitle">로그인 · 기간 한정 이벤트 더 보기</span><span class="sr-sub" data-i18n="eventsMoreRowSub">연극 같은 꿈 · 경매왕 · 개막 연출 · 누적 보상</span></span>
+        <span class="sr-val" data-i18n="eventsMoreRowVal">더 보기</span><span class="sr-arrow" aria-hidden="true">▾</span>
+      </button>
+
+      <div id="eventsMore">
+        <div id="eventsMoreCards"></div>
+        <div class="plain-card">
+          <p class="muted-p" id="compNote"></p>
+        </div>
+      </div>
+
+      <div class="s-head" style="margin-top:16px"><h3 data-i18n="chkTitle">로프꾼 체크리스트</h3></div>
+      <div class="card card-pad">
+        <div class="chk-progress-head">
+          <h3 class="chk-title" data-i18n="chkTitle2">오늘의 할 일</h3>
+          <span class="chk-num" id="chkNum2">0 / 10</span>
+        </div>
+        <div class="p-track"><div class="p-fill" id="chkBar"></div></div>
+        <div class="cmodal-note" data-i18n="chkHint">탭해서 완료 표시 — 이 브라우저의 저장 공간(localStorage)에 자동으로 저장돼요.</div>
+      </div>
+
+      <div id="chkGroups"></div>
+    </section>
+
+    <!-- ===== TAB 05 : 일정·링크 ===== -->
+    <section class="panel-view" id="tab-4" role="tabpanel">
+      <div class="s-head"><h3 data-i18n="secTimeline">통합 일정 (UTC+9)</h3><span class="s-head-meta" data-i18n="secTimelineMeta">글로벌(Asia) 기준</span></div>
+      <div class="timeline" id="timeline"></div>
+
+      <button class="s-row s-only" type="button" id="linksRow" aria-expanded="false">
+        <span class="sr-main"><span class="sr-title" data-i18n="linksRowTitle">공식 · 위키 · 추적 링크</span><span class="sr-sub" data-i18n="linksRowSub">13개 사이트 (공식 · 추적 · 위키)</span></span>
+        <span class="sr-arrow" aria-hidden="true">▾</span>
+      </button>
+      <div class="links-panel" id="linksPanel"></div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-cta">
+        <a class="hub-link" id="hubLink" href="../" data-i18n="hubLink">← 종합 허브</a>
+      </div>
+      <div class="footer-row">
+        <span class="footer-src" data-i18n="footerSrc">출처: 공식 3.4 업데이트 공지 · 공식 뉴스 · HoYoLAB · zenlesscodes · gacha.gg · gachafeed</span>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.0.0 · 공지·출처 ↗</button>
+      </div>
+      <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2026-12-29 · 글로벌(Asia) · UTC+9 기준</div>
+      <div class="footer-ip" data-i18n="footerIp">비공식 팬 페이지 · Zenless Zone Zero © HOYOVERSE / COGNOSPHERE (제휴 · 후원 관계 없음)</div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기" data-i18n-aria="lbAria">
+    <img id="lightboxImg" alt="" />
+    <div class="lightbox-cap" id="lightboxCap"></div>
+    <button class="lightbox-close" type="button" id="lightboxClose" data-i18n="closeBtn">닫기</button>
+  </div>
+
+  <div class="cmodal-backdrop" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="nmodalTitle">
+    <div class="cmodal">
+      <div class="cmodal-head">
+        <div>
+          <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmTitle">공지 · 출처 안내</h3>
+          <p class="cmodal-sub" data-i18n="nmSub">v1.0.0 · 확인 2026-12-29</p>
+        </div>
+        <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
+      </div>
+      <div class="cmodal-body">
+        <div>
+          <div class="nmodal-sec-title" data-i18n="nmSecNotice">최신 공지 요약</div>
+          <div class="nmodal-list">
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow1K">신규</span><span class="nmodal-v" data-i18n="nmRow1V">12/27 리딤코드 SEASUNBRINGER — W-엔진 에너지 모듈×1 · 데니×20,000</span></div>
+            <div class="nmodal-row"><span class="nmodal-k">D-3</span><span class="nmodal-v" data-i18n="nmRow2V">1/1 13:00 카프카 · 앨리스 타임필드(복각) 변조 오픈</span></div>
+            <div class="nmodal-row"><span class="nmodal-k">D-14</span><span class="nmodal-v" data-i18n="nmRow3V">1/12 15:59 로빈 · 태양을 가져온 자 · 앨리스 변조 종료</span></div>
+            <div class="nmodal-row"><span class="nmodal-k">D-15</span><span class="nmodal-v" data-i18n="nmRow4V">1/13 07:00 3.4 종료 · 3.5 전환 (3.4 공식 종료 기준 · 3.5 공지 미게시)</span></div>
+          </div>
+          <div class="cmodal-links">
+            <a class="cmodal-link primary" href="https://zenless.hoyoverse.com/ko-kr/news/167559" target="_blank" rel="noopener" data-i18n="nmLink1">3.4 업데이트 공지 ↗</a>
+            <a class="cmodal-link" href="https://zenless.hoyoverse.com/redemption" target="_blank" rel="noopener" data-i18n="nmLink2">공식 리딤 페이지 ↗</a>
+            <a class="cmodal-link" href="https://zenless.hoyoverse.com/ko-kr/news" target="_blank" rel="noopener" data-i18n="nmLink3">공식 뉴스 (한국) ↗</a>
+          </div>
+        </div>
+        <div>
+          <div class="nmodal-sec-title" data-i18n="nmSecScope">기준 · 범위</div>
+          <div class="nmodal-list">
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmScopeK1">서버</span><span class="nmodal-v" data-i18n="nmScopeV1">글로벌(Asia) 기준 · UTC+9(KST) 표기</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmScopeK2">기준 시각</span><span class="nmodal-v" data-i18n="nmScopeV2">2026-12-29 조사 기준 · 일정은 KST(UTC+9)</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmScopeK3">표기</span><span class="nmodal-v" data-i18n="nmScopeV3">추정 · 미확인 · 미게시 항목은 배지로 구분</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="nmodal-sec-title" data-i18n="nmSecSrc">출처 · 이미지</div>
+          <div class="nmodal-list">
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmSrcK1">공식</span><span class="nmodal-v" data-i18n="nmSrcV1">3.4 업데이트 공지(zenless.hoyoverse.com/ko-kr/news/167559) · 공식 뉴스 · 공식 X @ZZZ_EN · HoYoLAB</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmSrcK2">추적 · 위키</span><span class="nmodal-v" data-i18n="nmSrcV2">zenlesscodes · gacha.gg · bannerhistory · gachafeed · Prydwen · Zenless Zone Zero Wiki(Fandom)</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmSrcK3">이미지</span><span class="nmodal-v" data-i18n="nmSrcV3">공식 채널 변조 배너(위키 미러) · 카프카 공식 포트레이트 합성 (1280×720 편집)</span></div>
+          </div>
+          <div class="cmodal-note" data-i18n="nmIp">비공식 팬 페이지 · Zenless Zone Zero © HOYOVERSE / COGNOSPHERE (제휴 · 후원 관계 없음). 로고 · 캐릭터 이미지 · 공지 원문의 저작권은 원 권리자에게 있습니다.</div>
+          <div class="cmodal-links">
+            <a class="cmodal-link" href="https://www.hoyolab.com/" target="_blank" rel="noopener" data-i18n="nmLink4">HoYoLAB ↗</a>
+            <a class="cmodal-link" href="https://x.com/ZZZ_EN" target="_blank" rel="noopener" data-i18n="nmLink5">공식 X @ZZZ_EN ↗</a>
+          </div>
+        </div>
+        <div>
+          <div class="nmodal-sec-title" data-i18n="nmSecApp">앱 안내</div>
+          <div class="cmodal-note" data-i18n="nmAppNote">인터넷 없이 열리고, 체크 · 위시리스트는 이 브라우저의 저장 공간(localStorage)에만 저장돼요.</div>
+        </div>
+      </div>
+      <div class="cmodal-foot">
+        <button class="btn-mini" type="button" id="closeNoticeModalBtn" data-i18n="closeBtn">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // ============================================================
+      // 0. Storage / language helpers
+      // ============================================================
+      var LANG_KEY = "zzz_lang";
+      var VIEW_KEY = "zzz_view";
+
+      function readLang() {
+        try { var s = localStorage.getItem(LANG_KEY); if (s === "en" || s === "ko") return s; } catch (e) {}
+        try { if (String(navigator.language || "").toLowerCase().indexOf("en") === 0) return "en"; } catch (e) {}
+        return "ko";
+      }
+      var lang = readLang();
+      function t(ko, en) { return lang === "en" ? en : ko; }
+      function L(o) { if (!o) return ""; return (lang === "en" && o.en) ? o.en : o.ko; }
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+        });
+      }
+      function getVal(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+      function setVal(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+      function delVal(k) { try { localStorage.removeItem(k); } catch (e) {} }
+      function getFlag(k) { return getVal(k) === "1"; }
+      function setFlag(k, on) { if (on) setVal(k, "1"); else delVal(k); }
+
+      // ============================================================
+      // 1. Static i18n (EN)
+      // ============================================================
+      var I18N_EN = {
+        brandFull: "Zenless Zone Zero Update Dashboard",
+        brandShort: "ZZZ Update Dashboard",
+        brandMini: "ZZZ Dashboard",
+        viewSimple: "Simple",
+        viewFull: "Full",
+        nbBadge: "NEW",
+        nbText: "New code SEASUNBRINGER (Dec 27) · Kafka & Alice open Jan 1 13:00",
+        nbChev: "Notice ↗",
+        seasonPill: "3.4 “The Finality of the Day” · Global (Asia) · UTC+9",
+        heroTitle: "Signal Search · Codes · Shiyu & Assault",
+        heroSub: "Current channels, Kafka & Alice on Jan 1, active redeem codes and endgame weaknesses at a glance (tap an image to enlarge)",
+        navAria: "Zenless Zone Zero dashboard tabs",
+        tab0: "Banners",
+        tab1: "Codes",
+        tab2: "Endgame",
+        tab3: "Events",
+        tab4: "Schedule",
+        secActive: "Live now",
+        secActiveMeta: "2 channels",
+        rowUpTitle: "2 channels opening Jan 1, 13:00",
+        rowUpSub: "Kafka · Alice Thymefield (rerun)",
+        rowUpVal: "Starts in 3 days",
+        secUpcoming: "Opening Jan 1",
+        secUpcomingMeta: "D-day auto",
+        wishSumSub: "Mark banners with Wish / Skip on each card",
+        wishSumTitle: "Wishlist",
+        secRules: "Signal Search rules",
+        secRulesMeta: "Pity · guarantee",
+        ruleNote: "Exclusive Channel and W-Engine Channel each share their own pity and guarantee, which carry over to the next channel of the same type. The soft-pity start point is not published officially, so it is not listed here.",
+        secCodes: "Redeem codes",
+        secCodesMeta: "As of Dec 29, 2026 · 8 active",
+        codePill: "No expiry listed",
+        codeNote: "8 codes reported active by trackers as of Dec 29, 2026. None list an expiry, and the actual in-game redemption was not verified (may fail on accounts or regions that already used them).",
+        codeBtn: "Open official redemption page",
+        codeWarnT: "How to enter · notes",
+        codeWarnB: "In game: Menu → More → Redeem code (or the official redemption page with login and server selection). Tap a code to select it — long-press to copy, then enter it. Expired or used-up codes may fail.",
+        secUnconfCodes: "Unconfirmed (1)",
+        secUnconfMeta: "Excluded from the active count",
+        unconfNote: "This code is absent from the gachafeed active list but was never marked expired. You can try it, but its validity is unconfirmed, so it is left out of the active count.",
+        expiredTitle: "Show expired codes",
+        expiredNote: "Codes that trackers (zenlesscodes · gachafeed) classify as expired.",
+        secShiyu: "Shiyu Defense",
+        secShiyuMeta: "Shiyu Defense · Phase 2",
+        secShiyuNext: "Shiyu Defense Phase 3",
+        secShiyuNextMeta: "From Jan 8 05:00 · buffs official only",
+        secDeadly: "Deadly Assault",
+        secDeadlyMeta: "Deadly Assault · Phase 2",
+        secHollow: "Hollow Zero · Enigma of the Labyrinth",
+        secHollowMeta: "3.4 season",
+        secFilter: "Attribute & specialty quick guide",
+        secFilterMeta: "Tap to see weakness & buffs",
+        fAttrLabel: "ATTRIBUTE",
+        fSpecLabel: "SPECIALTY",
+        secEvents: "3.4 key events",
+        secEventsMeta: "D-day auto",
+        eventsMoreRowTitle: "More login & limited events",
+        eventsMoreRowSub: "Theatrical Dream · Auction Tycoon · Opening Act · cumulative rewards",
+        eventsMoreRowVal: "More",
+        chkTitle: "Proxy checklist",
+        chkTitle2: "Today's to-do",
+        chkHint: "Tap to mark done — saved automatically to this browser's localStorage.",
+        secTimeline: "Unified schedule (UTC+9)",
+        secTimelineMeta: "Global (Asia) basis",
+        linksRowTitle: "Official · wiki · tracker links",
+        linksRowSub: "13 sites (official · trackers · wiki)",
+        hubLink: "← Hub",
+        footerSrc: "Sources: official 3.4 update notice · official news · HoYoLAB · zenlesscodes · gacha.gg · gachafeed",
+        footerVerBtn: "v1.0.0 · Notice & sources ↗",
+        footerMeta: "Last updated: 2026-12-29 · Global (Asia) · UTC+9 basis",
+        footerIp: "Unofficial fan page · Zenless Zone Zero © HOYOVERSE / COGNOSPHERE (no affiliation or endorsement)",
+        closeBtn: "Close",
+        lbAria: "View image larger",
+        nmTitle: "Notice · sources",
+        nmSub: "v1.0.0 · checked 2026-12-29",
+        nmSecNotice: "Latest notice summary",
+        nmRow1K: "NEW",
+        nmRow1V: "Dec 27 redeem code SEASUNBRINGER — W-Engine Energy Module ×1 · 20,000 Dennies",
+        nmRow2V: "Jan 1 13:00 Kafka & Alice Thymefield (rerun) channels open",
+        nmRow3V: "Jan 12 15:59 Robin · Sunbringer · Alice channels close",
+        nmRow4V: "Jan 13 07:00 3.4 ends · 3.5 transition (official 3.4 end; 3.5 notice not posted)",
+        nmLink1: "3.4 update notice ↗",
+        nmLink2: "Official redemption page ↗",
+        nmLink3: "Official news (KR) ↗",
+        nmSecScope: "Basis · scope",
+        nmScopeK1: "Server",
+        nmScopeV1: "Global (Asia) · times in UTC+9 (KST)",
+        nmScopeK2: "Reference time",
+        nmScopeV2: "Researched 2026-12-29 · schedules in KST (UTC+9)",
+        nmScopeK3: "Labels",
+        nmScopeV3: "Estimated / unconfirmed / not posted items carry a badge",
+        nmSecSrc: "Sources · images",
+        nmSrcK1: "Official",
+        nmSrcV1: "3.4 update notice (zenless.hoyoverse.com/ko-kr/news/167559) · official news · official X @ZZZ_EN · HoYoLAB",
+        nmSrcK2: "Trackers · wiki",
+        nmSrcV2: "zenlesscodes · gacha.gg · bannerhistory · gachafeed · Prydwen · Zenless Zone Zero Wiki (Fandom)",
+        nmSrcK3: "Images",
+        nmSrcV3: "Official channel banners (wiki mirror) · composed from the official Kafka portrait (1280×720 edits)",
+        nmIp: "Unofficial fan page · Zenless Zone Zero © HOYOVERSE / COGNOSPHERE (no affiliation or endorsement). Logos, character images and notice text belong to their respective rights holders.",
+        nmLink4: "HoYoLAB ↗",
+        nmLink5: "Official X @ZZZ_EN ↗",
+        nmSecApp: "About this app",
+        nmAppNote: "It opens without a network, and checks and wishlist live only in this browser's localStorage."
+      };
+
+      function captureOriginals() {
+        document.querySelectorAll("[data-i18n]").forEach(function (el) { el.dataset.i18nKo = el.textContent; });
+        document.querySelectorAll("[data-i18n-aria]").forEach(function (el) { el.dataset.i18nKoAria = el.getAttribute("aria-label") || ""; });
+      }
+      function applyStaticI18n() {
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          var key = el.dataset.i18n;
+          if (lang === "en" && Object.prototype.hasOwnProperty.call(I18N_EN, key)) el.textContent = I18N_EN[key];
+          else if (el.dataset.i18nKo !== undefined) el.textContent = el.dataset.i18nKo;
+        });
+        document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+          var key = el.dataset.i18nAria;
+          var val = (lang === "en" && Object.prototype.hasOwnProperty.call(I18N_EN, key)) ? I18N_EN[key] : el.dataset.i18nKoAria;
+          el.setAttribute("aria-label", val);
+        });
+      }
+
+      // ============================================================
+      // 2. Timezone helpers (KST baseline + EN local conversion)
+      // ============================================================
+      var UTC9_OFFSET_MIN = -540;
+      function browserIsUtc9() { try { return new Date().getTimezoneOffset() === UTC9_OFFSET_MIN; } catch (e) { return true; } }
+      var _tzAbbr;
+      function localTzAbbr() {
+        if (_tzAbbr !== undefined) return _tzAbbr;
+        try {
+          var parts = new Intl.DateTimeFormat("en-US", { timeZoneName: "short" }).formatToParts(new Date());
+          var hit = null;
+          for (var i = 0; i < parts.length; i++) if (parts[i].type === "timeZoneName") hit = parts[i];
+          _tzAbbr = hit ? hit.value : "";
+          if (/^(?:GMT|UTC)\+?0{1,2}(?::?00)?$/i.test(_tzAbbr)) _tzAbbr = "GMT";
+        } catch (e) { _tzAbbr = ""; }
+        return _tzAbbr;
+      }
+      function isDateOnly(s) { return !!s && String(s).length === 10; }
+      function normIso(s, endOfDay) {
+        if (!s) return null;
+        if (isDateOnly(s)) return s + (endOfDay ? "T23:59:00+09:00" : "T00:00:00+09:00");
+        return s;
+      }
+      function kstParts(iso) {
+        var o = {};
+        new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+          .formatToParts(new Date(iso)).forEach(function (p) { o[p.type] = p.value; });
+        var hh = o.hour === "24" ? "00" : o.hour;
+        return { m: o.month, d: o.day, time: hh + ":" + o.minute };
+      }
+      function tzParts(iso, tz) {
+        var d = new Date(iso);
+        var opts = { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" };
+        var yopts = { year: "numeric", month: "2-digit", day: "2-digit" };
+        if (tz) { opts.timeZone = tz; yopts.timeZone = tz; }
+        var o = {};
+        new Intl.DateTimeFormat("en-US", opts).formatToParts(d).forEach(function (p) { o[p.type] = p.value; });
+        var y = {};
+        new Intl.DateTimeFormat("en-US", yopts).formatToParts(d).forEach(function (p) { y[p.type] = p.value; });
+        var hh = o.hour === "24" ? "00" : o.hour;
+        return { mon: o.month, day: o.day, time: hh + ":" + o.minute, key: y.year + "-" + y.month + "-" + y.day };
+      }
+      function koPoint(iso) {
+        var k = kstParts(normIso(iso, false));
+        return k.m + "." + k.d + " " + k.time;
+      }
+      function koRange(start, end) {
+        var hasS = !!start, hasE = !!end;
+        if (!hasS && !hasE) return "";
+        if ((!hasS || isDateOnly(start)) && (!hasE || isDateOnly(end))) {
+          var a = hasS ? kstParts(normIso(start, false)) : null;
+          var b = hasE ? kstParts(normIso(end, false)) : null;
+          if (a && b) return a.m + "." + a.d + " ~ " + b.m + "." + b.d;
+          if (a) return a.m + "." + a.d + " ~";
+          return "~" + b.m + "." + b.d;
+        }
+        var sTxt = hasS ? (isDateOnly(start) ? (function () { var k = kstParts(normIso(start, false)); return k.m + "." + k.d; })() : koPoint(start)) : null;
+        var eTxt = hasE ? koPoint(normIso(end, true)) : null;
+        if (sTxt && eTxt) return sTxt + " – " + eTxt;
+        if (!sTxt && eTxt) return "~" + eTxt;
+        if (sTxt && !eTxt) return sTxt + " ~";
+        return "";
+      }
+      function locSeg(iso, endOfDay) {
+        var p = tzParts(normIso(iso, endOfDay), null);
+        return p.mon + " " + parseInt(p.day, 10) + " " + p.time;
+      }
+      function enRange(start, end) {
+        var hasS = !!start, hasE = !!end;
+        if (!hasS && !hasE) return { kst: "", local: "" };
+        if ((!hasS || isDateOnly(start)) && (!hasE || isDateOnly(end))) {
+          var a = hasS ? tzParts(normIso(start, false), "Asia/Seoul") : null;
+          var b = hasE ? tzParts(normIso(end, false), "Asia/Seoul") : null;
+          var txt = (a && b) ? (a.mon + " " + parseInt(a.day, 10) + " – " + b.mon + " " + parseInt(b.day, 10))
+            : (a ? (a.mon + " " + parseInt(a.day, 10) + " –") : ("– " + b.mon + " " + parseInt(b.day, 10)));
+          return { kst: txt + " (UTC+9)", local: "" };
+        }
+        function kSeg(iso, endOfDay) {
+          var p = tzParts(normIso(iso, endOfDay), "Asia/Seoul");
+          return isDateOnly(iso) ? (p.mon + " " + parseInt(p.day, 10)) : (p.mon + " " + parseInt(p.day, 10) + " " + p.time);
+        }
+        var kstTxt, locTxt;
+        if (hasS && hasE) { kstTxt = kSeg(start, false) + " – " + kSeg(end, true); locTxt = locSeg(start, false) + " – " + locSeg(end, true); }
+        else if (!hasS && hasE) { kstTxt = "until " + kSeg(end, true); locTxt = "until " + locSeg(end, true); }
+        else { kstTxt = "from " + kSeg(start, false); locTxt = "from " + locSeg(start, false); }
+        var local = "";
+        if (!browserIsUtc9()) local = "Local: " + locTxt + (localTzAbbr() ? " " + localTzAbbr() : "");
+        return { kst: kstTxt + " (UTC+9)", local: local };
+      }
+      function rangeHTML(start, end) {
+        if (lang === "en") {
+          var r = enRange(start, end);
+          var html = esc(r.kst);
+          if (r.local) html += '<span class="tz-local">' + esc(r.local) + '</span>';
+          return html;
+        }
+        return esc(koRange(start, end));
+      }
+      function koPointShort(iso) {
+        if (isDateOnly(iso)) { var k0 = kstParts(normIso(iso, false)); return k0.m + "/" + k0.d; }
+        var k = kstParts(normIso(iso, false)); return k.m + "/" + k.d + " " + k.time;
+      }
+      function enPointShort(iso) {
+        var p = tzParts(normIso(iso, false), "Asia/Seoul");
+        if (isDateOnly(iso)) return p.mon + " " + parseInt(p.day, 10);
+        return p.mon + " " + parseInt(p.day, 10) + " " + p.time;
+      }
+
+      // ============================================================
+      // 3. D-day
+      // ============================================================
+      function kstDayKey(d) {
+        return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+      }
+      function dayDiff(aKey, bKey) {
+        var a = aKey.split("-").map(Number), b = bKey.split("-").map(Number);
+        return Math.round((Date.UTC(b[0], b[1] - 1, b[2]) - Date.UTC(a[0], a[1] - 1, a[2])) / 86400000);
+      }
+      function ddOf(start, end, always) {
+        if (always) return { kind: "always", label: t("상시", "Always"), days: null };
+        var now = new Date();
+        var todayKey = kstDayKey(now);
+        var startD = start ? new Date(normIso(start, false)) : null;
+        var endD = end ? new Date(normIso(end, true)) : null;
+        if (endD && now.getTime() > endD.getTime()) return { kind: "ended", label: t("종료", "Ended"), days: null };
+        if (startD && now.getTime() < startD.getTime()) {
+          var d1 = dayDiff(todayKey, kstDayKey(startD));
+          if (d1 <= 0) return { kind: "upcoming", label: "D-DAY", days: 0 };
+          return { kind: "upcoming", label: (lang === "en" ? ("D-" + d1 + " START") : ("D-" + d1 + " 시작")), days: d1 };
+        }
+        if (end) {
+          var d2 = dayDiff(todayKey, kstDayKey(endD));
+          if (d2 <= 0) return { kind: "active", label: "D-DAY", days: 0 };
+          return { kind: "active", label: "D-" + d2, days: d2 };
+        }
+        return { kind: "active", label: t("진행 중", "Live"), days: null };
+      }
+
+      // ============================================================
+      // 4. Data
+      // ============================================================
+      var SRC = {
+        official: { ko: "공식", en: "Official" },
+        officialCite: { ko: "공식 인용", en: "Official cite" },
+        tracked: { ko: "추적", en: "Tracker" },
+        est: { ko: "추정", en: "Est." },
+        unk: { ko: "미확인", en: "Unconfirmed" }
+      };
+
+      var BANNERS = [
+        {
+          id: "sunbringer", img: "assets/sunbringer.jpg", live: true, src: "official",
+          name: { ko: "「밤을 태워 이룬 낮」 채널 변조", en: "“Burning Night Into Day” Channel" },
+          agent: { ko: "태양을 가져온 자", en: "Sunbringer" },
+          agentChips: [
+            { ko: "S급", en: "S-RANK" }, { ko: "요원 · 단조", en: "Genesis Flare · Armorer" }, { ko: "신규", en: "NEW" }
+          ],
+          rates: { ko: "A급 확률 UP: 루시아나 데 몬테피오 · 벤 빅거", en: "A-Rank rate-up: Luciana de Montefio · Ben Bigger" },
+          wengine: { ko: "W-엔진 「몽환의 흑염」 (단조)", en: "W-Engine “Dragonfire Mirage” (Armorer)" },
+          start: "2026-12-02T12:00:00+09:00", end: "2027-01-12T15:59:00+09:00",
+          cond: { ko: "한정 에이전트 채널 · S급 90회 천장 / 다음 S급 픽업 확정 (최대 180회)", en: "Exclusive Channel · 90-pull S-Rank pity / next S-Rank guaranteed (max 180)" },
+          srcNote: { ko: "3.4 업데이트 공지(12-02) · zenlesscodes · gacha.gg", en: "3.4 update notice (Dec 2) · zenlesscodes · gacha.gg" },
+          link: "https://zenless.hoyoverse.com/ko-kr/news/167559"
+        },
+        {
+          id: "robin", img: "assets/robin.jpg", live: true, src: "official", freeBadge: true,
+          name: { ko: "「빛에 실린 맑은 선율」 채널 변조", en: "“Radiant Timbre” Channel" },
+          agent: { ko: "로빈", en: "Robin" },
+          agentChips: [
+            { ko: "S급", en: "S-RANK" }, { ko: "에테르 · 방어", en: "Ether · Defense" }, { ko: "무료 배포", en: "FREE" }
+          ],
+          rates: { ko: "이벤트 「특별한 손님」으로 1명 무료 지급 (~2027-02-24 06:59)", en: "One copy free via “Special Visitor” event (until Feb 24 06:59)" },
+          wengine: { ko: "W-엔진 「은하의 운율」 (방어)", en: "W-Engine “Iridescent Starsong” (Defense)" },
+          start: "2026-12-02T12:00:00+09:00", end: "2027-01-12T15:59:00+09:00",
+          cond: { ko: "무료 배포는 변조와 별개 — 로그인만으로 획득, 40레벨 육성 보급 + 디스크 2세트 포함", en: "Free copy is separate from the channel — log in to claim, with Lv.40 growth supply + 2 Drive Disc sets" },
+          srcNote: { ko: "3.4 업데이트 공지(12-02) · zenlesscodes · gacha.gg", en: "3.4 update notice (Dec 2) · zenlesscodes · gacha.gg" },
+          link: "https://zenless.hoyoverse.com/ko-kr/news/167559"
+        },
+        {
+          id: "kafka", img: "assets/kafka.jpg", upcoming: true, src: "official",
+          name: { ko: "「종막을 향한 야상곡」 채널 변조", en: "“Final Act's Nocturne” Channel" },
+          agent: { ko: "카프카", en: "Kafka" },
+          agentChips: [
+            { ko: "S급", en: "S-RANK" }, { ko: "전기 · 이상", en: "Electric · Anomaly" }, { ko: "신규 · 스타레일 콜라보", en: "NEW · HSR collab" }
+          ],
+          rates: { ko: "A급 확률 UP: 미확인 (채널 공지 미게시)", en: "A-Rank rate-up: unconfirmed (channel notice not posted)" },
+          wengine: { ko: "W-엔진 「거미가 남긴 악장」 (이상)", en: "W-Engine “Requiem Araneae” (Anomaly)" },
+          start: "2027-01-01T13:00:00+09:00", end: "2027-01-21T15:59:00+09:00",
+          cond: { ko: "1/1 13:00 오픈 (서버 시간 12:00) · 3.4 종료 후 8일 더 진행", en: "Opens Jan 1 13:00 KST (12:00 server) · runs 8 days past the end of 3.4" },
+          srcNote: { ko: "3.4 업데이트 공지 · zenlesscodes 배너(12-29) · bannerhistory", en: "3.4 update notice · zenlesscodes banners (Dec 29) · bannerhistory" }
+        },
+        {
+          id: "alice", img: "assets/alice.jpg", upcoming: true, src: "official",
+          name: { ko: "「Sworn to Noble Courage」 채널 변조 (복각)", en: "“Sworn to Noble Courage” Channel (rerun)" },
+          agent: { ko: "앨리스 타임필드", en: "Alice Thymefield" },
+          agentChips: [
+            { ko: "S급", en: "S-RANK" }, { ko: "물리 · 이상", en: "Physical · Anomaly" }, { ko: "복각", en: "RERUN" }
+          ],
+          rates: { ko: "A급 확률 UP: 미확인 (복각 채널 공지 미게시)", en: "A-Rank rate-up: unconfirmed (rerun channel notice not posted)" },
+          wengine: { ko: "W-엔진 「Practiced Perfection」 (이상 · 복각)", en: "W-Engine “Practiced Perfection” (Anomaly · rerun)" },
+          start: "2027-01-01T13:00:00+09:00", end: "2027-01-12T15:59:00+09:00",
+          cond: { ko: "1/1 13:00 오픈 (서버 시간 12:00) · 카프카와 같은 시각 시작, 1/12 종료", en: "Opens Jan 1 13:00 KST (12:00 server) · starts with Kafka, ends Jan 12" },
+          srcNote: { ko: "zenlesscodes 배너(12-29) · gacha.gg · bannerhistory", en: "zenlesscodes banners (Dec 29) · gacha.gg · bannerhistory" }
+        }
+      ];
+
+      var STRIP = [
+        { label: { ko: "강습전 리셋", en: "Assault reset" }, end: "2027-01-01T05:00:00+09:00" },
+        { label: { ko: "카프카·앨리스", en: "Kafka · Alice" }, start: "2027-01-01T13:00:00+09:00" },
+        { label: { ko: "시유 리셋", en: "Shiyu reset" }, end: "2027-01-08T05:00:00+09:00" },
+        { label: { ko: "로빈·태양 종료", en: "Robin · Sunbringer" }, end: "2027-01-12T15:59:00+09:00" },
+        { label: { ko: "3.5 전환", en: "3.5 starts" }, start: "2027-01-13T07:00:00+09:00" },
+        { label: { ko: "로빈 무료", en: "Free Robin" }, end: "2027-02-24T06:59:00+09:00" }
+      ];
+
+      var RULES = [
+        { tag: { ko: "에이전트", en: "AGENT" }, text: { ko: "<b>한정 에이전트 채널</b> — S급 기본 확률 0.6%, 90회 안에 S급 확정(하드 천장). S급이 나오면 50% 확률로 픽업, 실패하면 다음 S급은 픽업 확정(최대 180회). 10회마다 A급 이상 확정.", en: "<b>Exclusive Channel</b> — S-Rank base rate 0.6%, S-Rank guaranteed within 90 pulls (hard pity). Each S-Rank has a 50% chance to be the featured Agent; if you lose, the next S-Rank is guaranteed (max 180 pulls). A-Rank or better guaranteed every 10 pulls." } },
+        { tag: { ko: "W-엔진", en: "W-ENGINE" }, text: { ko: "<b>한정 W-엔진 채널</b> — S급 기본 확률 1%, 80회 안에 S급 확정. S급이 나오면 75% 확률로 픽업, 실패하면 다음 S급은 픽업 확정(최대 160회).", en: "<b>Limited W-Engine Channel</b> — S-Rank base rate 1%, S-Rank guaranteed within 80 pulls. Each S-Rank has a 75% chance to be the featured W-Engine; if you lose, the next S-Rank is guaranteed (max 160 pulls)." } },
+        { tag: { ko: "승계", en: "CARRY" }, text: { ko: "<b>천장·확정 승계</b> — 에이전트 채널끼리, W-엔진 채널끼리 따로 카운트를 공유해 다음 같은 종류의 채널로 이어져요. 방부 채널·상설 채널은 별도 카운트.", en: "<b>Carry-over</b> — Exclusive Channels share one counter/guarantee and W-Engine Channels share another; each carries to the next channel of the same type. The Bangboo and Stable channels keep their own counters." } },
+        { tag: { ko: "방부", en: "BANGBOO" }, text: { ko: "<b>방부 채널</b> — Boopon 사용, S급 1%, 80회 천장, 선택한 방부가 확정 등장 (별도 카운트).", en: "<b>Bangboo Channel</b> — uses Boopon, 1% S-Rank, 80-pull hard pity, always the Bangboo you selected (own counter)." } },
+        { tag: { ko: "추천", en: "TIP" }, text: { ko: "3.4 전반 두 에이전트 채널(태양을 가져온 자 · 로빈)과 후반 두 채널(카프카 · 앨리스)은 <b>같은 에이전트 채널 카운트를 공유</b>해요. 픽업이 바뀌어도 쌓은 천장은 그대로 이어집니다.", en: "The two Phase-I Agent channels (Sunbringer · Robin) and the two Phase-II channels (Kafka · Alice) <b>share the same Agent channel counter</b>. Your pity carries over even when the featured Agent changes." } }
+      ];
+
+      var CODE_ACTIVE = [
+        { code: "SEASUNBRINGER", reward: { ko: "W-엔진 에너지 모듈×1 · 데니×20,000", en: "W-Engine Energy Module ×1 · 20,000 Dennies" }, note: { ko: "신규(12-27) · 공식 X 게시", en: "New (Dec 27) · posted on official X" }, isNew: true },
+        { code: "RETURN2ZZZ", reward: { ko: "폴리크롬 60 · 데니×6,666", en: "60 Polychrome · 6,666 Dennies" }, note: { ko: "ZZZ34SUNBRINGER와 중복 사용 불가로 보도", en: "Reported as not stackable with ZZZ34SUNBRINGER" } },
+        { code: "ZZZ34SUNBRINGER", reward: { ko: "폴리크롬 60 · 데니×6,666", en: "60 Polychrome · 6,666 Dennies" }, note: { ko: "3.4 방송 코드", en: "3.4 stream code" } },
+        { code: "ZZZHSRCOLLAB", reward: { ko: "폴리크롬 50", en: "50 Polychrome" }, note: { ko: "공식 X 유래 (스타레일 콜라보)", en: "From official X (HSR collab)" } },
+        { code: "HOLLOWRUN34", reward: { ko: "폴리크롬 20 · 데니×2,222", en: "20 Polychrome · 2,222 Dennies" }, note: { ko: "만료일 미표기", en: "No expiry listed" } },
+        { code: "LEVELUP34", reward: { ko: "폴리크롬 20 · 데니×2,222", en: "20 Polychrome · 2,222 Dennies" }, note: { ko: "만료일 미표기", en: "No expiry listed" } },
+        { code: "INKSHIFT34", reward: { ko: "폴리크롬 20 · 데니×2,222", en: "20 Polychrome · 2,222 Dennies" }, note: { ko: "만료일 미표기", en: "No expiry listed" } },
+        { code: "ZENLESSGIFT", reward: { ko: "폴리크롬 50 · 공식 조사관 일지×2 · W-엔진 전원 공급×3 · 방부 알고리즘 모듈×1", en: "50 Polychrome · Official Investigator Log ×2 · W-Engine Power Supply ×3 · Bangboo Algorithm Module ×1" }, note: { ko: "장기 유지 코드 (9월 등록)", en: "Long-running code (listed since September)" } }
+      ];
+      var CODE_UNCONF = [
+        { code: "AGENTVRELEASE34", reward: { ko: "폴리크롬 30", en: "30 Polychrome" }, note: { ko: "미확인 — gachafeed 활성 목록엔 없음(만료 처리 안 됨) · 시도해 볼 수 있는 코드", en: "Unconfirmed — absent from the gachafeed active list (never marked expired) · try at your own risk" } }
+      ];
+      var CODE_EXPIRED = ["3BRINGER1202", "SUNCHASER", "SUNBRINGERBANGBOO34", "SUNBRINGERCOMBAT34", "LEVELUP33", "INKSHIFT33", "HOLLOWRUN33", "SUNBRINGER", "JRNY2SKY"];
+
+      var ATTRS = [
+        { id: "physical", ko: "물리", en: "Physical" },
+        { id: "fire", ko: "불", en: "Fire" },
+        { id: "ice", ko: "얼음", en: "Ice" },
+        { id: "electric", ko: "전기", en: "Electric" },
+        { id: "ether", ko: "에테르", en: "Ether" },
+        { id: "wind", ko: "바람", en: "Wind" },
+        { id: "genesis", ko: "요원", en: "Genesis Flare" }
+      ];
+      var SPECS = [
+        { id: "attack", ko: "강공", en: "Attack", desc: { ko: "직접 피해 중심의 주력 딜러", en: "Direct-damage main dealer" } },
+        { id: "stun", ko: "격파", en: "Stun", desc: { ko: "그로기 수치를 쌓아 적을 무력화", en: "Builds Daze to stun enemies" } },
+        { id: "anomaly", ko: "이상", en: "Anomaly", desc: { ko: "속성 이상을 터뜨려 이상·혼돈 피해", en: "Triggers Attribute Anomaly; Disorder damage" } },
+        { id: "support", ko: "지원", en: "Support", desc: { ko: "버프 · 회복 · 에너지 보조", en: "Buffs, healing and energy support" } },
+        { id: "defense", ko: "방어", en: "Defense", desc: { ko: "실드 · 패링으로 팀을 지키는 탱커", en: "Shields and parries to protect the squad" } },
+        { id: "rupture", ko: "명파", en: "Rupture", desc: { ko: "관입 피해 — 적 방어를 무시하는 특화", en: "Sheer DMG — a specialty that bypasses DEF" } },
+        { id: "armorer", ko: "단조", en: "Armorer", desc: { ko: "예리 피해 · 잔흔을 다루는 특화 (3.4 태양을 가져온 자)", en: "Sharp DMG and Embermark specialty (3.4 Sunbringer)" } }
+      ];
+      var ATTR_INDEX = {}, SPEC_INDEX = {};
+      ATTRS.forEach(function (a) { ATTR_INDEX[a.id] = a; });
+      SPECS.forEach(function (s) { SPEC_INDEX[s.id] = s; });
+
+      // ---- Endgame targets (used for room cards and the filter) ----
+      var SHIYU = {
+        tag: { ko: "2기 · 12/25 ~ 1/8 05:00", en: "Phase 2 · Dec 25 – Jan 8 05:00" },
+        start: "2026-12-25T05:00:00+09:00", end: "2027-01-08T05:00:00+09:00",
+        rooms: [
+          {
+            id: "sh1", no: { ko: "1번 방", en: "ROOM 1" }, mode: "Critical Node",
+            boss: "Mirage Archer Unit", bossSub: "A-H0L0 Type Intelligent Tactical Construct",
+            weak: ["physical", "ether"], resist: ["fire"], buffAttrs: ["electric"], specs: ["anomaly"],
+            buff: { ko: "이상 특성 공격력 +15% · 전기 속성 이상을 부여하면 15초간 파티원의 혼돈 피해 +40%, 이상 마스터리 +40", en: "Anomaly Agents ATK +15% · inflicting Electric Anomaly grants squad Disorder DMG +40% and Anomaly Proficiency +40 for 15s" },
+            bring: { ko: "전기 이상 + 두 번째 속성(물리·에테르)으로 혼돈 — 불 속성은 내성이라 피하기", en: "Electric Anomaly + a second element (Physical / Ether) for Disorder — avoid Fire, it resists" }
+          },
+          {
+            id: "sh2", no: { ko: "2번 방", en: "ROOM 2" }, mode: "Critical Node",
+            boss: "Metamorphosed – Tepes", bossSub: "Frontiers 1–4와 같은 버프",
+            weak: ["fire", "electric"], resist: ["ice"], buffAttrs: ["fire"], specs: ["armorer"],
+            buff: { ko: "파티원 불 속성 피해 +30% · [단조] 강화 특수 스킬 후 15초간 방어력 +10%, 예리 피해 +20%, 파티원 그로기 수치 +20%", en: "Squad Fire DMG +30% · after an Armorer's EX Special: DEF +10%, Sharp DMG +20%, squad Daze +20% for 15s" },
+            bring: { ko: "불·전기 딜러 + 단조(태양을 가져온 자 · 클라렛) — 얼음은 내성", en: "Fire / Electric dealer with an Armorer (Sunbringer · Claret) — resists Ice" }
+          },
+          {
+            id: "sh3", no: { ko: "3번 방", en: "ROOM 3" }, mode: "Critical Node",
+            boss: "Miasmic – Thracian", bossSub: "Critical Node 최종 방",
+            weak: ["ether", "wind"], resist: ["electric"], buffAttrs: [], specs: ["rupture"],
+            buff: { ko: "최대 HP +15%, 관입 피해 +30% · [명파] 궁극기 후 20초간 치명타 피해 +30%", en: "Max HP +15%, Sheer DMG +30% · after a Rupture agent's Ultimate: CRIT DMG +30% for 20s" },
+            bring: { ko: "명파 딜러 (에테르·바람 약점) — 전기는 내성", en: "Rupture dealer (weak to Ether · Wind) — resists Electric" }
+          }
+        ]
+      };
+      var SHIYU_P3 = {
+        at: "2027-01-08T05:00:00+09:00", unc: true,
+        rooms: [
+          { no: { ko: "1번 방", en: "Room 1" }, text: { ko: "방어력 +20%, 예리 피해 +10% · [단조] 공격이 모든 속성 저항 15%·불 속성 저항 15% 무시 · [패링 지원] 적중 시 그로기 +5%", en: "DEF +20%, Sharp DMG +10% · Armorer hits ignore 15% of all RES and 15% Fire RES · Defensive Assist adds 5% Daze" } },
+          { no: { ko: "2번 방", en: "Room 2" }, text: { ko: "이상 특성 공격력 +10%, 이상 마스터리 +30 · 전기 속성 이상 부여 시 15초간 파티원 이상 축적 효율 +10%, 혼돈 피해 +25%", en: "Anomaly ATK +10%, Anomaly Proficiency +30 · Electric Anomaly: squad Anomaly Buildup Rate +10%, Disorder DMG +25% for 15s" } },
+          { no: { ko: "3번 방", en: "Room 3" }, text: { ko: "파티원 바람 속성 피해 +30%, 바람 속성 저항 20% 무시 · [지원] 강화 특수 스킬 후 15초간 파티원 공격력 +20%", en: "Squad Wind DMG +30%, ignore 20% Wind RES · Support's EX Special: squad ATK +20% for 15s" } }
+        ]
+      };
+
+      var DEADLY = {
+        tag: { ko: "2기 · 12/18 ~ 1/1 05:00", en: "Phase 2 · Dec 18 – Jan 1 05:00" },
+        start: "2026-12-18T05:00:00+09:00", end: "2027-01-01T05:00:00+09:00",
+        buffs: [
+          { id: "pierce", name: "Pierce", specs: ["armorer"], desc: { ko: "[단조] 팀용 — 단조 에이전트의 불·예리 피해 증가, 적중 시 적의 그로기 피해 배율 15% 상승(10초), '파상' 발동 시 10초마다 300 데시벨", en: "For Armorer teams — Armorer Fire & Sharp DMG up, hits raise the boss's Stun DMG Multiplier by 15% for 10s, triggering Maim gives 300 Decibels (10s CD)" } },
+          { id: "ruinveil", name: "Ruinveil", specs: ["attack", "stun"], desc: { ko: "[강공 · 격파] 팀용 — 격파 에이전트 그로기 축적 +15%, 궁극기 사용 후 30초간 피해 +30% · 치명타 피해 +40%", en: "For Attack & Stun teams — Stun characters build 15% more Daze, after an Ultimate +30% DMG and +40% CRIT DMG for 30s" } },
+          { id: "reverse", name: "Reverse Surge", specs: ["anomaly"], desc: { ko: "[이상] 팀용 — 이상 2명 시 공격력 +10%, 3명 시 +20%, 속성 이상 부여 시 15초마다 파티원 에너지 10 회복", en: "For Anomaly teams — 2 Anomaly: ATK +10%, 3 Anomaly: +20%; inflicting an Attribute Anomaly restores 10 Energy to all (15s CD)" } }
+        ],
+        bosses: [
+          {
+            id: "da1", no: { ko: "시련 1", en: "TRIAL 1" }, mode: "Trial",
+            boss: "Newborn Chain – Nameless Kelim", bossSub: "재탄생의 매듭 · 불 약점",
+            weak: ["fire"], resist: ["ice"], buffSpecs: ["armorer"],
+            buff: { ko: "추천 선택 버프: Pierce ([단조])", en: "Recommended pick: Pierce (Armorer)" },
+            note: { ko: "이상 피해 40% 감소 — 이상 팀은 피하기. 제어 스킬 '셧다운' 중 적 그로기 피해 배율 +35%", en: "Takes 40% less Anomaly DMG — leave Anomaly at home. Shutting down its control skill raises its Stun DMG Multiplier by 35%" },
+            bonus: { ko: "제어 스킬 셧다운 2,000 · 의식용 검 파괴 1,500 · 분열 클론 그로기 2,000 (보너스 합계 최대 5,000)", en: "Shutdown of control skill 2,000 · break Ritual Sword 1,500 · stun the split clone 2,000 (bonus cap 5,000)" },
+            bring: { ko: "태양을 가져온 자 · 로빈 + 격파(트리거/노르마 등)", en: "Sunbringer · Robin + a Stunner (Trigger / Norma, etc.)" }
+          },
+          {
+            id: "da2", no: { ko: "시련 2", en: "TRIAL 2" }, mode: "Trial",
+            boss: "Ye Shiyuan the Thrall", bossSub: "악몽에 묶인 자 · 엽석연",
+            weak: ["ice", "physical", "wind"], resist: ["electric"], buffSpecs: ["attack", "stun"],
+            buff: { ko: "추천 선택 버프: Ruinveil ([강공 · 격파])", en: "Recommended pick: Ruinveil (Attack · Stun)" },
+            note: { ko: "그로기 중 치명타 피해 50% 증가 — 궁극기를 그로기 타이밍에 몰기. 교대할 때마다 방어력 -8%, 이상 축적 내성 +15% (최대 3스택)", en: "While stunned it takes 50% more CRIT DMG — hold Ultimates for the stun. Each turn swap: DEF -8%, Anomaly Buildup RES +15% (up to 3)" },
+            bonus: { ko: "약화 부여 1,500 · 소벡 처치 2,000 (보너스 합계 최대 5,000)", en: "Inflicting Weakened 1,500 · defeating Sobek 2,000 (bonus cap 5,000)" },
+            bring: { ko: "격파 포함 얼음·물리·바람 딜러 (다이린 등) — 전기는 내성", en: "Ice / Physical / Wind dealer with a Stunner (Dialyn, etc.) — resists Electric" }
+          },
+          {
+            id: "da3", no: { ko: "시련 3", en: "TRIAL 3" }, mode: "Trial",
+            boss: "Girtablullu", bossSub: "기르타블리르 · 바람 약점",
+            weak: ["wind"], resist: [], buffSpecs: ["anomaly"],
+            buff: { ko: "추천 선택 버프: Reverse Surge ([이상])", en: "Recommended pick: Reverse Surge (Anomaly)" },
+            note: { ko: "속성 이상 부여마다 '그림자' 1스택 (이상 피해 +7.5%, 소용돌이 피해 +5%, 최대 3, 10초) · 장막 중 그림자 부여로 장막 20% 감소 · 그로기 +15%", en: "Each Attribute Anomaly applies a Shadow stack (Anomaly DMG +7.5%, Vortex DMG +5%, up to 3, 10s) · during Corruptive Barrier, Shadow removes 20% barrier and adds 15% Daze" },
+            bonus: { ko: "장막 파괴 1,500 · 장막 중 내려찍기 패링 1,000 (보너스 합계 최대 5,000)", en: "Breaking the Corruptive Barrier 1,500 · parrying a slam during the barrier 1,000 (bonus cap 5,000)" },
+            bring: { ko: "이상 3인 팀 (바람 이상 중심)", en: "Three-Anomaly squad (Wind Anomaly focus)" }
+          }
+        ],
+        adversity: {
+          id: "daAdv",
+          boss: "Integrated – Girtablullu – Stagnant Aberrant",
+          weak: ["fire", "electric"], resist: [], buffSpecs: ["anomaly", "armorer"],
+          note: { ko: "노멀 3전에서 별 9개를 얻으면 개방 · 별 목표 10,000 / 20,000 / 30,000점 · 이상 부여마다 '오염 표식'(이상 피해 +10%, 장막 피해 +25%, 최대 3) · Maim으로 Gash 제거 시 파티원 예리 피해 +40% (최대 2스택)", en: "Opens after 9 stars in the three normal fights · star targets 10,000 / 20,000 / 30,000 · each Anomaly adds a Blight Mark (Anomaly DMG +10%, barrier DMG +25%, up to 3) · removing Gash with Maim gives squad Sharp DMG +40% (up to 2)" }
+        },
+        scoring: { ko: "보스별 6,000 / 14,000 / 20,000점에서 별 1·2·3개 · 첫 6별까지 별당 폴리크롬 50 · 9별 시 절망 모드 개방 · 메커니즘 보너스는 보스별 최대 5,000점", en: "Stars at 6,000 / 14,000 / 20,000 per boss · first six stars pay 50 Polychrome each · 9 stars unlock Adversity Mode · mechanic bonus caps at 5,000 per boss" },
+        next: {
+          at: "2027-01-01T05:00:00+09:00",
+          bosses: [
+            { name: { ko: "쿠사리쿠 (Kusarikku)", en: "Kusarikku" }, weak: ["fire", "electric"], resist: ["ice"] },
+            { name: { ko: "자율 강습 유닛 · 티폰 「디스트로이어」", en: "Autonomous Assault Unit – Typhon Destroyer" }, weak: ["electric", "wind"], resist: ["fire"] },
+            { name: { ko: "에테르 이형체 · 트루비아", en: "Etheric Other – Truvia" }, weak: ["fire"], resist: ["ice"] }
+          ],
+          adv: { ko: "절망: 융합 · 기르타블리르 · 퇴행 변종 (이번 기와 동일)", en: "Adversity: Integrated – Girtablullu – Stagnant Aberrant (same as this cycle)" }
+        }
+      };
+
+      var HOLLOW = [
+        {
+          title: { ko: "제로 공동 — 전술 프리즘 플랜 추가", en: "Hollow Zero — new Tactical Prism Programs" },
+          src: "official",
+          body: { ko: "3.4에서 「태양을 가져온 자」 · 「로빈」 · 「카프카」의 전술 프리즘 플랜과 대응하는 「탐색 임무」가 추가됐어요.", en: "3.4 adds Tactical Prism Programs for Sunbringer · Robin · Kafka, with their corresponding Exploration Missions." }
+        },
+        {
+          title: { ko: "기이한 미궁 새 시즌 「어둠 속 생존」", en: "Enigma of the Labyrinth — new season “Dark Dungeon Survival”" },
+          src: "official",
+          body: { ko: "신규 구역 「검은 물 기지」 · 랠리 조사 모드 · 어둠 연구 · 데이터 골드 · 미궁 세이브 데이터 · 방방 카드팩 · 자동 판매가 추가됐어요.", en: "Adds the new area Darkwater Research Center · Rally Investigation · Dark Research · Data Credits · Maze Archive · Bangboo Card Pack · auto-sell." }
+        },
+        {
+          title: { ko: "기간 한정 「기이한 미궁: 경매왕을 향해」", en: "Limited “Enigma of the Labyrinth: Auction Tycoon”" },
+          src: "official", start: "2026-12-02T07:00:00+09:00", end: "2027-01-13T06:59:00+09:00",
+          body: { ko: "로프넷 Lv.40 이상 · 4인 경매 · 「돈이 되는 연산력」 · 기지 조사. 종료 후에는 참여·보상 수령 불가. 보상: 폴리크롬, 로프꾼 액세서리 「뱀이 최고지」 등.", en: "Inter-Knot Lv.40+ · 4-player auction · Processing Gold · research center investigation. Closes for good at the listed time. Rewards: Polychrome, Proxy accessory “Who Else But Snake”, and more." }
+        }
+      ];
+
+      var EVENTS = [
+        {
+          id: "visitor", main: true, ph: "dark", phBig: "FREE", phK: "SPECIAL VISITOR", phT: { ko: "특별한 손님 — 로빈 무료", en: "Special Visitor — free Robin" }, src: "official",
+          title: { ko: "「특별한 손님」 — 한정 S급 로빈 무료", en: "“Special Visitor” — limited S-Rank Robin for free" },
+          sub: { ko: "로그인만 하면 로빈 1명 + 육성 보급", en: "Just log in for Robin + growth supply" },
+          start: "2026-12-02T07:00:00+09:00", end: "2027-02-24T06:59:00+09:00",
+          rewards: {
+            ko: ["한정 S급 에이전트 「로빈」 1명", "에이전트를 40레벨까지 육성할 수 있는 육성 보급", "디스크 「운규 이야기」 2세트 + 「이상한 나라의 눈토끼」 4세트"],
+            en: ["Limited S-Rank Agent Robin ×1", "Growth supply to level the Agent up to Lv.40", "Drive Disc 2-pc “Yunkui Tales” + 4-pc “Bunny in Wonderland”"]
+          },
+          notes: {
+            ko: ["참여 조건: 로프넷 Lv.5 이상 · 메인 스토리 프롤로그 「토끼와 로프」 완료 · 이벤트 기능 해제", "디스크 메인 속성은 모두 추천 속성"],
+            en: ["Requirements: Inter-Knot Lv.5+, main story prologue “The Hare and the Proxy”, Event feature unlocked", "All Disc main stats are the recommended attribute"]
+          },
+          srcNote: { ko: "3.4 업데이트 공지(12-02)", en: "3.4 update notice (Dec 2)" },
+          link: "https://zenless.hoyoverse.com/ko-kr/news/167559"
+        },
+        {
+          id: "surprise", main: true, ph: "lime", phBig: "1,600", phK: "SURPRISES ARE ON THE WAY", phT: { ko: "서프라이즈 배송 중", en: "Surprises Are on the Way" }, src: "official",
+          title: { ko: "「서프라이즈 배송 중」 — 폴리크롬 1,600", en: "“Surprises Are on the Way” — 1,600 Polychrome" },
+          sub: { ko: "7일 누적 로그인", en: "7-day cumulative login" },
+          start: "2027-01-01T11:00:00+09:00", end: "2027-01-12T04:59:00+09:00",
+          rewards: {
+            ko: ["누적 7일 로그인 시 폴리크롬×1,600", "신년 첫날 1/1 11:00 오픈 — 1/12 04:59 마감"],
+            en: ["1,600 Polychrome over 7 cumulative login days", "Opens Jan 1 11:00 KST — closes Jan 12 04:59"]
+          },
+          notes: {
+            ko: ["참여 조건: 로프넷 Lv.5 이상 · 프롤로그 「토끼와 로프」 완료 · 이벤트 기능 해제"],
+            en: ["Requirements: Inter-Knot Lv.5+, prologue “The Hare and the Proxy”, Event feature unlocked"]
+          },
+          srcNote: { ko: "3.4 업데이트 공지(12-02)", en: "3.4 update notice (Dec 2)" },
+          link: "https://zenless.hoyoverse.com/ko-kr/news/167559"
+        },
+        {
+          id: "starbound", main: true, ph: "steel", phBig: "240", phK: "STARBOUND RENDEZVOUS", phT: { ko: "별빛 여정의 약속", en: "Starbound Rendezvous" }, src: "official",
+          title: { ko: "「별빛 여정의 약속」 — 폴리크롬 240", en: "“Starbound Rendezvous” — 240 Polychrome" },
+          sub: { ko: "7일 로그인 + 액세서리 「납작 폼폼」", en: "7-day login + accessory “Pom-Pom Plush”" },
+          start: "2026-12-23T11:00:00+09:00", end: "2027-01-12T04:59:00+09:00",
+          rewards: {
+            ko: ["누적 7일 로그인 시 폴리크롬×240", "로프꾼 액세서리 「납작 폼폼」 등 보상"],
+            en: ["240 Polychrome over 7 cumulative login days", "Proxy accessory “Pom-Pom Plush” and more"]
+          },
+          notes: { ko: ["참여 조건: 로프넷 Lv.5 이상 · 프롤로그 「토끼와 로프」 완료 · 이벤트 기능 해제"], en: ["Requirements: Inter-Knot Lv.5+, prologue “The Hare and the Proxy”, Event feature unlocked"] },
+          srcNote: { ko: "3.4 업데이트 공지(12-02)", en: "3.4 update notice (Dec 2)" },
+          link: "https://zenless.hoyoverse.com/ko-kr/news/167559"
+        },
+        {
+          id: "dream", main: false, ph: "dark", phBig: "POM-POM", phK: "LOST IN A THEATRICAL DREAM", phT: { ko: "연극 같은 꿈에 빠지다", en: "Lost in a Theatrical Dream" }, src: "official",
+          title: { ko: "「연극 같은 꿈에 빠지다」 — 무료 A급 방부 「폼폼」", en: "“Lost in a Theatrical Dream” — free A-Rank Bangboo Pom-Pom" },
+          sub: { ko: "스타레일 콜라보 한정 방부", en: "HSR collab limited Bangboo" },
+          start: "2026-12-02T07:00:00+09:00", end: "2027-01-12T04:59:00+09:00",
+          rewards: {
+            ko: ["콜라보 전용 「Bangboo」 [폼폼]", "「햄스터 우리」 접근기 · 칭호 [리두의 신예 대스타!]", "폴리크롬 · 각종 육성 재료"],
+            en: ["Collab-exclusive Bangboo “Pom-Pom”", "“Hamster Cage” access device · title “Ridu's Rookie Superstar!”", "Polychrome · upgrade materials"]
+          },
+          notes: { ko: ["참여 조건: 로프넷 Lv.20 이상 · 메인 스토리 제1장·막간 완료"], en: ["Requirements: Inter-Knot Lv.20+, Main Story Chapter 1 – Intermission"] },
+          srcNote: { ko: "3.4 업데이트 공지(12-02)", en: "3.4 update notice (Dec 2)" },
+          link: "https://zenless.hoyoverse.com/ko-kr/news/167559"
+        },
+        {
+          id: "auction", main: false, ph: "dark", phBig: "AUCTION", phK: "ENIGMA OF THE LABYRINTH", phT: { ko: "기이한 미궁: 경매왕을 향해", en: "Enigma of the Labyrinth: Auction Tycoon" }, src: "official",
+          title: { ko: "「기이한 미궁: 경매왕을 향해」", en: "“Enigma of the Labyrinth: Auction Tycoon”" },
+          sub: { ko: "4인 경매 · 돈이 되는 연산력 · 기지 조사", en: "4-player auction · Processing Gold · research center" },
+          start: "2026-12-02T07:00:00+09:00", end: "2027-01-13T06:59:00+09:00",
+          rewards: {
+            ko: ["폴리크롬 · 로프꾼 액세서리 「뱀이 최고지」", "종료 후에는 참여·보상 수령 불가"],
+            en: ["Polychrome · Proxy accessory “Who Else But Snake”", "Unavailable to play or claim after the end time"]
+          },
+          notes: { ko: ["참여 조건: 로프넷 Lv.40 이상"], en: ["Requirements: Inter-Knot Lv.40+"] },
+          srcNote: { ko: "3.4 업데이트 공지(12-02)", en: "3.4 update notice (Dec 2)" },
+          link: "https://zenless.hoyoverse.com/ko-kr/news/167559"
+        },
+        {
+          id: "opening", main: false, ph: "steel", phBig: "ACT I", phK: "OPENING ACT", phT: { ko: "개막 연출: 기사의 첫 등장", en: "Opening Act: A Knight's First Appearance" }, src: "official",
+          title: { ko: "「개막 연출: 기사의 첫 등장」", en: "“Opening Act: A Knight's First Appearance”" },
+          sub: { ko: "4막 구성 · 체험 에이전트 4명", en: "Four acts · four trial Agents" },
+          start: "2026-12-02T07:00:00+09:00", end: "2027-01-13T06:59:00+09:00",
+          rewards: {
+            ko: ["전용 아이콘 [방부나이트 출동] · 칭호 [최우수 액션 감독]", "폴리크롬 · 하이파이 메인보드"],
+            en: ["Exclusive icon “Bangboo Knight Sortie” · title “Best Action Director”", "Polychrome · Hi-Fi Master Copy"]
+          },
+          notes: { ko: ["참여 조건: 로프넷 Lv.45 이상"], en: ["Requirements: Inter-Knot Lv.45+"] },
+          srcNote: { ko: "3.4 업데이트 공지(12-02)", en: "3.4 update notice (Dec 2)" },
+          link: "https://zenless.hoyoverse.com/ko-kr/news/167559"
+        },
+        {
+          id: "newprog", main: false, ph: "dark", phBig: "×10", phK: "NEW PROGRAM", phT: { ko: "신규 프로그램 — 기밀 마스터 테이프×10", en: "New Program — 10 Encrypted Master Tapes" }, src: "official",
+          title: { ko: "「신규 프로그램」 — 기밀 마스터 테이프×10", en: "“New Program” — Encrypted Master Tape ×10" },
+          sub: { ko: "7일 누적 로그인", en: "7-day cumulative login" },
+          start: "2026-12-02T07:00:00+09:00", end: "2027-01-12T04:59:00+09:00",
+          rewards: { ko: ["누적 7일 로그인 시 기밀 마스터 테이프×10"], en: ["10 Encrypted Master Tapes over 7 cumulative login days"] },
+          notes: { ko: ["참여 조건: 로프넷 Lv.5 이상 · 프롤로그 「토끼와 로프」 완료 · 이벤트 기능 해제"], en: ["Requirements: Inter-Knot Lv.5+, prologue “The Hare and the Proxy”, Event feature unlocked"] },
+          srcNote: { ko: "3.4 업데이트 공지(12-02)", en: "3.4 update notice (Dec 2)" },
+          link: "https://zenless.hoyoverse.com/ko-kr/news/167559"
+        },
+        {
+          id: "teaparty", main: false, ph: "steel", phBig: "TEA", phK: "TEA PARTY", phT: { ko: "다과회에선 마음껏 털어놓자!", en: "Tea Party — Feel Free to Spill!" }, src: "official",
+          title: { ko: "「다과회에선 마음껏 털어놓자!」", en: "“Tea Party — Feel Free to Spill!”" },
+          sub: { ko: "이벤트 의뢰 · 명함 [다과회 주최자]", en: "Event commissions · namecard “Tea Party Host”" },
+          start: "2026-12-09T11:00:00+09:00", end: "2027-01-04T04:59:00+09:00",
+          rewards: { ko: ["이벤트 전용 명함 [다과회 주최자]", "폴리크롬 · 각종 육성 재료"], en: ["Event namecard “Tea Party Host”", "Polychrome · upgrade materials"] },
+          notes: { ko: ["참여 조건: 로프넷 Lv.20 이상 · 메인 스토리 제1장·막간 완료"], en: ["Requirements: Inter-Knot Lv.20+, Main Story Chapter 1 – Intermission"] },
+          srcNote: { ko: "3.4 업데이트 공지(12-02)", en: "3.4 update notice (Dec 2)" },
+          link: "https://zenless.hoyoverse.com/ko-kr/news/167559"
+        },
+        {
+          id: "heart", main: false, ph: "lime", phBig: "LETTER", phK: "UNKNOWN HEART", phT: { ko: "알 수 없는 마음!", en: "An Unknown Heart!" }, src: "official",
+          title: { ko: "「알 수 없는 마음!」", en: "“An Unknown Heart!”" },
+          sub: { ko: "「마음 편지」 확인 보상", en: "Check “Heart Letters” for rewards" },
+          start: "2026-12-16T11:00:00+09:00", end: "2027-01-04T04:59:00+09:00",
+          rewards: { ko: ["폴리크롬 · Bangboo 티켓 · 각종 육성 재료"], en: ["Polychrome · Bangboo Tickets · upgrade materials"] },
+          notes: { ko: ["참여 조건: 로프넷 Lv.20 이상 · 메인 스토리 제1장·막간 완료"], en: ["Requirements: Inter-Knot Lv.20+, Main Story Chapter 1 – Intermission"] },
+          srcNote: { ko: "3.4 업데이트 공지(12-02)", en: "3.4 update notice (Dec 2)" },
+          link: "https://zenless.hoyoverse.com/ko-kr/news/167559"
+        },
+        {
+          id: "ungna", main: false, ph: "dark", phBig: "×10", phK: "FROM THE SKY", phT: { ko: "하늘에서 떨어진 「웅나」", en: "“Ungna” Fallen from the Sky" }, src: "official",
+          title: { ko: "「하늘에서 떨어진 웅나」 — Bangboo 티켓×10", en: "“Ungna Fallen from the Sky” — Bangboo Ticket ×10" },
+          sub: { ko: "7일 누적 로그인", en: "7-day cumulative login" },
+          start: "2026-12-23T11:00:00+09:00", end: "2027-01-12T04:59:00+09:00",
+          rewards: { ko: ["누적 7일 로그인 시 Bangboo 티켓×10"], en: ["10 Bangboo Tickets over 7 cumulative login days"] },
+          notes: { ko: ["참여 조건: 로프넷 Lv.5 이상 · 프롤로그 「토끼와 로프」 완료 · 이벤트 기능 해제"], en: ["Requirements: Inter-Knot Lv.5+, prologue “The Hare and the Proxy”, Event feature unlocked"] },
+          srcNote: { ko: "3.4 업데이트 공지(12-02)", en: "3.4 update notice (Dec 2)" },
+          link: "https://zenless.hoyoverse.com/ko-kr/news/167559"
+        },
+        {
+          id: "volume", main: false, ph: "lime", phBig: "MAX", phK: "TURN UP THE VOLUME", phT: { ko: "볼륨을 최대로 높여!", en: "Turn Up the Volume!" }, src: "official",
+          title: { ko: "「볼륨을 최대로 높여!」", en: "“Turn Up the Volume!”" },
+          sub: { ko: "이벤트 완료 보상", en: "Event completion rewards" },
+          start: "2026-12-23T11:00:00+09:00", end: "2027-01-12T04:59:00+09:00",
+          rewards: { ko: ["폴리크롬 · Bangboo 티켓 · 각종 육성 재료"], en: ["Polychrome · Bangboo Tickets · upgrade materials"] },
+          notes: { ko: ["참여 조건: 로프넷 Lv.20 이상 · 메인 스토리 제1장·막간 완료"], en: ["Requirements: Inter-Knot Lv.20+, Main Story Chapter 1 – Intermission"] },
+          srcNote: { ko: "3.4 업데이트 공지(12-02)", en: "3.4 update notice (Dec 2)" },
+          link: "https://zenless.hoyoverse.com/ko-kr/news/167559"
+        },
+        {
+          id: "snap", main: false, ph: "steel", phBig: "SNAP", phK: "HOT ISSUE", phT: { ko: "찰칵! 핫이슈를 찾아서!", en: "Snap! In Search of Hot Issues!" }, src: "official",
+          title: { ko: "「찰칵! 핫이슈를 찾아서!」", en: "“Snap! In Search of Hot Issues!”" },
+          sub: { ko: "신년 1/1 11:00 오픈", en: "Opens Jan 1 11:00" },
+          start: "2027-01-01T11:00:00+09:00", end: "2027-01-12T04:59:00+09:00",
+          rewards: { ko: ["조율 튜너 · 폴리크롬 · Bangboo 티켓 등"], en: ["Tuning Tuners · Polychrome · Bangboo Tickets, etc."] },
+          notes: { ko: ["참여 조건: 로프넷 Lv.20 이상 · 메인 스토리 제1장·막간 완료"], en: ["Requirements: Inter-Knot Lv.20+, Main Story Chapter 1 – Intermission"] },
+          srcNote: { ko: "3.4 업데이트 공지(12-02)", en: "3.4 update notice (Dec 2)" },
+          link: "https://zenless.hoyoverse.com/ko-kr/news/167559"
+        },
+        {
+          id: "premiere", main: false, ph: "dark", phBig: "THANKS", phK: "FILMGOER THANK-YOU GIFT", phT: { ko: "시사회 답례", en: "Filmgoer Thank-You Gift" }, src: "official",
+          title: { ko: "「시사회 답례」 — 누적 충전 보상", en: "“Filmgoer Thank-You Gift” — cumulative top-up rewards" },
+          sub: { ko: "과금(누적 충전) 이벤트 · 카프카 전용 W-엔진 선택 가능", en: "Paid cumulative top-up event · Kafka's W-Engine selectable" },
+          start: "2026-12-02T07:00:00+09:00", end: "2027-01-13T06:59:00+09:00",
+          rewards: { ko: ["S급 에이전트 & W-엔진 (카프카 전용 W-엔진 선택 가능)", "라이브 배경화면 · 라이브 명함 · 가이드 키트"], en: ["S-Rank Agent & W-Engine (Kafka's W-Engine selectable)", "Live wallpaper · live namecard · Guide Kit"] },
+          notes: { ko: ["누적 충전(모노크롬) 이벤트예요 — 지출 전에 게임 내 확률·조건을 확인하세요"], en: ["A Monochrome top-up event — check in-game rates and conditions before spending"] },
+          srcNote: { ko: "3.4 업데이트 공지(12-02)", en: "3.4 update notice (Dec 2)" },
+          link: "https://zenless.hoyoverse.com/ko-kr/news/167559"
+        },
+        {
+          id: "return", main: false, ph: "lime", phBig: "340", phK: "RETURN TO RIDU", phT: { ko: "리두로의 귀환, 꿈의 재탄생", en: "Return to Ridu, Dream Reborn" }, src: "official",
+          title: { ko: "「리두로의 귀환, 꿈의 재탄생」", en: "“Return to Ridu, Dream Reborn”" },
+          sub: { ko: "복귀·신규 로프꾼 초대 최대 폴리크롬 340", en: "Invite returning · new Proxies for up to 340 Polychrome" },
+          start: "2026-12-02T07:00:00+09:00", end: "2027-01-13T06:59:00+09:00",
+          rewards: { ko: ["복귀 또는 신규 로프꾼 초대 시 최대 폴리크롬×340", "추첨으로 휴대폰 · 게임기 · 굿즈 · 폴리크롬"], en: ["Up to 340 Polychrome when a returning or new Proxy is invited", "Raffle for phones, consoles, goods and Polychrome"] },
+          notes: { ko: ["참여 조건: 로프넷 Lv.5 이상 · 프롤로그 「토끼와 로프」 완료 · 이벤트 기능 해제"], en: ["Requirements: Inter-Knot Lv.5+, prologue “The Hare and the Proxy”, Event feature unlocked"] },
+          srcNote: { ko: "3.4 업데이트 공지(12-02)", en: "3.4 update notice (Dec 2)" },
+          link: "https://zenless.hoyoverse.com/ko-kr/news/167559"
+        },
+        {
+          id: "data2x", main: false, ph: "steel", phBig: "2×", phK: "DATA BOUNTY", phT: { ko: "데이터 현상금 — 실전 시뮬레이션", en: "Data Bounty — Combat Simulation" }, src: "official",
+          title: { ko: "「데이터 현상금-실전 시뮬레이션」 보상 2배", en: "“Data Bounty – Combat Simulation” double rewards" },
+          sub: { ko: "실전 시뮬레이션룸 도전 보상 2배", en: "Combat Simulation Room challenge rewards ×2" },
+          start: "2027-01-07T05:00:00+09:00", end: "2027-01-12T04:59:00+09:00",
+          rewards: { ko: ["이벤트 기간 동안 「실전 시뮬레이션룸」 도전 보상 2배"], en: ["Combat Simulation Room challenge rewards doubled during the event"] },
+          notes: { ko: ["참여 조건: 메인 스토리 제1장 「고양이의 분실물」에서 실전 시뮬레이션룸 해제"], en: ["Requirements: unlock the Combat Simulation Room in Main Story Chapter 1 “Lost and Found”"] },
+          srcNote: { ko: "3.4 업데이트 공지(12-02)", en: "3.4 update notice (Dec 2)" },
+          link: "https://zenless.hoyoverse.com/ko-kr/news/167559"
+        }
+      ];
+
+      var CHECK_GROUPS = [
+        {
+          key: "daily", label: { ko: "일일", en: "Daily" },
+          items: [
+            { id: "d_battery", t: { ko: "에테르 배터리 소모", en: "Spend Ether Batteries" }, sub: { ko: "240 소모 · 자연 회복 상한 확인", en: "Spend 240 · check the regeneration cap" } },
+            { id: "d_video", t: { ko: "비디오 가게 영업", en: "Run the video store" }, sub: { ko: "랜덤 영업 · 데니 수령", en: "Random sales · collect Dennies" } },
+            { id: "d_coffee", t: { ko: "커피 한 잔 · 복권 긁기", en: "Coffee & scratch card" }, sub: { ko: "카페 커피 · 랜덤 복권", en: "Cafe coffee · daily scratch card" } },
+            { id: "d_commission", t: { ko: "일일 의뢰 확인", en: "Check daily commissions" }, sub: { ko: "에린 · 일일 의뢰", en: "Errands · daily commissions" } }
+          ]
+        },
+        {
+          key: "weekly", label: { ko: "주간", en: "Weekly" },
+          items: [
+            { id: "w_hollow", t: { ko: "제로 공동 주간 보상", en: "Hollow Zero weekly rewards" }, sub: { ko: "주간 포인트 보상 수령", en: "Claim weekly point rewards" } }
+          ]
+        },
+        {
+          key: "limited", label: { ko: "기간 한정", en: "Limited time" },
+          items: [
+            { id: "l_da", t: { ko: "위험한 강습전 2기 클리어", en: "Clear Deadly Assault Phase 2" }, sub: { ko: "~1/1 05:00 · 6별까지 폴리크롬", en: "Until Jan 1 05:00 · Polychrome per star (6)" } },
+            { id: "l_shiyu", t: { ko: "시유 방어전 2기 클리어", en: "Clear Shiyu Defense Phase 2" }, sub: { ko: "~1/8 05:00", en: "Until Jan 8 05:00" } },
+            { id: "l_codes", t: { ko: "활성 리딤코드 입력 (8종)", en: "Enter active redeem codes (8)" }, sub: { ko: "02 리딤코드 탭에서 확인", en: "See the 02 Codes tab" } },
+            { id: "l_robin", t: { ko: "「특별한 손님」 로빈 무료 수령", en: "Claim free Robin (“Special Visitor”)" }, sub: { ko: "~2027-02-24 06:59", en: "Until Feb 24 06:59" } },
+            { id: "l_auction", t: { ko: "「기이한 미궁: 경매왕을 향해」 참여", en: "Play “Auction Tycoon”" }, sub: { ko: "~2027-01-13 06:59", en: "Until Jan 13 06:59" } }
+          ]
+        }
+      ];
+
+      var TIMELINE = [
+        { at: "2026-12-23T11:00:00+09:00", kind: "start", title: { ko: "「별빛 여정의 약속」 시작", en: "“Starbound Rendezvous” starts" }, note: { ko: "7일 로그인 폴리크롬 240 (~1/12 04:59)", en: "7-day login: 240 Polychrome (to Jan 12 04:59)" } },
+        { at: "2026-12-25T05:00:00+09:00", kind: "start", title: { ko: "시유 방어전 2기 시작", en: "Shiyu Defense Phase 2 starts" }, note: { ko: "서버 시간 12/25 04:00 · 12/25~1/8", en: "Server time Dec 25 04:00 · Dec 25 – Jan 8" } },
+        { at: "2026-12-27", kind: "start", title: { ko: "신규 리딤코드 SEASUNBRINGER 공개", en: "New redeem code SEASUNBRINGER" }, note: { ko: "W-엔진 에너지 모듈×1 · 데니×20,000", en: "W-Engine Energy Module ×1 · 20,000 Dennies" } },
+        { at: "2027-01-01T05:00:00+09:00", kind: "end", title: { ko: "위험한 강습전 2기 종료 · 3기 시작", en: "Deadly Assault Phase 2 ends · Phase 3 begins" }, note: { ko: "서버 04:00 리셋 · 3기: 쿠사리쿠 · 티폰 「디스트로이어」 · 트루비아", en: "Server 04:00 reset · Phase 3: Kusarikku · Typhon Destroyer · Truvia" }, unc: false },
+        { at: "2027-01-01T11:00:00+09:00", kind: "start", title: { ko: "「서프라이즈 배송 중」 시작", en: "“Surprises Are on the Way” starts" }, note: { ko: "7일 로그인 폴리크롬 1,600 (~1/12 04:59)", en: "7-day login: 1,600 Polychrome (to Jan 12 04:59)" } },
+        { at: "2027-01-01T13:00:00+09:00", kind: "start", title: { ko: "카프카 · 앨리스 타임필드 변조 오픈", en: "Kafka & Alice Thymefield channels open" }, note: { ko: "서버 시간 12:00 · 카프카 「종막을 향한 야상곡」 · 앨리스 「Sworn to Noble Courage」", en: "Server time 12:00 · Kafka “Final Act's Nocturne” · Alice “Sworn to Noble Courage”" } },
+        { at: "2027-01-02T00:59:00+09:00", kind: "end", title: { ko: "문제 수정 보상 수령 마감", en: "Issue fix compensation claim deadline" }, note: { ko: "공지 표기 2027/01/01 24:59(KST) 그대로 · 폴리크롬 300", en: "Notice reads 2027/01/01 24:59 KST · 300 Polychrome" } },
+        { at: "2027-01-04T04:59:00+09:00", kind: "end", title: { ko: "「다과회에선 마음껏 털어놓자!」 · 「알 수 없는 마음!」 종료", en: "“Tea Party” & “An Unknown Heart!” end" }, note: { ko: "다과회 명함 · 마음 편지 보상", en: "Tea Party namecard · Heart Letter rewards" } },
+        { at: "2027-01-08T05:00:00+09:00", kind: "end", title: { ko: "시유 방어전 2기 종료 · 3기 시작", en: "Shiyu Defense Phase 2 ends · Phase 3 begins" }, note: { ko: "서버 04:00 리셋 · 3기 버프는 공식, 적 구성은 미확인", en: "Server 04:00 reset · Phase 3 buffs official, enemies unconfirmed" }, unc: true },
+        { at: "2027-01-12T04:59:00+09:00", kind: "end", title: { ko: "서프라이즈 배송 · 별빛 여정 · 연극 같은 꿈 · 신규 프로그램 등 종료", en: "Surprises · Starbound Rendezvous · Theatrical Dream · New Program end" }, note: { ko: "기간 한정 로그인·이벤트 일괄 마감", en: "Limited login & event rewards close together" } },
+        { at: "2027-01-12T15:59:00+09:00", kind: "end", title: { ko: "로빈 · 태양을 가져온 자 · 앨리스 변조 종료", en: "Robin · Sunbringer · Alice channels close" }, note: { ko: "서버 시간 14:59 · W-엔진 「몽환의 흑염」 · 「은하의 운율」 · 「Practiced Perfection」도 종료", en: "Server time 14:59 · W-Engines “Dragonfire Mirage” · “Iridescent Starsong” · “Practiced Perfection” also close" } },
+        { at: "2027-01-13T06:59:00+09:00", kind: "end", title: { ko: "기이한 미궁: 경매왕 · 개막 연출 · 시사회 답례 종료", en: "Auction Tycoon · Opening Act · Filmgoer Gift end" }, note: { ko: "3.4 기간 한정 콘텐츠 마감", en: "3.4 limited content closes" } },
+        { at: "2027-01-13T07:00:00+09:00", kind: "end", title: { ko: "3.4 종료 · 3.5 전환", en: "3.4 ends · 3.5 transition" }, note: { ko: "3.4 공식 종료 시각 기준 · 3.5 점검 공지·제목·픽업 미게시 (예고 에이전트: 세실리아 · 휴기)", en: "Based on the official 3.4 end time · 3.5 notice, title and banners not posted (teased: Cecilia · Hugie)" }, unc: true },
+        { at: "2027-01-21T15:59:00+09:00", kind: "end", title: { ko: "카프카 변조 종료", en: "Kafka channel closes" }, note: { ko: "서버 시간 14:59 · 3.5 기간까지 이어짐", en: "Server time 14:59 · runs into 3.5" } },
+        { at: "2027-02-24T06:59:00+09:00", kind: "end", title: { ko: "「특별한 손님」 로빈 무료 배포 종료", en: "“Special Visitor” free Robin ends" }, note: { ko: "로그인 무료 획득 마감", en: "Login-to-claim deadline" } }
+      ];
+
+      var LINKS = [
+        { cat: "official", label: { ko: "공식 뉴스 (한국)", en: "Official news (KR)" }, url: "https://zenless.hoyoverse.com/ko-kr/news", desc: { ko: "공지 · 이벤트 · 점검", en: "Notices · events · maintenance" } },
+        { cat: "official", label: { ko: "3.4 업데이트 공지", en: "3.4 update notice" }, url: "https://zenless.hoyoverse.com/ko-kr/news/167559", desc: { ko: "2026-12-02 · 공식 원문", en: "Dec 2, 2026 · official source" } },
+        { cat: "official", label: { ko: "공식 리딤 페이지", en: "Official redemption page" }, url: "https://zenless.hoyoverse.com/redemption", desc: { ko: "리딤 코드 입력", en: "Enter redeem codes" } },
+        { cat: "official", label: { ko: "HoYoLAB", en: "HoYoLAB" }, url: "https://www.hoyolab.com/", desc: { ko: "공식 커뮤니티 · 위키", en: "Official community · wiki" } },
+        { cat: "official", label: { ko: "공식 X @ZZZ_EN", en: "Official X @ZZZ_EN" }, url: "https://x.com/ZZZ_EN", desc: { ko: "공식 트위터(영문) · 코드 게시", en: "Official X (EN) · codes" } },
+        { cat: "track", label: { ko: "Prydwen ZZZ", en: "Prydwen ZZZ" }, url: "https://www.prydwen.gg/zenless/", desc: { ko: "빌드 · 티어 · 엔드게임", en: "Builds · tier list · endgame" } },
+        { cat: "track", label: { ko: "zenlesscodes", en: "zenlesscodes" }, url: "https://zenlesscodes.com/", desc: { ko: "버전 정보 · 코드 · 배너", en: "Version info · codes · banners" } },
+        { cat: "track", label: { ko: "zenlesscodes 엔드게임", en: "zenlesscodes endgame" }, url: "https://zenlesscodes.com/endgame/", desc: { ko: "시유 · 강습전 시즌 보스", en: "Shiyu · Deadly Assault season bosses" } },
+        { cat: "track", label: { ko: "gachafeed 리딤코드", en: "gachafeed codes" }, url: "https://gachafeed.moe/zzz/codes/", desc: { ko: "활성 코드 추적", en: "Active code tracker" } },
+        { cat: "track", label: { ko: "gacha.gg 배너", en: "gacha.gg banners" }, url: "https://www.gacha.gg/zenless-zone-zero/banners", desc: { ko: "배너 일정 · 아카이브", en: "Banner schedule · archive" } },
+        { cat: "track", label: { ko: "bannerhistory 픽업", en: "bannerhistory pickups" }, url: "https://bannerhistory.app/ko/zzz-pickup-history", desc: { ko: "KST 시작·종료 시각 이력", en: "KST start/end history" } },
+        { cat: "wiki", label: { ko: "Zenless Zone Zero Wiki", en: "Zenless Zone Zero Wiki" }, url: "https://zenless-zone-zero.fandom.com/wiki/Zenless_Zone_Zero_Wiki", desc: { ko: "Fandom 위키 · 이미지 출처", en: "Fandom wiki · image source" } },
+        { cat: "wiki", label: { ko: "gachafans ZZZ 엔드게임", en: "gachafans ZZZ endgame" }, url: "https://gachafans.com/zzz/endgame", desc: { ko: "리셋 시각 · 보스 목록", en: "Reset times · boss list" } }
+      ];
+      var LINK_CATS = [
+        { key: "official", label: { ko: "공식", en: "OFFICIAL" } },
+        { key: "track", label: { ko: "추적 · 가이드", en: "TRACKERS · GUIDES" } },
+        { key: "wiki", label: { ko: "위키", en: "WIKI" } }
+      ];
+
+      var PH_EMBLEM = '<svg class="ph-emblem" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M18.6 4.2L8.6 17.4h5.8l-1.7 10.4 10-13.4h-6z"/></svg>';
+      var ICON_STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.8 1-5.9L3.5 9.8l5.9-.8z"/></svg>';
+      var ICON_MINUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>';
+      var ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+      var ICON_EXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+
+      // ============================================================
+      // 6. Toast
+      // ============================================================
+      var toastTimer = null;
+      function toast(msg) {
+        var el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2200);
+      }
+
+      // ============================================================
+      // 7. Hero strip / next card
+      // ============================================================
+      function renderDdays() {
+        var el = document.getElementById("ddayStrip");
+        if (!el) return;
+        var items = STRIP.map(function (s) { return { label: s.label, dd: ddOf(s.start || null, s.end || null, false) }; });
+        items.sort(function (a, b) { var da = a.dd.days == null ? 9999 : a.dd.days; var db = b.dd.days == null ? 9999 : b.dd.days; return da - db; });
+        el.innerHTML = items.map(function (it) {
+          var cls = "dd-chip" + (it.dd.kind === "ended" ? " ended" : (it.dd.days !== null && it.dd.days <= 3 ? " hot" : ""));
+          return '<span class="' + cls + '">' + esc(L(it.label)) + ' <b>' + esc(it.dd.label) + '</b></span>';
+        }).join("");
+      }
+
+      function renderNextCard() {
+        var el = document.getElementById("nextCard");
+        if (!el) return;
+        var now = Date.now();
+        var ends = TIMELINE.filter(function (x) { return x.kind === "end" && new Date(normIso(x.at, true)).getTime() >= now; })
+          .sort(function (a, b) { return new Date(normIso(a.at, true)) - new Date(normIso(b.at, true)); });
+        var starts = TIMELINE.filter(function (x) { return x.kind === "start" && new Date(normIso(x.at, false)).getTime() > now; })
+          .sort(function (a, b) { return new Date(normIso(a.at, false)) - new Date(normIso(b.at, false)); });
+        var rows = [];
+        if (ends[0]) rows.push({ k: t("다음 마감", "NEXT END"), x: ends[0], dd: ddOf(null, ends[0].at, false) });
+        if (starts[0]) rows.push({ k: t("다음 시작", "NEXT START"), x: starts[0], dd: ddOf(starts[0].at, null, false) });
+        el.innerHTML = rows.map(function (r) {
+          var dt = lang === "en" ? enPointShort(r.x.at) : koPointShort(r.x.at);
+          return '<button class="next-row" type="button" data-goto-tab="4"><span class="next-k">' + esc(r.k) + '</span><span class="next-t">' + esc(L(r.x.title)) + '</span><span class="next-d">' + esc(dt) + ' · ' + esc(r.dd.label) + '</span></button>';
+        }).join("");
+      }
+
+      // ============================================================
+      // 8. Renderers — banners & rules
+      // ============================================================
+      function bannerCardHTML(b) {
+        var dd = ddOf(b.start, b.end, b.always);
+        var wish = getVal("zzz_wish_" + b.id) || "";
+        var ddCls = dd.kind === "ended" ? " gray" : (b.upcoming && dd.kind === "upcoming" ? " soon" : "");
+        var bdgs = '<span class="bdgs"><span class="bdg' + ddCls + '">' + esc(dd.label) + "</span>" +
+          (b.freeBadge ? '<span class="bdg free">' + esc(t("무료 배포", "FREE")) + "</span>" : "") +
+          (b.upcoming ? '<span class="bdg unc">' + esc(t("1/1 13:00 오픈", "OPENS JAN 1 13:00")) + "</span>" : "") +
+          (b.live ? '<span class="bdg new">' + esc(t("진행 중", "LIVE")) + "</span>" : "") +
+          "</span>";
+        var srcTag = '<span class="src-tag">' + esc(L(SRC[b.src])) + "</span>";
+        var media;
+        if (b.img) {
+          media = '<button class="bcard-media" type="button" data-zoom="' + esc(b.img) + '" data-cap="' + esc(L(b.name)) + '" aria-label="' + esc(t("크게 보기: ", "View larger: ") + L(b.name)) + '">' +
+            '<img src="' + esc(b.img) + '" alt="' + esc(L(b.agent) + " — " + L(b.name)) + '" loading="lazy" />' + bdgs + srcTag + "</button>";
+        } else {
+          media = '<div class="bcard-ph">' + PH_EMBLEM + '<span class="ph-big" aria-hidden="true">S</span>' + bdgs +
+            '<div class="ph-r">' + esc(t("예고", "UPCOMING")) + "</div>" +
+            '<div class="ph-n">' + esc(L(b.agent)) + "</div></div>";
+        }
+        var chips = (b.agentChips || []).map(function (c, i) {
+          var cls = i === 0 ? "chip dark" : (c.ko === "무료 배포" || c.ko === "신규" || c.ko === "신규 · 스타레일 콜라보" || c.ko === "복각" ? "chip lime" : "chip");
+          return '<span class="' + cls + '">' + esc(L(c)) + "</span>";
+        }).join("");
+        return '<article class="bcard' + (b.upcoming && b.extra ? " extra" : "") + '">' + media +
+          '<div class="bcard-body">' +
+            '<h3 class="b-title">' + esc(L(b.name)) + "</h3>" +
+            '<div class="b-agent">' + esc(L(b.agent)) + " " + chips + "</div>" +
+            '<div class="b-rate">' + esc(L(b.rates)) + "</div>" +
+            '<div class="b-rate"><b>' + esc(L(b.wengine)) + "</b></div>" +
+            '<div class="b-meta">' +
+              '<div class="b-period"><span class="k">' + esc(t("기간", "Period")) + "</span><span>" + rangeHTML(b.start, b.end) + "</span></div>" +
+              (b.cond ? '<div class="b-cond">' + esc(L(b.cond)) + "</div>" : "") +
+              '<div class="b-src">' + esc(t("출처", "Source")) + ": " + esc(L(b.srcNote)) +
+                (b.link ? ' · <a href="' + esc(b.link) + '" target="_blank" rel="noopener">' + esc(t("공지", "notice")) + " ↗</a>" : "") + "</div>" +
+            "</div>" +
+            '<div class="b-actions">' +
+              '<button class="wish-btn wish" type="button" data-wish="' + b.id + '" data-val="wish" aria-pressed="' + (wish === "wish" ? "true" : "false") + '" aria-label="' + esc(t("위시", "Wish") + ": " + L(b.agent)) + '">' + ICON_STAR + "<span>" + esc(t("위시", "Wish")) + "</span></button>" +
+              '<button class="wish-btn skip" type="button" data-wish="' + b.id + '" data-val="skip" aria-pressed="' + (wish === "skip" ? "true" : "false") + '" aria-label="' + esc(t("스킵", "Skip") + ": " + L(b.agent)) + '">' + ICON_MINUS + "<span>" + esc(t("스킵", "Skip")) + "</span></button>" +
+            "</div>" +
+          "</div></article>";
+      }
+
+      function renderBanners() {
+        var active = BANNERS.filter(function (b) { return b.live; });
+        var upcoming = BANNERS.filter(function (b) { return b.upcoming; });
+        var aEl = document.getElementById("bannersActive");
+        var uS = document.getElementById("bannersUpcomingSimple");
+        var uF = document.getElementById("bannersUpcomingFull");
+        if (aEl) aEl.innerHTML = active.map(bannerCardHTML).join("");
+        if (uS) uS.innerHTML = upcoming.map(bannerCardHTML).join("");
+        if (uF) uF.innerHTML = upcoming.map(bannerCardHTML).join("");
+        var rv = document.getElementById("rowUpVal");
+        if (rv && upcoming[0]) rv.textContent = ddOf(upcoming[0].start, upcoming[0].end, false).label;
+        var wc = 0, sc = 0;
+        BANNERS.forEach(function (b) {
+          var w = getVal("zzz_wish_" + b.id);
+          if (w === "wish") wc++;
+          else if (w === "skip") sc++;
+        });
+        var ws = document.getElementById("wishSumVal");
+        if (ws) ws.textContent = t("위시 ", "Wish ") + wc + " · " + t("스킵 ", "Skip ") + sc;
+      }
+
+      function toggleWish(id, val) {
+        var key = "zzz_wish_" + id;
+        var cur = getVal(key);
+        if (cur === val) delVal(key); else setVal(key, val);
+        renderBanners();
+      }
+
+      function renderRules() {
+        var el = document.getElementById("ruleList");
+        if (!el) return;
+        el.innerHTML = RULES.map(function (r) {
+          return '<li><span class="fi">' + esc(L(r.tag)) + "</span><span>" + L(r.text) + "</span></li>";
+        }).join("");
+      }
+
+      // ============================================================
+      // 9. Renderers — codes
+      // ============================================================
+      function codeCardHTML(c, isUnconf) {
+        var used = getFlag("zzz_code_" + c.code);
+        var checked = used ? "true" : "false";
+        var cls = "code-card" + (c.isNew ? " new" : "") + (used ? " used" : "");
+        var badge = c.isNew ? '<span class="cc-badge">' + esc(t("신규 12/27", "NEW Dec 27")) + "</span>" : (isUnconf ? '<span class="cc-badge unc">' + esc(t("미확인", "UNCONFIRMED")) + "</span>" : "");
+        return '<article class="' + cls + '" data-code-card="' + esc(c.code) + '">' +
+          '<div class="cc-top">' +
+            '<button class="code-btn" type="button" data-select-code="' + esc(c.code) + '" aria-label="' + esc(t("코드 선택: ", "Select code: ") + c.code) + '">' + esc(c.code) + "</button>" +
+            '<button class="code-check" type="button" data-code="' + esc(c.code) + '" aria-pressed="' + checked + '"><span class="chk-box">' + ICON_CHECK + "</span><span>" + esc(t("입력 완료", "Used")) + "</span></button>" +
+          "</div>" +
+          '<div class="cc-reward">' + esc(L(c.reward)) + "</div>" +
+          '<div class="cc-note">' + badge + (badge ? " " : "") + esc(L(c.note)) + "</div>" +
+          "</article>";
+      }
+
+      function renderCodes() {
+        var el = document.getElementById("codeList");
+        var uel = document.getElementById("codeUnconfList");
+        if (el) el.innerHTML = CODE_ACTIVE.map(function (c) { return codeCardHTML(c, false); }).join("");
+        if (uel) uel.innerHTML = CODE_UNCONF.map(function (c) { return codeCardHTML(c, true); }).join("");
+        var ex = document.getElementById("expiredList");
+        if (ex) ex.innerHTML = CODE_EXPIRED.map(function (c) { return '<span class="expired-code">' + esc(c) + "</span>"; }).join("");
+        updateCodeSummary();
+      }
+
+      function updateCodeSummary() {
+        var done = CODE_ACTIVE.filter(function (c) { return getFlag("zzz_code_" + c.code); }).length;
+        var pill = document.getElementById("codeDonePill");
+        if (pill) pill.textContent = t("입력 완료 ", "Used ") + done + " / " + CODE_ACTIVE.length;
+      }
+
+      function toggleCode(code) {
+        var key = "zzz_code_" + code;
+        var on = !getFlag(key);
+        setFlag(key, on);
+        renderCodes();
+      }
+
+      function selectCodeText(btn) {
+        try {
+          var range = document.createRange();
+          range.selectNodeContents(btn);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        } catch (e) {}
+        toast(t("코드가 선택됐어요 — 길게 눌러 복사한 뒤 입력하세요", "Code selected — long-press to copy, then enter it"));
+      }
+
+      // ============================================================
+      // 10. Renderers — endgame
+      // ============================================================
+      function achip(id, kind) {
+        var a = ATTR_INDEX[id];
+        var cls = "achip" + (kind === "weak" ? " weak" : (kind === "resist" ? " resist" : ""));
+        return '<span class="' + cls + '">' + esc(a ? L(a) : id) + "</span>";
+      }
+      function attrRow(label, ids, kind) {
+        if (!ids || !ids.length) return '<div class="attr-row"><span class="k">' + esc(label) + '</span><span class="achip">' + esc(t("없음", "None")) + "</span></div>";
+        return '<div class="attr-row"><span class="k">' + esc(label) + "</span>" + ids.map(function (id) { return achip(id, kind); }).join("") + "</div>";
+      }
+      function cycleHeadHTML(start, end) {
+        var dd = ddOf(start, end, false);
+        return '<span class="cycle-tag">3.4 2기</span>' +
+          '<span class="cycle-dates">' + esc(koRange(start, end)) + (lang === "en" ? " UTC+9" : "") + "</span>" +
+          '<span class="cycle-left">' + esc(dd.label) + "</span>";
+      }
+
+      function renderEndgame() {
+        var sc = document.getElementById("shiyuCycle");
+        if (sc) sc.innerHTML = cycleHeadHTML(SHIYU.start, SHIYU.end);
+        var shr = document.getElementById("shiyuRooms");
+        if (shr) shr.innerHTML = SHIYU.rooms.map(function (r) {
+          return '<article class="room-card" data-target="' + r.id + '">' +
+            '<div class="rc-no"><span class="n">' + esc(L(r.no)) + '</span><span class="mode">' + esc(r.mode) + "</span></div>" +
+            '<div class="rc-boss">' + esc(r.boss) + "<small>" + esc(r.bossSub) + "</small></div>" +
+            '<div class="rc-attrs">' + attrRow(t("약점", "Weak"), r.weak, "weak") + attrRow(t("내성", "Resist"), r.resist, "resist") + "</div>" +
+            '<div class="rc-buff"><b>' + esc(t("방 버프", "ROOM BUFF")) + "</b>" + esc(L(r.buff)) + "</div>" +
+            '<div class="rc-bring">' + esc(L(r.bring)) + "</div>" +
+            "</article>";
+        }).join("");
+        var sf = document.getElementById("shiyuFoot");
+        if (sf) sf.textContent = t("프론티어 1~4는 2번 방과 같은 불·단조 버프예요. 프론티어 4는 Metamorphosed – Scorpse · Sacrifice – Heretic Jester. 적 약점은 zenlesscodes · gacha.gg · guildmeta · gachacalculator(12-25~29)에서 교차 확인했어요.", "Frontiers 1–4 share Room 2's Fire · Armorer buff; Frontier 4 faces Metamorphosed – Scorpse and Sacrifice – Heretic Jester. Enemy weaknesses cross-checked against zenlesscodes, gacha.gg, guildmeta and gachacalculator (Dec 25–29).");
+
+        var sp3 = document.getElementById("shiyuPhase3");
+        if (sp3) sp3.innerHTML = '<h4>' + esc(t("3기 · 1/8 05:00 ~", "Phase 3 · from Jan 8 05:00")) + ' <span class="chip unc" style="background:#fff;color:#354500;border-color:#C4DE63">' + esc(t("적 구성 미확인", "Enemies unconfirmed")) + "</span></h4>" +
+          SHIYU_P3.rooms.map(function (r) { return '<p><b>' + esc(L(r.no)) + "</b> — " + esc(L(r.text)) + "</p>"; }).join("") +
+          '<p class="muted-p">' + esc(t("버프는 3.4 공식 업데이트 공지 기준. 3기 적과 약점은 주기 시작(1/8) 후 공개돼 지금은 미확인.", "Buffs from the official 3.4 update notice. Phase 3 enemies and weaknesses appear when the cycle starts (Jan 8) and are unconfirmed for now.")) + "</p>";
+
+        var dc = document.getElementById("deadlyCycle");
+        if (dc) dc.innerHTML = cycleHeadHTML(DEADLY.start, DEADLY.end);
+        var db = document.getElementById("deadlyBuffs");
+        if (db) db.innerHTML = DEADLY.buffs.map(function (b) {
+          return '<div class="da-buff"><span class="nm">' + esc(b.name) + "</span><span>" + esc(L(b.desc)) + "</span></div>";
+        }).join("");
+        var dr = document.getElementById("deadlyRooms");
+        if (dr) dr.innerHTML = DEADLY.bosses.map(function (r) {
+          return '<article class="room-card" data-target="' + r.id + '">' +
+            '<div class="rc-no"><span class="n">' + esc(L(r.no)) + '</span><span class="mode">' + esc(r.mode) + "</span></div>" +
+            '<div class="rc-boss">' + esc(r.boss) + "<small>" + esc(r.bossSub) + "</small></div>" +
+            '<div class="rc-attrs">' + attrRow(t("약점", "Weak"), r.weak, "weak") + attrRow(t("내성", "Resist"), r.resist, "resist") + "</div>" +
+            '<div class="rc-buff"><b>' + esc(t("추천 버프", "BUFF PICK")) + "</b>" + esc(L(r.buff)) + "</div>" +
+            '<div class="rc-buff"><b>' + esc(t("핵심 메커니즘", "KEY MECHANIC")) + "</b>" + esc(L(r.note)) + "</div>" +
+            '<div class="rc-bonus"><b>' + esc(t("보너스 점수", "Bonus points")) + "</b> " + esc(L(r.bonus)) + "</div>" +
+            '<div class="rc-bring">' + esc(L(r.bring)) + "</div>" +
+            "</article>";
+        }).join("");
+        var adv = document.getElementById("deadlyAdversity");
+        if (adv) adv.innerHTML = '<h4>' + esc(t("절망 모드 · Adversity", "ADVERSITY MODE")) + "</h4>" +
+          '<div class="adv-boss">' + esc(DEADLY.adversity.boss) + "</div>" +
+          '<div class="rc-attrs" style="margin-top:6px">' + attrRow(t("약점", "Weak"), DEADLY.adversity.weak, "weak") + "</div>" +
+          '<div class="adv-note">' + esc(L(DEADLY.adversity.note)) + "</div>";
+        var dsc = document.getElementById("deadlyScoring");
+        if (dsc) dsc.textContent = L(DEADLY.scoring);
+        var dn = document.getElementById("deadlyNext");
+        if (dn) dn.innerHTML = "<b>" + esc(t("다음 주기 · 1/1 05:00 시작 (서버 04:00 리셋)", "Next cycle · starts Jan 1 05:00 KST (04:00 server reset)")) + "</b> — " +
+          DEADLY.next.bosses.map(function (b) {
+            return esc(L(b.name)) + " (" + b.weak.map(function (a) { return esc(L(ATTR_INDEX[a])); }).join(" · ") + " " + esc(t("약점", "weak")) + ")";
+          }).join(" · ") + ". " + esc(L(DEADLY.next.adv));
+
+        var hc = document.getElementById("hollowCards");
+        if (hc) hc.innerHTML = HOLLOW.map(function (h) {
+          var dd = (h.start || h.end) ? ddOf(h.start, h.end, false) : null;
+          return '<div class="plain-card">' +
+            '<h4>' + esc(L(h.title)) + (dd ? ' <span class="chip lime">' + esc(dd.label) + "</span>" : "") + ' <span class="chip">' + esc(L(SRC[h.src])) + "</span></h4>" +
+            (h.end ? '<div class="e-row"><span class="k">' + esc(t("기간", "Period")) + "</span><span>" + rangeHTML(h.start, h.end) + "</span></div>" : "") +
+            "<p>" + esc(L(h.body)) + "</p>" +
+            "</div>";
+        }).join("");
+
+        renderSpecGrid();
+        renderAttrSpecButtons();
+        applyFilter();
+      }
+      // ---- filter ----
+      var filterAttr = null;
+      var filterSpec = null;
+
+      function renderAttrSpecButtons() {
+        var ab = document.getElementById("attrBtns");
+        if (ab) ab.innerHTML = ATTRS.map(function (a) {
+          return '<button class="fbtn" type="button" data-fattr="' + a.id + '" aria-pressed="' + (filterAttr === a.id ? "true" : "false") + '">' + esc(L(a)) + "</button>";
+        }).join("");
+        var sb = document.getElementById("specBtns");
+        if (sb) sb.innerHTML = SPECS.map(function (s) {
+          return '<button class="fbtn" type="button" data-fspec="' + s.id + '" aria-pressed="' + (filterSpec === s.id ? "true" : "false") + '">' + esc(L(s)) + "</button>";
+        }).join("");
+      }
+
+      function renderSpecGrid() {
+        var el = document.getElementById("specGrid");
+        if (!el) return;
+        el.innerHTML = SPECS.map(function (s) {
+          return '<div class="spec-card"><span class="sn">' + esc(L(s)) + '</span><span class="se">' + esc(s.en) + '</span><span class="sd">' + esc(L(s.desc)) + "</span></div>";
+        }).join("");
+      }
+
+      function filterTargets() {
+        var out = [];
+        SHIYU.rooms.forEach(function (r) { out.push({ id: r.id, group: "shiyu", label: { ko: "시유 2기 · " + L(r.no), en: "Shiyu P2 · " + L(r.no) }, boss: r.boss, weak: r.weak, resist: r.resist, buffAttrs: r.buffAttrs || [], specs: r.specs || [] }); });
+        DEADLY.bosses.forEach(function (r) {
+          var bs = r.weak.map(function (a) { return a; });
+          out.push({ id: r.id, group: "deadly", label: { ko: "강습 · " + L(r.no), en: "Assault · " + L(r.no) }, boss: r.boss, weak: r.weak, resist: r.resist, buffAttrs: [], specs: r.buffSpecs || [] });
+        });
+        out.push({ id: "daAdv", group: "deadly", label: { ko: "강습 · 절망", en: "Assault · Adversity" }, boss: DEADLY.adversity.boss, weak: DEADLY.adversity.weak, resist: DEADLY.adversity.resist, buffAttrs: [], specs: DEADLY.adversity.buffSpecs || [] });
+        return out;
+      }
+
+      function applyFilter() {
+        var targets = filterTargets();
+        var map = {};
+        targets.forEach(function (x) { map[x.id] = x; });
+        document.querySelectorAll(".room-card[data-target]").forEach(function (el) {
+          el.classList.remove("hit-weak", "hit-res");
+          var tg = map[el.getAttribute("data-target")];
+          if (!tg) return;
+          if (filterAttr) {
+            if ((tg.weak || []).indexOf(filterAttr) >= 0) el.classList.add("hit-weak");
+            else if ((tg.resist || []).indexOf(filterAttr) >= 0) el.classList.add("hit-res");
+          }
+          if (filterSpec) {
+            if ((tg.specs || []).indexOf(filterSpec) >= 0) el.classList.add("hit-weak");
+          }
+        });
+        var fr = document.getElementById("filterResult");
+        if (!fr) return;
+        if (!filterAttr && !filterSpec) {
+          fr.innerHTML = '<span>' + esc(t("속성이나 특성을 하나 누르면 이번 2기 시유·강습전에서 약점 · 내성 · 버프 해당 방을 표시해요.", "Tap an attribute or specialty to highlight which Phase-2 Shiyu and Assault rooms it is weak to, resisted by, or buffs.")) + "</span>";
+          return;
+        }
+        var rows = [];
+        if (filterAttr) {
+          var a = ATTR_INDEX[filterAttr];
+          var weaks = targets.filter(function (x) { return (x.weak || []).indexOf(filterAttr) >= 0; });
+          var resists = targets.filter(function (x) { return (x.resist || []).indexOf(filterAttr) >= 0; });
+          var buffs = targets.filter(function (x) { return (x.buffAttrs || []).indexOf(filterAttr) >= 0; });
+          rows.push('<div><b>' + esc(L(a)) + "</b></div>");
+          rows.push('<div class="fr-row"><span class="fr-k">' + esc(t("약점", "WEAK")) + '</span><span class="fr-t">' + (weaks.length ? weaks.map(function (x) { return esc(x.boss); }).join(" · ") : '<span class="fr-empty">' + esc(t("없음", "None")) + "</span>") + "</span></div>");
+          rows.push('<div class="fr-row"><span class="fr-k">' + esc(t("내성", "RESIST")) + '</span><span class="fr-t">' + (resists.length ? resists.map(function (x) { return esc(x.boss); }).join(" · ") : '<span class="fr-empty">' + esc(t("없음", "None")) + "</span>") + "</span></div>");
+          if (buffs.length) rows.push('<div class="fr-row"><span class="fr-k">' + esc(t("방 버프", "BUFF")) + '</span><span class="fr-t">' + buffs.map(function (x) { return esc(L(x.label)); }).join(" · ") + "</span></div>");
+        }
+        if (filterSpec) {
+          var s = SPEC_INDEX[filterSpec];
+          var hits = targets.filter(function (x) { return (x.specs || []).indexOf(filterSpec) >= 0; });
+          if (filterAttr) rows.push('<div style="height:4px"></div>');
+          rows.push('<div><b>' + esc(L(s)) + "</b> — " + esc(L(s.desc)) + "</div>");
+          rows.push('<div class="fr-row"><span class="fr-k">' + esc(t("버프 해당", "BUFFS")) + '</span><span class="fr-t">' + (hits.length ? hits.map(function (x) { return esc(L(x.label)); }).join(" · ") : '<span class="fr-empty">' + esc(t("이번 주기에는 전용 버프 없음", "No dedicated buff this cycle")) + "</span>") + "</span></div>");
+          if (filterSpec === "armorer") rows.push('<div class="fr-row"><span class="fr-k">' + esc(t("팁", "TIP")) + '</span><span class="fr-t">' + esc(t("3.4 신규 태양을 가져온 자(요원 · 단조)가 이 특성 — 시유 2번 방과 강습 1번 Newborn Chain의 추천 버프와 맞아요.", "3.4's Sunbringer (Genesis Flare · Armorer) is this specialty — matches Shiyu Room 2 and Assault Trial 1 (Newborn Chain).")) + "</span></div>");
+          if (filterSpec === "anomaly") rows.push('<div class="fr-row"><span class="fr-k">' + esc(t("팁", "TIP")) + '</span><span class="fr-t">' + esc(t("시유 1번 방(전기 이상)과 강습 3번 Girtablullu·절망 — 카프카(1/1)와 앨리스 복각(1/1)이 이상 특성이에요.", "Shiyu Room 1 (Electric Anomaly) and Assault Trial 3 Girtablullu · Adversity — Kafka (Jan 1) and rerun Alice (Jan 1) are Anomaly.")) + "</span></div>");
+          if (filterSpec === "attack" || filterSpec === "stun") rows.push('<div class="fr-row"><span class="fr-k">' + esc(t("팁", "TIP")) + '</span><span class="fr-t">' + esc(t("강습 2번 Ye Shiyuan the Thrall — 그로기 중 치명타 피해 +50%, Ruinveil 버프.", "Assault Trial 2 Ye Shiyuan the Thrall — +50% CRIT DMG taken while stunned, Ruinveil buff.")) + "</span></div>");
+          if (filterSpec === "rupture") rows.push('<div class="fr-row"><span class="fr-k">' + esc(t("팁", "TIP")) + '</span><span class="fr-t">' + esc(t("시유 3번 방 Miasmic – Thracian — 관입 피해 +30%, 명파 궁극기 후 치명타 피해 +30%.", "Shiyu Room 3 Miasmic – Thracian — Sheer DMG +30%, CRIT DMG +30% after a Rupture Ultimate.")) + "</span></div>");
+          if (filterSpec === "support") rows.push('<div class="fr-row"><span class="fr-k">' + esc(t("팁", "TIP")) + '</span><span class="fr-t">' + esc(t("시유 3기(1/8~) 3번 방 — 지원 강화 특수 스킬 후 파티원 공격력 +20%, 바람 속성 딜러와 함께.", "Shiyu Phase 3 (from Jan 8) Room 3 — Support EX Special gives squad ATK +20%, with a Wind dealer.")) + "</span></div>");
+          if (filterSpec === "defense") rows.push('<div class="fr-row"><span class="fr-k">' + esc(t("팁", "TIP")) + '</span><span class="fr-t">' + esc(t("로빈(에테르 · 방어) — 무료 배포(~2/24). 「특별한 손님」으로 바로 받을 수 있어요.", "Robin (Ether · Defense) — free via “Special Visitor” (until Feb 24).")) + "</span></div>");
+        }
+        fr.innerHTML = rows.join("");
+      }
+
+      function toggleFilterAttr(id) {
+        filterAttr = (filterAttr === id) ? null : id;
+        renderAttrSpecButtons();
+        applyFilter();
+      }
+      function toggleFilterSpec(id) {
+        filterSpec = (filterSpec === id) ? null : id;
+        renderAttrSpecButtons();
+        applyFilter();
+      }
+
+      // ============================================================
+      // 11. Renderers — events & checklist
+      // ============================================================
+      function eventCardHTML(e) {
+        var dd = ddOf(e.start, e.end, e.always);
+        var bdgs = '<span class="bdgs"><span class="bdg' + (dd.kind === "ended" ? " gray" : "") + '">' + esc(dd.label) + "</span>" +
+          (e.unconf ? '<span class="bdg unc">' + esc(L(e.uncLabel || { ko: "미확인", en: "Unconfirmed" })) + "</span>" : "") + "</span>";
+        var srcTag = '<span class="src-tag">' + esc(L(SRC[e.src])) + "</span>";
+        var media = '<div class="ecard-media ecard-ph ' + esc(e.ph || "dark") + '">' + PH_EMBLEM + '<span class="ph-big" aria-hidden="true">' + esc(e.phBig || "") + "</span>" + bdgs + srcTag +
+          '<div class="ph-k">' + esc(e.phK || "") + "</div>" +
+          '<div class="ph-t">' + esc(L(e.phT || e.title)) + "</div></div>";
+        var rewards = (e.rewards ? (lang === "en" ? e.rewards.en : e.rewards.ko) : []);
+        var notes = (e.notes ? (lang === "en" ? e.notes.en : e.notes.ko) : []);
+        return '<article class="ecard">' + media +
+          '<div class="ecard-body">' +
+            '<h3 class="e-title">' + esc(L(e.title)) + "</h3>" +
+            '<div class="e-sub">' + esc(L(e.sub)) + "</div>" +
+            '<div class="e-row"><span class="k">' + esc(t("기간", "Period")) + "</span><span>" + rangeHTML(e.start, e.end) + "</span></div>" +
+            '<ul class="e-list">' + rewards.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul>" +
+            (notes.length ? '<ul class="e-list notes">' + notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>" : "") +
+            '<div class="e-src">' + esc(t("출처", "Source")) + ": " + esc(L(e.srcNote)) +
+              (e.link ? ' · <a href="' + esc(e.link) + '" target="_blank" rel="noopener">' + esc(t("공지 보기", "Notice")) + " ↗</a>" : "") + "</div>" +
+          "</div></article>";
+      }
+
+      function renderEvents() {
+        var mainEl = document.getElementById("eventsMain");
+        var moreEl = document.getElementById("eventsMoreCards");
+        if (mainEl) mainEl.innerHTML = EVENTS.filter(function (e) { return e.main; }).map(eventCardHTML).join("");
+        if (moreEl) moreEl.innerHTML = EVENTS.filter(function (e) { return !e.main; }).map(eventCardHTML).join("");
+        var cn = document.getElementById("compNote");
+        if (cn) cn.textContent = t("3.4 점검 보상 폴리크롬×300 (버전 종료 전까지) + 문제 수정 보상 폴리크롬×300 (공지 표기 2027/01/01 24:59 KST까지 로그인 수령 · 메일 보관 30일).", "3.4 update compensation: 300 Polychrome (until the version ends) + issue fix compensation: 300 Polychrome (claim by logging in before the notice's 2027/01/01 24:59 KST · mail holds 30 days).");
+      }
+
+      function renderChecklist() {
+        var wrap = document.getElementById("chkGroups");
+        if (!wrap) return;
+        var html = "";
+        CHECK_GROUPS.forEach(function (g) {
+          var done = g.items.filter(function (it) { return getFlag("zzz_chk_" + it.id); }).length;
+          html += '<div class="chk-group"><div class="chk-ghead"><h4>' + esc(L(g.label)) + '</h4><span class="chk-gmeta">' + done + " / " + g.items.length + "</span>" +
+            (g.key === "daily" ? '<button class="mini-link" type="button" id="resetDailyBtn">' + esc(t("일일 초기화", "Reset daily")) + "</button>" : "") +
+            '</div><div class="chk-list">';
+          g.items.forEach(function (it) {
+            var on = getFlag("zzz_chk_" + it.id);
+            html += '<button class="chk-item" type="button" data-chk="' + it.id + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+              '<span class="chk-box2">' + ICON_CHECK + "</span>" +
+              '<span class="chk-txt"><span class="chk-label">' + esc(L(it.t)) + '</span><span class="chk-sub">' + esc(L(it.sub)) + "</span></span></button>";
+          });
+          html += "</div></div>";
+        });
+        wrap.innerHTML = html;
+        wrap.querySelectorAll("[data-chk]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var id = btn.getAttribute("data-chk");
+            setFlag("zzz_chk_" + id, !getFlag("zzz_chk_" + id));
+            renderChecklist();
+          });
+        });
+        var rd = document.getElementById("resetDailyBtn");
+        if (rd) rd.addEventListener("click", function () {
+          CHECK_GROUPS[0].items.forEach(function (it) { setFlag("zzz_chk_" + it.id, false); });
+          renderChecklist();
+          toast(t("일일 체크를 초기화했어요", "Daily checks reset"));
+        });
+        updateChkProgress();
+      }
+      function updateChkProgress() {
+        var total = 0, done = 0;
+        CHECK_GROUPS.forEach(function (g) { g.items.forEach(function (it) { total++; if (getFlag("zzz_chk_" + it.id)) done++; }); });
+        var num = document.getElementById("chkNum");
+        var num2 = document.getElementById("chkNum2");
+        var bar = document.getElementById("chkBar");
+        if (num) num.textContent = done + " / " + total;
+        if (num2) num2.textContent = done + " / " + total;
+        if (bar) bar.style.width = (total ? Math.round(done * 100 / total) : 0) + "%";
+      }
+
+      // ============================================================
+      // 12. Renderers — timeline & links
+      // ============================================================
+      function renderTimeline() {
+        var el = document.getElementById("timeline");
+        if (!el) return;
+        var now = Date.now();
+        var rows = TIMELINE.slice().sort(function (a, b) {
+          return new Date(normIso(a.at, a.kind === "end")) - new Date(normIso(b.at, b.kind === "end"));
+        });
+        el.innerHTML = rows.map(function (x) {
+          var atD = new Date(normIso(x.at, x.kind === "end"));
+          var past = now > atD.getTime();
+          var dateTxt, timeTxt, localTxt = "";
+          if (lang === "en") {
+            var p = tzParts(normIso(x.at, false), "Asia/Seoul");
+            dateTxt = p.mon + " " + parseInt(p.day, 10);
+            timeTxt = isDateOnly(x.at) ? "UTC+9" : (p.time + " UTC+9");
+            if (!isDateOnly(x.at) && !browserIsUtc9()) localTxt = "Local: " + locSeg(x.at, false) + (localTzAbbr() ? " " + localTzAbbr() : "");
+          } else {
+            var k = kstParts(normIso(x.at, false));
+            dateTxt = k.m + "/" + k.d;
+            timeTxt = isDateOnly(x.at) ? "" : k.time;
+          }
+          return '<div class="tl-row' + (past ? " past" : "") + '">' +
+            '<div class="tl-date">' + esc(dateTxt) + (timeTxt ? '<span class="tl-time">' + esc(timeTxt) + "</span>" : "") + (localTxt ? '<span class="tz-local">' + esc(localTxt) + "</span>" : "") + "</div>" +
+            '<div class="tl-body"><div class="tl-title">' + esc(L(x.title)) + "</div>" +
+              (x.note ? '<div class="tl-note">' + esc(L(x.note)) + "</div>" : "") +
+              '<div class="tl-badges"><span class="tl-chip ' + (x.kind === "end" ? "end" : "start") + '">' + esc(x.kind === "end" ? t("마감", "Ends") : t("시작", "Starts")) + "</span>" +
+                (x.unc ? '<span class="tl-chip unc">' + esc(t("미확인 · 추정", "Unconfirmed · est.")) + "</span>" : "") +
+                (past ? '<span class="tl-chip">' + esc(t("지남", "Passed")) + "</span>" : "") +
+              "</div></div></div>";
+        }).join("");
+      }
+
+      function renderLinks() {
+        var el = document.getElementById("linksPanel");
+        if (!el) return;
+        el.innerHTML = LINK_CATS.map(function (c) {
+          var items = LINKS.filter(function (l) { return l.cat === c.key; });
+          return '<div class="link-cat"><div class="link-cat-label">' + esc(L(c.label)) + '</div><div class="links-grid">' +
+            items.map(function (l) {
+              return '<a class="link-card" href="' + esc(l.url) + '" target="_blank" rel="noopener"><span class="lc-main"><span class="lc-name">' + esc(L(l.label)) + '</span><span class="lc-desc">' + esc(L(l.desc)) + "</span></span>" + ICON_EXT + "</a>";
+            }).join("") + "</div></div>";
+        }).join("");
+      }
+
+      // ============================================================
+      // 13. Tabs / view / lightbox / notice modal / hub
+      // ============================================================
+      var activeTab = 0;
+      var tabBtns = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+      var panels = Array.prototype.slice.call(document.querySelectorAll(".panel-view"));
+      function selectTab(idx, persist) {
+        if (isNaN(idx) || idx < 0 || idx >= tabBtns.length) idx = 0;
+        activeTab = idx;
+        tabBtns.forEach(function (b, i) {
+          var on = i === idx;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        panels.forEach(function (p, i) { p.classList.toggle("active", i === idx); });
+        var pn = document.getElementById("pageNo");
+        if (pn && tabBtns[idx]) pn.textContent = tabBtns[idx].getAttribute("data-no") || ("0" + (idx + 1) + " / 05");
+        if (persist) { try { sessionStorage.setItem("zzz_tab", String(idx)); } catch (e) {} }
+      }
+
+      function readView() {
+        try { var s = localStorage.getItem(VIEW_KEY); if (s === "simple" || s === "full") return s; } catch (e) {}
+        return "simple";
+      }
+      var view = readView();
+      function applyView(next, persist) {
+        view = next === "full" ? "full" : "simple";
+        try { document.documentElement.setAttribute("data-view", view); } catch (e) {}
+        var btn = document.getElementById("viewModeBtn");
+        if (btn) {
+          btn.querySelectorAll(".vm-seg").forEach(function (seg) { seg.classList.toggle("on", seg.getAttribute("data-view") === view); });
+          btn.setAttribute("aria-label", lang === "en"
+            ? (view === "simple" ? "Switch to Full view" : "Switch to Simple view")
+            : (view === "simple" ? "전체 모드로 전환" : "심플 모드로 전환"));
+        }
+        if (persist) setVal(VIEW_KEY, view);
+      }
+
+      function applyTzNote() {
+        var note = document.getElementById("tzNote");
+        if (!note) return;
+        if (lang === "en") {
+          note.hidden = false;
+          note.textContent = browserIsUtc9() ? "Times in UTC+9" : ("Times in UTC+9 · Local: " + (localTzAbbr() || "your time") + " (local times in grey)");
+        } else {
+          note.hidden = true;
+          note.textContent = "";
+        }
+      }
+
+      function applyLang(next, persist) {
+        lang = next === "en" ? "en" : "ko";
+        try { document.documentElement.lang = lang; } catch (e) {}
+        document.title = t("젠레스 존 제로 업데이트 대시보드", "Zenless Zone Zero Update Dashboard");
+        var lb = document.getElementById("langBtn");
+        if (lb) {
+          lb.textContent = lang === "en" ? "KR" : "EN";
+          lb.setAttribute("aria-label", lang === "en" ? "한국어로 전환" : "Switch to English");
+          lb.setAttribute("data-lang", lang);
+        }
+        applyStaticI18n();
+        applyTzNote();
+        selectTab(activeTab, false);
+        renderDdays();
+        renderNextCard();
+        renderBanners();
+        renderRules();
+        renderCodes();
+        renderEndgame();
+        renderEvents();
+        renderChecklist();
+        renderTimeline();
+        renderLinks();
+        applyView(view, false);
+        if (persist) setVal(LANG_KEY, lang);
+      }
+
+      // ---- lightbox ----
+      var lbEl = document.getElementById("lightbox");
+      function openLightbox(src, cap) {
+        var img = document.getElementById("lightboxImg");
+        var c = document.getElementById("lightboxCap");
+        if (!lbEl || !img) return;
+        img.setAttribute("src", src);
+        img.setAttribute("alt", cap || "");
+        if (c) c.textContent = cap || "";
+        lbEl.classList.add("open");
+      }
+      function closeLightbox() {
+        if (!lbEl) return;
+        lbEl.classList.remove("open");
+        var img = document.getElementById("lightboxImg");
+        if (img) img.removeAttribute("src");
+      }
+
+      // ---- notice modal ----
+      var noticeModal = document.getElementById("noticeModal");
+      function openNoticeModal() { if (noticeModal) noticeModal.classList.add("open"); }
+      function closeNoticeModal() { if (noticeModal) noticeModal.classList.remove("open"); }
+
+      // ---- global click delegation ----
+      document.addEventListener("click", function (e) {
+        var tgt = e.target;
+        if (!tgt || !tgt.closest) return;
+        var z = tgt.closest("[data-zoom]");
+        if (z) { openLightbox(z.getAttribute("data-zoom"), z.getAttribute("data-cap") || ""); return; }
+        var wb = tgt.closest("[data-wish]");
+        if (wb) { toggleWish(wb.getAttribute("data-wish"), wb.getAttribute("data-val")); return; }
+        var sc = tgt.closest("[data-select-code]");
+        if (sc) { selectCodeText(sc); return; }
+        var ck = tgt.closest(".code-check[data-code]");
+        if (ck) { toggleCode(ck.getAttribute("data-code")); return; }
+        var fa = tgt.closest("[data-fattr]");
+        if (fa) { toggleFilterAttr(fa.getAttribute("data-fattr")); return; }
+        var fs = tgt.closest("[data-fspec]");
+        if (fs) { toggleFilterSpec(fs.getAttribute("data-fspec")); return; }
+        var gt = tgt.closest("[data-goto-tab]");
+        if (gt) { selectTab(Number(gt.getAttribute("data-goto-tab")), true); return; }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { closeLightbox(); closeNoticeModal(); }
+      });
+
+      // ============================================================
+      // 14. Wire up static controls
+      // ============================================================
+      tabBtns.forEach(function (b) {
+        b.addEventListener("click", function () { selectTab(Number(b.getAttribute("data-tab")), true); });
+      });
+
+      var viewBtn = document.getElementById("viewModeBtn");
+      if (viewBtn) viewBtn.addEventListener("click", function () { applyView(view === "simple" ? "full" : "simple", true); });
+
+      var langBtn = document.getElementById("langBtn");
+      if (langBtn) langBtn.addEventListener("click", function () { applyLang(lang === "en" ? "ko" : "en", true); });
+
+      // collapse rows (simple mode)
+      function bindCollapse(rowId, targetId, cls) {
+        var row = document.getElementById(rowId);
+        var target = document.getElementById(targetId);
+        if (!row || !target) return;
+        row.addEventListener("click", function () {
+          var open = target.classList.toggle(cls || "s-open");
+          row.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      }
+      bindCollapse("upcomingRow", "upWrap", "s-open");
+      bindCollapse("eventsMoreRow", "eventsMore", "s-open");
+      bindCollapse("linksRow", "linksPanel", "s-open");
+
+      // lightbox close
+      var lbClose = document.getElementById("lightboxClose");
+      if (lbClose) lbClose.addEventListener("click", closeLightbox);
+      if (lbEl) lbEl.addEventListener("click", function (e) { if (e.target === lbEl) closeLightbox(); });
+
+      // notice modal
+      var nBtn = document.getElementById("openNoticeModalBtn");
+      var nBanner = document.getElementById("noticeBanner");
+      var nCloseX = document.getElementById("closeNoticeModalX");
+      var nCloseB = document.getElementById("closeNoticeModalBtn");
+      if (nBtn) nBtn.addEventListener("click", openNoticeModal);
+      if (nBanner) nBanner.addEventListener("click", openNoticeModal);
+      if (nCloseX) nCloseX.addEventListener("click", closeNoticeModal);
+      if (nCloseB) nCloseB.addEventListener("click", closeNoticeModal);
+      if (noticeModal) noticeModal.addEventListener("click", function (e) { if (e.target === noticeModal) closeNoticeModal(); });
+
+      // ============================================================
+      // 15. Boot
+      // ============================================================
+      captureOriginals();
+      applyView(view, false);
+      applyLang(lang, false);
+      try {
+        var st = sessionStorage.getItem("zzz_tab");
+        if (st !== null && !isNaN(Number(st))) selectTab(Number(st), false);
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
