@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  명일방주 업데이트 대시보드 v1.0.0 (웹 배포본)
+  명일방주 업데이트 대시보드 v1.1.0 (웹 배포본)
   - 외부 요청 0 (CSS/JS/폰트/이미지 모두 내장 · assets/ 상대경로)
   - 한섭 · 글로벌(KR/GL) 기준
   - #hubLink: 종합 허브(../)로 이동하는 상대경로 링크
@@ -51,8 +51,15 @@
       overflow-x: hidden;
       -webkit-text-size-adjust: 100%;
       word-break: keep-all;
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
     }
+    html[lang="en"], html[lang="en"] body { word-break: normal; overflow-wrap: break-word; }
+
+    /* ---------- Readability: balanced titles, pretty paragraphs ---------- */
+    h1, h2, h3, .b-title, .b-six, .e-title, .e-sub, .cmodal-title, .tl-title, .chk-label,
+    .sr-title, .ph-n, .op-name, .op-k, .chk-title, .rec-intro { text-wrap: balance; }
+    p, li, .b-cond, .b-src, .e-row, .e-src, .cmodal-note, .tl-note, .chk-sub, .op-sum,
+    .nmodal-v, .farm-list li, .warn-box, .warn-box span { text-wrap: pretty; }
 
     button { font: inherit; color: inherit; }
     a { color: inherit; }
@@ -407,6 +414,48 @@
     .cmodal-foot { padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); position: sticky; bottom: 0; background: #fff; }
     .btn-mini { width: 100%; min-height: 46px; border-radius: 12px; border: 1px solid var(--line-2); background: #fff; font-size: 13px; font-weight: 800; cursor: pointer; }
 
+    /* ---------- Operator info button & modal ---------- */
+    .op-btn { width: 100%; min-height: 38px; margin-top: 2px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; border: 1px solid var(--amber-line); background: var(--amber-soft); border-radius: 11px; font-size: 12.5px; font-weight: 800; color: var(--amber-ink); cursor: pointer; text-align: center; line-height: 1.25; }
+    .op-btn:hover { background: #FFECC8; }
+    .op-btn:active { background: #FFDFA6; }
+    html[data-view="full"] .op-btn { min-height: 32px; margin-top: 1px; font-size: 10.5px; padding: 0 6px; border-radius: 8px; }
+
+    .op-backdrop { z-index: 88; }
+    .opmodal { max-width: 600px; }
+    .op-head { background: var(--charcoal); color: #fff; border-bottom: 3px solid var(--amber); align-items: flex-start; padding: 14px 16px 12px; }
+    .op-head-txt { min-width: 0; flex: 1; }
+    .op-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 9px; }
+    .op-tabs:empty { display: none; }
+    .op-tab { min-height: 36px; padding: 0 13px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .07); color: #E6E8EC; font-size: 12.5px; font-weight: 800; cursor: pointer; line-height: 1.2; }
+    .op-tab[aria-selected="true"] { background: var(--amber-2); border-color: var(--amber-2); color: #181A1F; }
+    .opmodal .cmodal-title { color: #fff; font-size: 20px; letter-spacing: -.01em; }
+    .op-class { margin-top: 6px; }
+    .op-badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; background: rgba(255, 200, 87, .16); border: 1px solid rgba(255, 200, 87, .5); color: var(--amber-2); font-family: var(--font-cond); font-size: 12.5px; font-weight: 800; letter-spacing: .03em; line-height: 1.4; }
+    .op-x { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .3); color: #fff; }
+    .op-body { gap: 12px; padding: 14px 16px 8px; }
+    .op-sec { min-width: 0; }
+    .op-k { font-size: 11.5px; font-weight: 800; color: var(--amber-ink); letter-spacing: .01em; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; line-height: 1.3; }
+    .op-k::before { content: ""; width: 6px; height: 6px; background: var(--amber); transform: rotate(45deg); flex: 0 0 auto; }
+    .op-sum { margin: 0; font-size: 13.5px; font-weight: 700; line-height: 1.6; color: var(--ink); }
+    .op-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .op-list li { padding: 8px 11px; border-radius: 10px; background: var(--card-2); border: 1px solid var(--line); font-size: 12.5px; line-height: 1.55; color: var(--ink-2); }
+    .op-list b { display: block; color: var(--ink); font-weight: 800; margin-bottom: 1px; font-size: 12.5px; }
+    .op-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .op-box { padding: 9px 11px; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+    .op-box.good { border-color: #BFE0CC; background: #F3FAF6; }
+    .op-box.warn { border-color: var(--amber-line); background: var(--amber-soft); }
+    .op-box p { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--ink-2); }
+    .op-box.warn p { color: #5A3700; }
+    .op-box.warn .op-k { color: #855000; }
+    .op-box.good .op-k { color: var(--ok); }
+    .op-box.good .op-k::before { background: #1F8A57; }
+    .op-rec { padding: 9px 11px; border-radius: 12px; background: var(--charcoal); }
+    .op-rec .op-k { color: var(--amber-2); }
+    .op-rec p { margin: 0; font-size: 12.5px; line-height: 1.55; color: #ECEEF1; }
+    .op-foot { display: flex; flex-direction: column; gap: 8px; }
+    .op-src { font-size: 10.5px; color: var(--muted); line-height: 1.4; }
+    @media (min-width: 520px) { .op-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
     .toast { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px); background: var(--charcoal); color: #fff; font-size: 12.5px; font-weight: 700; padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; z-index: 95; max-width: 88vw; text-align: center; }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
@@ -584,7 +633,7 @@
       </div>
       <div class="footer-row">
         <span class="footer-src" data-i18n="footerSrc">출처: 공식 카페 · 공식 X · Global 공식 뉴스 · Terra Wiki 외</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.0.0 · 공지·출처 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.1.0 · 공지·출처 ↗</button>
       </div>
       <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2026-12-29 · 한섭 · 글로벌(KR/GL) 기준</div>
       <div class="footer-ip" data-i18n="footerIp">비공식 팬 페이지 · 원작: © HYPERGRYPH © Yostar (제휴 · 후원 관계 없음)</div>
@@ -604,7 +653,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmTitle">공지 · 출처 안내</h3>
-          <p class="cmodal-sub" data-i18n="nmSub">v1.0.0 · 확인 2026-12-29</p>
+          <p class="cmodal-sub" data-i18n="nmSub">v1.1.0 · 확인 2026-12-29</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
       </div>
@@ -650,6 +699,24 @@
       </div>
       <div class="cmodal-foot">
         <button class="btn-mini" type="button" id="closeNoticeModalBtn" data-i18n="closeBtn">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cmodal-backdrop op-backdrop" id="opModal" role="dialog" aria-modal="true" aria-labelledby="opModalTitle">
+    <div class="cmodal opmodal">
+      <div class="cmodal-head op-head">
+        <div class="op-head-txt">
+          <div class="op-tabs" id="opTabs" role="tablist" aria-label="배너 오퍼레이터 선택" data-i18n-aria="opTabsAria"></div>
+          <h3 class="cmodal-title op-name" id="opModalTitle"></h3>
+          <div class="op-class" id="opClass"></div>
+        </div>
+        <button class="cmodal-x op-x" type="button" id="closeOpModalX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
+      </div>
+      <div class="cmodal-body op-body" id="opBody"></div>
+      <div class="cmodal-foot op-foot">
+        <div class="op-src" id="opSrc"></div>
+        <button class="btn-mini" type="button" id="closeOpModalBtn" data-i18n="closeBtn">닫기</button>
       </div>
     </div>
   </div>
@@ -707,7 +774,8 @@
         secActive: "Live now",
         secActiveMeta: "4 banners",
         rowMoreTitle: "2 more live banners",
-        rowMoreSub: "Tragodia · Muelsyse · Narantuya",
+        rowMoreSub: "Tragodia · Młynar · Narantuya",
+        opTabsAria: "Choose an Operator on this banner",
         rowUpTitle: "2 upcoming / tracked banners",
         rowUpSub: "Jan 1 Tippi · Reed rerun · Jan 5 Kernel Angelina · Mizuki (est.)",
         rowUpVal: "2 unconfirmed",
@@ -748,13 +816,13 @@
         linksRowSub: "12 sites (KR · Global · wiki)",
         hubLink: "← Hub",
         footerSrc: "Sources: official cafe · official X · Global news · Terra Wiki, etc.",
-        footerVerBtn: "v1.0.0 · Notice & sources ↗",
+        footerVerBtn: "v1.1.0 · Notice & sources ↗",
         footerMeta: "Last updated: 2026-12-29 · KR / Global basis",
         footerIp: "Unofficial fan page · Original work: © HYPERGRYPH © Yostar (no affiliation or endorsement)",
         closeBtn: "Close",
         lbAria: "View image in HD",
         nmTitle: "Notice · sources",
-        nmSub: "v1.0.0 · checked 2026-12-29",
+        nmSub: "v1.1.0 · checked 2026-12-29",
         nmSecNotice: "Latest notice summary",
         nmRow1K: "Today",
         nmRow1V: "12/29 04:00 Kernel Headhunting rotation — Hellagur · Mudrock",
@@ -960,6 +1028,127 @@
         dalJan5: { ko: "달위키 1/5 · 공식 공지 미확인", en: "dal.wiki Jan 5 · official notice unconfirmed" }
       };
 
+      // ---- Picked-up operator info (operator modal) ----
+      // Verified 2026-12-29 against arknights.wiki.gg operator pages, arknights.gg, GameHeads (KR) and namu.wiki.
+      var OP_SOURCES = "arknights.wiki.gg · 나무위키 · GameHeads";
+      var OP_SOURCES_EN = "arknights.wiki.gg · namu.wiki · GameHeads";
+      var OPS = {
+        hellagur: {
+          name: { ko: "헬라그", en: "Hellagur" },
+          cls: { ko: "가드 · 솔로블레이드", en: "Guard · Soloblade" },
+          summary: {
+            ko: "우르수스의 노장. 아군의 회복은 받지 못하는 대신, 공격할 때마다 스스로 체력을 회복하며 한길을 지키는 1인 돌격형 가드예요.",
+            en: "A veteran from Ursus. He cannot be healed by allies, but recovers HP with every attack — a lone-wolf Guard who holds a lane on his own."
+          },
+          talents: [
+            { n: { ko: "달이 차면 별이 진다", en: "Waxing Moon" }, d: { ko: "체력이 줄어들수록 공격 속도가 빨라져요(최대 +100, HP 70% 소실 시).", en: "Gains up to +100 ASPD as HP is lost (max at 70% HP lost)." } },
+            { n: { ko: "운주유악", en: "Ingenious Strategist" }, d: { ko: "적을 저지하지 않을 때 초당 체력 60을 회복해요.", en: "Regenerates 60 HP per second while not blocking an enemy." } }
+          ],
+          skills: [
+            { n: { ko: "그믐달", en: "Half Moon" }, d: { ko: "공격력 +80%, 2연타, 물리 회피 75% (13초). 적의 물리 공격을 흘리며 버티는 생존용 스킬이에요.", en: "ATK +80%, double strikes and 75% Physical Dodge for 13 s — his go-to survival skill." } },
+            { n: { ko: "보름달", en: "Full Moon" }, d: { ko: "공격력 +100%, 사거리 +2칸, 최대 3명 동시 공격 (15초). 여럿이 몰릴 때 써요.", en: "ATK +100%, range +2 tiles and up to 3 targets at once for 15 s." } }
+          ],
+          good: { ko: "힐러 없이 한길을 혼자 버텨야 할 때, 물리 공격 위주 적 상대, 좁은 길목 지키기.", en: "Holding a lane alone without a healer, facing Physical attackers, and guarding narrow chokepoints." },
+          caution: { ko: "아군의 회복을 받지 못하고 마법 저항이 0이라 마법 공격에 약해요. 저지 1명 · 코스트 26이라 여럿에게 밀리기 쉬워요.", en: "Cannot be healed by allies and has 0 RES, so Arts damage hurts. Blocks only 1 and costs 26 DP, so crowds can push him back." },
+          rec: { ko: "근거리 단일 딜러가 부족한 뉴비·복귀 박사에게 추천해요. 이미 쓸 만한 가드가 여럿이라면 우선순위는 낮아요.", en: "Recommended for new or returning Doctors short on melee single-target DPS. Low priority if you already have solid Guards." }
+        },
+        mudrock: {
+          name: { ko: "머드락", en: "Mudrock" },
+          cls: { ko: "디펜더 · 저거너트", en: "Defender · Juggernaut" },
+          summary: {
+            ko: "살카즈 용병 출신의 저거너트 디펜더. 아군의 힐은 받지 못하지만, 주기적으로 생기는 보호막으로 버티며 혼자 한길을 막는 탱커예요.",
+            en: "A Sarkaz mercenary turned Juggernaut Defender. She cannot be healed by allies, but holds a lane alone with Shields that keep regenerating."
+          },
+          talents: [
+            { n: { ko: "비옥한 땅이 내린 육신", en: "Ward of the Fertile Soil" }, d: { ko: "9초마다 보호막 1개(최대 3개, 배치 즉시 1개). 보호막이 깨질 때마다 최대 체력의 20%를 회복해요.", en: "Every 9 s gains 1 Shield (up to 3; 1 on deploy). Whenever a Shield breaks, she restores 20% of Max HP." } },
+            { n: { ko: "동족의 아픔", en: "Unshakable Solidarity" }, d: { ko: "[살카즈] 적에게 받는 피해가 30% 줄어요.", en: "Takes 30% less damage from Sarkaz enemies." } }
+          ],
+          skills: [
+            { n: { ko: "바위를 깨는 망치", en: "Crag Splitter" }, d: { ko: "공격할 때마다 최대 체력 6% 회복 + 주변 지상 적 전체에 270% 물리 피해, 30% 확률로 1.2초 기절. 평소 주력으로 쓰는 스킬이에요.", en: "Each charged attack restores 6% Max HP and deals 270% ATK Physical damage to all nearby ground enemies, with a 30% chance to Stun for 1.2 s. Her default pick." } },
+            { n: { ko: "더러운 대지의 핏줄", en: "Bloodline of Desecrated Earth" }, d: { ko: "10초간 피해를 받지 않으며 주변 적 이동 속도 -60%. 이후 주변 지상 적 5초 기절 + 30초간 공격력 +140%, 방어력 +80%, 막은 적 전체 공격.", en: "For 10 s she takes no damage and slows nearby enemies by 60%; afterwards she Stuns nearby ground enemies for 5 s and for 30 s gains ATK +140%, DEF +80% and attacks every blocked enemy." } }
+          ],
+          good: { ko: "좁은 길목 저지, 힐러 없이 라인을 굳히기, 살카즈 적이 많이 나오는 스테이지.", en: "Holding chokepoints, locking down a lane without healers, and stages with many Sarkaz enemies." },
+          caution: { ko: "아군의 힐을 받지 못하고 코스트가 36으로 높아요. 공격이 빠른 고화력 적에게는 보호막이 금방 깨져요.", en: "Cannot be healed by allies and costs 36 DP. Fast, hard-hitting enemies can break her Shields quickly." },
+          rec: { ko: "단단한 1인 라인 홀더가 없는 뉴비·복귀 박사에게 특히 좋아요. 이미 탱커진이 충분하면 우선순위는 낮아요.", en: "Especially good for new or returning Doctors without a sturdy solo lane-holder. Lower priority if you already have plenty of Defenders." }
+        },
+        aphrissa: {
+          name: { ko: "아프리사", en: "Aphrissa" },
+          cls: { ko: "캐스터 · 블래스트 캐스터", en: "Caster · Blast Caster" },
+          summary: {
+            ko: "컬럼비아 출신의 신규 6성 블래스트 캐스터. 일직선 광역 마법 피해를 '중계기'로 꺾어 원하는 방향으로 쏘는 장거리 딜러예요.",
+            en: "A new 6★ Blast Caster from Columbia. She fires line-shaped AoE Arts damage and uses a ‘Repeater’ to bend the line where you want it."
+          },
+          talents: [
+            { n: { ko: "링크 프로토콜", en: "Link Protocol" }, d: { ko: "25초간 유지되는 '중계기'를 배치해 공격 방향을 바꾸고 공격 거리 +2. 중계기가 필드에 있으면 공격력 +25%.", en: "Deploys a ‘Repeater’ lasting 25 s that changes her attack direction and adds +2 range; while one is on the field, ATK +25%." } },
+            { n: { ko: "샘플링 최적화", en: "Sampling Optimization" }, d: { ko: "공격 범위 안 아군이 적의 마법 저항을 10 무시하고 공격해요.", en: "Allied Operators within her attack range ignore 10 enemy RES when attacking." } }
+          ],
+          skills: [
+            { n: { ko: "임계 폭발", en: "Prompt Criticality" }, d: { ko: "전방으로 무한히 뻗는 레이저를 8초간 발사해 0.5초마다 150% 마법 피해. 레이저는 아군을 통과하며 방향이 꺾여요.", en: "Fires an infinite-length laser for 8 s, dealing 150% Arts damage every 0.5 s; it bends when passing through allied Operators." } },
+            { n: { ko: "혼돈의 본질", en: "The Essence of Chaos" }, d: { ko: "탄약 20발. 3초 정지 후 공격 속도가 크게 빨라지고 공격력 +145% · 200% 마법 피해 · 0.4초 정지. 중계기를 통과하면 추가 피해와 정지 연장. 스킬 중 중계기 2개를 더 배치할 수 있어요.", en: "20 ammo. After a 3 s pause, her attack interval drops sharply and attacks deal 200% Arts damage with ATK +145% and 0.4 s Slow; passing through a Repeater adds damage and extends the Slow. Two more Repeaters can be deployed during the skill." } }
+          ],
+          good: { ko: "적이 일직선으로 몰리는 맵, 중계기를 놓을 자리가 있는 지형, 광역 마법 딜러가 필요한 상황.", en: "Maps where enemies funnel down a straight line, terrain with room for a Repeater, and situations that call for AoE Arts damage." },
+          caution: { ko: "코스트가 34로 높고(중계기 포함 시 더) 일직선 범위라 각을 잡기 어려워요. 중계기 지속 시간이 25초로 짧지 않아 회수와 재배치 관리가 필요해요.", en: "Costs 34 DP (more with Repeaters) and her straight-line range takes setup. Repeaters last only 25 s, so they need managing." },
+          rec: { ko: "광역 마법 딜러가 없는 뉴비·복귀 박사에게 추천해요. 다만 조작이 까다로운 편이라 여유가 있을 때 육성하는 편이 좋아요.", en: "Recommended for new or returning Doctors who lack AoE Arts damage — though she is fiddly to use, so build her when you can spare the resources." }
+        },
+        tragodia: {
+          name: { ko: "트라고디아", en: "Tragodia" },
+          cls: { ko: "서포터 · 의식술사", en: "Supporter · Ritualist" },
+          summary: {
+            ko: "팬텀의 얼터네이트 오퍼레이터. '신경 손상' 원소 피해와 강력한 군중 제어로 적을 묶어 두는 6성 의식술사예요.",
+            en: "An alternate version of Phantom. A 6★ Ritualist who pins enemies down with Nervous Impairment and strong crowd control."
+          },
+          talents: [
+            { n: { ko: "마음에 귀속된 몸", en: "Mind Over Matter" }, d: { ko: "공격 시 공격력의 30%만큼 신경 손상, 대상 주변 적에게는 20%만큼 신경 손상을 입혀요.", en: "Attacks inflict Nervous Impairment equal to 30% of ATK, and 20% of ATK to enemies around the target." } },
+            { n: { ko: "꿈의 타락", en: "Descend into Dream" }, d: { ko: "신경 손상이 폭발한 적의 공격 속도 -12. 공격 범위 안 적이 공격하면 70의 신경 손상을 받아요.", en: "Enemies bursting from Nervous Impairment have −12 ASPD; enemies in range take 70 Nervous Impairment when they attack." } }
+          ],
+          skills: [
+            { n: { ko: "집단적 섬망", en: "Folie à Plusieurs" }, d: { ko: "공격 속도 +35, 재능 범위 확대. 소환물 '본능의 부름'으로 적 최대 4명을 유인하고, 도달하면 6초간 정지 + 0.5초마다 지속 마법 피해와 신경 손상.", en: "ASPD +35 and a wider splash. A ‘Blood’s Whisper’ Lures up to 4 enemies (elites first); when one reaches it, nearby enemies are Slowed for 6 s while taking Arts damage and Nervous Impairment every 0.5 s." } },
+            { n: { ko: "빈 극장", en: "Le Théâtre du Vide" }, d: { ko: "사거리 확대, 공격력 +125% (30초). 신경 손상이 폭발하면 그 자리에 '광란의 감옥'을 만들어 적을 가둬요.", en: "Wider range and ATK +125% for 30 s; when Nervous Impairment bursts, a ‘Cage of Chaos’ forms on the spot and blocks enemies." } }
+          ],
+          good: { ko: "적을 오래 묶어야 하는 고난도 스테이지·위기 협약, 엘리트와 잡몹이 섞여 몰리는 구간.", en: "High-difficulty stages and Contingency Contract where enemies must be held, and mixed elite-plus-trash waves." },
+          caution: { ko: "신경 손상이 폭발하기까지 시간이 걸려 즉발 화력은 낮아요. '본능의 부름'은 재배치 25초라 타이밍 관리가 필요해요.", en: "Nervous Impairment takes time to burst, so her instant damage is low, and ‘Blood’s Whisper’ has a 25 s redeploy, so timing matters." },
+          rec: { ko: "제어와 원소 피해를 원하는 박사라면 최우선으로 고려할 만해요. 뉴비·복귀 박사도 클리어가 막히는 구간이 있다면 많은 도움이 돼요.", en: "Top priority if you want crowd control and Elemental damage. Also a big help for new or returning Doctors stuck on a stage." }
+        },
+        mlynar: {
+          name: { ko: "무에나", en: "Młynar" },
+          cls: { ko: "가드 · 해방자", en: "Guard · Liberator" },
+          summary: {
+            ko: "카시미어 기사 가문의 방랑자. 평소에는 공격과 저지가 불가능한 대신 스킬이 꺼져 있는 동안 40초에 걸쳐 공격력이 최대 +200%까지 올라요. 스킬을 켜는 순간 넓은 범위에 강력한 일격을 퍼붓는 해방자 가드예요.",
+            en: "A wanderer from a Kazimierz knight family. A Liberator Guard who cannot attack or block while idle, but charges up to +200% ATK over 40 s while his skill is off — then unleashes heavy blows over a wide area the moment he activates it."
+          },
+          talents: [
+            { n: { ko: "협객", en: "Dauntless" }, d: { ko: "공격 시 공격력 110%(주변에 적이 3명 이상이면 115%), 받는 피해 15% 감소.", en: "Attacks deal 110% ATK (115% with 3+ enemies nearby) and he takes 15% less damage." } },
+            { n: { ko: "냉정함", en: "Unflappable" }, d: { ko: "적의 표적이 되기 쉬운 대신(도발), [카시미어] 오퍼레이터가 피격당할 때마다 무에나 공격력의 15%만큼 트루 피해를 반사해요.", en: "More likely to be targeted (taunt); whenever a Kazimierz Operator is hit, he deals True damage equal to 15% of his ATK back at the attacker." } }
+          ],
+          skills: [
+            { n: { ko: "해소하지 않은 슬픔", en: "Unresolved Sorrow" }, d: { ko: "공격 범위 확대, 2연타(190%), 20초, 수동 종료 가능. 스킬 중 적을 처치하면 스킬이 끝나도 특성의 공격력 증가가 유지돼요.", en: "Wider range and double strikes at 190% ATK for 20 s, manually endable; a kill during the skill keeps the trait’s ATK charge after it ends." } },
+            { n: { ko: "눈부시지 않은 영광", en: "Unfading Glory" }, d: { ko: "28초간 특성 효과 2배(처치한 적 1명당 -10%), 5명 동시 공격 180%. 범위 안 적이 [카시미어] 오퍼레이터에게 맞으면 추가 트루 피해.", en: "For 28 s the trait’s effect doubles (−10% per kill) and attacks hit up to 5 enemies at 180% ATK; enemies in range take extra True damage when hit by Kazimierz Operators." } }
+          ],
+          good: { ko: "적이 몰려오는 구간을 한 번에 정리하는 폭딜, 도발로 원거리 적을 대신 맞아 아군을 지키기.", en: "Bursting down a wave all at once, and using his taunt to soak ranged attacks for the team." },
+          caution: { ko: "스킬이 꺼져 있으면 공격과 저지가 안 돼 대기 시간이 필요하고, 스킬이 끝나면 공격력 증가가 초기화돼요.", en: "He cannot attack or block while his skill is off, so he needs setup time, and the ATK charge resets when the skill ends." },
+          rec: { ko: "한 방 화력이나 [카시미어] 오퍼레이터 조합을 원하는 박사에게 추천해요. 스킬 타이밍을 맞추는 운영이 필요한 오퍼레이터예요.", en: "Recommended if you want heavy burst damage or a Kazimierz lineup. He asks you to time his skills well." }
+        },
+        narantuya: {
+          name: { ko: "나란투야", en: "Narantuya" },
+          cls: { ko: "스나이퍼 · 루프슈터", en: "Sniper · Loopshooter" },
+          summary: {
+            ko: "사르곤의 '진홍빛 밤의 악몽'. 부메랑처럼 돌아오는 차크람을 던지고, 맞힌 적의 공격력과 방어력을 훔쳐 성장하는 원거리 딜러예요.",
+            en: "Sargon’s ‘crimson Nightzmora’. A ranged Sniper who throws a chakram that loops back like a boomerang and steals the ATK and DEF of whatever it hits."
+          },
+          talents: [
+            { n: { ko: "본 것, 얻은 것", en: "I See, I Take" }, d: { ko: "공격할 때마다 대상의 공격력 25 · 방어력 20을 훔쳐요(최대 250 · 200).", en: "Each attack Steals 25 ATK and 20 DEF from the target (caps 250 / 200)." } },
+            { n: { ko: "아리따운 허상", en: "Graceful Shadow" }, d: { ko: "물리·마법 회피 35%, 주변 8칸 적의 명중률 -20%.", en: "35% Physical and Arts Dodge, and −20% accuracy for enemies in the 8 surrounding tiles." } }
+          ],
+          skills: [
+            { n: { ko: "악몽", en: "Nightmare" }, d: { ko: "공격 시 250% 물리 피해 + 1초 둔화. 돌아오는 차크람 경로의 적에게 200% 추가 피해 (30초).", en: "Attacks deal 250% ATK Physical damage and Slow for 1 s; the returning chakram deals 200% ATK to enemies along its path (30 s)." } },
+            { n: { ko: "탄일", en: "Sunswallower" }, d: { ko: "한 번에 차크람 3개(각 175%). 모두 돌아오면 주변 8칸 적 최대 3명에게 160% 물리 피해 + 1초 둔화 (20초).", en: "Throws 3 chakrams (175% ATK each); when all return, up to 3 enemies in the 8 surrounding tiles take 160% ATK Physical damage and are Slowed for 1 s (20 s)." } }
+          ],
+          good: { ko: "차크람이 빨리 돌아오는 근거리 자리, 엘리트를 상대로 능력치를 훔쳐 성장하기, 생존력이 필요한 원거리 딜러 자리.", en: "Closer tiles where the chakram returns fast, out-scaling elites by stealing stats, and ranged spots that need a survivor." },
+          caution: { ko: "차크람이 돌아오기 전에는 공격할 수 없어 먼 적에게는 약해요. 사거리가 3×4로 짧은 편이고 저지 1명이에요.", en: "She cannot attack until the chakram returns, so she is weak against distant enemies. Her range is a short 3×4 and she blocks only 1." },
+          rec: { ko: "원거리 물리 딜러가 부족한 뉴비·복귀 박사에게 추천해요. 근접 배치 각이 나오는 맵에서 특히 활약해요.", en: "Recommended for new or returning Doctors short on ranged Physical DPS; she shines when you can place her close to the action." }
+        }
+      };
+
       var BANNERS = [
         {
           id: "kernel", img: "assets/kernel.jpg", hero: true, badge: "rotated", src: "officialCite",
@@ -969,7 +1158,8 @@
           five: { ko: "안드레아나 · 이스티나 · 프틸롭시스", en: "Andreana · Istina · Ptilopsis" },
           start: "2026-12-29T04:00:00+09:00", end: "2027-01-12T03:59:00+09:00",
           cond: { ko: "커널 전용 헤드헌팅 — ★6 2종 확률 UP", en: "Kernel-exclusive headhunting — two ★6 rate-ups" },
-          srcNote: SRC_TXT.srcNoteKernel, link: "https://cafe.naver.com/arknightskor"
+          srcNote: SRC_TXT.srcNoteKernel, link: "https://cafe.naver.com/arknightskor",
+          ops: ["hellagur", "mudrock"]
         },
         {
           id: "aphrissa", img: "assets/aphrissa.jpg", hero: true, src: "official",
@@ -979,7 +1169,8 @@
           five: { ko: "페드로 · 케언", en: "Pedro · Cairn" },
           start: "2026-12-17T16:00:00+09:00", end: "2026-12-31T03:59:00+09:00",
           cond: { ko: "150회 내 미획득 시 다음 6★ 확정", en: "Next 6★ guaranteed if not obtained within 150 pulls" },
-          srcNote: SRC_TXT.officialGlobal5338, link: "https://www.arknights.global/news/5338"
+          srcNote: SRC_TXT.officialGlobal5338, link: "https://www.arknights.global/news/5338",
+          ops: ["aphrissa"]
         },
         {
           id: "tragodia", img: "assets/tragodia.jpg", extra: true, src: "official",
@@ -989,17 +1180,19 @@
           five: { ko: "티피 · 울페나이트", en: "Tippi · Wulfenite" },
           start: "2026-12-26T16:00:00+09:00", end: "2027-01-09T03:59:00+09:00",
           cond: { ko: "표준 헤드헌팅 · 150회 미획득 시 다음 6★ 확정", en: "Standard headhunting · next 6★ guaranteed within 150 pulls" },
-          srcNote: SRC_TXT.officialGlobal5435, link: "https://www.arknights.global/news/5435"
+          srcNote: SRC_TXT.officialGlobal5435, link: "https://www.arknights.global/news/5435",
+          ops: ["tragodia"]
         },
         {
           id: "standard", img: "assets/standard.jpg", extra: true, src: "official",
           name: { ko: "일반 헤드헌팅 확률 UP", en: "Standard Headhunting Rate-Up" },
-          six: { ko: "무에나 · 나란투야", en: "Muelsyse · Narantuya" },
+          six: { ko: "무에나 · 나란투야", en: "Młynar · Narantuya" },
           sixRole: { ko: "★6 2종", en: "★6 ×2" },
           five: { ko: "벤델라 · 베이스라인 · 워미", en: "Vendela · Bassline · Warmy" },
           start: "2026-12-18", end: "2027-01-01T03:59:00+09:00",
           cond: { ko: "일반 헤드헌팅 · ★6 2종 확률 UP", en: "Standard headhunting · two ★6 rate-ups" },
-          srcNote: SRC_TXT.trackers1229
+          srcNote: SRC_TXT.trackers1229,
+          ops: ["mlynar", "narantuya"]
         },
         {
           id: "tippi", upcoming: true, unconf: true, src: "tracked",
@@ -1026,7 +1219,7 @@
         { label: { ko: "커널", en: "Kernel" }, end: "2027-01-12T03:59:00+09:00" },
         { label: { ko: "아프리사", en: "Aphrissa" }, end: "2026-12-31T03:59:00+09:00" },
         { label: { ko: "트라고디아", en: "Tragodia" }, end: "2027-01-09T03:59:00+09:00" },
-        { label: { ko: "무에나", en: "Muelsyse" }, end: "2027-01-01T03:59:00+09:00" },
+        { label: { ko: "무에나", en: "Młynar" }, end: "2027-01-01T03:59:00+09:00" },
         { label: { ko: "영롱한 소원", en: "A Wish" }, end: "2027-01-02T03:59:00+09:00" },
         { label: { ko: "벨벳 상점", en: "Act or Die shop" }, end: "2027-01-09T03:59:00+09:00" }
       ];
@@ -1124,7 +1317,7 @@
         { tag: { ko: "정보", en: "CERT" }, text: { ko: "정보 증명서 상점은 이벤트 시작과 함께 기존 아이템 재고가 보충되고 신규 아이템이 추가돼요.", en: "The Intelligence Certificate shop restocks existing items and adds new ones when the event starts." } },
         { tag: { ko: "통합", en: "IS" }, text: { ko: "통합전략 「침몰자의 블랙 플로우」는 상시 개방 — 12월 레어 보상 ★6 메커니스트를 확인하세요.", en: "Integrated Strategies “Black Flow” is permanent — check the December rare reward, ★6 Mechanist." } },
         { tag: { ko: "무료", en: "FREE" }, text: { ko: "「영롱한 소원」은 로그인만으로 보상이 들어와요 (1/2 03:59까지). 메일 보관 기간도 확인하세요.", en: "“A Wish of Delicate Grace” rewards arrive just by logging in (until Jan 2 03:59). Check mail expiry too." } },
-        { tag: { ko: "주의", en: "NOTE" }, text: { ko: "「확정적 혼돈」(아프리사)은 12/31 03:59, 일반 헤드헌팅(무에나 · 나란투야)은 1/1 03:59 마감 — 배너 교체 시각을 확인하세요.", en: "“Deterministic Chaos” (Aphrissa) ends Dec 31 03:59 and the standard banner (Muelsyse · Narantuya) Jan 1 03:59 — mind the rotation times." } }
+        { tag: { ko: "주의", en: "NOTE" }, text: { ko: "「확정적 혼돈」(아프리사)은 12/31 03:59, 일반 헤드헌팅(무에나 · 나란투야)은 1/1 03:59 마감 — 배너 교체 시각을 확인하세요.", en: "“Deterministic Chaos” (Aphrissa) ends Dec 31 03:59 and the standard banner (Młynar · Narantuya) Jan 1 03:59 — mind the rotation times." } }
       ];
 
       var CHECK_GROUPS = [
@@ -1149,7 +1342,7 @@
             { id: "l_velvet_shop", t: { ko: "「붉게 물든 벨벳」 상점 교환", en: "“Act or Die” shop exchange" }, sub: { ko: "~1/9 03:59", en: "Until Jan 9 03:59" } },
             { id: "l_aphrissa", t: { ko: "「확정적 혼돈」 마감 전 픽업 확인", en: "Check “Deterministic Chaos” before it ends" }, sub: { ko: "~12/31 03:59", en: "Until Dec 31 03:59" } },
             { id: "l_kernel", t: { ko: "커널 헤드헌팅 — 헬라그 · 머드락 확인", en: "Kernel Headhunting — Hellagur · Mudrock" }, sub: { ko: "~1/12 03:59", en: "Until Jan 12 03:59" } },
-            { id: "l_standard", t: { ko: "일반 헤드헌팅 — 무에나 · 나란투야 마감 확인", en: "Standard — Muelsyse · Narantuya deadline" }, sub: { ko: "~1/1 03:59", en: "Until Jan 1 03:59" } },
+            { id: "l_standard", t: { ko: "일반 헤드헌팅 — 무에나 · 나란투야 마감 확인", en: "Standard — Młynar · Narantuya deadline" }, sub: { ko: "~1/1 03:59", en: "Until Jan 1 03:59" } },
             { id: "l_tragodia", t: { ko: "「내려지지 않는 막」 — 트라고디아 확인", en: "“Dithyramb Unending” — Tragodia" }, sub: { ko: "~1/9 03:59", en: "Until Jan 9 03:59" } },
             { id: "l_is", t: { ko: "통합전략 「침몰자의 블랙 플로우」 레어 보상 확인", en: "Integrated Strategies — Black Flow rare reward" }, sub: { ko: "상시", en: "Permanent" } }
           ]
@@ -1159,7 +1352,7 @@
       var TIMELINE = [
         { at: "2026-12-30", kind: "start", unc: true, title: { ko: "임시 리소스 업데이트 + 콜라보 재개방 SideStory", en: "Temporary resource update + collab rerun SideStory" }, note: { ko: "달위키 예고 · 공식 공지 미확인", en: "dal.wiki preview · official notice unconfirmed" } },
         { at: "2026-12-31T03:59:00+09:00", kind: "end", title: { ko: "「확정적 혼돈」 아프리사 배너 종료", en: "“Deterministic Chaos” Aphrissa banner ends" }, note: { ko: "150회 내 미획득 시 다음 6★ 확정", en: "Next 6★ guaranteed within 150 pulls" } },
-        { at: "2027-01-01T03:59:00+09:00", kind: "end", title: { ko: "일반 헤드헌팅(무에나 · 나란투야) 종료", en: "Standard headhunting (Muelsyse · Narantuya) ends" }, note: { ko: "1/1 03:59 마감", en: "Ends Jan 1 03:59" } },
+        { at: "2027-01-01T03:59:00+09:00", kind: "end", title: { ko: "일반 헤드헌팅(무에나 · 나란투야) 종료", en: "Standard headhunting (Młynar · Narantuya) ends" }, note: { ko: "1/1 03:59 마감", en: "Ends Jan 1 03:59" } },
         { at: "2027-01-01", kind: "start", unc: true, title: { ko: "(추정) 일반 헤드헌팅 복각 — 티티 · 리드", en: "(Est.) Standard rerun — Tippi · Reed" }, note: { ko: "추적 사이트 기준 · 공식 공지 미확인 (1/1~1/15)", en: "Tracker-based · official notice unconfirmed (Jan 1–15)" } },
         { at: "2027-01-02T03:59:00+09:00", kind: "end", title: { ko: "「영롱한 소원」 로그인 보상 종료", en: "“A Wish of Delicate Grace” login rewards end" }, note: { ko: "아미야 감사 편지 · 전용 가구 등", en: "Amiya letter · furniture and more" } },
         { at: "2027-01-05T03:59:00+09:00", kind: "end", title: { ko: "「붉게 물든 벨벳」 스테이지 · 임무 종료", en: "“Act or Die” stages & missions end" }, note: { ko: "상점은 1/9 03:59까지", en: "Shop stays open until Jan 9 03:59" } },
@@ -1437,6 +1630,7 @@
             '<h3 class="b-title">' + esc(L(b.name)) + "</h3>" +
             '<div class="b-six"><span class="stars">★6</span><span>' + esc(L(b.six)) + "</span>" +
               (b.sixRole ? '<span class="chip amber">' + esc(L(b.sixRole)) + "</span>" : "") + "</div>" +
+            (b.ops ? '<button class="op-btn" type="button" data-op-banner="' + b.id + '" aria-label="' + esc(t("오퍼레이터 설명", "Operator Info") + ": " + L(b.six)) + '"><span>' + esc(t("오퍼레이터 설명 ↗", "Operator Info ↗")) + "</span></button>" : "") +
             (b.five ? '<div class="b-five"><span class="stars">★5</span> ' + esc(L(b.five)) + "</div>" : "") +
             '<div class="b-meta">' +
               '<div class="b-period"><span class="k">' + esc(t("기간", "Period")) + "</span><span>" + rangeHTML(b.start, b.end) + "</span></div>" +
@@ -1830,6 +2024,7 @@
         renderDdays();
         renderNextCard();
         renderBanners();
+        if (opState) renderOpModal();
         renderEvents();
         renderTagButtons();
         renderRecruitSelected();
@@ -1839,6 +2034,72 @@
         renderLinks();
         applyView(view, false);
         if (persist) setVal(LANG_KEY, lang);
+      }
+
+      // ---- operator info modal ----
+      var opModal = document.getElementById("opModal");
+      var opState = null;
+      function bannerOps(bannerId) {
+        for (var i = 0; i < BANNERS.length; i++) if (BANNERS[i].id === bannerId) return BANNERS[i].ops || [];
+        return [];
+      }
+      function renderOpModal() {
+        if (!opState || !opModal) return;
+        var ids = bannerOps(opState.bannerId);
+        if (!ids.length) return;
+        if (opState.idx < 0 || opState.idx >= ids.length) opState.idx = 0;
+        var op = OPS[ids[opState.idx]];
+        if (!op) return;
+        var tabs = document.getElementById("opTabs");
+        if (tabs) {
+          if (ids.length > 1) {
+            tabs.innerHTML = ids.map(function (id, i) {
+              var o = OPS[id];
+              return '<button class="op-tab" type="button" role="tab" data-op-tab="' + i + '" aria-selected="' + (i === opState.idx ? "true" : "false") + '">' + esc(o ? L(o.name) : id) + "</button>";
+            }).join("");
+          } else {
+            tabs.innerHTML = "";
+          }
+        }
+        var title = document.getElementById("opModalTitle");
+        if (title) title.textContent = L(op.name);
+        var cls = document.getElementById("opClass");
+        if (cls) cls.innerHTML = '<span class="op-badge">' + esc(L(op.cls)) + "</span>";
+        var body = document.getElementById("opBody");
+        if (body) {
+          var tal = (op.talents || []).map(function (x) { return "<li><b>" + esc(L(x.n)) + "</b>" + esc(L(x.d)) + "</li>"; }).join("");
+          var sk = (op.skills || []).map(function (x) { return "<li><b>" + esc(L(x.n)) + "</b>" + esc(L(x.d)) + "</li>"; }).join("");
+          body.innerHTML =
+            '<div class="op-sec"><div class="op-k">' + esc(t("어떤 캐릭터인가요?", "In one line")) + '</div><p class="op-sum">' + esc(L(op.summary)) + "</p></div>" +
+            (tal ? '<div class="op-sec"><div class="op-k">' + esc(t("핵심 재능", "Key talents")) + '</div><ul class="op-list">' + tal + "</ul></div>" : "") +
+            (sk ? '<div class="op-sec"><div class="op-k">' + esc(t("주력 스킬", "Main skills")) + '</div><ul class="op-list">' + sk + "</ul></div>" : "") +
+            '<div class="op-sec op-pair">' +
+              '<div class="op-box good"><div class="op-k">' + esc(t("잘 맞는 상황", "Good to have")) + "</div><p>" + esc(L(op.good)) + "</p></div>" +
+              '<div class="op-box warn"><div class="op-k">' + esc(t("주의점", "Watch out")) + "</div><p>" + esc(L(op.caution)) + "</p></div>" +
+            "</div>" +
+            '<div class="op-sec op-rec"><div class="op-k">' + esc(t("뽑기 추천 대상", "Who should pull")) + "</div><p>" + esc(L(op.rec)) + "</p></div>";
+        }
+        var src = document.getElementById("opSrc");
+        if (src) src.textContent = t("출처 · ", "Sources · ") + (lang === "en" ? OP_SOURCES_EN : OP_SOURCES);
+        var modal = opModal.querySelector(".opmodal");
+        if (modal) modal.scrollTop = 0;
+      }
+      function openOpModal(bannerId, idx) {
+        var ids = bannerOps(bannerId);
+        if (!ids.length || !opModal) return;
+        opState = { bannerId: bannerId, idx: idx || 0 };
+        renderOpModal();
+        opModal.classList.add("open");
+      }
+      function selectOpTab(i) {
+        if (!opState) return;
+        opState.idx = i;
+        renderOpModal();
+      }
+      function closeOpModal() {
+        if (!opModal) return;
+        opModal.classList.remove("open");
+        opState = null;
       }
 
       // ---- lightbox ----
@@ -1868,6 +2129,10 @@
       document.addEventListener("click", function (e) {
         var tgt = e.target;
         if (!tgt || !tgt.closest) return;
+        var opb = tgt.closest("[data-op-banner]");
+        if (opb) { openOpModal(opb.getAttribute("data-op-banner"), 0); return; }
+        var opt = tgt.closest("[data-op-tab]");
+        if (opt) { selectOpTab(Number(opt.getAttribute("data-op-tab"))); return; }
         var z = tgt.closest("[data-zoom]");
         if (z) { openLightbox(z.getAttribute("data-zoom"), z.getAttribute("data-cap") || ""); return; }
         var wb = tgt.closest("[data-wish]");
@@ -1883,7 +2148,7 @@
       });
 
       document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") { closeLightbox(); closeNoticeModal(); }
+        if (e.key === "Escape") { closeLightbox(); closeOpModal(); closeNoticeModal(); }
       });
 
       // ============================================================
@@ -1929,6 +2194,15 @@
       if (nCloseX) nCloseX.addEventListener("click", closeNoticeModal);
       if (nCloseB) nCloseB.addEventListener("click", closeNoticeModal);
       if (noticeModal) noticeModal.addEventListener("click", function (e) { if (e.target === noticeModal) closeNoticeModal(); });
+
+      // operator modal
+      if (opModal) {
+        var oCloseX = document.getElementById("closeOpModalX");
+        var oCloseB = document.getElementById("closeOpModalBtn");
+        if (oCloseX) oCloseX.addEventListener("click", closeOpModal);
+        if (oCloseB) oCloseB.addEventListener("click", closeOpModal);
+        opModal.addEventListener("click", function (e) { if (e.target === opModal) closeOpModal(); });
+      }
 
       // recruit reset
       var recReset = document.getElementById("recReset");
