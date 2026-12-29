@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>서브컬처 업데이트 허브</title>
+<style>
+:root{
+  --ground:#F5F6F8; --card:#FFFFFF; --border:#E5E7EB; --fill:#F3F4F6;
+  --text:#111827; --quiet:#4B5563; --faint:#9CA3AF;
+  --red-ink:#B42318; --red-bg:#FEF0EF;
+  --amber-ink:#93370D; --amber-bg:#FEF6E7;
+  --blue-ink:#175CD3; --blue-bg:#EFF8FF;
+  --green-ink:#067647; --green-bg:#ECFDF3;
+  --shadow:0 8px 28px rgba(15,23,42,.16);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#101114; --card:#1B1D22; --border:#2A2D35; --fill:#23262D;
+    --text:#F4F5F7; --quiet:#B6BAC4; --faint:#7E8490;
+    --red-ink:#FCA5A5; --red-bg:rgba(240,68,56,.18);
+    --amber-ink:#FCD34D; --amber-bg:rgba(217,119,6,.20);
+    --blue-ink:#93C5FD; --blue-bg:rgba(37,99,235,.22);
+    --green-ink:#86EFAC; --green-bg:rgba(22,163,74,.20);
+    --shadow:0 8px 28px rgba(0,0,0,.5);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--ground); color:var(--text);
+  font-family:Pretendard, 'Noto Sans KR', 'Noto Sans CJK KR', 'Liberation Sans', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  font-variant-numeric:tabular-nums; word-break:keep-all; overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent; line-height:1.45; font-size:14px;
+}
+body.no-scroll{overflow:hidden}
+a{color:inherit}
+button{color:inherit}
+[data-game]{ --ink:var(--gc-ink); }
+@media (prefers-color-scheme: dark){ [data-game]{ --ink:var(--gc-ink-d); } }
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+@media (min-width:720px){ .wrap{padding:0 24px} }
+
+/* ---------- header ---------- */
+header.top{padding-top:16px}
+.brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand-left{display:flex;align-items:center;gap:9px;min-width:0}
+.brand-mark{width:26px;height:26px;flex-shrink:0;color:var(--text)}
+h1{font-size:19px;line-height:1.15;margin:0;letter-spacing:-.02em;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lang-switch{display:inline-flex;gap:2px;background:var(--fill);border-radius:999px;padding:3px;flex-shrink:0}
+.lang-switch button{appearance:none;border:0;background:transparent;color:var(--quiet);font:inherit;font-size:12px;font-weight:700;letter-spacing:.02em;padding:0 11px;height:38px;min-width:44px;border-radius:999px;cursor:pointer;transition:background .15s ease-out,color .15s ease-out}
+.lang-switch button[aria-pressed="true"]{background:var(--card);color:var(--text);box-shadow:0 1px 2px rgba(15,23,42,.10)}
+.summary{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.schip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--quiet);background:var(--card);border:1px solid var(--border);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.schip strong{color:var(--text);font-weight:800}
+.schip .dot{width:7px;height:7px;border-radius:50%;background:var(--faint);flex-shrink:0}
+.schip .dot.red{background:#D92D20}
+nav.tabs{display:flex;gap:2px;margin-top:10px;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:1 0 auto;appearance:none;border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:var(--quiet);padding:8px 8px 12px;min-height:44px;position:relative;white-space:nowrap;cursor:pointer;transition:color .15s ease-out}
+nav.tabs button[aria-selected="true"]{color:var(--text);font-weight:800}
+nav.tabs button[aria-selected="true"]::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2.5px;border-radius:2px;background:var(--text)}
+
+/* ---------- shared ---------- */
+.view{display:none;padding:16px 0 8px}
+.view.active{display:block}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;line-height:1.55;white-space:nowrap;vertical-align:middle}
+.b-soft{background:var(--fill);color:var(--quiet)}
+.b-red{background:var(--red-bg);color:var(--red-ink)}
+.b-amber{background:var(--amber-bg);color:var(--amber-ink)}
+.b-blue{background:var(--blue-bg);color:var(--blue-ink)}
+.b-green{background:var(--green-bg);color:var(--green-ink)}
+.badge.mono{font-family:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;letter-spacing:.01em}
+.filter-row{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%}
+.filter-row::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;appearance:none;border:1px solid var(--border);background:var(--card);color:var(--quiet);font:inherit;font-size:12.5px;font-weight:700;border-radius:999px;padding:0 13px;min-height:44px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;transition:background .15s ease-out,color .15s ease-out,transform .12s ease-out}
+.chip:active{transform:scale(.97)}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:var(--gc,#9CA3AF);flex-shrink:0}
+.chip .cnt{font-size:11px;font-weight:700;color:var(--faint)}
+.chip[aria-pressed="true"]{background:var(--text);color:var(--ground);border-color:var(--text)}
+.chip[aria-pressed="true"] .cnt{color:inherit;opacity:.7}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:2px 0 10px}
+.sec-head h2{font-size:15px;font-weight:800;margin:0;letter-spacing:-.01em}
+.sec-head p{margin:0;font-size:12px;color:var(--quiet)}
+
+/* ---------- overview ---------- */
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media (min-width:720px){ .grid{grid-template-columns:repeat(2, minmax(0,1fr))} }
+@media (min-width:1080px){ .grid{grid-template-columns:repeat(3, minmax(0,1fr))} }
+.gcard{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:15px 15px 14px;min-width:0;cursor:pointer;transition:transform .15s ease-out, box-shadow .15s ease-out, border-color .15s ease-out;text-align:left}
+.gcard:active{transform:scale(.985)}
+@media (hover:hover){ .gcard:hover{box-shadow:0 4px 18px rgba(15,23,42,.07)} }
+.gcard.static{cursor:default}
+.gcard.static:active{transform:none}
+.gc-head{display:flex;align-items:center;gap:10px;min-width:0}
+.emblem{width:32px;height:32px;flex-shrink:0;color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
+.emblem svg{width:100%;height:100%;display:block}
+.emblem.sm{width:24px;height:24px}
+.gc-title{min-width:0;flex:1}
+.gc-name{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.gc-name h3{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.01em}
+.ver{font-size:10.5px;font-weight:700;color:var(--ink);background:rgba(var(--gc-rgb),.13);border-radius:6px;padding:2px 6px;white-space:nowrap;line-height:1.5}
+.gc-pub{font-size:11.5px;color:var(--quiet);margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{color:var(--faint);flex-shrink:0;display:inline-flex}
+.chev svg{width:18px;height:18px}
+.gc-dna{font-size:12px;font-weight:700;color:var(--ink);margin:0;display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-height:18px}
+.gc-dna::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gc);flex-shrink:0}
+.gc-rows{display:flex;flex-direction:column;gap:6px;background:var(--fill);border-radius:12px;padding:10px 11px}
+.gc-row{display:flex;gap:8px;font-size:12.5px;line-height:1.42}
+.gc-row .k{flex:0 0 40px;color:var(--quiet);font-weight:600;font-size:11.5px;padding-top:1px}
+.gc-row .v{flex:1;min-width:0;font-weight:600}
+.gc-row .v .badge{margin-left:3px}
+.gc-foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:auto}
+.card-link{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--ink);background:rgba(var(--gc-rgb),.13);border-radius:999px;padding:0 12px;min-height:38px;text-decoration:none;transition:transform .12s ease-out}
+.card-link:active{transform:scale(.97)}
+.card-link svg{width:13px;height:13px}
+.seg{display:inline-flex;background:var(--fill);border-radius:999px;padding:2px;gap:2px}
+.seg button{appearance:none;border:0;background:transparent;color:var(--quiet);font:inherit;font-size:11.5px;font-weight:700;padding:0 10px;height:32px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .15s ease-out,color .15s ease-out}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--text);box-shadow:0 1px 2px rgba(15,23,42,.10)}
+.seg-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.seg-row .seg-label{font-size:11px;color:var(--quiet);font-weight:600}
+
+/* ---------- schedule ---------- */
+.tz-note{font-size:11.5px;color:var(--quiet);margin:0 0 14px;display:flex;gap:6px;align-items:flex-start}
+.tz-note svg{width:14px;height:14px;flex-shrink:0;margin-top:1px}
+.tgroup{margin-bottom:20px}
+.tgroup-head{display:flex;align-items:center;gap:8px;margin:0 0 9px}
+.tgroup-head h3{margin:0;font-size:14.5px;font-weight:800}
+.tgroup-head .ver{margin-left:0}
+.subregion{font-size:11.5px;font-weight:700;color:var(--quiet);margin:10px 0 7px;display:flex;align-items:center;gap:6px}
+.subregion::after{content:"";flex:1;height:1px;background:var(--border)}
+.tlist{display:flex;flex-direction:column;gap:8px}
+.titem{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:11px 13px;min-width:0}
+.titem.ended{opacity:.62}
+.t-top{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:5px}
+.kind{font-size:10.5px;font-weight:700;color:var(--ink);background:rgba(var(--gc-rgb),.13);padding:2px 7px;border-radius:6px;line-height:1.55}
+.t-title{font-size:13.5px;font-weight:700;margin:0 0 2px;line-height:1.4}
+.t-sub{font-size:12px;color:var(--quiet);margin:0;line-height:1.45}
+.t-date{font-size:11.5px;font-weight:600;color:var(--text);margin:6px 0 0;display:flex;flex-wrap:wrap;gap:3px 8px;align-items:center}
+.t-date svg{width:13px;height:13px;flex-shrink:0;color:var(--quiet)}
+
+/* ---------- codes ---------- */
+.codes-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 4px}
+.codes-top h2{font-size:15px;font-weight:800;margin:0}
+.codes-top .done{font-size:12px;color:var(--quiet);font-weight:600}
+.codes-top .done b{color:var(--text)}
+.code-group{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 14px 8px;margin-bottom:12px}
+.cg-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.cg-head .emblem{width:26px;height:26px}
+.cg-title{min-width:0;flex:1}
+.cg-name{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cg-name h3{margin:0;font-size:14px;font-weight:800}
+.cg-cnt{font-size:11.5px;color:var(--quiet);margin:1px 0 0}
+.link-btn{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:700;color:var(--ink);background:rgba(var(--gc-rgb),.13);border-radius:999px;padding:0 10px;min-height:34px;text-decoration:none;white-space:nowrap;flex-shrink:0}
+.link-btn svg{width:12px;height:12px}
+.dash-btn{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800;color:var(--ink);background:rgba(var(--gc-rgb),.15);border-radius:999px;padding:0 16px;min-height:44px;text-decoration:none;transition:transform .12s ease-out}
+.dash-btn:active{transform:scale(.97)}
+.dash-btn svg{width:14px;height:14px}
+.note-box{font-size:11.5px;color:var(--quiet);background:var(--fill);border-radius:10px;padding:8px 10px;margin:0 0 6px;line-height:1.5}
+.note-box b{color:var(--text);font-weight:700}
+.code-row{display:flex;gap:4px;padding:8px 0;align-items:flex-start}
+.code-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.code-line{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.code-pill{font-family:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:13px;font-weight:700;letter-spacing:.01em;background:var(--fill);color:var(--text);border-radius:8px;padding:5px 9px;line-height:1.3;user-select:all;-webkit-user-select:all;cursor:text;max-width:100%;overflow-wrap:anywhere}
+.code-reward{font-size:12.5px;color:var(--text);margin:0;line-height:1.45}
+.code-note{font-size:11.5px;color:var(--quiet);margin:0;line-height:1.45}
+.code-row.done .code-pill{text-decoration:line-through;color:var(--faint);background:transparent;box-shadow:inset 0 0 0 1px var(--border)}
+.code-row.done .code-reward{color:var(--quiet)}
+.chk{flex:0 0 44px;width:44px;height:44px;margin:-6px 0 -6px -10px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;padding:0;appearance:none}
+.chk .box{width:24px;height:24px;border-radius:7px;border:1.5px solid var(--faint);display:grid;place-items:center;transition:background .15s ease-out,border-color .15s ease-out;position:relative}
+.chk .box::after{content:"";width:12px;height:7px;border-left:2.4px solid var(--card);border-bottom:2.4px solid var(--card);transform:rotate(-45deg) translate(1px,-1px);opacity:0;transition:opacity .12s ease-out}
+.chk[aria-checked="true"] .box{background:var(--text);border-color:var(--text)}
+.chk[aria-checked="true"] .box::after{opacity:1}
+.chk:active .box{transform:scale(.92)}
+
+/* ---------- guides ---------- */
+.note-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:15px;margin-bottom:14px}
+.note-card h2{margin:0 0 5px;font-size:15px;font-weight:800}
+.note-card p{margin:0;font-size:12.5px;color:var(--quiet);line-height:1.55}
+.gpoints{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.gpoints li{position:relative;padding-left:13px;font-size:12.5px;line-height:1.45}
+.gpoints li::before{content:"";position:absolute;left:1px;top:7px;width:5px;height:5px;border-radius:50%;background:var(--gc)}
+.glinks{display:flex;flex-wrap:wrap;gap:5px}
+.link-chip{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:700;color:var(--text);background:var(--fill);border-radius:999px;padding:0 10px;min-height:34px;text-decoration:none;transition:transform .12s ease-out}
+.link-chip:active{transform:scale(.97)}
+.link-chip svg{width:11px;height:11px;color:var(--quiet)}
+
+/* ---------- footer ---------- */
+footer{margin-top:26px;padding:18px 0 calc(30px + env(safe-area-inset-bottom));border-top:1px solid var(--border);color:var(--quiet);font-size:11.5px;line-height:1.6}
+.foot-strong{color:var(--text);font-weight:700;font-size:12px;margin:0 0 6px}
+.foot-copy{margin:0 0 8px}
+.foot-meta{display:flex;flex-direction:column;gap:2px;margin:0 0 13px}
+.foot-meta b{color:var(--text);font-weight:700}
+.prompt-link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--text);color:var(--ground);font-size:12.5px;font-weight:700;text-decoration:none;transition:transform .12s ease-out}
+.prompt-link:active{transform:scale(.97)}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:60;display:none}
+.modal.open{display:block}
+.modal-bg{position:absolute;inset:0;background:rgba(15,23,42,.45);animation:fadeIn .18s ease-out}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88dvh;background:var(--card);border-radius:20px 20px 0 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow);animation:sheetUp .24s cubic-bezier(.2,.8,.2,1)}
+@keyframes sheetUp{from{transform:translateY(44px);opacity:.6}to{transform:translateY(0);opacity:1}}
+@media (min-width:720px){
+  .sheet{left:50%;right:auto;bottom:auto;top:50%;width:660px;max-width:calc(100vw - 48px);max-height:86dvh;border-radius:20px;transform:translate(-50%,-50%);animation:sheetPop .2s ease-out}
+  @keyframes sheetPop{from{transform:translate(-50%,-46%);opacity:0}to{transform:translate(-50%,-50%);opacity:1}}
+}
+.sheet-head{display:flex;align-items:center;gap:9px;padding:13px 12px 12px 16px;border-bottom:1px solid var(--border);flex-shrink:0}
+.sheet-title{flex:1;min-width:0;display:flex;align-items:center;gap:9px}
+.sheet-title .st-text{min-width:0}
+.sheet-title h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sheet-title p{margin:1px 0 0;font-size:11.5px;color:var(--quiet);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{flex:0 0 44px;width:44px;height:44px;border:0;background:var(--fill);border-radius:999px;display:grid;place-items:center;cursor:pointer;appearance:none;transition:transform .12s ease-out}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn svg{width:18px;height:18px}
+.sheet-body{overflow-y:auto;padding:4px 16px calc(26px + env(safe-area-inset-bottom));overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.m-section{margin-top:16px}
+.m-h{font-size:12px;font-weight:800;color:var(--quiet);letter-spacing:.02em;margin:0 0 7px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.m-h .m-h-sub{font-weight:600;font-size:11.5px}
+.m-list{display:flex;flex-direction:column;gap:8px}
+.brow{background:var(--fill);border-radius:12px;padding:10px 12px}
+.brow .bname{font-size:13px;font-weight:700;margin:0 0 2px;line-height:1.4}
+.brow .bmeta{font-size:12px;color:var(--quiet);margin:0;line-height:1.45}
+.brow .bdate{font-size:11.5px;color:var(--text);font-weight:600;margin:5px 0 0;display:flex;flex-wrap:wrap;gap:3px 7px;align-items:center}
+.brow .bdate .badge{margin-left:2px}
+.brow .btop{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:3px}
+.m-codes{background:var(--fill);border-radius:12px;padding:2px 10px}
+.m-codes .code-row{padding:9px 0}
+.m-codes .code-pill{background:var(--card)}
+.m-codes .code-row.done .code-pill{background:transparent}
+.m-links{display:flex;flex-wrap:wrap;gap:6px}
+.m-guide{background:var(--fill);border-radius:12px;padding:11px 12px}
+.m-guide .gpoints li{font-size:12.5px}
+.sheet .code-group{background:transparent;border:0;padding:0;margin:0}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,10px);background:#111827;color:#F9FAFB;font-size:12.5px;font-weight:600;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .18s ease-out, transform .18s ease-out;z-index:80;max-width:calc(100vw - 32px);text-align:center;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-color-scheme: dark){ .toast{background:#F4F5F7;color:#111214} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand-row">
+      <div class="brand-left">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="11.5" height="11.5" rx="3.6" fill="currentColor"/><rect x="17.5" y="3" width="11.5" height="11.5" rx="3.6" fill="#FF4D6D"/><rect x="3" y="17.5" width="11.5" height="11.5" rx="3.6" fill="#4CA6F2"/><rect x="17.5" y="17.5" width="11.5" height="11.5" rx="3.6" fill="currentColor"/></svg>
+        <h1 id="appTitle">서브컬처 업데이트 허브</h1>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang-btn="ko" aria-pressed="true">KR</button>
+        <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <div class="summary" id="summaryRow"></div>
+    <nav class="tabs" role="tablist" id="tabBar" aria-label="Sections"></nav>
+  </header>
+  <main>
+    <section class="view" id="view-overview" role="tabpanel"></section>
+    <section class="view" id="view-schedule" role="tabpanel"></section>
+    <section class="view" id="view-codes" role="tabpanel"></section>
+    <section class="view" id="view-guides" role="tabpanel"></section>
+  </main>
+  <footer id="appFooter"></footer>
+</div>
+<div class="modal" id="gameModal" aria-hidden="true">
+  <div class="modal-bg" data-modal-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="sheet-head">
+      <div class="sheet-title" id="modalTitle"></div>
+      <button type="button" class="icon-btn" data-modal-close aria-label="닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="modalBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   DATA (2026-12-29 14:31 KST 조사 스냅샷)
+   ============================================================ */
+const GAMES = [
+/* ------------------------------------------------------------ 1. NIKKE */
+{
+  id:'nikke',
+  name:{ko:'니케', en:'NIKKE'},
+  version:{ko:'v1.2.21', en:'v1.2.21'},
+  pubLine:{ko:'승리의 여신: 니케 · SHIFT UP · 대시보드 v1.2.21', en:'GODDESS OF VICTORY: NIKKE · SHIFT UP'}, 
+  gc:'#FF4D6D', grgb:'255,77,109', ink:'#BE123C', inkD:'#FF8FA3',
+  dna:{ko:'버스트 · 속성 · 레이드 10% 컷', en:'Burst · Element · Raid 10% cut'},
+  pickups:[
+    {name:'키리 : 블라인드 루돌프', detail:{ko:'현재 픽업', en:'Current pickup'},
+      start:'2026-12-10T05:00:00+09:00', end:'2026-12-31T23:59:00+09:00', src:'tracked'},
+    {name:{ko:'도로시 : 갓데스 (신규) · 스노우 화이트 : 헤비암즈 (복각)', en:'도로시 : 갓데스 (new) · 스노우 화이트 : 헤비암즈 (rerun)'},
+      detail:{ko:'신년 픽업', en:'New Year pickup'},
+      start:'2027-01-01T00:00:00+09:00', end:'2027-01-22T04:59:00+09:00', src:'tracked'}
+  ],
+  updates:[
+    {name:{ko:"정기점검 · FAIRY TALE'S END", en:"Maintenance · FAIRY TALE'S END"},
+      detail:{ko:"2026-12-31 11:00~18:00 KST · 권장 용량 18GB+ → 신규 25GB+ · FAIRY TALE'S END 스토리, RAID RUSH, BONUS RECRUIT 개선",
+              en:"Dec 31 11:00–18:00 KST · required 18GB+ → new 25GB+ · FAIRY TALE'S END story, RAID RUSH, BONUS RECRUIT improvements"},
+      kind:'maintenance', start:'2026-12-31T11:00:00+09:00', end:'2026-12-31T18:00:00+09:00', src:'official'}
+  ],
+  events:[],
+  codes:[
+    {code:'DOROTHY2027GIFT', reward:{ko:'신년 기념 쿠폰 보상 (상세 보상은 대시보드 참고)', en:'New Year coupon reward (see dashboard for details)'}, exp:'2027-01-27T23:59:00+09:00'},
+    {code:'MATIS2027GIFT', reward:{ko:'신년 기념 쿠폰 보상 (상세 보상은 대시보드 참고)', en:'New Year coupon reward (see dashboard for details)'}, exp:'2027-01-27T23:59:00+09:00'},
+    {code:'EDEN2027GIFT', reward:{ko:'신년 기념 쿠폰 보상 (상세 보상은 대시보드 참고)', en:'New Year coupon reward (see dashboard for details)'}, exp:'2027-01-27T23:59:00+09:00'},
+    {code:'COUNTERS2027GIFT', reward:{ko:'신년 기념 쿠폰 보상 (상세 보상은 대시보드 참고)', en:'New Year coupon reward (see dashboard for details)'}, exp:'2027-01-27T23:59:00+09:00'},
+    {code:'GODDESS2027GIFT', reward:{ko:'신년 기념 쿠폰 보상 (상세 보상은 대시보드 참고)', en:'New Year coupon reward (see dashboard for details)'}, exp:'2027-01-27T23:59:00+09:00'}
+  ],
+  codePage:{label:{ko:'니케 전용 대시보드', en:'NIKKE dashboard'}, url:'https://nikke-dashboard.kimhoma.workers.dev/'},
+  codeNote:{ko:'상시 코드는 없고, 신년 쿠폰 5종이 2027-01-27 23:59까지 활성입니다. 보상 상세·입력은 니케 전용 대시보드에서 확인하세요.',
+            en:'No always-on codes; 5 New Year coupons are active until Jan 27, 2027 23:59 KST. See the dedicated NIKKE dashboard for details.'},
+  guide:{
+    points:[
+      {ko:'버스트 타입과 속성 상성으로 편성', en:'Build around burst types and elemental matchups'},
+      {ko:'레이드 목표는 10% 컷 기준으로 설정', en:'Set raid goals by the 10% cut line'},
+      {ko:'픽업·쿠폰·점검 변경은 전용 대시보드에서 확인', en:'Check pickup, coupon, and patch changes on the dedicated dashboard'}
+    ],
+    links:[
+      {label:{ko:'니케 전용 대시보드', en:'NIKKE dashboard'}, url:'https://nikke-dashboard.kimhoma.workers.dev/'},
+      {label:{ko:'픽업 캘린더 (pickupcal)', en:'Pickup calendar (pickupcal)'}, url:'https://www.pickupcal.com/games/nikke/'},
+      {label:{ko:'NIKKE Hub 픽업', en:'NIKKE Hub pickups'}, url:'https://nikkehub.com/pickup'},
+      {label:{ko:'PickupGG NIKKE', en:'PickupGG NIKKE'}, url:'https://pickupgg.com/game/nikke'}
+    ]
+  }
+},
+/* ------------------------------------------------------------ 2. GENSHIN */
+{
+  id:'genshin',
+  name:{ko:'원신', en:'Genshin Impact'},
+  version:{ko:'7.3', en:'7.3'},
+  pubLine:{ko:'HoYoverse · 7.3 「그녀가 사랑한 세상」', en:'HoYoverse · 7.3 “The World She Loves”'},
+  gc:'#C9A45C', grgb:'201,164,92', ink:'#7A5A16', inkD:'#D3BC8E',
+  dna:{ko:'나선 · 환상극 · 원소 반응', en:'Spiral Abyss · Imaginarium · Reactions'},
+  pickups:[
+    {name:'아나스타샤', detail:{ko:'★5 얼음·활 · 「부활한 얼음 왕관」 · 기원 「극야의 첫 여명」 · 4★ 알료샤·레일라·설탕', en:'5★ Cryo · Bow · Wish 「극야의 첫 여명」 · 4★ 알료샤 · 레일라 · 설탕'},
+      start:'2026-12-16T07:00:00+09:00', end:'2027-01-05T17:59:00+09:00', src:'official'},
+    {name:'다니카', detail:{ko:'★5 번개·양손검 · 「여왕의 그림자」 · 기원 「별을 섬기는 자」', en:'5★ Electro · Claymore · Wish 「별을 섬기는 자」'},
+      start:'2026-12-16T07:00:00+09:00', end:'2027-01-05T17:59:00+09:00', src:'official'},
+    {name:{ko:'니콜 · 바르카 (복각)', en:'니콜 · 바르카 (rerun)'}, detail:{ko:'7.3 후반 (5★ 복각)', en:'7.3 phase 2 (5★ reruns)'},
+      start:'2027-01-05', end:'2027-01-26', src:'official'}
+  ],
+  updates:[
+    {name:{ko:'7.3 「그녀가 사랑한 세상」', en:'7.3 “The World She Loves”'},
+      detail:{ko:'2026-12-16 07:00 점검 시작 (약 5시간) · 점검 보상 원석 300 + 문제 수정 보상 300 · 무기 기원 전반 「은빛 백야」(활)·「봄의 파도」(양손검)',
+              en:'Started Dec 16 07:00 (~5h maintenance) · 300 + 300 Primogem compensation · phase 1 weapon banners 「은빛 백야」 · 「봄의 파도」'},
+      start:'2026-12-16T07:00:00+09:00', end:'2027-01-27T07:00:00+09:00', src:'official'},
+    {name:{ko:'7.4 버전 (공식 미발표)', en:'Version 7.4 (not announced)'},
+      detail:{ko:'공지 만료 시각과 7.0~7.3 42일 주기로 계산 · 점검 약 5시간 · 제목·신규 캐릭터·방송일 미확인',
+              en:'Estimated from the notice end time and the 42-day cycle of 7.0–7.3 · ~5h maintenance · title, new characters, stream date unconfirmed'},
+      start:'2027-01-27T07:00:00+09:00', src:'est'}
+  ],
+  events:[
+    {name:{ko:'「바람의 노래와 꽃의 이름」 (메인 이벤트)', en:'“The Wind’s Refrain, the Flower’s Name” (main event)'},
+      detail:{ko:'노엘 · 보상 원석 920 · 무료 4★ 양손검 「라이언의 열정」 및 재련 재료 · 왕관', en:'Noelle · 920 Primogems · free 4★ claymore 「라이언의 열정」 + refinement mats · crown'},
+      start:'2026-12-31T10:00:00+09:00', end:'2027-01-18T03:59:00+09:00', src:'tracked'},
+    {name:{ko:'스티지언 온슬로트 (Stygian Onslaught)', en:'Stygian Onslaught'},
+      detail:{ko:'원석 450 · 깨달음의 먼지 · 1/2 03:59까지 「폭주」 기간(비경 유물 추가 파밍)', en:'450 Primogems · Dust of Enlightenment · “frenzy” extra artifact farming until Jan 2 03:59'},
+      start:'2026-12-23T10:00:00+09:00', end:'2027-01-26T03:59:00+09:00', src:'tracked'},
+    {name:{ko:'마신 임무 제7장 제7막·제8막', en:'Archon Quest Chapter 7 Acts 7–8'},
+      detail:{ko:'「무구한 여명을 향해」·「그녀가 사랑한 세상」 영구 개방 · 기간 한정 보상 원석 620 (2027-01-26 14:59까지)', en:'Permanently open · limited 620 Primogems (to Jan 26 14:59)'},
+      start:null, end:'2027-01-26T14:59:00+09:00', src:'official'},
+    {name:{ko:'「전략 기획: 통찰의 탐구」', en:'“전략 기획: 통찰의 탐구”'},
+      detail:{ko:'원석 420', en:'420 Primogems'},
+      start:'2027-01-08', end:'2027-01-18', src:'tracked'},
+    {name:{ko:'연말 웹 이벤트 「겨울이 끝나간다」', en:'Year-end web event 「겨울이 끝나간다」'},
+      detail:{ko:'12-16 ~ 12-29 15:59 UTC (오늘 종료)', en:'Dec 16 – Dec 29 15:59 UTC (ends today)'},
+      start:'2026-12-16T00:00:00+09:00', end:'2026-12-30T00:59:00+09:00', src:'tracked'},
+    {name:{ko:'커뮤니티 이벤트 「새해의 축복」', en:'Community event 「새해의 축복」'},
+      detail:{ko:'12-28 ~ 01-04', en:'Dec 28 – Jan 4'},
+      start:'2026-12-28', end:'2027-01-04', src:'tracked'}
+  ],
+  codes:[
+    {code:'HAPPYNEWYEAR', reward:{ko:'모라 20,000 · 「영원한 겨울의 은혜」×1 · 영웅의 경험×3 · 「아침의 질서」×1 · 서리꽃 수프×1 · 무지개 아리아×1 · 「에너지 보충식」×1', en:'20,000 Mora · 「영원한 겨울의 은혜」×1 · Hero’s Wit×3 · 「아침의 질서」×1 · Frostflower Soup×1 · Rainbow Aria×1 · 「에너지 보충식」×1'},
+      exp:'2027-01-09T23:59:00+09:00', note:{ko:'신규(12-28) · 공식 X 게시 · 만료 1/9(gachafeed) vs 1/10 00:00 UTC+8(NextStage) 출처별 상이', en:'New (Dec 28) · official X · expiry differs by source: Jan 9 (gachafeed) vs Jan 10 00:00 UTC+8 (NextStage)'}},
+    {code:'TsaritsasCallToArms', reward:{ko:'원석 40 · 모라 20,000 · 영웅의 경험×3', en:'40 Primogems · 20,000 Mora · Hero’s Wit×3'},
+      exp:'2027-01-16T00:59:00+09:00', note:{ko:'공식 공지 「여왕의 소집령」(12-16) 유래 · 만료 2027-01-15 23:59 UTC+8 = 1/16 00:59 KST', en:'From the official notice (Dec 16) · expires Jan 15 23:59 UTC+8 = Jan 16 00:59 KST'}},
+    {code:'AMONGSNEZHNAYA', reward:{ko:'모라 20,000 · 영웅의 경험×3 · 베리 아이스크림 · 민트 젤리', en:'20,000 Mora · Hero’s Wit×3 · Berry Ice Cream · Mint Jelly'},
+      exp:null, note:{ko:'공식 X 유래 · 만료일 미표기', en:'From official X · no expiry listed'}},
+    {code:'ULBBS93Q1I7R', reward:{ko:'모라 10,000 · 모험가의 경험×10 · 정제용 광물×5 · 생선 볶음면×5 · 절운고추 치킨×5', en:'10,000 Mora · Adventurer’s Experience×10 · Fine Enhancement Ore×5 · Stir-Fried Fish Noodles×5 · Jueyun Chili Chicken×5'},
+      exp:null, note:{ko:'일부 사용자 “실패” 보고 있음 · 만료일 미표기', en:'Some users report failure · no expiry listed'}},
+    {code:'GS73XIABBB', reward:{ko:'모라 30,000 · 영웅의 경험×3 · 정제용 마법 광물×5', en:'30,000 Mora · Hero’s Wit×3 · Mystic Enhancement Ore×5'},
+      exp:null, note:{ko:'GS73XOQOTQ와 동일 보상 · 둘 중 하나만 사용 가능', en:'Same reward as GS73XOQOTQ · only one of the two works'}},
+    {code:'GS73XOQOTQ', reward:{ko:'모라 30,000 · 영웅의 경험×3 · 정제용 마법 광물×5', en:'30,000 Mora · Hero’s Wit×3 · Mystic Enhancement Ore×5'},
+      exp:null, note:{ko:'GS73XIABBB와 동일 보상 · 둘 중 하나만 사용 가능', en:'Same reward as GS73XIABBB · only one of the two works'}},
+    {code:'ANASTASYA', reward:{ko:'모라 20,000 · 영웅의 경험×2 · 정제용 마법 광물×2', en:'20,000 Mora · Hero’s Wit×2 · Mystic Enhancement Ore×2'},
+      exp:null, note:{ko:'만료일 미표기', en:'No expiry listed'}},
+    {code:'BDDXLL2RKD9S', reward:{ko:'원석 60 · 모험가의 경험×5', en:'60 Primogems · Adventurer’s Experience×5'},
+      exp:null, note:{ko:'만료일 미표기', en:'No expiry listed'}},
+    {code:'QYJWFB784MFL', reward:{ko:'원석 60 · 모험가의 경험×5', en:'60 Primogems · Adventurer’s Experience×5'},
+      exp:null, note:{ko:'만료일 미표기', en:'No expiry listed'}},
+    {code:'PJ2KEBRAYSRM', reward:{ko:'원석 60 · 모험가의 경험×5', en:'60 Primogems · Adventurer’s Experience×5'},
+      exp:'2026-12-29T23:59:00+09:00', note:{ko:'gachafeed 12-28 18:01 UTC 기준 약 21시간 남음 → UTC 12-29 오후 만료 예정', en:'gachafeed: ~21h left at Dec 28 18:01 UTC → expires during Dec 29 UTC afternoon'}},
+    {code:'GENSHINGIFT', reward:{ko:'원석 60 · 모험가의 경험×5', en:'60 Primogems · Adventurer’s Experience×5'},
+      exp:null, always:true, note:{ko:'상시 코드 (간헐 소진)', en:'Always-on code (periodically depleted)'}},
+    {code:'IVYY41SS212I', reward:{ko:'보상 미표기', en:'Reward not listed'},
+      exp:null, status:'unconfirmed', note:{ko:'미확인 — 일부 “안 됨” 보고 있음. 시도해 볼 코드', en:'Unconfirmed — some report it failing. Try at your own risk'}}
+  ],
+  codePage:{label:{ko:'공식 리딤 페이지', en:'Official redemption page'}, url:'https://genshin.hoyoverse.com/ko/gift'},
+  codeNote:{ko:'모험 등급 10 이상 필요 · 게임 내: 파이몬 메뉴 → 설정 → 계정 → 적립 코드 · 만료일 미표기는 조사 시점에 만료일이 공지되지 않은 코드입니다.',
+            en:'Requires Adventure Rank 10+ · In-game: Paimon Menu → Settings → Account → Redeem Code · “No expiry listed” means no expiry was published at snapshot time.'},
+  guide:{
+    points:[
+      {ko:'나선·환상극·원소 반응 조합이 핵심', en:'Spiral Abyss, Imaginarium Theater, and elemental reactions are the core'},
+      {ko:'이벤트로 무료 4★ 양손검 「라이언의 열정」 확보 (12/31~)', en:'Grab the free 4★ claymore 「라이언의 열정」 from the event (from 12/31)'},
+      {ko:'7.4는 공식 미발표 · 1/27 07:00 KST는 추정', en:'7.4 is unannounced · Jan 27 07:00 KST is an estimate'}
+    ],
+    links:[
+      {label:{ko:'공식 공지 (한국)', en:'Official news (KR)'}, url:'https://genshin.hoyoverse.com/ko/news'},
+      {label:{ko:'7.3 업데이트 안내', en:'7.3 update notice'}, url:'https://genshin.hoyoverse.com/ko/news/detail/168359'},
+      {label:{ko:'공식 리딤 페이지', en:'Official redemption'}, url:'https://genshin.hoyoverse.com/ko/gift'},
+      {label:{ko:'HoYoLAB', en:'HoYoLAB'}, url:'https://www.hoyolab.com/'},
+      {label:{ko:'gacha.gg 배너', en:'gacha.gg banners'}, url:'https://www.gacha.gg/genshin-impact/banners'},
+      {label:{ko:'gachafeed 코드', en:'gachafeed codes'}, url:'https://gachafeed.moe/genshin/codes/'},
+      {label:{ko:'Genshin Wiki', en:'Genshin Wiki'}, url:'https://genshin-impact.fandom.com/wiki/Genshin_Impact_Wiki'}
+    ]
+  }
+},
+/* ------------------------------------------------------------ 3. BLUE ARCHIVE */
+{
+  id:'ba',
+  name:{ko:'블루 아카이브', en:'Blue Archive'},
+  version:{ko:'12/22 업데이트', en:'Dec 22 update'},
+  pubLine:{ko:'NEXON · KR/GL 12/22 · JP 12/23 업데이트', en:'NEXON · KR/GL Dec 22 · JP Dec 23 update'},
+  gc:'#4CA6F2', grgb:'76,166,242', ink:'#0B63B0', inkD:'#7CC4FA',
+  dna:{ko:'총력전 · 대결전 · 방어타입', en:'Total Assault · Grand Assault · Defense type'},
+  pickups:[
+    {name:{ko:'카스미 (수영복) ★3', en:'카스미 (수영복) ★3'}, detail:{ko:'신규 · 관통·스트라이커 · 픽업 모집', en:'New · Piercing · Striker · Pickup recruitment'},
+      start:'2026-12-22', end:'2027-01-05T10:59:00+09:00', src:'official'},
+    {name:{ko:'모에 (수영복) · 후부키 (수영복) · 세이아 (수영복) · 하스미 (수영복) ★3', en:'모에 (수영복) · 후부키 (수영복) · 세이아 (수영복) · 하스미 (수영복) ★3'},
+      detail:{ko:'복각 4종 (세이아·하스미는 특별 픽업 모집)', en:'4 reruns (세이아 · 하스미 special pickup)'},
+      start:'2026-12-22', end:'2027-01-05T10:59:00+09:00', src:'official'},
+    {name:{ko:'안나 · 에리나 (신규)', en:'안나 · 에리나 (new)'}, detail:{ko:'신규 픽업 · 1/5 정기점검 후 · 2027-01-05 11:00 ~ 2027-01-19 10:59', en:'New pickup · after Jan 5 maintenance · Jan 5 11:00 – Jan 19 10:59'},
+      start:'2027-01-05T11:00:00+09:00', end:'2027-01-19T10:59:00+09:00', src:'tracked'}
+  ],
+  updates:[
+    {name:{ko:'12/22 정기점검 · 업데이트', en:'Dec 22 maintenance · update'},
+      detail:{ko:'11:00~15:00 KST · 점검 보상 청휘석 480 (우편 12-29 23:59까지)', en:'11:00–15:00 KST · 480 Pyroxene compensation (mail until Dec 29 23:59)'},
+      kind:'maintenance', start:'2026-12-22T11:00:00+09:00', end:'2026-12-22T15:00:00+09:00', src:'official'},
+    {name:{ko:"1/5 정기점검 · 신규 이벤트 「It's our Engine! ~183호를 탈출하라!~」", en:"Jan 5 maintenance · new event “It's our Engine! ~183호를 탈출하라!~”"},
+      detail:{ko:'2027-01-05 11:00 KST 점검 예정 · 신규 픽업 안나·에리나 · 점검 상세 시간·보상 미확인', en:'Maintenance expected Jan 5 11:00 KST · new Anna · Erina · exact hours & compensation unconfirmed'},
+      kind:'maintenance', start:'2027-01-05T11:00:00+09:00', src:'tracked'}
+  ],
+  events:[
+    {name:{ko:'복각 이벤트 「여름 하늘의 프로미스」', en:'Rerun event 「여름 하늘의 프로미스」'},
+      detail:{ko:'배포 학생 이치카 (수영복) 획득 · 이벤트 상점은 재개방 후 1주 더 운영', en:'Welfare student 이치카 (수영복) · shop open for 1 extra week'},
+      start:'2026-12-22', end:'2027-01-05', src:'tracked'},
+    {name:{ko:'크리스마스 특별 쿠폰 + 접속 선물', en:'Christmas coupon + login gift'},
+      detail:{ko:'청휘석 300 (쿠폰 12-25 10:00~) + 300 (접속 선물 12-24 10:00~) = 합 600', en:'300 (coupon from Dec 25 10:00) + 300 (login gift from Dec 24 10:00) = 600 Pyroxene'},
+      start:'2026-12-24T10:00:00+09:00', end:'2026-12-31T23:59:00+09:00', src:'official'},
+    {name:{ko:'대결전 「시로쿠로 · 시가지전」', en:'Grand Assault 「시로쿠로 · 시가지전」'},
+      detail:{ko:'추적 사이트 일정', en:'Tracker schedule'},
+      start:'2026-12-29', end:'2027-01-05', src:'tracked'},
+    {name:{ko:'12/22 점검 보상 청휘석 480', en:'Dec 22 maintenance reward: 480 Pyroxene'},
+      detail:{ko:'우편 수령 12-29 23:59까지', en:'Claim from mail by Dec 29 23:59'},
+      start:'2026-12-22T15:00:00+09:00', end:'2026-12-29T23:59:00+09:00', src:'official'},
+    {name:{ko:"신규 이벤트 「It's our Engine! ~183호를 탈출하라!~」", en:"New event “It's our Engine! ~183호를 탈출하라!~”"},
+      detail:{ko:'01-05 ~ 01-19 · 신규 학생 안나·에리나', en:'Jan 5 – Jan 19 · new students 안나 · 에리나'},
+      start:'2027-01-05', end:'2027-01-19', src:'tracked'}
+  ],
+  codes:[
+    {code:'SNOWYTEAPARTY26', reward:{ko:'청휘석 300개', en:'300 Pyroxene'}, exp:'2026-12-31T23:59:00+09:00',
+      note:{ko:'크리스마스 기념 특별 쿠폰 · 계정당 1회 · 우편 7일 보관 · KR/GL 공식 (GL: 12/25 01:00–12/31 14:59 UTC) · JP 서버 적용 여부는 공식 JP 원문 미확인 [추정]',
+            en:'Christmas special coupon · once per account · 7 days in mail · KR/GL official (GL: Dec 25 01:00–Dec 31 14:59 UTC) · JP server use not confirmed by official JP notice [est.]'},
+      jpNote:{ko:'청휘석 300 · JP 적용 여부는 공식 JP 원문 미확인(추적 사이트는 유효 표기) [추정] · 2027-01-20 점검 이후 기존 시리얼코드 사이트 이용 불가 예정',
+              en:'300 Pyroxene · JP use not confirmed by official JP notice (trackers list it as valid) [est.] · old serial code site ends after Jan 20, 2027 maintenance'}}
+  ],
+  codePage:{label:{ko:'넥슨 쿠폰 페이지', en:'Nexon coupon page'}, url:'https://mcoupon.nexon.com/bluearchive'},
+  codeNote:{ko:'서버 Korea 선택 후 회원코드(게임 내 메뉴 → 계정 → 고객센터)와 쿠폰번호 입력 · KTOWN4U는 비활성/미확인으로 제외 · 별도 접속 선물 청휘석 300(12/24 10:00~12/31 23:59, 우편) [추적]',
+            en:'Select server Korea, then enter member code (in-game Menu → Account → Customer Service) + coupon · KTOWN4U excluded (inactive/unconfirmed) · separate login gift 300 Pyroxene (Dec 24 10:00 – Dec 31 23:59, mail) [tracker]'},
+  jp:{
+    pickups:[
+      {name:{ko:'이쿠미 · 마미 (신규, Sonic) ★3', en:'이쿠미 · 마미 (new, Sonic) ★3'}, detail:{ko:'JP 12/23 업데이트 후', en:'After the JP Dec 23 update'},
+        start:'2026-12-23', end:'2027-01-06T10:59:00+09:00', src:'official'},
+      {name:{ko:'리콜렉트 모집 (7명 중 1명 지정)', en:'Recollect recruitment (pick 1 of 7)'},
+        detail:{ko:'와카모 · 호시노(수영복) · 미카 · 하나코(수영복) · 히나(드레스) · 호시노(무장) · 시로코*테러', en:'와카모 · 호시노(수영복) · 미카 · 하나코(수영복) · 히나(드레스) · 호시노(무장) · 시로코*테러'},
+        start:'2026-12-30T11:00:00+09:00', end:'2027-01-06T10:59:00+09:00', src:'official'}
+    ],
+    updates:[
+      {name:{ko:'JP 12/23 정기점검', en:'JP Dec 23 maintenance'}, detail:{ko:'11:00~21:00 JST 예정', en:'Scheduled 11:00–21:00 JST'},
+        kind:'maintenance', start:'2026-12-23T11:00:00+09:00', end:'2026-12-23T21:00:00+09:00', src:'official'},
+      {name:{ko:'JP 다음 점검', en:'JP next maintenance'}, detail:{ko:'정기점검 주기 기준 · JP 공지 미확인 · 이후 합동화력연습 「호위 연습」 01-06~01-13', en:'Based on the regular cycle · JP notice unconfirmed · then Joint Exercise 「호위 연습」 Jan 6–13'},
+        kind:'maintenance', start:'2027-01-06T11:00:00+09:00', src:'est'}
+    ],
+    events:[
+      {name:{ko:'「ENGAGE! ~트리니티 포레스트에 숨은 수수께끼~」', en:'“ENGAGE! ~트리니티 포레스트에 숨은 수수께끼~”'},
+        detail:{ko:'JP 이벤트 · 교환 01-13 10:59까지', en:'JP event · shop until Jan 13 10:59'},
+        start:'2026-12-23', end:'2027-01-06T10:59:00+09:00', src:'official'},
+      {name:{ko:'총력전 「예로니무스」 (실내전·경장갑)', en:'Total Assault 「예로니무스」 (indoor · light armor)'},
+        start:'2026-12-30T11:00:00+09:00', end:'2027-01-06T03:59:00+09:00', src:'official'},
+      {name:{ko:'제약해제결전 「티페레트」', en:'Unlimited Decagrammaton 「티페레트」'},
+        start:'2026-12-24', end:'2027-01-20', src:'official'},
+      {name:{ko:'합동화력연습 「호위 연습」', en:'Joint Exercise 「호위 연습」'},
+        start:'2027-01-06', end:'2027-01-13', src:'tracked'},
+      {name:{ko:'퍼블리셔 변경 — 기존 시리얼코드 교환 사이트 종료 예정', en:'Publisher change — old serial code site ends'},
+        detail:{ko:'2027-01-20(수) 점검 시작 이후 이용 불가 · 유효기간 내 코드는 그 전에 교환 권장 [공식 JP]', en:'Unavailable after the Jan 20, 2027 maintenance · redeem valid codes before then [official JP]'},
+        kind:'notice', start:'2027-01-20', src:'official'}
+    ],
+    codePage:{label:{ko:'일섭 시리얼코드', en:'JP serial code page'}, url:'https://bluearchive.jp/serial_code'}
+  },
+  guide:{
+    points:[
+      {ko:'총력전·대결전·방어타입 대응이 핵심', en:'Total Assault, Grand Assault, and defense types are the core'},
+      {ko:'일섭은 약 2주 미래시 — 일섭 픽업으로 다음 한섭 일정 예측', en:'JP runs ~2 weeks ahead — use JP banners to preview KR/GL'},
+      {ko:'1/5 11:00 신규 안나·에리나 및 정기점검', en:'Jan 5 11:00 maintenance with new Anna · Erina'}
+    ],
+    links:[
+      {label:{ko:'공식 포럼 (한국)', en:'Official forum (KR)'}, url:'https://forum.nexon.com/bluearchive'},
+      {label:{ko:'공식 쿠폰 페이지', en:'Official coupon page'}, url:'https://mcoupon.nexon.com/bluearchive'},
+      {label:{ko:'bluearchive.gg (GL 공지 미러)', en:'bluearchive.gg (GL mirror)'}, url:'https://bluearchive.gg/'},
+      {label:{ko:'Prydwen 배너', en:'Prydwen banners'}, url:'https://www.prydwen.gg/other-games/blue-archive/banners'},
+      {label:{ko:'Blue Archive Wiki', en:'Blue Archive Wiki'}, url:'https://bluearchive.wiki/'},
+      {label:{ko:'SchaleDB', en:'SchaleDB'}, url:'https://schaledb.com/'},
+      {label:{ko:'mollulog (미래시·쿠폰)', en:'mollulog (future sight · coupons)'}, url:'https://mollulog.net/'},
+      {label:{ko:'일섭 공식 공지', en:'JP official news'}, url:'https://bluearchive.jp/news'}
+    ]
+  }
+},
+/* ------------------------------------------------------------ 4. ZZZ */
+{
+  id:'zzz',
+  name:{ko:'젠레스 존 제로', en:'Zenless Zone Zero'},
+  version:{ko:'3.4', en:'3.4'},
+  pubLine:{ko:'HoYoverse · 3.4 「긴 나날의 끝자락」', en:'HoYoverse · 3.4 “The Finality of the Day”'},
+  gc:'#D4FF00', grgb:'212,255,0', ink:'#4A5C00', inkD:'#D4FF00',
+  dna:{ko:'시유 방어전 · 강습전 · W-엔진', en:'Shiyu Defense · Deadly Assault · W-Engine'},
+  pickups:[
+    {name:{ko:'로빈 (S, 에테르·방어)', en:'로빈 (S, Ether · Defense)'},
+      detail:{ko:'채널 변조 「빛에 실린 맑은 선율」 (Radiant Timbre) · A급 루시아나 데 몬테피오 · 벤 빅거 · W-엔진 「은하의 운율」', en:'Channel “Radiant Timbre” · A-rank 루시아나 데 몬테피오 · 벤 빅거 · W-Engine 「은하의 운율」'},
+      start:'2026-12-02T12:00:00+09:00', end:'2027-01-12T15:59:00+09:00', src:'official'},
+    {name:{ko:'태양을 가져온 자 (S, 요원·단조)', en:'태양을 가져온 자 (S, Attack · ...)'},
+      detail:{ko:'채널 변조 「밤을 태워 이룬 낮」 (Burning Night Into Day) · W-엔진 「몽환의 흑염」', en:'Channel “Burning Night Into Day” · W-Engine 「몽환의 흑염」'},
+      start:'2026-12-02T12:00:00+09:00', end:'2027-01-12T15:59:00+09:00', src:'official'},
+    {name:{ko:'카프카 (S, 전기·이상, 신규)', en:'카프카 (S, Electric · Anomaly, new)'},
+      detail:{ko:'스타레일 콜라보 · 채널 변조 「종막을 향한 야상곡」 (Final Act\'s Nocturne) · W-엔진 「거미가 남긴 악장」', en:'HSR collab · Channel “Final Act\'s Nocturne” · W-Engine 「거미가 남긴 악장」'},
+      start:'2027-01-01T13:00:00+09:00', end:'2027-01-21T15:59:00+09:00', src:'tracked'},
+    {name:{ko:'앨리스 타임필드 (S, 물리·이상, 복각)', en:'앨리스 타임필드 (S, Physical · Anomaly, rerun)'},
+      detail:{ko:'채널 변조 「Sworn to Noble Courage」', en:'Channel “Sworn to Noble Courage”'},
+      start:'2027-01-01T13:00:00+09:00', end:'2027-01-12T15:59:00+09:00', src:'tracked'}
+  ],
+  updates:[
+    {name:{ko:'3.4 「긴 나날의 끝자락」', en:'3.4 “The Finality of the Day”'},
+      detail:{ko:'2026-12-02 07:00 점검 시작(약 5시간) · 총 42일 · 공식 종료 2027-01-13 07:00 · 점검 보상 폴리크롬 300 + 문제 수정 300', en:'Started Dec 2 07:00 (~5h) · 42 days · official end Jan 13 07:00 · 300 + 300 Polychrome'},
+      start:'2026-12-02T07:00:00+09:00', end:'2027-01-13T07:00:00+09:00', src:'official'},
+    {name:{ko:'3.5 전환', en:'3.5 transition'},
+      detail:{ko:'3.4 공식 종료 시각 기준 · 3.5 점검 공지·제목 미게시 · 예고 에이전트 세실리아 (S, 바람·지원), 휴기 (S, 얼음) [추적]', en:'Based on the official 3.4 end time · 3.5 notice & title not posted · teased agents 세실리아 (S, Wind · Support), 휴기 (S, Ice) [tracker]'},
+      start:'2027-01-13T07:00:00+09:00', src:'est'},
+    {name:{ko:'문제 수정 보상 로그인 수령 마감', en:'Fix compensation claim deadline'},
+      detail:{ko:'공지 표기 2027-01-01 24:59 KST (표기 그대로)', en:'Notice reads Jan 1, 2027 24:59 KST'},
+      start:null, end:'2027-01-01', src:'official'}
+  ],
+  events:[
+    {name:{ko:'「특별한 손님」 — 로빈 무료', en:'「특별한 손님」 — free Robin'},
+      detail:{ko:'로그인하면 한정 S급 에이전트 로빈 무료 + 40레벨 육성 보급 + 추천 디스크 2세트', en:'Log in for limited S-rank agent 로빈 + level 40 growth supply + 2 recommended disc sets'},
+      start:'2026-12-02T07:00:00+09:00', end:'2027-02-24T06:59:00+09:00', src:'official'},
+    {name:{ko:'「서프라이즈 배송 중」', en:'「서프라이즈 배송 중」'},
+      detail:{ko:'7일 누적 로그인 폴리크롬 1,600', en:'7-day cumulative login: 1,600 Polychrome'},
+      start:'2027-01-01T11:00:00+09:00', end:'2027-01-12T04:59:00+09:00', src:'official'},
+    {name:{ko:'「별빛 여정의 약속」', en:'「별빛 여정의 약속」'},
+      detail:{ko:'7일 로그인 폴리크롬 240 + 액세서리 「납작 폼폼」', en:'7-day login: 240 Polychrome + accessory 「납작 폼폼」'},
+      start:'2026-12-23T11:00:00+09:00', end:'2027-01-12T04:59:00+09:00', src:'official'},
+    {name:{ko:'「연극 같은 꿈에 빠지다」 · 「기이한 미궁」 · 「개막 연출」', en:'「연극 같은 꿈에 빠지다」 · 「기이한 미궁」 · 「개막 연출」'},
+      detail:{ko:'무료 A급 방부 「폼폼」·칭호·폴리크롬 (~1/12 04:59) · 기이한 미궁 ~1/13 06:59 · 개막 연출 ~1/13 06:59', en:'Free A-rank Bangboo 「폼폼」 · title · Polychrome (to Jan 12 04:59) · others to Jan 13 06:59'},
+      start:'2026-12-02T07:00:00+09:00', end:'2027-01-12T04:59:00+09:00', src:'official'}
+  ],
+  codes:[
+    {code:'SEASUNBRINGER', reward:{ko:'W-엔진 에너지 모듈×1 · 데니×20,000', en:'W-Engine Energy Module×1 · 20,000 Dennies'}, exp:null, note:{ko:'신규(12-27) · 공식 X 게시', en:'New (Dec 27) · official X'}},
+    {code:'RETURN2ZZZ', reward:{ko:'폴리크롬 60 · 데니×6,666', en:'60 Polychrome · 6,666 Dennies'}, exp:null, note:{ko:'ZZZ34SUNBRINGER와 중복 사용 불가로 보도', en:'Reported as not stackable with ZZZ34SUNBRINGER'}},
+    {code:'ZZZ34SUNBRINGER', reward:{ko:'폴리크롬 60 · 데니×6,666', en:'60 Polychrome · 6,666 Dennies'}, exp:null, note:{ko:'3.4 방송 코드', en:'3.4 stream code'}},
+    {code:'ZZZHSRCOLLAB', reward:{ko:'폴리크롬 50', en:'50 Polychrome'}, exp:null, note:{ko:'공식 X 유래(콜라보)', en:'From official X (collab)'}},
+    {code:'HOLLOWRUN34', reward:{ko:'폴리크롬 20 · 데니×2,222', en:'20 Polychrome · 2,222 Dennies'}, exp:null, note:{ko:'만료일 미표기', en:'No expiry listed'}},
+    {code:'LEVELUP34', reward:{ko:'폴리크롬 20 · 데니×2,222', en:'20 Polychrome · 2,222 Dennies'}, exp:null, note:{ko:'만료일 미표기', en:'No expiry listed'}},
+    {code:'INKSHIFT34', reward:{ko:'폴리크롬 20 · 데니×2,222', en:'20 Polychrome · 2,222 Dennies'}, exp:null, note:{ko:'만료일 미표기', en:'No expiry listed'}},
+    {code:'ZENLESSGIFT', reward:{ko:'폴리크롬 50 · 공식 조사관 일지×2 · W-엔진 전원 공급×3 · 방부 알고리즘 모듈×1', en:'50 Polychrome · Official Investigator Log×2 · W-Engine Power Supply×3 · Bangboo Algorithm Module×1'}, exp:null, note:{ko:'장기 유지 코드(9월 등록)', en:'Long-running code (listed since September)'}},
+    {code:'AGENTVRELEASE34', reward:{ko:'폴리크롬 30', en:'30 Polychrome'}, exp:null, status:'unconfirmed', note:{ko:'미확인 — gachafeed 활성 목록엔 없음(만료 처리 안 됨) · 시도해 볼 코드', en:'Unconfirmed — absent from gachafeed active list (never marked expired) · try at your own risk'}}
+  ],
+  codePage:{label:{ko:'공식 리딤 페이지', en:'Official redemption page'}, url:'https://zenless.hoyoverse.com/redemption?lang=ko-kr'},
+  codeNote:{ko:'게임 내: 메뉴 → 더보기 → 리딤 코드 · 활성 8종 (모두 만료일 미표기) · AGENTVRELEASE34는 미확인으로 분리 · 이미 만료: 3BRINGER1202, SUNCHASER, SUNBRINGERBANGBOO34 등',
+            en:'In-game: Menu → More → Redeem code · 8 active (no expiry listed) · AGENTVRELEASE34 separated as unconfirmed · already expired: 3BRINGER1202, SUNCHASER, SUNBRINGERBANGBOO34, etc.'},
+  guide:{
+    points:[
+      {ko:'시유 방어전·강습전이 핵심 콘텐츠', en:'Shiyu Defense and Deadly Assault are the core modes'},
+      {ko:'에이전트별 W-엔진·디스크 세팅', en:'W-Engine and Drive Disc setup per agent'},
+      {ko:'3.4 로그인 무료 S급 로빈 (~2/24 06:59)', en:'Free S-rank 로빈 from the 3.4 login event (to Feb 24 06:59)'}
+    ],
+    links:[
+      {label:{ko:'공식 공지 (한국)', en:'Official news (KR)'}, url:'https://zenless.hoyoverse.com/ko-kr/news'},
+      {label:{ko:'3.4 업데이트 공지', en:'3.4 update notice'}, url:'https://zenless.hoyoverse.com/ko-kr/news/167559'},
+      {label:{ko:'공식 리딤 페이지', en:'Official redemption'}, url:'https://zenless.hoyoverse.com/redemption?lang=ko-kr'},
+      {label:{ko:'zenlesscodes 3.4', en:'zenlesscodes 3.4'}, url:'https://zenlesscodes.com/versions/3-4/'},
+      {label:{ko:'gacha.gg 배너', en:'gacha.gg banners'}, url:'https://www.gacha.gg/zenless-zone-zero/banners'},
+      {label:{ko:'bannerhistory 픽업', en:'bannerhistory pickups'}, url:'https://bannerhistory.app/ko/zzz-pickup-history'},
+      {label:{ko:'gachafeed 코드', en:'gachafeed codes'}, url:'https://gachafeed.moe/zzz/codes/'}
+    ]
+  }
+},
+/* ------------------------------------------------------------ 5. HONKAI IMPACT 3RD */
+{
+  id:'hi3',
+  name:{ko:'붕괴3rd', en:'Honkai Impact 3rd'},
+  version:{ko:'9.2', en:'9.2'},
+  pubLine:{ko:'HoYoverse · 9.2 「천외의 여행자」 · KR/GL', en:'HoYoverse · 9.2 “Alone in the Vast Beyond” · KR/GL'},
+  gc:'#4DD0FF', grgb:'77,208,255', ink:'#0A6C8F', inkD:'#7CD8FF',
+  dna:{ko:'초끈 공간 · 기억 전장 · 낙원', en:'Superstring · Memorial Arena · Elysian Realm'},
+  pickups:[
+    {name:{ko:'비타 (S급 협력 캐릭터) · 협력 보급 (AstralOp Supply)', en:'비타 (S-rank AstralOp) · AstralOp Supply'},
+      detail:{ko:'최대 60회 확정 · 첫 60회 10회마다 장비 보급 카드×2 (최대 12장) · 9.3 복각 예정', en:'Guaranteed within 60 pulls · every 10 of the first 60 gives 2 equipment cards (max 12) · rerun in 9.3'},
+      start:'2026-12-24T17:00:00+09:00', end:'2027-02-05T12:00:00+09:00', src:'officialCite'},
+    {name:{ko:'장비 보급 — 「별의 여행자」 추천', en:'Equipment supply — recommended for 「별의 여행자」'},
+      detail:{ko:'신의 열쇠 「페더 디바이스」 (+초월 「페더 디바이스·포켓 점퍼」) + 성흔 「별하늘의 악사」 세트 · 기간 미확인 (GachaHub 1/7 04:00 표기, 공지 미명시)', en:'Key 「페더 디바이스」 + stigma 「별하늘의 악사」 set · duration unconfirmed (GachaHub shows Jan 7 04:00; notice omits it)'},
+      start:null, end:null, src:'unk'}
+  ],
+  updates:[
+    {name:{ko:'9.2 「천외의 여행자」', en:'9.2 “Alone in the Vast Beyond”'},
+      detail:{ko:'2026-12-24 17:00 ~ 2027-02-25 · 점검 11:00~17:00(약 6시간) · 점검 보상 수정 600개 (수령 2027-01-07 04:00까지)', en:'Dec 24 17:00 – Feb 25, 2027 · maintenance 11:00–17:00 (~6h) · 600 Crystals (claim by Jan 7 04:00)'},
+      start:'2026-12-24T17:00:00+09:00', end:'2027-02-25', src:'official'},
+    {name:{ko:'9.3', en:'9.3'},
+      detail:{ko:'9.2 공식 종료일 기준 · 제목·신규 캐릭터·점검 시각 미확인 (유출성 정보 제외)', en:'Based on the 9.2 official end date · title, new characters, maintenance time unconfirmed'},
+      start:'2027-02-25', src:'est'}
+  ],
+  events:[
+    {name:{ko:'테마 이벤트 「스페셜 공연 대작전」', en:'Theme event 「스페셜 공연 대작전」'},
+      detail:{ko:'부생·도진의 날개 전용 코스튬 「천상의 흑깃」, 첫 공연 기념 메달, 수정, 소스 프리즘 등', en:'Costume 「천상의 흑깃」, first-show medal, Crystals, Source Prisms'},
+      start:'2026-12-24T17:00:00+09:00', end:'2027-01-07T04:00:00+09:00', src:'tracked'},
+    {name:{ko:'보너스 이벤트 「반가운 날갯짓」', en:'Bonus event 「반가운 날갯짓」'},
+      detail:{ko:'화면 임무 5개 중 4개 완료 시 「별의 여행자」 캐릭터 카드', en:'Complete 4 of 5 missions for a 「별의 여행자」 character card'},
+      start:'2026-12-24T17:00:00+09:00', end:'2027-01-07T04:00:00+09:00', src:'tracked'},
+    {name:{ko:'메인 스토리 「천외 그림자의 독백」', en:'Main story 「천외 그림자의 독백」'},
+      detail:{ko:'별의 속편 1장 · 수정·소스 프리즘 보상 · 9.2 기간', en:'Chapter 1 · Crystals & Source Prisms · runs through 9.2'},
+      start:'2026-12-24T17:00:00+09:00', end:'2027-02-25', src:'officialCite'},
+    {name:{ko:'기타 9.2 이벤트 · 로그인 보상', en:'Other 9.2 events · login rewards'},
+      detail:{ko:'「망치 한 방, 인생 역전!」 경매 이벤트 · 「별의 소망」 기간 한정 누적 충전 · 로그인 이벤트 성흔 「별하늘의 악사」 선택 상자×1', en:'Auction event · limited cumulative top-up · login stigma selector ×1'},
+      start:'2026-12-24T17:00:00+09:00', end:'2027-02-25', src:'official'}
+  ],
+  codes:[
+    {code:'ZYI8UOJY6Z', reward:{ko:'수정 100', en:'100 Crystals'}, exp:'2027-01-25T00:59:00+09:00', scope:'global',
+      note:{ko:'공식 X 12-27 게시 · 만료 2027-01-24 23:59 UTC+8 = 1/25 00:59 KST', en:'Official X Dec 27 · expires Jan 24 23:59 UTC+8 = Jan 25 00:59 KST'}},
+    {code:'JQSMMXE5TO', reward:{ko:'성석 500 · 체력 물약×1 · HOHO 방학 티켓×4', en:'500 Asterite · Stamina Potion×1 · HOHO vacation ticket×4'}, exp:'2027-01-20T23:59:00+09:00', scope:'global',
+      note:{ko:'만료 2027-01-20', en:'Expires Jan 20, 2027'}},
+    {code:'SEEYOU2027', reward:{ko:'수정 60', en:'60 Crystals'}, exp:'2027-01-06T23:59:00+09:00', scope:'global',
+      note:{ko:'만료 2027-01-06', en:'Expires Jan 6, 2027'}},
+    {code:'N61QCLK6JK', reward:{ko:'성석 500 · 체력 물약×1 · HOHO 방학 티켓×4', en:'500 Asterite · Stamina Potion×1 · HOHO vacation ticket×4'}, exp:'2027-01-06T23:59:00+09:00', scope:'global',
+      note:{ko:'만료 2027-01-06', en:'Expires Jan 6, 2027'}},
+    {code:'L3SRL2HW5K', reward:{ko:'성석 500 · 체력 물약×1 · HOHO 방학 티켓×4', en:'500 Asterite · Stamina Potion×1 · HOHO vacation ticket×4'}, exp:'2026-12-29T23:59:00+09:00', scope:'global',
+      note:{ko:'2026-12-29 (오늘) 만료', en:'Expires today, Dec 29, 2026'}}
+  ],
+  codePage:null,
+  codeNote:{ko:'KR 서버 전용 코드는 이번 조사에서 확인되지 않음(미확인). 아래 5종은 Global(NA/EU) 서버 전용 — 다른 서버에서는 사용 불가. 입력: 게임 내 브리지 좌상단 함장 아바타 → 계정 → 보상 교환 (웹 교환 페이지 없음).',
+            en:'No KR-server codes confirmed in this check (unconfirmed). The 5 below are Global (NA/EU) only — not usable on other servers. Redeem in-game: bridge top-left captain avatar → Account → Exchange rewards (no web page).'},
+  guide:{
+    points:[
+      {ko:'초끈 공간·기억 전장·낙원이 주간 콘텐츠', en:'Superstring Dimension, Memorial Arena, and Elysian Realm are the weekly core'},
+      {ko:'비타 협력 보급 ~2/5 12:00 (최대 60회 확정)', en:'비타 AstralOp supply to Feb 5 12:00 (guaranteed within 60 pulls)'},
+      {ko:'KR 서버 코드 없음 · Global 전용 코드만 확인됨', en:'No KR-server codes · Global-only codes confirmed'}
+    ],
+    links:[
+      {label:{ko:'공식 공지 (한국)', en:'Official news (KR)'}, url:'https://honkaiimpact3.hoyoverse.com/kr/ko-kr/news'},
+      {label:{ko:'9.2 업데이트 공지', en:'9.2 update notice'}, url:'https://honkaiimpact3.hoyoverse.com/kr/ko-kr/news/168467'},
+      {label:{ko:'gachafeed 코드', en:'gachafeed codes'}, url:'https://gachafeed.moe/hi3/codes/'},
+      {label:{ko:'GameKove 코드', en:'GameKove codes'}, url:'https://gamekove.com/ko/codes/honkai-impact-3rd/'},
+      {label:{ko:'GachaHub', en:'GachaHub'}, url:'https://gachahub.app/games/honkai-impact-3'},
+      {label:{ko:'PickupGG', en:'PickupGG'}, url:'https://pickupgg.com/game/honkai3'},
+      {label:{ko:'9.2 정리 (gompli2)', en:'9.2 summary (gompli2)'}, url:'https://gompli2.tistory.com/94'}
+    ]
+  }
+},
+/* ------------------------------------------------------------ 6. ARKNIGHTS */
+{
+  id:'ak',
+  name:{ko:'명일방주', en:'Arknights'},
+  version:{ko:'EP17', en:'EP17'},
+  pubLine:{ko:'Hypergryph / Yostar · EP17 · KR/GL', en:'Hypergryph / Yostar · EP17 · KR/GL'},
+  gc:'#FFC857', grgb:'255,200,87', ink:'#8A5A00', inkD:'#FFD166',
+  dna:{ko:'병과 · 모듈 · 통합전략 · 파밍 효율', en:'Class · Module · Integrated Strategies · Farming'},
+  pickups:[
+    {name:{ko:'커널 헤드헌팅 — 헬라그(가드) · 머드락(디펜더)', en:'Kernel Headhunting — 헬라그 (Guard) · 머드락 (Defender)'},
+      detail:{ko:'★6 헬라그·머드락 / ★5 안드레아나·이스티나·프틸롭시스 · 오늘 04:00 교체', en:'6★ 헬라그 · 머드락 / 5★ 안드레아나 · 이스티나 · 프틸롭시스 · switched today 04:00'},
+      start:'2026-12-29T04:00:00+09:00', end:'2027-01-12T03:59:00+09:00', src:'officialCite'},
+    {name:{ko:'재개방 이벤트 헤드헌팅 「내려지지 않는 막」 — 트라고디아', en:'Rerun event headhunting 「내려지지 않는 막」 — 트라고디아'},
+      detail:{ko:'★6 트라고디아 / ★5 티피·울페나이트 [공식 X]', en:'6★ 트라고디아 / 5★ 티피 · 울페나이트 [official X]'},
+      start:'2026-12-26T16:00:00+09:00', end:'2027-01-09T03:59:00+09:00', src:'official'},
+    {name:{ko:'이벤트 헤드헌팅 「확정적 혼돈」 — 아프리사 (신규)', en:'Event headhunting 「확정적 혼돈」 — 아프리사 (new)'},
+      detail:{ko:'★6 아프리사 / ★5 페드로·케언 · 150회 내 미획득 시 다음 6★ 확정', en:'6★ 아프리사 / 5★ 페드로 · 케언 · next 6★ guaranteed within 150 pulls'},
+      start:'2026-12-17T16:00:00+09:00', end:'2026-12-31T03:59:00+09:00', src:'official'},
+    {name:{ko:'일반 헤드헌팅 확률 UP — 무에나 · 나란투야', en:'Standard headhunting rate-up — 무에나 · 나란투야'},
+      detail:{ko:'★6 무에나·나란투야 / ★5 벤델라·베이스라인·워미', en:'6★ 무에나 · 나란투야 / 5★ 벤델라 · 베이스라인 · 워미'},
+      start:'2026-12-18', end:'2027-01-01T03:59:00+09:00', src:'officialCite'},
+    {name:{ko:'(예고) 일반 헤드헌팅 복각 — 티티 · 리드 더 플레임 섀도우', en:'(Upcoming) Standard rerun — 티티 · 리드 더 플레임 섀도우'},
+      detail:{ko:'공식 공지 미확인', en:'Official notice unconfirmed'},
+      start:'2027-01-01', end:'2027-01-15', src:'tracked'},
+    {name:{ko:'(예고) 커널 헤드헌팅 — 안젤리나 · 미즈키', en:'(Upcoming) Kernel Headhunting — 안젤리나 · 미즈키'},
+      detail:{ko:'★6 안젤리나·미즈키 / ★5 플래티넘·브로카·플린트', en:'6★ 안젤리나 · 미즈키 / 5★ 플래티넘 · 브로카 · 플린트'},
+      start:'2027-01-05T04:00:00+09:00', src:'est'}
+  ],
+  updates:[
+    {name:{ko:'EP17 「임계 상전이」 (상시)', en:'EP17 「임계 상전이」 (permanent)'},
+      detail:{ko:'요스타 서버 2026-10-14 개방 · 상시 메인 스토리', en:'Opened on Yostar servers Oct 14, 2026 · permanent main story'},
+      start:'2026-10-14', always:true, src:'official'},
+    {name:{ko:'임시 리소스 업데이트 + 콜라보 재개방 SideStory', en:'Temporary resource update + collab rerun SideStory'},
+      detail:{ko:'달위키 예고 · 공식 공지 미확인 (12-30 예정)', en:'dal.wiki preview · official notice unconfirmed (expected Dec 30)'},
+      start:'2026-12-30', src:'unk'},
+    {name:{ko:'신규 이벤트 개방 예고 · 주간 일정', en:'New event preview · weekly schedule'},
+      detail:{ko:'2027-01-01 신규 이벤트 개방 예고 [달위키] · 01-02 새 섬멸 작전 · 01-05 커널 헤드헌팅 교체 (안젤리나·미즈키) [추적]', en:'New event expected Jan 1 [dal.wiki] · Jan 2 new Annihilation stage · Jan 5 Kernel rotation [tracker]'},
+      start:'2027-01-01', src:'tracked'},
+    {name:{ko:'Global 7주년 「Till the Lands Become an Orange」', en:'Global 7th anniversary “Till the Lands Become an Orange”'},
+      detail:{ko:'한국명 「대지가 오렌지 한 알이 될 때까지」 · 2027-01-11 ~ 02-02 · Global 기준 — KR 서버 적용일·점검 시각·공식 공지 미확인', en:'「대지가 오렌지 한 알이 될 때까지」 · Jan 11 – Feb 2, 2027 · Global basis — KR date, maintenance time, official notice unconfirmed'},
+      start:'2027-01-11', end:'2027-02-02', src:'global'}
+  ],
+  events:[
+    {name:{ko:'재개방 SideStory 「붉게 물든 벨벳」 (Act or Die Rerun)', en:'Rerun SideStory “Act or Die Rerun”'},
+      detail:{ko:'무료 ★5 미스 크리스틴 · 가구 「랭크우드 스튜디오」 · 모듈 재료 · 헤드헌팅 허가증 · 상점 「스튜디오 셀프바」 ~2027-01-09 03:59', en:'Free 5★ 미스 크리스틴 · furniture · module mats · headhunting permits · shop until Jan 9 03:59'},
+      start:'2026-12-26T04:00:00+09:00', end:'2027-01-05T03:59:00+09:00', src:'official'},
+    {name:{ko:'기간 한정 「영롱한 소원」 (Amiya 생일)', en:'Limited “A Wish of Delicate Grace” (Amiya birthday)'},
+      detail:{ko:'로그인 보상: 바니바니 무드등 가구 · 아미야의 감사 편지 · 루즈리프/오스피셔스 아워 · 전술 배틀 레코드 등', en:'Login rewards: lamp furniture · Amiya’s letter · tactical battle records and more'},
+      start:'2026-12-23T21:30:00+09:00', end:'2027-01-02T03:59:00+09:00', src:'officialCite'},
+    {name:{ko:'통합 전략 「침몰자의 블랙 플로우」 (상시)', en:'Integrated Strategies 「침몰자의 블랙 플로우」 (permanent)'},
+      detail:{ko:'12-23 21:30 개방 · 12월 레어 보상 ★6 메커니스트', en:'Opened Dec 23 21:30 · December rare reward 6★ 메커니스트'},
+      start:'2026-12-23T21:30:00+09:00', always:true, src:'officialCite'},
+    {name:{ko:'콜라보 「우정은 마법」 (My Little Pony)', en:'Collab 「우정은 마법」 (My Little Pony)'},
+      detail:{ko:'12-17 16:00 개방 · 종료일 미확인 (로그인 보상 12-27 종료 · 콜라보 컬렉션 판매 ~01-07)', en:'Opened Dec 17 16:00 · end date unconfirmed (login rewards ended Dec 27 · collection sale to Jan 7)'},
+      start:'2026-12-17T16:00:00+09:00', src:'unk'},
+    {name:{ko:'웹 콘텐츠 · 굿즈 이벤트', en:'Web content · goods event'},
+      detail:{ko:'「블랙 플로우에 잠기다」 ~01-22 16:00 · 「별빛 다이어리」 ~01-23 03:59 (굿즈 추첨)', en:'「블랙 플로우에 잠기다」 to Jan 22 16:00 · 「별빛 다이어리」 to Jan 23 03:59 (goods raffle)'},
+      start:null, end:'2027-01-23T03:59:00+09:00', src:'officialCite'}
+  ],
+  codes:[],
+  codePage:{label:{ko:'Global 공식 기프트 페이지', en:'Global official gift page'}, url:'https://www.arknights.global/gift'},
+  codeNote:{ko:'활성 코드 0건이 정상입니다 (Global 공식 채널 기준). KR 서버 전용 코드도 없음(미확인). 추적 사이트의 MARTHE · SIDESTORY는 오탐 가능성이 높아 제외했고, 별개 작품의 코드도 제외했습니다.',
+            en:'0 active codes is normal (Global official channels). No KR-only codes either (unconfirmed). MARTHE · SIDESTORY from a tracker were excluded as likely false positives, as were codes for a separate title.'},
+  guide:{
+    points:[
+      {ko:'병과·모듈·통합전략이 육성 핵심', en:'Class, module, and Integrated Strategies are the core of progression'},
+      {ko:'이벤트 상점으로 파밍 효율 확보 (무료 ★5 미스 크리스틴)', en:'Use event shops for farming efficiency (free ★5 미스 크리스틴)'},
+      {ko:'커널/일반 헤드헌팅 일정과 Global 7주년 예고 확인', en:'Track Kernel/Standard headhunting and the Global 7th anniversary preview'}
+    ],
+    links:[
+      {label:{ko:'공식 홈페이지 (한국)', en:'Official site (KR)'}, url:'https://arknights.kr/'},
+      {label:{ko:'공식 카페', en:'Official cafe'}, url:'https://cafe.naver.com/arknightskor'},
+      {label:{ko:'Global 공지', en:'Global news'}, url:'https://www.arknights.global/news'},
+      {label:{ko:'Terra Wiki 이벤트', en:'Terra Wiki events'}, url:'https://arknights.wiki.gg/wiki/Event'},
+      {label:{ko:'arknights.gg 헤드헌팅', en:'arknights.gg headhunting'}, url:'https://arknights.gg/headhunting'},
+      {label:{ko:'arknightsguide 이벤트', en:'arknightsguide events'}, url:'https://arknightsguide.com/events'},
+      {label:{ko:'gagether (한국 미러)', en:'gagether (KR mirror)'}, url:'https://gagether.wiki/ko/games/arknights'}
+    ]
+  }
+}
+];
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const SRC = {
+  official:     {ko:'공식', en:'Official'},
+  officialCite: {ko:'공식 인용', en:'Official excerpt'},
+  tracked:      {ko:'추적', en:'Tracker'},
+  est:          {ko:'추정', en:'Est.'},
+  unk:          {ko:'미확인', en:'Unconfirmed'},
+  global:       {ko:'Global 기준', en:'Global basis'}
+};
+const KIND = {
+  pickup: {ko:'픽업', en:'Pickup'},
+  event: {ko:'이벤트', en:'Event'},
+  update: {ko:'업데이트', en:'Update'},
+  maintenance: {ko:'점검', en:'Maintenance'},
+  notice: {ko:'공지', en:'Notice'},
+  version: {ko:'버전', en:'Version'}
+};
+const EMBLEMS = {
+  nikke: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><circle cx="16" cy="16" r="11.2" stroke="currentColor" stroke-width="2.8"/><path d="M16 7.4l2.5 6.1L24.6 16l-6.1 2.5L16 24.6l-2.5-6.1L7.4 16l6.1-2.5z" fill="currentColor"/></svg>',
+  genshin: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M16 2.8c1.3 6.7 3.4 8.9 10.2 10.2v2c-6.8 1.3-8.9 3.5-10.2 10.2h-0c-1.3-6.7-3.4-8.9-10.2-10.2v-2C12.6 11.7 14.7 9.5 16 2.8z" transform="translate(0 2)" fill="currentColor"/><circle cx="25" cy="7" r="1.7" fill="currentColor"/></svg>',
+  ba: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><ellipse cx="16" cy="10.6" rx="10" ry="3.6" stroke="currentColor" stroke-width="2.8"/><path d="M9.5 19.5l6.5 6.4 6.5-6.4" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  zzz: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><rect x="4.5" y="4.5" width="23" height="23" rx="7.5" stroke="currentColor" stroke-width="2.8"/><path d="M18.6 8.2L11.6 17.4h3.9l-1.4 6.4 7.4-9.6h-4z" fill="currentColor"/></svg>',
+  hi3: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M16 3.2l10.2 6.4v12.8L16 28.8 5.8 22.4V9.6z" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="M16 9.2l4.4 6.8-4.4 6.8-4.4-6.8z" fill="currentColor"/></svg>',
+  ak: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M16 4.2l11 22.2H5z" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="M16 12.4v8.4M12.4 16.8h7.2" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>'
+};
+const SVG_EXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+const SVG_CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+const SVG_CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+
+let lang = (function(){
+  try { const s = localStorage.getItem('gacha_hub_lang'); if (s === 'ko' || s === 'en') return s; } catch(e){}
+  return ((navigator.language || 'en') + '').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en';
+})();
+let activeTab = (function(){ try { return sessionStorage.getItem('gh_tab') || 'overview'; } catch(e){ return 'overview'; } })();
+if (['overview','schedule','codes','guides'].indexOf(activeTab) < 0) activeTab = 'overview';
+let schedFilter = 'all';
+let codesFilter = 'all';
+let baRegion = 'kr';
+let modalGame = null;
+const memState = {};
+let toastTimer = null;
+
+function t(ko, en){ return lang === 'en' ? en : ko; }
+function L(x){ if (x == null) return ''; return typeof x === 'string' ? x : (lang === 'en' ? (x.en != null ? x.en : x.ko) : x.ko); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+function pad2(n){ return n < 10 ? '0' + n : '' + n; }
+function byId(id){ for (let i = 0; i < GAMES.length; i++) if (GAMES[i].id === id) return GAMES[i]; return null; }
+
+/* ---------- time ---------- */
+function isUTC9(){ return new Date().getTimezoneOffset() === -540; }
+function localTZ(){ try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'local'; } catch(e){ return 'local'; } }
+function displayTZ(){ return (lang === 'en' && !isUTC9()) ? localTZ() : 'Asia/Seoul'; }
+function partsIn(value, tz){
+  const d = value instanceof Date ? value : new Date(value);
+  const f = new Intl.DateTimeFormat('en-GB', { timeZone: tz, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23' });
+  const o = {};
+  const ps = f.formatToParts(d);
+  for (let i = 0; i < ps.length; i++) if (ps[i].type !== 'literal') o[ps[i].type] = ps[i].value;
+  return { y:+o.year, m:+o.month, d:+o.day, h:+o.hour, mi:+o.minute };
+}
+function kstToday(){ return partsIn(new Date(), 'Asia/Seoul'); }
+function curKstYear(){ return kstToday().y; }
+function dayNum(y, m, d){ return Math.round(Date.UTC(y, m - 1, d) / 86400000); }
+function daysFromTodayKst(value){
+  const p = partsIn(value, 'Asia/Seoul');
+  const n = kstToday();
+  return dayNum(p.y, p.m, p.d) - dayNum(n.y, n.m, n.d);
+}
+function isDateOnly(s){ return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s); }
+function toInstant(s, isEnd){
+  if (!s) return null;
+  if (isDateOnly(s)) return new Date(s + (isEnd ? 'T23:59:59+09:00' : 'T00:00:00+09:00')).getTime();
+  return new Date(s).getTime();
+}
+function tzSuffix(d){
+  if (lang !== 'en') return '';
+  if (isUTC9()) return ' KST';
+  try {
+    const f = new Intl.DateTimeFormat('en-US', { timeZone: localTZ(), timeZoneName: 'short' });
+    const ps = f.formatToParts(d instanceof Date ? d : new Date(d));
+    for (let i = 0; i < ps.length; i++) if (ps[i].type === 'timeZoneName') return ' ' + ps[i].value;
+  } catch(e){}
+  return '';
+}
+function fmtInstant(value, dateOnly){
+  if (dateOnly){
+    const p = partsIn(value + 'T12:00:00+09:00', 'Asia/Seoul');
+    if (lang === 'ko') return (p.y !== curKstYear() ? p.y + '.' : '') + p.m + '.' + p.d;
+    return MON_EN[p.m - 1] + ' ' + p.d + (p.y !== curKstYear() ? ', ' + p.y : '');
+  }
+  const tz = displayTZ();
+  const p = partsIn(value, tz);
+  if (lang === 'ko') return (p.y !== curKstYear() ? p.y + '.' : '') + p.m + '.' + p.d + ' ' + pad2(p.h) + ':' + pad2(p.mi);
+  return MON_EN[p.m - 1] + ' ' + p.d + (p.y !== curKstYear() ? ', ' + p.y : '') + ' ' + pad2(p.h) + ':' + pad2(p.mi);
+}
+function fmtRange(start, end){
+  const sd = start ? isDateOnly(start) : false;
+  const ed = end ? isDateOnly(end) : false;
+  if (start && end){
+    const suffix = (lang === 'en' && !sd && !ed) ? tzSuffix(end) : '';
+    return fmtInstant(start, sd) + ' → ' + fmtInstant(end, ed) + suffix;
+  }
+  if (start && !end){
+    const suffix = (lang === 'en' && !sd) ? tzSuffix(start) : '';
+    return (lang === 'ko' ? '' : 'from ') + fmtInstant(start, sd) + suffix;
+  }
+  if (!start && end){
+    const suffix = (lang === 'en' && !ed) ? tzSuffix(end) : '';
+    return (lang === 'ko' ? '~' : 'until ') + fmtInstant(end, ed) + suffix;
+  }
+  return '';
+}
+
+/* ---------- storage ---------- */
+function codeKey(gameId, code){ return 'gh_code_' + gameId.toUpperCase() + '_' + code; }
+function isChecked(key){
+  try { if (localStorage.getItem(key) === '1') return true; } catch(e){}
+  return memState[key] === true;
+}
+function setChecked(key, on){
+  try { if (on) localStorage.setItem(key, '1'); else localStorage.removeItem(key); } catch(e){}
+  memState[key] = on;
+}
+function allCodes(){ const out = []; GAMES.forEach(function(g){ g.codes.forEach(function(c){ out.push({g:g, c:c}); }); }); return out; }
+function isExpired(c){ return !!c.exp && new Date(c.exp).getTime() < Date.now(); }
+function activeCodes(){ return allCodes().filter(function(x){ return x.c.status !== 'unconfirmed' && !isExpired(x.c); }); }
+function urgentCodes(){ return allCodes().filter(function(x){ if (x.c.status === 'unconfirmed' || isExpired(x.c)) return false; if (!x.c.exp) return false; const d = daysFromTodayKst(x.c.exp); return d >= 0 && d <= 2; }); }
+function codeExpiry(c){
+  if (c.status === 'unconfirmed') return { badge: t('미확인','Unconfirmed'), cls:'b-amber', urgent:false };
+  if (!c.exp) return { badge: c.always ? t('상시','Always') : t('만료일 미표기','No expiry listed'), cls:'b-soft' };
+  const d = daysFromTodayKst(c.exp);
+  if (d < 0) return { badge: t('만료됨','Expired'), cls:'b-soft', expired:true };
+  const p = partsIn(c.exp, 'Asia/Seoul');
+  const label = lang === 'ko' ? ('~' + p.m + '/' + p.d) : ('~' + MON_EN[p.m - 1] + ' ' + p.d);
+  if (d === 0) return { badge: t('오늘 만료','Expires today'), cls:'b-red', urgent:true, d:d };
+  return { badge: label, cls: d <= 2 ? 'b-amber' : 'b-soft', urgent: d <= 2, d:d };
+}
+
+/* ---------- small html bits ---------- */
+function gameVars(g){ return '--gc:' + g.gc + ';--gc-rgb:' + g.grgb + ';--gc-ink:' + g.ink + ';--gc-ink-d:' + g.inkD; }
+function emblemHTML(g, cls){ return '<span class="emblem' + (cls ? ' ' + cls : '') + '">' + EMBLEMS[g.id] + '</span>'; }
+function srcBadge(src){
+  if (!src) return '';
+  const s = SRC[src]; if (!s) return '';
+  const cls = src === 'official' || src === 'officialCite' ? 'b-green' : (src === 'tracked' ? 'b-soft' : (src === 'global' ? 'b-blue' : 'b-amber'));
+  return '<span class="badge ' + cls + '">' + esc(L(s)) + '</span>';
+}
+function dayBadge(iso){
+  const n = daysFromTodayKst(iso);
+  if (n === 0) return '<span class="badge b-red">' + t('오늘','Today') + '</span>';
+  if (n > 0) return '<span class="badge ' + (n <= 2 ? 'b-amber' : 'b-soft') + '">D-' + n + '</span>';
+  return '';
+}
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 1900);
+}
+
+/* ============================================================
+   RENDER · HEADER / SUMMARY / TABS
+   ============================================================ */
+const TABS = [
+  {id:'overview', ko:'허브', en:'Overview'},
+  {id:'schedule', ko:'픽업·일정', en:'Schedule'},
+  {id:'codes', ko:'리딤코드', en:'Codes'},
+  {id:'guides', ko:'특성·공략', en:'Guides'}
+];
+function renderSummary(){
+  const act = activeCodes().length;
+  const urg = urgentCodes().length;
+  const unk = allCodes().filter(function(x){ return x.c.status === 'unconfirmed'; }).length;
+  let html = '';
+  html += '<span class="schip"><strong>6</strong> ' + t('개 게임', 'Games') + '</span>';
+  html += '<span class="schip"><span class="dot' + (urg ? ' red' : '') + '"></span>' + t('오늘/곧 만료', 'Expiring soon') + ' <strong>' + urg + '</strong></span>';
+  html += '<span class="schip">' + t('활성 코드', 'Active codes') + ' <strong>' + act + '</strong></span>';
+  document.getElementById('summaryRow').innerHTML = html;
+}
+function renderTabs(){
+  const bar = document.getElementById('tabBar');
+  bar.innerHTML = TABS.map(function(tb){
+    return '<button type="button" role="tab" data-tab="' + tb.id + '" aria-selected="' + (activeTab === tb.id) + '" id="tab-' + tb.id + '">' + esc(t(tb.ko, tb.en)) + '</button>';
+  }).join('');
+}
+function showView(id){
+  ['overview','schedule','codes','guides'].forEach(function(v){
+    const el = document.getElementById('view-' + v);
+    if (el) el.classList.toggle('active', v === id);
+  });
+}
+
+/* ============================================================
+   RENDER · OVERVIEW
+   ============================================================ */
+function cardRows(g){
+  const id = g.id;
+  if (id === 'nikke') return [
+    {k:{ko:'픽업', en:'Pickup'}, v: t('키리 ~12/31 → <b>도로시·스화 1/1~1/22</b>', '키리 to 12/31 → <b>도로시 · 스화 1/1–1/22</b>')},
+    {k:{ko:'점검', en:'Patch'}, v: t('12/31 11:00–18:00 ', '12/31 11:00–18:00 ') + dayBadge('2026-12-31T11:00:00+09:00')},
+    {k:{ko:'코드', en:'Codes'}, v: t('<b>5</b> · 신년 코드 ~1/27', '<b>5</b> · New Year codes to 1/27')}
+  ];
+  if (id === 'genshin') return [
+    {k:{ko:'픽업', en:'Pickup'}, v: t('아나스타샤·다니카 ~1/5 → <b>니콜·바르카</b>', '아나스타샤 · 다니카 to 1/5 → <b>니콜 · 바르카</b>')},
+    {k:{ko:'다음', en:'Next'}, v: t('7.4 · 1/27 07:00 ', '7.4 · Jan 27 07:00 ') + '<span class="badge b-amber">' + t('추정','Est.') + '</span>'},
+    {k:{ko:'이벤트', en:'Event'}, v: t('무료 4★ 양손검 12/31~', 'Free 4★ claymore from 12/31')},
+    {k:{ko:'코드', en:'Codes'}, v: t('<b>11</b> ', '<b>11</b> ') + '<span class="badge b-red mono">' + t('오늘 만료', 'Expires today') + ' PJ2KEBRAYSRM</span>'}
+  ];
+  if (id === 'ba'){
+    if (baRegion === 'jp') return [
+      {k:{ko:'픽업', en:'Pickup'}, v: t('이쿠미·마미 ~1/6 → <b>리콜렉트 12/30~1/6</b>', '이쿠미 · 마미 to 1/6 → <b>Recollect 12/30–1/6</b>')},
+      {k:{ko:'점검', en:'Patch'}, v: t('1/6 11:00 ', 'Jan 6 11:00 ') + '<span class="badge b-amber">' + t('추정','Est.') + '</span>'},
+      {k:{ko:'이벤트', en:'Event'}, v: t('총력전 예로니무스 12/30~', 'Total Assault 예로니무스 from 12/30')},
+      {k:{ko:'코드', en:'Codes'}, v: 'SNOWYTEAPARTY26 ' + '<span class="badge b-amber">' + t('JP 미확인','JP unconf.') + '</span>'}
+    ];
+    return [
+      {k:{ko:'픽업', en:'Pickup'}, v: t('카스미(수영복) 신규 + 복각 4종 ~1/5 10:59', '카스미 (수영복) new + 4 reruns to 1/5 10:59')},
+      {k:{ko:'점검', en:'Patch'}, v: t('1/5 11:00 정기점검 ', 'Jan 5 11:00 maintenance ') + dayBadge('2027-01-05T11:00:00+09:00')},
+      {k:{ko:'이벤트', en:'Event'}, v: t('「여름 하늘의 프로미스」 복각 ~1/5', 'Rerun 「여름 하늘의 프로미스」 to 1/5')},
+      {k:{ko:'코드', en:'Codes'}, v: '<b>1</b> · SNOWYTEAPARTY26 <span class="badge b-amber">~12/31</span>'}
+    ];
+  }
+  if (id === 'zzz') return [
+    {k:{ko:'픽업', en:'Pickup'}, v: t('로빈·태양 ~1/12 → <b>카프카·앨리스 1/1~</b>', '로빈 · 태양 to 1/12 → <b>카프카 · 앨리스 1/1–</b>')},
+    {k:{ko:'전환', en:'Next'}, v: t('3.5 전환 1/13 07:00 ', '3.5 on Jan 13 07:00 ') + '<span class="badge b-soft">' + t('3.4 종료 시각 기준','3.4 end time') + '</span>'},
+    {k:{ko:'무료', en:'Free'}, v: t('로빈 (~2/24) · 카프카 1/1 13:00', '로빈 (to 2/24) · 카프카 1/1 13:00')},
+    {k:{ko:'코드', en:'Codes'}, v: t('<b>8</b> · 신규 SEASUNBRINGER', '<b>8</b> · new SEASUNBRINGER')}
+  ];
+  if (id === 'hi3') return [
+    {k:{ko:'보급', en:'Supply'}, v: t('비타 협력 보급 ~2/5 12:00', 'Vita AstralOp supply to 2/5 12:00')},
+    {k:{ko:'다음', en:'Next'}, v: t('9.3 · 2/25 (9.2 공식 종료일)', '9.3 · Feb 25 (9.2 official end)')},
+    {k:{ko:'이벤트', en:'Event'}, v: t('「스페셜 공연 대작전」 ~1/7 04:00', '「스페셜 공연 대작전」 to 1/7 04:00')},
+    {k:{ko:'코드', en:'Codes'}, v: t('<b>KR 없음</b> · Global 전용 <b>5</b> ', '<b>No KR codes</b> · Global only <b>5</b> ') + '<span class="badge b-red">' + t('오늘 만료 1', 'Expires today 1') + '</span>'}
+  ];
+  if (id === 'ak') return [
+    {k:{ko:'이벤트', en:'Event'}, v: t('붉게 물든 벨벳(무료 ★5) ~1/5 · 영롱한 소원 ~1/2', '붉게 물든 벨벳 (free ★5) to 1/5 · 영롱한 소원 to 1/2')},
+    {k:{ko:'헤드', en:'Headhunt'}, v: t('커널 헬라그·머드락 <b>오늘 시작</b> ~1/12 · 일반 무에나·나란투야 ~1/1', 'Kernel 헬라그 · 머드락 <b>starts today</b> to 1/12 · Standard 무에나 · 나란투야 to 1/1')},
+    {k:{ko:'7주년', en:'7th anniv.'}, v: t('Global 1/11 ', 'Global Jan 11 ') + '<span class="badge b-amber">' + t('KR 미확인','KR unconf.') + '</span>'},
+    {k:{ko:'코드', en:'Codes'}, v: t('<b>0</b> · 활성 코드 없음 (정상)', '<b>0</b> · no active codes (normal)')}
+  ];
+  return [];
+}
+function cardFoot(g){
+  const parts = [];
+  const urg = g.codes.filter(function(c){ const e = codeExpiry(c); return e.urgent && c.status !== 'unconfirmed'; });
+  const today = urg.filter(function(c){ return codeExpiry(c).d === 0; });
+  if (g.id === 'nikke'){
+    parts.push('<a class="card-link" href="https://nikke-dashboard.kimhoma.workers.dev/" target="_blank" rel="noopener" data-stop>' + t('니케 전용 대시보드', 'NIKKE dashboard') + SVG_EXT + '</a>');
+  }
+  if (g.id === 'ak'){
+    parts.push('<a class="card-link" href="./arknights/" data-stop>' + t('명일방주 전용 대시보드', 'Arknights dashboard') + SVG_EXT + '</a>');
+  }
+  if (g.id === 'ba'){
+    parts.push('<div class="seg-row"><div class="seg" role="group" aria-label="' + esc(t('블루 아카이브 서버', 'Blue Archive region')) + '">' +
+      '<button type="button" data-ba-region="kr" aria-pressed="' + (baRegion === 'kr') + '">' + t('한섭·GL', 'KR · GL') + '</button>' +
+      '<button type="button" data-ba-region="jp" aria-pressed="' + (baRegion === 'jp') + '">' + t('일섭 미래시', 'JP future') + '</button></div></div>');
+  }
+  if (today.length) parts.push('<span class="badge b-red">' + t('오늘 만료 ', 'Expires today ') + today.length + '</span>');
+  else if (urg.length) parts.push('<span class="badge b-amber">' + t('만료 임박 ', 'Expiring soon ') + urg.length + '</span>');
+  if (g.id === 'hi3') parts.push('<span class="badge b-blue">' + t('Global 전용 5', 'Global only 5') + '</span>');
+  if (g.id === 'zzz') parts.push('<span class="badge b-amber">' + t('미확인 코드 1', 'Unconfirmed 1') + '</span>');
+  if (g.id === 'genshin') parts.push('<span class="badge b-amber">' + t('미확인 코드 1', 'Unconfirmed 1') + '</span>');
+  if (g.id === 'ba') parts.push('<span class="badge b-amber">' + t('JP 적용 미확인 [추정]', 'JP use unconfirmed [est.]') + '</span>');
+  parts.push('<span class="badge b-soft">' + t('상세 보기', 'Details') + '</span>');
+  return parts.join('');
+}
+function renderOverview(){
+  const el = document.getElementById('view-overview');
+  el.innerHTML = '<div class="grid">' + GAMES.map(function(g){
+    const rows = cardRows(g).map(function(r){
+      return '<div class="gc-row"><span class="k">' + esc(L(r.k)) + '</span><span class="v">' + r.v + '</span></div>';
+    }).join('');
+    return '<article class="gcard" data-game="' + g.id + '" style="' + gameVars(g) + '" data-open-game="' + g.id + '" tabindex="0" role="button" aria-label="' + esc(L(g.name) + ' ' + t('상세 보기', 'details')) + '">' +
+      '<div class="gc-head">' + emblemHTML(g) +
+        '<div class="gc-title"><div class="gc-name"><h3>' + esc(L(g.name)) + '</h3><span class="ver">' + esc(L(g.version)) + '</span></div>' +
+        '<p class="gc-pub">' + esc(L(g.pubLine)) + '</p></div>' +
+        '<span class="chev">' + SVG_CHEV + '</span>' +
+      '</div>' +
+      '<p class="gc-dna">' + esc(L(g.dna)) + '</p>' +
+      '<div class="gc-rows">' + rows + '</div>' +
+      '<div class="gc-foot">' + cardFoot(g) + '</div>' +
+    '</article>';
+  }).join('') + '</div>';
+}
+
+/* ============================================================
+   RENDER · SCHEDULE
+   ============================================================ */
+function schedStatus(it){
+  if (it.always) return 'always';
+  const now = Date.now();
+  const s = it.start ? toInstant(it.start, false) : -Infinity;
+  const e = it.end ? toInstant(it.end, true) : Infinity;
+  if (now < s) return 'upcoming';
+  if (now > e) return 'ended';
+  if (s === -Infinity && e === Infinity) return 'always';
+  return 'live';
+}
+function combineItems(obj){
+  const out = [];
+  ['pickups','updates','events'].forEach(function(k){
+    const kind = k === 'pickups' ? 'pickup' : (k === 'updates' ? 'update' : 'event');
+    (obj[k] || []).forEach(function(it){ out.push(Object.assign({ kind: (it.kind || kind) }, it)); });
+  });
+  return out;
+}
+function schedItemHTML(it){
+  const st = schedStatus(it);
+  const stLabel = st === 'live' ? t('진행 중', 'Live') : st === 'upcoming' ? t('예정', 'Upcoming') : st === 'always' ? t('상시', 'Always') : t('종료', 'Ended');
+  const stCls = st === 'live' ? 'b-green' : st === 'upcoming' ? 'b-blue' : 'b-soft';
+  let dday = '';
+  if (st === 'upcoming' && it.start){
+    const n = daysFromTodayKst(it.start);
+    if (n >= 0 && n <= 30) dday = '<span class="badge b-blue">D-' + n + '</span>';
+  }
+  const date = fmtRange(it.start, it.end);
+  return '<div class="titem' + (st === 'ended' ? ' ended' : '') + '">' +
+    '<div class="t-top"><span class="kind">' + esc(L(KIND[it.kind] || KIND.notice)) + '</span>' +
+      '<span class="badge ' + stCls + '">' + stLabel + '</span>' + dday + srcBadge(it.src) + '</div>' +
+    '<p class="t-title">' + esc(L(it.name)) + '</p>' +
+    (it.detail ? '<p class="t-sub">' + esc(L(it.detail)) + '</p>' : '') +
+    (date ? '<p class="t-date">' + SVG_CLOCK + esc(date) + '</p>' : '') +
+  '</div>';
+}
+function sortedItems(list){
+  const rank = { live:0, always:1, upcoming:2, ended:3 };
+  return list.slice().sort(function(a, b){
+    const ra = rank[schedStatus(a)], rb = rank[schedStatus(b)];
+    if (ra !== rb) return ra - rb;
+    const sa = a.start ? toInstant(a.start, false) : 0, sb = b.start ? toInstant(b.start, false) : 0;
+    if (sa !== sb) return sa - sb;
+    const ea = a.end ? toInstant(a.end, true) : Infinity, eb = b.end ? toInstant(b.end, true) : Infinity;
+    return ea - eb;
+  });
+}
+function scheduleGroupHTML(g){
+  let html = '<div class="tgroup" data-game="' + g.id + '" style="' + gameVars(g) + '">' +
+    '<div class="tgroup-head">' + emblemHTML(g, 'sm') + '<h3>' + esc(L(g.name)) + '</h3><span class="ver">' + esc(L(g.version)) + '</span></div>';
+  const items = sortedItems(combineItems(g));
+  html += '<div class="tlist">' + items.map(schedItemHTML).join('') + '</div>';
+  if (g.id === 'ba' && g.jp){
+    html += '<div class="subregion">' + t('일섭(JP) 미래시 · 추정', 'JP future sight · estimates') + '</div>';
+    html += '<div class="tlist">' + sortedItems(combineItems(g.jp)).map(schedItemHTML).join('') + '</div>';
+  }
+  html += '</div>';
+  return html;
+}
+function tzNoteHTML(){
+  let msg;
+  if (lang === 'ko') msg = t('모든 시각은 KST(UTC+9) 기준입니다. EN으로 바꾸면 브라우저 현지 시간으로 자동 변환됩니다.', '');
+  else if (isUTC9()) msg = 'All times are KST (UTC+9).';
+  else msg = 'Times are converted to your local timezone (' + localTZ() + '). Source times are KST (UTC+9).';
+  return '<p class="tz-note">' + SVG_CLOCK + '<span>' + esc(msg) + '</span></p>';
+}
+function renderSchedule(){
+  const el = document.getElementById('view-schedule');
+  const filters = [{id:'all', label:t('전체','All'), gc:null}].concat(GAMES.map(function(g){ return {id:g.id, label:L(g.name), gc:g.gc}; }));
+  const chips = filters.map(function(f){
+    return '<button type="button" class="chip" data-filter-sched="' + f.id + '" aria-pressed="' + (schedFilter === f.id) + '"' +
+      (f.gc ? ' style="--gc:' + f.gc + '"' : '') + '>' + (f.gc ? '<span class="dot"></span>' : '') + esc(f.label) + '</button>';
+  }).join('');
+  const shown = GAMES.filter(function(g){ return schedFilter === 'all' || g.id === schedFilter; });
+  el.innerHTML = '<div class="filter-row">' + chips + '</div>' + tzNoteHTML() + shown.map(scheduleGroupHTML).join('');
+}
+
+/* ============================================================
+   RENDER · CODES
+   ============================================================ */
+function codeRowHTML(g, c){
+  const key = codeKey(g.id, c.code);
+  const checked = isChecked(key);
+  const exp = codeExpiry(c);
+  let badges = '';
+  if (c.scope === 'global') badges += '<span class="badge b-blue">' + t('Global 전용', 'Global only') + '</span>';
+  badges += '<span class="badge ' + exp.cls + '">' + esc(exp.badge) + '</span>';
+  if (c.status === 'unconfirmed') badges += '<span class="badge b-amber">' + t('미확인', 'Unconfirmed') + '</span>';
+  if (c.always && !c.exp) badges += '<span class="badge b-soft">' + t('상시', 'Always') + '</span>';
+  return '<div class="code-row' + (checked ? ' done' : '') + '" data-code-row="' + esc(key) + '">' +
+    '<button type="button" class="chk" role="checkbox" aria-checked="' + checked + '" data-chk="' + esc(key) + '" aria-label="' + esc(c.code + ' ' + t('사용 완료 체크', 'mark as used')) + '"><span class="box"></span></button>' +
+    '<div class="code-main">' +
+      '<div class="code-line"><code class="code-pill" data-pill>' + esc(c.code) + '</code>' + badges + '</div>' +
+      '<p class="code-reward">' + esc(L(c.reward)) + '</p>' +
+      (c.note ? '<p class="code-note">' + esc(L(c.note)) + '</p>' : '') +
+    '</div>' +
+  '</div>';
+}
+function codePageLink(g, page){
+  const p = page || g.codePage;
+  if (!p || !p.url) return '';
+  return '<a class="link-btn" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(L(p.label)) + SVG_EXT + '</a>';
+}
+function groupCountText(g, list){
+  const codes = list || g.codes;
+  const act = codes.filter(function(c){ return c.status !== 'unconfirmed' && !isExpired(c); }).length;
+  const unk = codes.filter(function(c){ return c.status === 'unconfirmed'; }).length;
+  const done = codes.filter(function(c){ return isChecked(codeKey(g.id, c.code)); }).length;
+  let s = t('활성 ', 'Active ') + act;
+  if (unk) s += ' · ' + t('미확인 ', 'unconf. ') + unk;
+  s += ' · ' + t('체크 ', 'ticked ') + done + '/' + codes.length;
+  return s;
+}
+function renderCodes(){
+  const el = document.getElementById('view-codes');
+  const total = allCodes().filter(function(x){ return x.c.status !== 'unconfirmed'; }).length;
+  const doneTotal = allCodes().filter(function(x){ return isChecked(codeKey(x.g.id, x.c.code)); }).length;
+  const urgentN = allCodes().filter(function(x){ const e = codeExpiry(x.c); return e.urgent && x.c.status !== 'unconfirmed'; }).length;
+  const filters = [{id:'all', label:t('전체','All'), gc:null}, {id:'urgent', label:t('만료 임박','Expiring soon'), gc:null, cnt:urgentN}]
+    .concat(GAMES.map(function(g){ return {id:g.id, label:L(g.name), gc:g.gc}; }));
+  const chips = filters.map(function(f){
+    return '<button type="button" class="chip" data-filter-codes="' + f.id + '" aria-pressed="' + (codesFilter === f.id) + '"' +
+      (f.gc ? ' style="--gc:' + f.gc + '"' : '') + '>' + (f.gc ? '<span class="dot"></span>' : '') + esc(f.label) +
+      (f.cnt != null ? ' <span class="cnt">' + f.cnt + '</span>' : '') + '</button>';
+  }).join('');
+  let html = '<div class="codes-top"><h2>' + t('통합 리딤코드', 'All redemption codes') + '</h2>' +
+    '<span class="done">' + t('체크 완료', 'Ticked') + ' <b data-done-total>' + doneTotal + '/' + total + '</b></span></div>' +
+    '<div class="filter-row">' + chips + '</div>';
+
+  GAMES.forEach(function(g){
+    if (codesFilter !== 'all' && codesFilter !== 'urgent' && codesFilter !== g.id) return;
+    if (codesFilter === 'urgent'){
+      const u = g.codes.filter(function(c){ const e = codeExpiry(c); return e.urgent && c.status !== 'unconfirmed'; });
+      if (!u.length) return;
+    }
+    let list = g.codes;
+    if (codesFilter === 'urgent') list = g.codes.filter(function(c){ const e = codeExpiry(c); return e.urgent && c.status !== 'unconfirmed'; });
+    const cnt = groupCountText(g, list);
+    html += '<div class="code-group" data-game="' + g.id + '" style="' + gameVars(g) + '">' +
+      '<div class="cg-head">' + emblemHTML(g) +
+        '<div class="cg-title"><div class="cg-name"><h3>' + esc(L(g.name)) + '</h3><span class="ver">' + esc(L(g.version)) + '</span></div>' +
+        '<p class="cg-cnt" data-group-count="' + g.id + '">' + esc(cnt) + '</p></div>' +
+        codePageLink(g) +
+      '</div>';
+    if (g.codeNote) html += '<div class="note-box">' + esc(L(g.codeNote)) + '</div>';
+    if (!list.length && !g.codeNote) html += '<div class="note-box">' + t('활성 코드 없음', 'No active codes') + '</div>';
+    if (list.length) html += list.map(function(c){ return codeRowHTML(g, c); }).join('');
+    html += '</div>';
+  });
+  el.innerHTML = html;
+}
+function refreshCounts(){
+  const total = allCodes().filter(function(x){ return x.c.status !== 'unconfirmed'; }).length;
+  const doneTotal = allCodes().filter(function(x){ return isChecked(codeKey(x.g.id, x.c.code)); }).length;
+  document.querySelectorAll('[data-done-total]').forEach(function(el){ el.textContent = doneTotal + '/' + total; });
+  GAMES.forEach(function(g){
+    document.querySelectorAll('[data-group-count="' + g.id + '"]').forEach(function(el){ el.textContent = groupCountText(g); });
+  });
+}
+function toggleCode(key){
+  const next = !isChecked(key);
+  setChecked(key, next);
+  document.querySelectorAll('[data-chk="' + key + '"]').forEach(function(btn){
+    btn.setAttribute('aria-checked', String(next));
+    const row = btn.closest('.code-row');
+    if (row) row.classList.toggle('done', next);
+  });
+  refreshCounts();
+}
+function selectPill(el){
+  try {
+    const r = document.createRange(); r.selectNodeContents(el);
+    const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  } catch(e){}
+  toast(t('길게 눌러 복사하세요', 'Select & copy'));
+}
+
+/* ============================================================
+   RENDER · GUIDES
+   ============================================================ */
+function renderGuides(){
+  const el = document.getElementById('view-guides');
+  let html = '<div class="note-card">' +
+    '<h2>' + t('게임별 공략 DNA 비교', 'Guide DNA at a glance') + '</h2>' +
+    '<p>' + t('6개 게임이 각자 무엇을 우선해 봐야 하는지 한눈에 정리했습니다. 2단계에서는 게임별 심화 공략 페이지(픽업별 셋팅·파티·주간 숙제)를 추가할 예정입니다.',
+      'What each of the six games asks you to focus on. Phase 2 will add per-game deep guides (per-banner builds, teams, weekly chores).') + '</p>' +
+  '</div><div class="grid">';
+  GAMES.forEach(function(g){
+    const points = g.guide.points.map(function(p){ return '<li>' + esc(L(p)) + '</li>'; }).join('');
+    const links = g.guide.links.map(function(l){
+      return '<a class="link-chip" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(L(l.label)) + SVG_EXT + '</a>';
+    }).join('');
+    html += '<article class="gcard static" data-game="' + g.id + '" style="' + gameVars(g) + '">' +
+      '<div class="gc-head">' + emblemHTML(g) +
+        '<div class="gc-title"><div class="gc-name"><h3>' + esc(L(g.name)) + '</h3><span class="ver">' + esc(L(g.version)) + '</span></div>' +
+        '<p class="gc-pub">' + esc(L(g.pubLine)) + '</p></div>' +
+      '</div>' +
+      '<p class="gc-dna">' + esc(L(g.dna)) + '</p>' +
+      '<ul class="gpoints">' + points + '</ul>' +
+      '<div class="glinks">' + links + '</div>' +
+    '</article>';
+  });
+  html += '</div>';
+  el.innerHTML = html;
+}
+
+/* ============================================================
+   RENDER · FOOTER
+   ============================================================ */
+function renderFooter(){
+  const el = document.getElementById('appFooter');
+  el.innerHTML =
+    '<p class="foot-strong">' + t('비공식 팬 프로젝트입니다. 각 게임의 로고·이미지·공지 원문의 저작권은 원 권리자에게 있습니다.',
+      'Unofficial fan project. All game logos, images, and notices belong to their respective rights holders.') + '</p>' +
+    '<p class="foot-copy">© SHIFT UP Corp. All Rights Reserved. · © HoYoverse. All rights reserved. Genshin Impact is a trademark of HoYoverse. · Zenless Zone Zero © HOYOVERSE. All rights reserved. · Copyright © COGNOSPHERE. All Rights Reserved. · © 2021 NEXON Korea Corp. &amp; NEXON Games Co., Ltd. All Rights Reserved. · © HYPERGRYPH © Yostar · © 2017 Hypergryph Co., Ltd. © 2019 YOSTAR LIMITED. All Rights Reserved.</p>' +
+    '<div class="foot-meta"><span><b>' + t('최종 확인', 'Last verified') + ': 2026-12-29</b> (' + t('조사 기준 시각 14:31 KST', 'snapshot 14:31 KST') + ')</span>' +
+    '<span>' + t('리딤코드는 기준 시각에 활성으로 보도된 값이며, 실제 교환·만료 여부는 게임 내에서 확인하세요.',
+      'Codes were reported active at the snapshot time; actual validity can change in-game.') + '</span></div>' +
+    '<a class="prompt-link" href="prompt:서브컬처 업데이트 허브에 지금 새로 뜬 쿠폰이나 픽업 소식 확인해서 반영해 줘.">+ 최신 소식·쿠폰 지금 확인</a>';
+}
+
+/* ============================================================
+   RENDER · MODAL
+   ============================================================ */
+function modalItems(obj, listName){
+  return (obj[listName] || []).map(function(it){
+    const st = schedStatus(it);
+    const stLabel = st === 'live' ? t('진행 중', 'Live') : st === 'upcoming' ? t('예정', 'Upcoming') : st === 'always' ? t('상시', 'Always') : t('종료', 'Ended');
+    const stCls = st === 'live' ? 'b-green' : st === 'upcoming' ? 'b-blue' : 'b-soft';
+    const date = fmtRange(it.start, it.end);
+    return '<div class="brow">' +
+      '<div class="btop"><span class="badge ' + stCls + '">' + stLabel + '</span>' + srcBadge(it.src) + '</div>' +
+      '<p class="bname">' + esc(L(it.name)) + '</p>' +
+      (it.detail ? '<p class="bmeta">' + esc(L(it.detail)) + '</p>' : '') +
+      (date ? '<p class="bdate">' + esc(date) + '</p>' : '') +
+    '</div>';
+  }).join('');
+}
+function modalBodyHTML(g){
+  const isBA = g.id === 'ba';
+  const obj = (isBA && baRegion === 'jp' && g.jp) ? g.jp : g;
+  const codes = (isBA && baRegion === 'jp')
+    ? g.codes.map(function(c){ return Object.assign({}, c, { note: c.jpNote || c.note, status: 'unconfirmed' }); })
+    : g.codes;
+  const page = (isBA && baRegion === 'jp' && g.jp && g.jp.codePage) ? g.jp.codePage : g.codePage;
+  let html = '';
+  if (isBA){
+    html += '<div class="seg-row" style="margin-top:12px"><span class="seg-label">' + t('지역', 'Region') + '</span>' +
+      '<div class="seg" role="group" aria-label="' + esc(t('블루 아카이브 서버', 'Blue Archive region')) + '">' +
+      '<button type="button" data-ba-region="kr" aria-pressed="' + (baRegion === 'kr') + '">' + t('한섭·GL', 'KR · GL') + '</button>' +
+      '<button type="button" data-ba-region="jp" aria-pressed="' + (baRegion === 'jp') + '">' + t('일섭 미래시', 'JP future') + '</button>' +
+      '</div></div>';
+  }
+  if (g.id === 'ak'){
+    html += '<div class="m-section"><a class="dash-btn" href="./arknights/" data-stop>' + t('명일방주 전용 대시보드', 'Arknights dashboard') + SVG_EXT + '</a></div>';
+  }
+  html += '<div class="m-section"><div class="m-h"><span>' + t('픽업', 'Pickup banners') + '</span>' + (isBA && baRegion === 'jp' ? '<span class="m-h-sub">' + t('일섭(JP) 미래시', 'JP future sight') + '</span>' : '') + '</div>' +
+    '<div class="m-list">' + (modalItems(obj, 'pickups') || '') + '</div></div>';
+  html += '<div class="m-section"><div class="m-h"><span>' + t('점검 · 다음 업데이트', 'Maintenance · Next update') + '</span></div>' +
+    '<div class="m-list">' + (modalItems(obj, 'updates') || '') + '</div></div>';
+  html += '<div class="m-section"><div class="m-h"><span>' + t('이벤트 · 무료 보상', 'Events · Free rewards') + '</span></div>' +
+    '<div class="m-list">' + (modalItems(obj, 'events') || '') + '</div></div>';
+  html += '<div class="m-section"><div class="m-h"><span>' + t('리딤코드', 'Redemption codes') + '</span>' + codePageLink(g, page) + '</div>';
+  if (g.codeNote) html += '<div class="note-box">' + esc(L(g.codeNote)) + '</div>';
+  if (codes.length) html += '<div class="m-codes">' + codes.map(function(c){ return codeRowHTML(g, c); }).join('') + '</div>';
+  else html += '<div class="note-box">' + t('활성 코드 없음', 'No active codes') + '</div>';
+  html += '</div>';
+  html += '<div class="m-section"><div class="m-h"><span>' + t('공략 포인트', 'Guide points') + '</span></div>' +
+    '<div class="m-guide"><ul class="gpoints">' + g.guide.points.map(function(p){ return '<li>' + esc(L(p)) + '</li>'; }).join('') + '</ul></div></div>';
+  html += '<div class="m-section"><div class="m-h"><span>' + t('공식 · 신뢰 링크', 'Official · trusted links') + '</span></div>' +
+    '<div class="m-links">' + g.guide.links.map(function(l){
+      return '<a class="link-chip" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(L(l.label)) + SVG_EXT + '</a>';
+    }).join('') + '</div></div>';
+  return html;
+}
+function renderModal(){
+  const g = byId(modalGame);
+  if (!g) return;
+  const sheet = document.querySelector('#gameModal .sheet');
+  sheet.setAttribute('style', gameVars(g));
+  const title = document.getElementById('modalTitle');
+  title.innerHTML = emblemHTML(g) +
+    '<div class="st-text"><h2 id="modalTitleText">' + esc(L(g.name)) + ' <span class="ver">' + esc(L(g.version)) + '</span></h2>' +
+    '<p>' + esc(L(g.pubLine)) + '</p></div>';
+  document.getElementById('modalBody').innerHTML = modalBodyHTML(g);
+}
+function openModal(id){
+  modalGame = id;
+  renderModal();
+  const m = document.getElementById('gameModal');
+  m.classList.add('open');
+  m.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('no-scroll');
+  const btn = document.querySelector('#gameModal [data-modal-close].icon-btn');
+  if (btn) btn.focus({ preventScroll: true });
+}
+function closeModal(){
+  modalGame = null;
+  const m = document.getElementById('gameModal');
+  m.classList.remove('open');
+  m.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('no-scroll');
+}
+
+/* ============================================================
+   EVENTS
+   ============================================================ */
+function setTab(id){
+  activeTab = id;
+  try { sessionStorage.setItem('gh_tab', id); } catch(e){}
+  renderTabs();
+  showView(id);
+  window.scrollTo(0, 0);
+}
+function setLang(next){
+  if (next !== 'ko' && next !== 'en') return;
+  lang = next;
+  try { localStorage.setItem('gacha_hub_lang', next); } catch(e){}
+  renderAll();
+}
+function renderAll(){
+  document.documentElement.lang = lang === 'en' ? 'en' : 'ko';
+  document.getElementById('appTitle').textContent = t('서브컬처 업데이트 허브', 'Gacha Update Hub');
+  document.querySelectorAll('[data-lang-btn]').forEach(function(b){
+    b.setAttribute('aria-pressed', String(b.getAttribute('data-lang-btn') === lang));
+  });
+  renderSummary();
+  renderTabs();
+  renderOverview();
+  renderSchedule();
+  renderCodes();
+  renderGuides();
+  renderFooter();
+  if (modalGame) renderModal();
+  showView(activeTab);
+}
+document.addEventListener('click', function(e){
+  const tgt = e.target;
+  if (!(tgt instanceof Element)) return;
+
+  const langBtn = tgt.closest('[data-lang-btn]');
+  if (langBtn){ setLang(langBtn.getAttribute('data-lang-btn')); return; }
+
+  const tabBtn = tgt.closest('[data-tab]');
+  if (tabBtn){ setTab(tabBtn.getAttribute('data-tab')); return; }
+
+  const closeEl = tgt.closest('[data-modal-close]');
+  if (closeEl){ closeModal(); return; }
+
+  const baBtn = tgt.closest('[data-ba-region]');
+  if (baBtn){
+    const v = baBtn.getAttribute('data-ba-region');
+    if (v !== baRegion){ baRegion = v; renderOverview(); if (modalGame === 'ba') renderModal(); }
+    return;
+  }
+
+  const chk = tgt.closest('[data-chk]');
+  if (chk){ toggleCode(chk.getAttribute('data-chk')); return; }
+
+  const pill = tgt.closest('[data-pill]');
+  if (pill){ selectPill(pill); return; }
+
+  const fS = tgt.closest('[data-filter-sched]');
+  if (fS){ schedFilter = fS.getAttribute('data-filter-sched'); renderSchedule(); return; }
+
+  const fC = tgt.closest('[data-filter-codes]');
+  if (fC){ codesFilter = fC.getAttribute('data-filter-codes'); renderCodes(); return; }
+
+  if (tgt.closest('a')) return;
+  const openCard = tgt.closest('[data-open-game]');
+  if (openCard){ openModal(openCard.getAttribute('data-open-game')); return; }
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && modalGame){ closeModal(); return; }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target instanceof Element){
+    const card = e.target.closest('[data-open-game]');
+    if (card && e.target === card){ e.preventDefault(); openModal(card.getAttribute('data-open-game')); }
+  }
+});
+renderAll();
+</script>
+</body>
+</html>
