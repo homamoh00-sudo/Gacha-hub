@@ -191,10 +191,8 @@ nav.tabs button[aria-selected="true"]::after{content:"";position:absolute;left:1
 footer{margin-top:26px;padding:18px 0 calc(30px + env(safe-area-inset-bottom));border-top:1px solid var(--border);color:var(--quiet);font-size:11.5px;line-height:1.6}
 .foot-strong{color:var(--text);font-weight:700;font-size:12px;margin:0 0 6px}
 .foot-copy{margin:0 0 8px}
-.foot-meta{display:flex;flex-direction:column;gap:2px;margin:0 0 13px}
+.foot-meta{display:flex;flex-direction:column;gap:2px;margin:0}
 .foot-meta b{color:var(--text);font-weight:700}
-.prompt-link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--text);color:var(--ground);font-size:12.5px;font-weight:700;text-decoration:none;transition:transform .12s ease-out}
-.prompt-link:active{transform:scale(.97)}
 
 /* ---------- modal ---------- */
 .modal{position:fixed;inset:0;z-index:60;display:none}
@@ -1260,8 +1258,7 @@ function renderFooter(){
     '<p class="foot-copy">© SHIFT UP Corp. All Rights Reserved. · © HoYoverse. All rights reserved. Genshin Impact is a trademark of HoYoverse. · Zenless Zone Zero © HOYOVERSE. All rights reserved. · Copyright © COGNOSPHERE. All Rights Reserved. · © 2021 NEXON Korea Corp. &amp; NEXON Games Co., Ltd. All Rights Reserved. · © HYPERGRYPH © Yostar · © 2017 Hypergryph Co., Ltd. © 2019 YOSTAR LIMITED. All Rights Reserved.</p>' +
     '<div class="foot-meta"><span><b>' + t('최종 확인', 'Last verified') + ': 2026-12-29</b> (' + t('조사 기준 시각 14:31 KST', 'snapshot 14:31 KST') + ')</span>' +
     '<span>' + t('리딤코드는 기준 시각에 활성으로 보도된 값이며, 실제 교환·만료 여부는 게임 내에서 확인하세요.',
-      'Codes were reported active at the snapshot time; actual validity can change in-game.') + '</span></div>' +
-    '<a class="prompt-link" href="prompt:서브컬처 업데이트 허브에 지금 새로 뜬 쿠폰이나 픽업 소식 확인해서 반영해 줘.">+ 최신 소식·쿠폰 지금 확인</a>';
+      'Codes were reported active at the snapshot time; actual validity can change in-game.') + '</span></div>';
 }
 
 /* ============================================================
