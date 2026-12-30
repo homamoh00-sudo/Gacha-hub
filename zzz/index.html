@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  젠레스 존 제로 업데이트 대시보드 v1.2.4 (웹 배포본)
+  젠레스 존 제로 업데이트 대시보드 v1.2.5 (웹 배포본)
   - v1.2.3: QA 수정 — 닫는 기호+조사 nowrap 접착(decorateJos · alice 모달 `[혼돈]을`) · 문장 분할기가 `20s.`·`13s.` 같은 숫자+단위 마침표를 약어로 오인하던 문제 수정 · EN 잔존 한글 정리(#codeZero `8 active` · `3.4 Phase 2` · 보스 부제 영문)
   - v1.2.2: 마침표 뒤 문장 새 줄 시작(.sent) — 다중 문장 텍스트에서 다음 문장이 줄 끝에 걸쳐 잘리지 않도록 문장 단위 inline-block 정렬
   - v1.2.1: 괄호 (...) 통째로 다음 줄 정렬(parenNB · .paren-nb) — 모든 탭·모달·라이트박스 캡션의 괄호 그룹을 inline-block으로 묶어 중간 줄바꿈 방지
@@ -403,6 +403,8 @@
     .ecard-ph.lime .ph-big { color: rgba(17, 19, 21, .12); }
     .ecard-ph .ph-k { position: relative; font-family: var(--font-cond); font-weight: 800; font-size: 13px; letter-spacing: .1em; opacity: .92; }
     .ecard-ph .ph-t { position: relative; font-size: 19px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; margin-top: 2px; }
+    .ecard-media.ecard-img { display: block; padding: 0; border: 0; width: 100%; background: var(--ink); cursor: zoom-in; }
+    .ecard-media.ecard-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .ecard-body { padding: 11px 13px 13px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .e-title { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -.015em; line-height: 1.3; }
     .e-sub { font-size: 11.5px; color: var(--muted); margin-top: -3px; }
@@ -420,6 +422,7 @@
     html[data-view="simple"] #eventsMore.s-open { display: flex; }
     html[data-view="full"] #eventsMore { margin-top: 12px; }
     html[data-view="full"] #eventsMoreCards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 759px) { html[data-view="full"] #eventsMoreCards { grid-template-columns: minmax(0, 1fr); } }
     #eventsMoreCards { display: flex; flex-direction: column; gap: 10px; }
 
     /* ---------- Checklist ---------- */
@@ -601,7 +604,7 @@
     <button class="notice-banner" type="button" id="noticeBanner" aria-label="공지·출처 안내 열기">
       <span class="notice-dot" aria-hidden="true"></span>
       <span class="notice-badge" data-i18n="nbBadge">NEW</span>
-      <span class="notice-txt" data-i18n="nbText">12/30 활성 리딤코드 8종 · 오늘 20:30 3.5 특별 방송 한정 코드 공개 예정 · 카프카·앨리스 1/1 13:00 오픈</span>
+      <span class="notice-txt" data-i18n="nbText">12/30 공식 공지 3건 반영 — 찰칵! 핫이슈를 찾아서! · 서프라이즈 배송 중 · 3.4 하반기 채널 · 활성 리딤코드 8종</span>
       <span class="notice-chev" data-i18n="nbChev">공지 ↗</span>
     </button>
 
@@ -740,7 +743,7 @@
       <div class="ecards" id="eventsMain"></div>
 
       <button class="s-row s-only" type="button" id="eventsMoreRow" aria-expanded="false">
-        <span class="sr-main"><span class="sr-title" data-i18n="eventsMoreRowTitle">로그인 · 기간 한정 이벤트 더 보기</span><span class="sr-sub" data-i18n="eventsMoreRowSub">연극 같은 꿈 · 경매왕 · 개막 연출 · 누적 보상</span></span>
+        <span class="sr-main"><span class="sr-title" data-i18n="eventsMoreRowTitle">로그인 · 기간 한정 이벤트 더 보기</span><span class="sr-sub" data-i18n="eventsMoreRowSub">공개 오디션 · 연극 같은 꿈 · 경매왕 · 개막 연출 · 누적 보상</span></span>
         <span class="sr-val" data-i18n="eventsMoreRowVal">더 보기</span><span class="sr-arrow" aria-hidden="true">▾</span>
       </button>
 
@@ -755,7 +758,7 @@
       <div class="card card-pad">
         <div class="chk-progress-head">
           <h3 class="chk-title" data-i18n="chkTitle2">오늘의 할 일</h3>
-          <span class="chk-num" id="chkNum2">0 / 10</span>
+          <span class="chk-num" id="chkNum2">0 / 11</span>
         </div>
         <div class="p-track"><div class="p-fill" id="chkBar"></div></div>
         <div class="cmodal-note" data-i18n="chkHint">탭해서 완료 표시 — 이 브라우저의 저장 공간(localStorage)에 자동으로 저장돼요.</div>
@@ -770,7 +773,7 @@
       <div class="timeline" id="timeline"></div>
 
       <button class="s-row s-only" type="button" id="linksRow" aria-expanded="false">
-        <span class="sr-main"><span class="sr-title" data-i18n="linksRowTitle">공식 · 위키 · 추적 링크</span><span class="sr-sub" data-i18n="linksRowSub">13개 사이트 (공식 · 추적 · 위키)</span></span>
+        <span class="sr-main"><span class="sr-title" data-i18n="linksRowTitle">공식 · 위키 · 추적 링크</span><span class="sr-sub" data-i18n="linksRowSub">16개 사이트 (공식 · 추적 · 위키)</span></span>
         <span class="sr-arrow" aria-hidden="true">▾</span>
       </button>
       <div class="links-panel" id="linksPanel"></div>
@@ -781,8 +784,8 @@
         <a class="hub-link" id="hubLink" href="../" data-i18n="hubLink">← 종합 허브</a>
       </div>
       <div class="footer-row">
-        <span class="footer-src" data-i18n="footerSrc">출처: 공식 3.4 업데이트 공지 · 공식 뉴스 · HoYoLAB · zenlesscodes · gacha.gg · gachafeed</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.2.4 · 공지·출처 ↗</button>
+        <span class="footer-src" data-i18n="footerSrc">출처: 공식 3.4 업데이트 공지 · 12/30 공식 공지 · 공식 뉴스 · HoYoLAB · zenlesscodes · gacha.gg · gachafeed</span>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.2.5 · 공지·출처 ↗</button>
       </div>
       <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2026-12-30 · 글로벌(Asia) · UTC+9 기준</div>
       <div class="footer-ip" data-i18n="footerIp">비공식 팬 페이지 · Zenless Zone Zero © HOYOVERSE / COGNOSPHERE (제휴 · 후원 관계 없음)</div>
@@ -802,7 +805,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmTitle">공지 · 출처 안내</h3>
-          <p class="cmodal-sub" data-i18n="nmSub">v1.2.4 · 확인 2026-12-30</p>
+          <p class="cmodal-sub" data-i18n="nmSub">v1.2.5 · 확인 2026-12-30</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
       </div>
@@ -810,15 +813,18 @@
         <div>
           <div class="nmodal-sec-title" data-i18n="nmSecNotice">최신 공지 요약</div>
           <div class="nmodal-list">
-            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow1K">신규</span><span class="nmodal-v" data-i18n="nmRow1V">12/30 20:30 3.5 「우리들의 시대에」 특별 방송 — 한정 리딤코드 공개 예정</span></div>
-            <div class="nmodal-row"><span class="nmodal-k">D-2</span><span class="nmodal-v" data-i18n="nmRow2V">1/1 13:00 카프카 · 앨리스 타임필드(복각) 변조 오픈</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow1K">신규</span><span class="nmodal-v" data-i18n="nmRow1V">12/30 공식 공지 3건 — 3.4 버전 기간 한정 채널(하반기) · 「찰칵! 핫이슈를 찾아서!」 · 「서프라이즈 배송 중」 반영</span></div>
+            <div class="nmodal-row"><span class="nmodal-k">D-2</span><span class="nmodal-v" data-i18n="nmRow2V">1/1 13:00 카프카 · 앨리스 변조 · 공개 오디션 체험 스테이지 오픈</span></div>
             <div class="nmodal-row"><span class="nmodal-k">D-13</span><span class="nmodal-v" data-i18n="nmRow3V">1/12 15:59 로빈 · 태양을 가져온 자 · 앨리스 변조 종료</span></div>
             <div class="nmodal-row"><span class="nmodal-k">D-14</span><span class="nmodal-v" data-i18n="nmRow4V">1/13 07:00 3.4 종료 · 3.5 전환 (3.4 공식 종료 기준 · 3.5 공지 미게시)</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow5K">오늘</span><span class="nmodal-v" data-i18n="nmRow5V">20:30 3.5 「우리들의 시대에」 특별 방송 — 한정 리딤코드 공개 예정</span></div>
           </div>
           <div class="cmodal-links">
             <a class="cmodal-link primary" href="https://zenless.hoyoverse.com/ko-kr/news/167559" target="_blank" rel="noopener" data-i18n="nmLink1">3.4 업데이트 공지 ↗</a>
             <a class="cmodal-link" href="https://zenless.hoyoverse.com/redemption" target="_blank" rel="noopener" data-i18n="nmLink2">공식 리딤 페이지 ↗</a>
             <a class="cmodal-link" href="https://zenless.hoyoverse.com/ko-kr/news" target="_blank" rel="noopener" data-i18n="nmLink3">공식 뉴스 (한국) ↗</a>
+            <a class="cmodal-link" href="https://zenless.hoyoverse.com/ko-kr/news/168538" target="_blank" rel="noopener" data-i18n="nmLink6">3.4 하반기 채널 공지 ↗</a>
+            <a class="cmodal-link" href="https://zenless.hoyoverse.com/ko-kr/news/168540" target="_blank" rel="noopener" data-i18n="nmLink7">「찰칵! 핫이슈를 찾아서!」 공지 ↗</a>
           </div>
         </div>
         <div>
@@ -832,9 +838,9 @@
         <div>
           <div class="nmodal-sec-title" data-i18n="nmSecSrc">출처 · 이미지</div>
           <div class="nmodal-list">
-            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmSrcK1">공식</span><span class="nmodal-v" data-i18n="nmSrcV1">3.4 업데이트 공지(zenless.hoyoverse.com/ko-kr/news/167559) · 공식 뉴스 · 공식 X @ZZZ_EN · HoYoLAB</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmSrcK1">공식</span><span class="nmodal-v" data-i18n="nmSrcV1">3.4 업데이트 공지(167559) · 12/30 공식 공지(168538 · 168539 · 168540) · 공식 뉴스 · 공식 X @ZZZ_EN · HoYoLAB</span></div>
             <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmSrcK2">추적 · 위키</span><span class="nmodal-v" data-i18n="nmSrcV2">zenlesscodes · gacha.gg · bannerhistory · gachafeed · Prydwen · Zenless Zone Zero Wiki(Fandom)</span></div>
-            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmSrcK3">이미지</span><span class="nmodal-v" data-i18n="nmSrcV3">공식 채널 변조 배너(한국어·영문) · 카프카는 공식 포트레이트 + 한국어 타이틀 합성 (1280×720 편집)</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmSrcK3">이미지</span><span class="nmodal-v" data-i18n="nmSrcV3">공식 채널 변조 배너(한국어·영문) · 12/30 이벤트 공식 배너(찰칵! 핫이슈 · 서프라이즈 배송) · 카프카는 공식 포트레이트 + 한국어 타이틀 합성 (1280×720 편집)</span></div>
           </div>
           <div class="cmodal-note" data-i18n="nmIp">비공식 팬 페이지 · Zenless Zone Zero © HOYOVERSE / COGNOSPHERE (제휴 · 후원 관계 없음). 로고 · 캐릭터 이미지 · 공지 원문의 저작권은 원 권리자에게 있습니다.</div>
           <div class="cmodal-links">
@@ -1152,7 +1158,7 @@
         viewSimple: "Simple",
         viewFull: "Full",
         nbBadge: "NEW",
-        nbText: "Dec 30 redeem codes settled at 8 active · 3.5 Special Program live codes tonight 20:30 · Kafka & Alice open Jan 1 13:00",
+        nbText: "Dec 30 official notices (3) applied — Snap! Tracking Hot Topics!, Surprises Are on the Way, V3.4 Phase II channels · 8 active codes",
         nbChev: "Notice ↗",
         seasonPill: "3.4 “The Finality of the Day” · Global (Asia) · UTC+9",
         heroTitle: "Proxy Board",
@@ -1209,7 +1215,7 @@
         secEvents: "3.4 key events",
         secEventsMeta: "D-day auto",
         eventsMoreRowTitle: "More login & limited events",
-        eventsMoreRowSub: "Theatrical Dream · Auction Tycoon · Opening Act · cumulative rewards",
+        eventsMoreRowSub: "Audition Stage · Theatrical Dream · Auction Tycoon · Opening Act · cumulative rewards",
         eventsMoreRowVal: "More",
         chkTitle: "Proxy checklist",
         chkTitle2: "Today's to-do",
@@ -1217,25 +1223,29 @@
         secTimeline: "Unified schedule (UTC+9)",
         secTimelineMeta: "Global (Asia) basis",
         linksRowTitle: "Official · wiki · tracker links",
-        linksRowSub: "13 sites (official · trackers · wiki)",
+        linksRowSub: "16 sites (official · trackers · wiki)",
         hubLink: "← Hub",
-        footerSrc: "Sources: official 3.4 update notice · official news · HoYoLAB · zenlesscodes · gacha.gg · gachafeed",
-        footerVerBtn: "v1.2.4 · Notice & sources ↗",
+        footerSrc: "Sources: official 3.4 update notice · Dec 30 official notices · official news · HoYoLAB · zenlesscodes · gacha.gg · gachafeed",
+        footerVerBtn: "v1.2.5 · Notice & sources ↗",
         footerMeta: "Last updated: 2026-12-30 · Global (Asia) · UTC+9 basis",
         footerIp: "Unofficial fan page · Zenless Zone Zero © HOYOVERSE / COGNOSPHERE (no affiliation or endorsement)",
         closeBtn: "Close",
         lbAria: "View image larger",
         nmTitle: "Notice · sources",
-        nmSub: "v1.2.4 · checked 2026-12-30",
+        nmSub: "v1.2.5 · checked 2026-12-30",
         nmSecNotice: "Latest notice summary",
         nmRow1K: "NEW",
-        nmRow1V: "Dec 30 20:30 3.5 “In Our Times” Special Program — limited redeem code to be revealed",
-        nmRow2V: "Jan 1 13:00 Kafka & Alice Thymefield (rerun) channels open",
+        nmRow1V: "Dec 30 official notices (3) — V3.4 Limited-Time Channels (Phase II) · “Snap! Tracking Hot Topics!” · “Surprises Are on the Way” applied",
+        nmRow2V: "Jan 1 13:00 Kafka & Alice channels · Audition Stage trial stages open",
         nmRow3V: "Jan 12 15:59 Robin · Sunbringer · Alice channels close",
         nmRow4V: "Jan 13 07:00 3.4 ends · 3.5 transition (official 3.4 end; 3.5 notice not posted)",
+        nmRow5K: "TODAY",
+        nmRow5V: "20:30 3.5 “In Our Times” Special Program — limited redeem code to be revealed",
         nmLink1: "3.4 update notice ↗",
         nmLink2: "Official redemption page ↗",
         nmLink3: "Official news (KR) ↗",
+        nmLink6: "V3.4 Phase II channels notice ↗",
+        nmLink7: "“Snap! Tracking Hot Topics!” notice ↗",
         nmSecScope: "Basis · scope",
         nmScopeK1: "Server",
         nmScopeV1: "Global (Asia) · times in UTC+9 (KST)",
@@ -1245,11 +1255,11 @@
         nmScopeV3: "Estimated / unconfirmed / not posted items carry a badge",
         nmSecSrc: "Sources · images",
         nmSrcK1: "Official",
-        nmSrcV1: "3.4 update notice (zenless.hoyoverse.com/ko-kr/news/167559) · official news · official X @ZZZ_EN · HoYoLAB",
+        nmSrcV1: "3.4 update notice (167559) · Dec 30 official notices (168538 · 168539 · 168540) · official news · official X @ZZZ_EN · HoYoLAB",
         nmSrcK2: "Trackers · wiki",
         nmSrcV2: "zenlesscodes · gacha.gg · bannerhistory · gachafeed · Prydwen · Zenless Zone Zero Wiki (Fandom)",
         nmSrcK3: "Images",
-        nmSrcV3: "Official channel banners (KR · EN) · Kafka composed from the official portrait with Korean title (1280×720 edits)",
+        nmSrcV3: "Official channel banners (KR · EN) · Dec 30 event banners (Snap! Tracking Hot Topics · Surprises Are on the Way) · Kafka composed from the official portrait with Korean title (1280×720 edits)",
         nmIp: "Unofficial fan page · Zenless Zone Zero © HOYOVERSE / COGNOSPHERE (no affiliation or endorsement). Logos, character images and notice text belong to their respective rights holders.",
         nmLink4: "HoYoLAB ↗",
         nmLink5: "Official X @ZZZ_EN ↗",
@@ -1459,11 +1469,12 @@
           agentChips: [
             { ko: "S급", en: "S-RANK" }, { ko: "전기 · 이상", en: "Electric · Anomaly" }, { ko: "신규 · 스타레일 콜라보", en: "NEW · HSR collab" }
           ],
-          rates: { ko: "A급 확률 UP: 미확인 (채널 공지 미게시)", en: "A-Rank rate-up: unconfirmed (channel notice not posted)" },
+          rates: { ko: "A급 확률 UP: 2명 커스텀 지정 (미지정 시 기본 A급)", en: "A-Rank rate-up: 2 customized picks (defaults if not set)" },
           wengine: { ko: "W-엔진 「거미가 남긴 악장」 (이상)", en: "W-Engine “Requiem Araneae” (Anomaly)" },
           start: "2027-01-01T13:00:00+09:00", end: "2027-01-21T15:59:00+09:00",
-          cond: { ko: "1/1 13:00 오픈 (서버 시간 12:00) · 3.4 종료 후 8일 더 진행", en: "Opens Jan 1 13:00 KST (12:00 server) · runs 8 days past the end of 3.4" },
-          srcNote: { ko: "3.4 업데이트 공지 · zenlesscodes 배너(12-29) · bannerhistory", en: "3.4 update notice · zenlesscodes banners (Dec 29) · bannerhistory" }
+          cond: { ko: "독점 채널 · 1/1 13:00 오픈 (서버 시간 12:00) · [S급 신호 커스텀] 6명 지정 · 3.4 종료 후 8일 더 진행", en: "Exclusive Channel · opens Jan 1 13:00 KST (12:00 server) · S-Rank Signal Customization (6 picks) · runs 8 days past the end of 3.4" },
+          srcNote: { ko: "공식 채널 공지(12-30) · 3.4 업데이트 공지 · zenlesscodes(12-29)", en: "Official channel notice (Dec 30) · 3.4 update notice · zenlesscodes (Dec 29)" },
+          link: "https://zenless.hoyoverse.com/ko-kr/news/168538"
         },
         {
           id: "alice", img: "assets/alice.jpg", imgKo: "assets/kr_alice.jpg", upcoming: true, src: "official",
@@ -1472,11 +1483,12 @@
           agentChips: [
             { ko: "S급", en: "S-RANK" }, { ko: "물리 · 이상", en: "Physical · Anomaly" }, { ko: "복각", en: "RERUN" }
           ],
-          rates: { ko: "A급 확률 UP: 미확인 (복각 채널 공지 미게시)", en: "A-Rank rate-up: unconfirmed (rerun channel notice not posted)" },
+          rates: { ko: "A급 확률 UP: 2명 커스텀 지정 (미지정 시 기본 A급)", en: "A-Rank rate-up: 2 customized picks (defaults if not set)" },
           wengine: { ko: "W-엔진 「완벽하게 단조된 별」 (이상 · 복각)", en: "W-Engine “Practiced Perfection” (Anomaly · rerun)" },
           start: "2027-01-01T13:00:00+09:00", end: "2027-01-12T15:59:00+09:00",
-          cond: { ko: "1/1 13:00 오픈 (서버 시간 12:00) · 카프카와 같은 시각 시작, 1/12 종료", en: "Opens Jan 1 13:00 KST (12:00 server) · starts with Kafka, ends Jan 12" },
-          srcNote: { ko: "zenlesscodes 배너(12-29) · gacha.gg · bannerhistory", en: "zenlesscodes banners (Dec 29) · gacha.gg · bannerhistory" }
+          cond: { ko: "독점 채널 · 1/1 13:00 오픈 (서버 시간 12:00) · [S급 신호 커스텀] 6명 지정 · 카프카와 같은 시각 시작, 1/12 종료", en: "Exclusive Channel · opens Jan 1 13:00 KST (12:00 server) · S-Rank Signal Customization (6 picks) · starts with Kafka, ends Jan 12" },
+          srcNote: { ko: "공식 채널 공지(12-30) · zenlesscodes(12-29) · gacha.gg", en: "Official channel notice (Dec 30) · zenlesscodes (Dec 29) · gacha.gg" },
+          link: "https://zenless.hoyoverse.com/ko-kr/news/168538"
         }
       ];
 
@@ -1680,7 +1692,8 @@
         { tag: { ko: "W-엔진", en: "W-ENGINE" }, text: { ko: "<b>한정 W-엔진 채널</b> — S급 기본 확률 1%, 80회 안에 S급 확정. S급이 나오면 75% 확률로 픽업, 실패하면 다음 S급은 픽업 확정(최대 160회).", en: "<b>Limited W-Engine Channel</b> — S-Rank base rate 1%, S-Rank guaranteed within 80 pulls. Each S-Rank has a 75% chance to be the featured W-Engine; if you lose, the next S-Rank is guaranteed (max 160 pulls)." } },
         { tag: { ko: "승계", en: "CARRY" }, text: { ko: "<b>천장·확정 승계</b> — 에이전트 채널끼리, W-엔진 채널끼리 따로 카운트를 공유해 다음 같은 종류의 채널로 이어져요. 방부 채널·상설 채널은 별도 카운트.", en: "<b>Carry-over</b> — Exclusive Channels share one counter/guarantee and W-Engine Channels share another; each carries to the next channel of the same type. The Bangboo and Stable channels keep their own counters." } },
         { tag: { ko: "방부", en: "BANGBOO" }, text: { ko: "<b>방부 채널</b> — Boopon 사용, S급 1%, 80회 천장, 선택한 방부가 확정 등장 (별도 카운트).", en: "<b>Bangboo Channel</b> — uses Boopon, 1% S-Rank, 80-pull hard pity, always the Bangboo you selected (own counter)." } },
-        { tag: { ko: "추천", en: "TIP" }, text: { ko: "3.4 전반 두 에이전트 채널(태양을 가져온 자 · 로빈)과 후반 두 채널(카프카 · 앨리스)은 <b>같은 에이전트 채널 카운트를 공유</b>해요. 픽업이 바뀌어도 쌓은 천장은 그대로 이어집니다.", en: "The two Phase-I Agent channels (Sunbringer · Robin) and the two Phase-II channels (Kafka · Alice) <b>share the same Agent channel counter</b>. Your pity carries over even when the featured Agent changes." } }
+        { tag: { ko: "추천", en: "TIP" }, text: { ko: "3.4 전반 두 에이전트 채널(태양을 가져온 자 · 로빈)과 후반 두 채널(카프카 · 앨리스)은 <b>같은 에이전트 채널 카운트를 공유</b>해요. 픽업이 바뀌어도 쌓은 천장은 그대로 이어집니다.", en: "The two Phase-I Agent channels (Sunbringer · Robin) and the two Phase-II channels (Kafka · Alice) <b>share the same Agent channel counter</b>. Your pity carries over even when the featured Agent changes." } },
+        { tag: { ko: "커스텀", en: "CUSTOM" }, text: { ko: "<b>[S급 신호 커스텀] · [A급 확률 UP]</b> — 독점 채널 · W-엔진 채널에서 S급 에이전트 · W-엔진 6명을 지정해요. 픽업이 아닌 S급이 나오면 지정한 6명 중 1명이 확정이에요. A급은 2명까지 지정할 수 있고, 지정하지 않으면 기본 A급이 적용돼요.", en: "<b>S-Rank Signal Customization · A-Rank Rate Up</b> — In Exclusive and W-Engine Channels, pick 6 S-Rank Agents/W-Engines; a non-featured S-Rank Signal is guaranteed to be one of the 6. A-Rank Rate Up lets you pick 2; if you don't customize, the default A-Ranks are boosted." } }
       ];
 
       var CODE_ACTIVE = [
@@ -1850,20 +1863,46 @@
           link: "https://zenless.hoyoverse.com/ko-kr/news/167559"
         },
         {
-          id: "surprise", main: true, ph: "lime", phBig: "1,600", phK: "SURPRISES ARE ON THE WAY", phT: { ko: "서프라이즈 배송 중", en: "Surprises Are on the Way" }, src: "official",
+          id: "surprise", main: true, img: "assets/ev_surprise.jpg", imgKo: "assets/kr_ev_surprise.jpg", ph: "lime", phBig: "1,600", phK: "SURPRISES ARE ON THE WAY", phT: { ko: "서프라이즈 배송 중", en: "Surprises Are on the Way" }, src: "official",
           title: { ko: "「서프라이즈 배송 중」 — 폴리크롬 1,600", en: "“Surprises Are on the Way” — 1,600 Polychrome" },
           sub: { ko: "7일 누적 로그인", en: "7-day cumulative login" },
           start: "2027-01-01T11:00:00+09:00", end: "2027-01-12T04:59:00+09:00",
           rewards: {
-            ko: ["누적 7일 로그인 시 폴리크롬×1,600", "신년 첫날 1/1 11:00 오픈 — 1/12 04:59 마감"],
-            en: ["1,600 Polychrome over 7 cumulative login days", "Opens Jan 1 11:00 KST — closes Jan 12 04:59"]
+            ko: ["누적 7일 로그인 시 [폴리크롬]×1,600 획득", "신년 첫날 1/1 11:00 오픈 — 1/12 04:59 마감"],
+            en: ["Log in for a total of 7 days to obtain [Polychrome] ×1,600", "Opens Jan 1 11:00 KST — closes Jan 12 04:59"]
           },
           notes: {
-            ko: ["참여 조건: 로프넷 Lv.5 이상 · 프롤로그 「토끼와 로프」 완료 · 이벤트 기능 해제"],
-            en: ["Requirements: Inter-Knot Lv.5+, prologue “The Hare and the Proxy”, Event feature unlocked"]
+            ko: ["참여 조건: 로프넷 Lv.≥5 · 메인 스토리 프롤로그 「토끼와 로프」 완료 및 「이벤트」 기능 해제"],
+            en: ["Requirements: Inter-Knot Lv.5+, complete the Main Story Prologue “The Hare and the Proxy” and unlock the Event feature"]
           },
-          srcNote: { ko: "3.4 업데이트 공지(12-02)", en: "3.4 update notice (Dec 2)" },
-          link: "https://zenless.hoyoverse.com/ko-kr/news/167559"
+          srcNote: { ko: "공식 이벤트 공지(12-30)", en: "Official event notice (Dec 30)" },
+          link: "https://zenless.hoyoverse.com/ko-kr/news/168539"
+        },
+        {
+          id: "snap", main: true, img: "assets/ev_snap.jpg", imgKo: "assets/kr_ev_snap.jpg", ph: "steel", phBig: "SNAP", phK: "HOT ISSUE", phT: { ko: "찰칵! 핫이슈를 찾아서!", en: "Snap! Tracking Hot Topics!" }, src: "official",
+          title: { ko: "「찰칵! 핫이슈를 찾아서!」", en: "“Snap! Tracking Hot Topics!”" },
+          sub: { ko: "촬영 전투 이벤트 · 6개 테마 스테이지", en: "Camera combat event · 6 themed stages" },
+          start: "2027-01-01T11:00:00+09:00", end: "2027-01-12T04:59:00+09:00",
+          rewards: {
+            ko: ["선행 의뢰 완료 후 6단지에서 실라를 만나 새로운 전투 이벤트 참여", "6개 테마 스테이지 — 이벤트 기간 매일 1개씩 개방", "「찰칵 플래시」 스킬: 성공할 때마다 스테이지 전용 필터 버프 적용 시간 갱신 · 수치 영구 증가", "스테이지 완료 시 「집중 촬영」 모드 개방 — 도전 목표 제한 없음", "보상: [조율 튜너] · [폴리크롬] · [Bangboo 티켓] 등"],
+            en: ["After the prerequisite commissions, meet Sheila on Sixth Street to join the new combat event", "6 themed event stages — 1 new stage unlocks each day", "“Flash of Insight” skill: each success refreshes the stage-exclusive filter buff duration and permanently raises its value", "Clearing a stage unlocks its “Hyperfocus Shot” mode — no challenge objectives", "Rewards: Tuning Calibrator · Polychromes · Boopons, and more"]
+          },
+          notes: { ko: ["참여 조건: 로프넷 Lv.≥20 이상 · 메인 스토리 제1장·막간 완료"], en: ["Requirements: Inter-Knot Lv.20+, Main Story Chapter 1 – Intermission"] },
+          srcNote: { ko: "공식 이벤트 공지(12-30)", en: "Official event notice (Dec 30)" },
+          link: "https://zenless.hoyoverse.com/ko-kr/news/168540"
+        },
+        {
+          id: "audition", main: false, ph: "lime", phBig: "TRIAL", phK: "AUDITION STAGE", phT: { ko: "공개 오디션 — 체험 스테이지", en: "The Final Callback — Audition Stage" }, src: "official",
+          title: { ko: "「공개 오디션 - 체험 스테이지」", en: "“The Final Callback - Audition Stage”" },
+          sub: { ko: "카프카 · 앨리스 체험 스테이지 · 첫 클리어 결산 보상", en: "Kafka & Alice trial stages · first-clear rewards" },
+          start: "2027-01-01T13:00:00+09:00", end: "2027-01-12T15:59:00+09:00",
+          rewards: {
+            ko: ["「공개 오디션-카프카」 1/1 13:00 ~ 1/21 15:59 · 「공개 오디션-앨리스」 1/1 13:00 ~ 1/12 15:59", "스테이지에서 카프카(전기·이상) · 앨리스(물리·이상) 체험", "처음으로 스테이지 도전을 완료하면 결산 화면에서 보상 획득"],
+            en: ["“The Final Callback - Kafka” Jan 1 13:00 – Jan 21 15:59 · “The Final Callback - Alice” Jan 1 13:00 – Jan 12 15:59", "Try out Kafka (Electric · Anomaly) and Alice (Physical · Anomaly) in the audition stages", "First clear grants rewards on the results screen"]
+          },
+          notes: { ko: ["참여 조건: 로프넷 Lv.≥8 · 메인 스토리 프롤로그·막간에서 「이벤트」 기능 해제"], en: ["Requirements: Inter-Knot Lv.8+, unlock the Event feature in the Main Story Prologue – Intermission"] },
+          srcNote: { ko: "공식 채널 공지(12-30)", en: "Official channel notice (Dec 30)" },
+          link: "https://zenless.hoyoverse.com/ko-kr/news/168538"
         },
         {
           id: "starbound", main: true, ph: "steel", phBig: "240", phK: "STARBOUND RENDEZVOUS", phT: { ko: "별빛 여정의 약속", en: "Starbound Rendezvous" }, src: "official",
@@ -1968,16 +2007,6 @@
           link: "https://zenless.hoyoverse.com/ko-kr/news/167559"
         },
         {
-          id: "snap", main: false, ph: "steel", phBig: "SNAP", phK: "HOT ISSUE", phT: { ko: "찰칵! 핫이슈를 찾아서!", en: "Snap! In Search of Hot Issues!" }, src: "official",
-          title: { ko: "「찰칵! 핫이슈를 찾아서!」", en: "“Snap! In Search of Hot Issues!”" },
-          sub: { ko: "신년 1/1 11:00 오픈", en: "Opens Jan 1 11:00" },
-          start: "2027-01-01T11:00:00+09:00", end: "2027-01-12T04:59:00+09:00",
-          rewards: { ko: ["조율 튜너 · 폴리크롬 · Bangboo 티켓 등"], en: ["Tuning Tuners · Polychrome · Bangboo Tickets, etc."] },
-          notes: { ko: ["참여 조건: 로프넷 Lv.20 이상 · 메인 스토리 제1장·막간 완료"], en: ["Requirements: Inter-Knot Lv.20+, Main Story Chapter 1 – Intermission"] },
-          srcNote: { ko: "3.4 업데이트 공지(12-02)", en: "3.4 update notice (Dec 2)" },
-          link: "https://zenless.hoyoverse.com/ko-kr/news/167559"
-        },
-        {
           id: "premiere", main: false, ph: "dark", phBig: "THANKS", phK: "FILMGOER THANK-YOU GIFT", phT: { ko: "시사회 답례", en: "Filmgoer Thank-You Gift" }, src: "official",
           title: { ko: "「시사회 답례」 — 누적 충전 보상", en: "“Filmgoer Thank-You Gift” — cumulative top-up rewards" },
           sub: { ko: "과금(누적 충전) 이벤트 · 카프카 전용 W-엔진 선택 가능", en: "Paid cumulative top-up event · Kafka's W-Engine selectable" },
@@ -2032,6 +2061,7 @@
             { id: "l_shiyu", t: { ko: "시유 방어전 2기 클리어", en: "Clear Shiyu Defense Phase 2" }, sub: { ko: "~1/8 05:00", en: "Until Jan 8 05:00" } },
             { id: "l_codes", t: { ko: "활성 리딤코드 입력 (8종)", en: "Enter active redeem codes (8)" }, sub: { ko: "02 리딤코드 탭 · 오늘 20:30 3.5 방송 코드 예정", en: "02 Codes tab · 3.5 stream codes tonight 20:30" } },
             { id: "l_robin", t: { ko: "「특별한 손님」 로빈 무료 수령", en: "Claim free Robin (“Special Visitor”)" }, sub: { ko: "~2027-02-24 06:59", en: "Until Feb 24 06:59" } },
+            { id: "l_snap", t: { ko: "「찰칵! 핫이슈를 찾아서!」 스테이지 참여", en: "Play “Snap! Tracking Hot Topics!” stages" }, sub: { ko: "~1/12 04:59 · 매일 1개 개방 · 집중 촬영", en: "Until Jan 12 04:59 · 1 stage daily · Hyperfocus Shot" } },
             { id: "l_auction", t: { ko: "「기이한 미궁: 경매왕을 향해」 참여", en: "Play “Auction Tycoon”" }, sub: { ko: "~2027-01-13 06:59", en: "Until Jan 13 06:59" } }
           ]
         }
@@ -2043,21 +2073,26 @@
         { at: "2026-12-27", kind: "start", title: { ko: "신규 리딤코드 SEASUNBRINGER 공개", en: "New redeem code SEASUNBRINGER" }, note: { ko: "W-엔진 에너지 모듈×1 · 데니×20,000", en: "W-Engine Energy Module ×1 · 20,000 Dennies" } },
         { at: "2027-01-01T05:00:00+09:00", kind: "end", title: { ko: "위험한 강습전 2기 종료 · 3기 시작", en: "Deadly Assault Phase 2 ends · Phase 3 begins" }, note: { ko: "서버 04:00 리셋 · 3기: 쿠사리쿠 · 티폰 「디스트로이어」 · 트루비아", en: "Server 04:00 reset · Phase 3: Kusarikku · Typhon Destroyer · Truvia" }, unc: false },
         { at: "2027-01-01T11:00:00+09:00", kind: "start", title: { ko: "「서프라이즈 배송 중」 시작", en: "“Surprises Are on the Way” starts" }, note: { ko: "7일 로그인 폴리크롬 1,600 (~1/12 04:59)", en: "7-day login: 1,600 Polychrome (to Jan 12 04:59)" } },
-        { at: "2027-01-01T13:00:00+09:00", kind: "start", title: { ko: "카프카 · 앨리스 타임필드 변조 오픈", en: "Kafka & Alice Thymefield channels open" }, note: { ko: "서버 시간 12:00 · 카프카 「종막을 향한 야상곡」 · 앨리스 「고결한 백리향의 맹세」", en: "Server time 12:00 · Kafka “Final Act's Nocturne” · Alice “Sworn to Noble Courage”" } },
+        { at: "2027-01-01T11:00:00+09:00", kind: "start", title: { ko: "「찰칵! 핫이슈를 찾아서!」 시작", en: "“Snap! Tracking Hot Topics!” starts" }, note: { ko: "6개 테마 스테이지 매일 1개 개방 · 「찰칵 플래시」 · 「집중 촬영」 (~1/12 04:59)", en: "6 themed stages, 1 unlocked daily · “Flash of Insight” · “Hyperfocus Shot” (to Jan 12 04:59)" } },
+        { at: "2027-01-01T13:00:00+09:00", kind: "start", title: { ko: "카프카 · 앨리스 타임필드 변조 · 공개 오디션 체험 스테이지 오픈", en: "Kafka & Alice Thymefield channels · Audition Stage trial open" }, note: { ko: "서버 시간 12:00 · 카프카 「종막을 향한 야상곡」 · 앨리스 「고결한 백리향의 맹세」 · 공개 오디션 체험 스테이지", en: "Server time 12:00 · Kafka “Final Act's Nocturne” · Alice “Sworn to Noble Courage” · Audition Stage trials" } },
         { at: "2027-01-02T00:59:00+09:00", kind: "end", title: { ko: "문제 수정 보상 수령 마감", en: "Issue fix compensation claim deadline" }, note: { ko: "공지 표기 2027/01/01 24:59(KST) 그대로 · 폴리크롬 300", en: "Notice reads 2027/01/01 24:59 KST · 300 Polychrome" } },
         { at: "2027-01-04T04:59:00+09:00", kind: "end", title: { ko: "「다과회에선 마음껏 털어놓자!」 · 「알 수 없는 마음!」 종료", en: "“Tea Party” & “An Unknown Heart!” end" }, note: { ko: "다과회 명함 · 마음 편지 보상", en: "Tea Party namecard · Heart Letter rewards" } },
         { at: "2027-01-08T05:00:00+09:00", kind: "end", title: { ko: "시유 방어전 2기 종료 · 3기 시작", en: "Shiyu Defense Phase 2 ends · Phase 3 begins" }, note: { ko: "서버 04:00 리셋 · 3기 버프는 공식, 적 구성은 미확인", en: "Server 04:00 reset · Phase 3 buffs official, enemies unconfirmed" }, unc: true },
         { at: "2027-01-12T04:59:00+09:00", kind: "end", title: { ko: "서프라이즈 배송 · 별빛 여정 · 연극 같은 꿈 · 신규 프로그램 등 종료", en: "Surprises · Starbound Rendezvous · Theatrical Dream · New Program end" }, note: { ko: "기간 한정 로그인·이벤트 일괄 마감", en: "Limited login & event rewards close together" } },
-        { at: "2027-01-12T15:59:00+09:00", kind: "end", title: { ko: "로빈 · 태양을 가져온 자 · 앨리스 변조 종료", en: "Robin · Sunbringer · Alice channels close" }, note: { ko: "서버 시간 14:59 · W-엔진 「몽환의 흑염」 · 「은하의 운율」 · 「Practiced Perfection」도 종료", en: "Server time 14:59 · W-Engines “Dragonfire Mirage” · “Iridescent Starsong” · “Practiced Perfection” also close" } },
+        { at: "2027-01-12T04:59:00+09:00", kind: "end", title: { ko: "「찰칵! 핫이슈를 찾아서!」 종료", en: "“Snap! Tracking Hot Topics!” ends" }, note: { ko: "6개 테마 스테이지 · 「집중 촬영」 모드 마감", en: "6 themed stages · “Hyperfocus Shot” close" } },
+        { at: "2027-01-12T15:59:00+09:00", kind: "end", title: { ko: "로빈 · 태양을 가져온 자 · 앨리스 변조 종료", en: "Robin · Sunbringer · Alice channels close" }, note: { ko: "서버 시간 14:59 · W-엔진 「몽환의 흑염」 · 「은하의 운율」 · 「완벽하게 단조된 별」도 종료", en: "Server time 14:59 · W-Engines “Dragonfire Mirage” · “Iridescent Starsong” · “Practiced Perfection” also close" } },
         { at: "2027-01-13T06:59:00+09:00", kind: "end", title: { ko: "기이한 미궁: 경매왕 · 개막 연출 · 시사회 답례 종료", en: "Auction Tycoon · Opening Act · Filmgoer Gift end" }, note: { ko: "3.4 기간 한정 콘텐츠 마감", en: "3.4 limited content closes" } },
         { at: "2027-01-13T07:00:00+09:00", kind: "end", title: { ko: "3.4 종료 · 3.5 전환", en: "3.4 ends · 3.5 transition" }, note: { ko: "3.4 공식 종료 시각 기준 · 3.5 점검 공지·제목·픽업 미게시 (예고 에이전트: 세실리아 · 휴기)", en: "Based on the official 3.4 end time · 3.5 notice, title and banners not posted (teased: Cecilia · Hugie)" }, unc: true },
-        { at: "2027-01-21T15:59:00+09:00", kind: "end", title: { ko: "카프카 변조 종료", en: "Kafka channel closes" }, note: { ko: "서버 시간 14:59 · 3.5 기간까지 이어짐", en: "Server time 14:59 · runs into 3.5" } },
+        { at: "2027-01-21T15:59:00+09:00", kind: "end", title: { ko: "카프카 변조 · W-엔진 「거미가 남긴 악장」 종료", en: "Kafka channel · “Requiem Araneae” close" }, note: { ko: "서버 시간 14:59 · 공개 오디션-카프카 체험 스테이지도 종료 · 3.5 기간까지 이어짐", en: "Server time 14:59 · “The Final Callback - Kafka” trial also closes · runs into 3.5" } },
         { at: "2027-02-24T06:59:00+09:00", kind: "end", title: { ko: "「특별한 손님」 로빈 무료 배포 종료", en: "“Special Visitor” free Robin ends" }, note: { ko: "로그인 무료 획득 마감", en: "Login-to-claim deadline" } }
       ];
 
       var LINKS = [
         { cat: "official", label: { ko: "공식 뉴스 (한국)", en: "Official news (KR)" }, url: "https://zenless.hoyoverse.com/ko-kr/news", desc: { ko: "공지 · 이벤트 · 점검", en: "Notices · events · maintenance" } },
         { cat: "official", label: { ko: "3.4 업데이트 공지", en: "3.4 update notice" }, url: "https://zenless.hoyoverse.com/ko-kr/news/167559", desc: { ko: "2026-12-02 · 공식 원문", en: "Dec 2, 2026 · official source" } },
+        { cat: "official", label: { ko: "3.4 기간 한정 채널(하반기) 공지", en: "V3.4 Phase II channels notice" }, url: "https://zenless.hoyoverse.com/ko-kr/news/168538", desc: { ko: "2026-12-30 · 카프카 · 앨리스 · 공개 오디션", en: "Dec 30, 2026 · Kafka · Alice · audition stage" } },
+        { cat: "official", label: { ko: "「찰칵! 핫이슈를 찾아서!」 공지", en: "“Snap! Tracking Hot Topics!” notice" }, url: "https://zenless.hoyoverse.com/ko-kr/news/168540", desc: { ko: "2026-12-30 · 촬영 전투 이벤트", en: "Dec 30, 2026 · camera combat event" } },
+        { cat: "official", label: { ko: "「서프라이즈 배송 중」 공지", en: "“Surprises Are on the Way” notice" }, url: "https://zenless.hoyoverse.com/ko-kr/news/168539", desc: { ko: "2026-12-30 · 7일 로그인 폴리크롬 1,600", en: "Dec 30, 2026 · 7-day login 1,600 Polychrome" } },
         { cat: "official", label: { ko: "공식 리딤 페이지", en: "Official redemption page" }, url: "https://zenless.hoyoverse.com/redemption", desc: { ko: "리딤 코드 입력", en: "Enter redeem codes" } },
         { cat: "official", label: { ko: "HoYoLAB", en: "HoYoLAB" }, url: "https://www.hoyolab.com/", desc: { ko: "공식 커뮤니티 · 위키", en: "Official community · wiki" } },
         { cat: "official", label: { ko: "공식 X @ZZZ_EN", en: "Official X @ZZZ_EN" }, url: "https://x.com/ZZZ_EN", desc: { ko: "공식 트위터(영문) · 코드 게시", en: "Official X (EN) · codes" } },
@@ -2508,9 +2543,16 @@
         var bdgs = '<span class="bdgs"><span class="bdg' + (dd.kind === "ended" ? " gray" : "") + '">' + esc(dd.label) + "</span>" +
           (e.unconf ? '<span class="bdg unc">' + esc(L(e.uncLabel || { ko: "미확인", en: "Unconfirmed" })) + "</span>" : "") + "</span>";
         var srcTag = '<span class="src-tag">' + esc(L(SRC[e.src])) + "</span>";
-        var media = '<div class="ecard-media ecard-ph ' + esc(e.ph || "dark") + '">' + PH_EMBLEM + '<span class="ph-big" aria-hidden="true">' + esc(e.phBig || "") + "</span>" + bdgs + srcTag +
-          '<div class="ph-k">' + esc(e.phK || "") + "</div>" +
-          '<div class="ph-t">' + esc(L(e.phT || e.title)) + "</div></div>";
+        var eImg = (lang === "ko" && e.imgKo) ? e.imgKo : e.img;
+        var media;
+        if (eImg) {
+          media = '<button class="ecard-media ecard-img" type="button" data-zoom="' + esc(eImg) + '" data-cap="' + esc(L(e.title)) + '" aria-label="' + esc(t("크게 보기: ", "View larger: ") + L(e.title)) + '">' +
+            '<img src="' + esc(eImg) + '" alt="' + esc(L(e.title)) + '" loading="lazy" />' + bdgs + srcTag + "</button>";
+        } else {
+          media = '<div class="ecard-media ecard-ph ' + esc(e.ph || "dark") + '">' + PH_EMBLEM + '<span class="ph-big" aria-hidden="true">' + esc(e.phBig || "") + "</span>" + bdgs + srcTag +
+            '<div class="ph-k">' + esc(e.phK || "") + "</div>" +
+            '<div class="ph-t">' + esc(L(e.phT || e.title)) + "</div></div>";
+        }
         var rewards = (e.rewards ? (lang === "en" ? e.rewards.en : e.rewards.ko) : []);
         var notes = (e.notes ? (lang === "en" ? e.notes.en : e.notes.ko) : []);
         return '<article class="ecard">' + media +
