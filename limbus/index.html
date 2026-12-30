@@ -7,15 +7,18 @@
   <title>림버스 컴퍼니 업데이트 대시보드</title>
   <style>
     :root {
-      --bg: #F4EFE6;
-      --bg-2: #EAE1D1;
-      --card: #FFFDF8;
-      --card-2: #FBF6EC;
+      --bg-top: #F7F1ED;
+      --bg-mid: #EFE5DF;
+      --bg-bot: #E8DAD4;
+      --bg: #EFE5DF;
+      --bg-2: #E8DAD4;
+      --card: #FFFDFB;
+      --card-2: #FBF6F3;
       --ink: #1D1815;
       --ink-2: #3B312B;
-      --muted: #6B5D52;
-      --line: #E0D5C2;
-      --line-2: #C9B99F;
+      --muted: #64574C;
+      --line: #E4D8D2;
+      --line-2: #CDBCB4;
       --crimson: #8E1B1B;
       --crimson-bright: #E8C168;
       --crimson-soft: #F7E4E0;
@@ -40,7 +43,7 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0; min-height: 100%;
-      background: radial-gradient(1000px 460px at 100% -80px, rgba(198, 154, 60, .20), transparent 62%), linear-gradient(180deg, #FAF6EE 0%, var(--bg) 30%, var(--bg-2) 100%);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
       color: var(--ink); font-family: var(--font-sans); line-height: 1.4;
       overflow-x: hidden; -webkit-text-size-adjust: 100%;
       word-break: keep-all; overflow-wrap: break-word;
@@ -113,7 +116,7 @@
     .cb-btn { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 32px; padding: 0 8px; border-radius: 9px; background: var(--gold); color: var(--ink); font-size: 11px; font-weight: 800; white-space: nowrap; }
 
     /* ---------- Tabs ---------- */
-    .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 2px solid var(--ink); margin: 9px 0 11px; position: sticky; top: 0; z-index: 20; background: rgba(244, 239, 230, .95); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 2px solid var(--ink); margin: 9px 0 11px; position: sticky; top: 0; z-index: 20; background: rgba(247, 241, 237, .92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
     .tab-btn { appearance: none; border: 0; background: none; border-bottom: 4px solid transparent; margin-bottom: -2px; padding: 6px 1px 6px; min-height: 52px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--ink-2); min-width: 0; }
     .tab-btn .num { font-family: var(--font-cond); font-size: 11px; letter-spacing: .08em; color: var(--muted); font-weight: 800; line-height: 1.1; padding: 0 5px; border-radius: 4px; }
     .tab-btn .lbl { font-size: 11px; font-weight: 700; line-height: 1.2; white-space: nowrap; letter-spacing: -.03em; }

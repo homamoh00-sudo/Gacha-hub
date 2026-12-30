@@ -17,10 +17,13 @@
   <title>블루 아카이브 업데이트 대시보드</title>
   <style>
     :root {
-      --bg: #F2F6FC;
-      --bg-2: #E4EDF9;
+      --bg-top: #F1F7FD;
+      --bg-mid: #E6F1FC;
+      --bg-bot: #DCEBFA;
+      --bg: #E6F1FC;
+      --bg-2: #DCEBFA;
       --card: #FFFFFF;
-      --card-2: #F5FAFF;
+      --card-2: #F4F9FF;
       --ink: #0F2138;
       --ink-2: #233750;
       --muted: #51637A;
@@ -56,7 +59,7 @@
       margin: 0;
       padding: 0;
       min-height: 100%;
-      background: linear-gradient(180deg, #FFFFFF 0%, var(--bg) 26%, var(--bg-2) 100%);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
       color: var(--ink);
       font-family: var(--font-sans);
       line-height: 1.42;
@@ -142,7 +145,7 @@
     .dd-chip.ended { opacity: .5; }
 
     /* ---------- Tabs ---------- */
-    .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 2px solid var(--ink); margin: 11px 0 12px; position: sticky; top: 0; z-index: 20; background: rgba(242, 246, 252, .96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 2px solid var(--ink); margin: 11px 0 12px; position: sticky; top: 0; z-index: 20; background: rgba(241, 247, 253, .92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
     .tab-btn { appearance: none; border: 0; background: none; border-bottom: 4px solid transparent; margin-bottom: -2px; padding: 7px 2px 7px; min-height: 52px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--ink-2); min-width: 0; }
     .tab-btn .num { font-family: var(--font-cond); font-size: 11px; letter-spacing: .08em; color: var(--muted); font-weight: 800; line-height: 1.1; padding: 0 5px; border-radius: 4px; }
     .tab-btn .lbl { font-size: 11px; font-weight: 700; line-height: 1.2; white-space: nowrap; letter-spacing: -.03em; }

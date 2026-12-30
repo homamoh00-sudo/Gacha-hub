@@ -18,10 +18,13 @@
   <title>젠레스 존 제로 업데이트 대시보드</title>
   <style>
     :root {
-      --bg: #F2F3F0;
-      --bg-2: #E7E9E3;
+      --bg-top: #F6F9F2;
+      --bg-mid: #EDF3E7;
+      --bg-bot: #E5EDE0;
+      --bg: #EDF3E7;
+      --bg-2: #E5EDE0;
       --card: #FFFFFF;
-      --card-2: #F7F8F4;
+      --card-2: #F4F8EF;
       --ink: #111315;
       --ink-2: #2A2E33;
       --muted: #565C63;
@@ -35,7 +38,7 @@
       --ok-soft: #E4F3EA;
       --info: #1F5A86;
       --danger: #A8221A;
-      --shadow: 0 1px 2px rgba(17, 19, 21, .06), 0 5px 16px rgba(17, 19, 21, .07);
+      --shadow: 0 1px 2px rgba(32, 44, 26, .06), 0 5px 16px rgba(32, 44, 26, .08);
       --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       --font-cond: "Barlow Condensed", "Pretendard", -apple-system, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -47,7 +50,7 @@
       margin: 0;
       padding: 0;
       min-height: 100%;
-      background: linear-gradient(180deg, #F8F9F6 0%, var(--bg) 30%, var(--bg-2) 100%);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
       color: var(--ink);
       font-family: var(--font-sans);
       line-height: 1.38;
@@ -121,7 +124,7 @@
     .dd-chip.ended { opacity: .5; }
 
     /* ---------- Tabs ---------- */
-    .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 2px solid var(--ink); margin: 11px 0 12px; position: sticky; top: 0; z-index: 20; background: rgba(242, 243, 240, .95); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 2px solid var(--ink); margin: 11px 0 12px; position: sticky; top: 0; z-index: 20; background: rgba(246, 249, 242, .92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
     .tab-btn { appearance: none; border: 0; background: none; border-bottom: 4px solid transparent; margin-bottom: -2px; padding: 7px 2px 7px; min-height: 52px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--ink-2); min-width: 0; }
     .tab-btn .num { font-family: var(--font-cond); font-size: 11px; letter-spacing: .08em; color: var(--muted); font-weight: 800; line-height: 1.1; padding: 0 5px; border-radius: 4px; }
     .tab-btn .lbl { font-size: 11px; font-weight: 700; line-height: 1.2; white-space: nowrap; letter-spacing: -.02em; }

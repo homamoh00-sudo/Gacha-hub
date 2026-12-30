@@ -19,15 +19,18 @@
   <title>원신 업데이트 대시보드</title>
   <style>
     :root {
-      --bg: #F8F6F0;
-      --bg-2: #EEE8DB;
+      --bg-top: #F5F6FC;
+      --bg-mid: #ECEFFA;
+      --bg-bot: #E3E7F7;
+      --bg: #ECEFFA;
+      --bg-2: #E3E7F7;
       --card: #FFFFFF;
-      --card-2: #FBF8F2;
+      --card-2: #F7F8FD;
       --ink: #1C2538;
       --ink-2: #2C3A55;
-      --muted: #5C6780;
-      --line: #E4DCCB;
-      --line-2: #C9BEA6;
+      --muted: #55607A;
+      --line: #DDE1F0;
+      --line-2: #C2C8DE;
       --gold: #D4A24C;
       --gold-ink: #6A4A10;
       --gold-soft: #FAF0DB;
@@ -55,7 +58,7 @@
       margin: 0;
       padding: 0;
       min-height: 100%;
-      background: linear-gradient(180deg, #FCFAF5 0%, var(--bg) 32%, var(--bg-2) 100%);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
       color: var(--ink);
       font-family: var(--font-sans);
       line-height: 1.38;
@@ -128,7 +131,7 @@
     .dd-chip.ended { opacity: .5; }
 
     /* ---------- Tabs ---------- */
-    .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 2px solid var(--ink); margin: 11px 0 12px; position: sticky; top: 0; z-index: 20; background: rgba(248, 246, 240, .95); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 2px solid var(--ink); margin: 11px 0 12px; position: sticky; top: 0; z-index: 20; background: rgba(245, 246, 252, .92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
     .tab-btn { appearance: none; border: 0; background: none; border-bottom: 4px solid transparent; margin-bottom: -2px; padding: 7px 2px 7px; min-height: 52px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--ink-2); min-width: 0; }
     .tab-btn .num { font-family: var(--font-cond); font-size: 11px; letter-spacing: .08em; color: var(--muted); font-weight: 800; line-height: 1.1; padding: 0 5px; border-radius: 4px; }
     .tab-btn .lbl { font-size: 11px; font-weight: 700; line-height: 1.2; white-space: nowrap; letter-spacing: -.02em; }

@@ -7,13 +7,16 @@
   <title>실버 팰리스 업데이트 대시보드</title>
   <style>
     :root {
-      --bg: #F3EDDF;
-      --bg-2: #E7DFCB;
-      --card: #FFFDF7;
-      --card-2: #F8F2E4;
+      --bg-top: #F6F1E6;
+      --bg-mid: #EFE6D4;
+      --bg-bot: #E7DCC6;
+      --bg: #EFE6D4;
+      --bg-2: #E7DCC6;
+      --card: #FFFDF9;
+      --card-2: #FAF5EA;
       --ink: #1F2937;
       --ink-2: #34414F;
-      --muted: #5D6673;
+      --muted: #545C69;
       --line: #DED4BE;
       --line-2: #C7B99D;
       --gold: #C39A52;
@@ -49,10 +52,7 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0; min-height: 100%;
-      background:
-        radial-gradient(900px 420px at 100% -60px, rgba(195, 154, 82, .16), transparent 62%),
-        radial-gradient(700px 380px at -10% 10%, rgba(143, 163, 179, .18), transparent 60%),
-        linear-gradient(180deg, #FAF6EC 0%, var(--bg) 30%, var(--bg-2) 100%);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
       color: var(--ink); font-family: var(--font-sans); line-height: 1.4;
       overflow-x: hidden; -webkit-text-size-adjust: 100%;
       word-break: keep-all; overflow-wrap: break-word;
@@ -125,7 +125,7 @@
     .cb-btn { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 32px; padding: 0 8px; border-radius: 9px; background: var(--gold); color: var(--ink); font-size: 11px; font-weight: 800; white-space: nowrap; }
 
     /* ---------- Tabs ---------- */
-    .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 2px solid var(--ink); margin: 9px 0 11px; position: sticky; top: 0; z-index: 20; background: rgba(243, 237, 223, .95); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 2px solid var(--ink); margin: 9px 0 11px; position: sticky; top: 0; z-index: 20; background: rgba(246, 241, 230, .92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
     .tab-btn { appearance: none; border: 0; background: none; border-bottom: 4px solid transparent; margin-bottom: -2px; padding: 6px 1px 6px; min-height: 52px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--ink-2); min-width: 0; }
     .tab-btn .num { font-family: var(--font-cond); font-size: 11px; letter-spacing: .08em; color: var(--muted); font-weight: 800; line-height: 1.1; padding: 0 5px; border-radius: 4px; }
     .tab-btn .lbl { font-size: 11px; font-weight: 700; line-height: 1.2; white-space: nowrap; letter-spacing: -.03em; }
