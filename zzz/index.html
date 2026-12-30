@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  젠레스 존 제로 업데이트 대시보드 v1.2.3 (웹 배포본)
+  젠레스 존 제로 업데이트 대시보드 v1.2.4 (웹 배포본)
   - v1.2.3: QA 수정 — 닫는 기호+조사 nowrap 접착(decorateJos · alice 모달 `[혼돈]을`) · 문장 분할기가 `20s.`·`13s.` 같은 숫자+단위 마침표를 약어로 오인하던 문제 수정 · EN 잔존 한글 정리(#codeZero `8 active` · `3.4 Phase 2` · 보스 부제 영문)
   - v1.2.2: 마침표 뒤 문장 새 줄 시작(.sent) — 다중 문장 텍스트에서 다음 문장이 줄 끝에 걸쳐 잘리지 않도록 문장 단위 inline-block 정렬
   - v1.2.1: 괄호 (...) 통째로 다음 줄 정렬(parenNB · .paren-nb) — 모든 탭·모달·라이트박스 캡션의 괄호 그룹을 inline-block으로 묶어 중간 줄바꿈 방지
@@ -318,6 +318,8 @@
     .expired-box summary { cursor: pointer; font-size: 12px; font-weight: 800; color: var(--ink-2); min-height: 44px; display: flex; align-items: center; gap: 6px; }
     .expired-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
     .expired-code { font-family: var(--font-mono); font-size: 11px; color: var(--muted); background: var(--card-2); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; text-decoration: line-through; }
+    .expired-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; width: 100%; }
+    .expired-note { font-size: 11px; color: var(--muted); line-height: 1.4; }
 
     /* ---------- Generic cards ---------- */
     .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
@@ -596,7 +598,7 @@
     <button class="notice-banner" type="button" id="noticeBanner" aria-label="공지·출처 안내 열기">
       <span class="notice-dot" aria-hidden="true"></span>
       <span class="notice-badge" data-i18n="nbBadge">NEW</span>
-      <span class="notice-txt" data-i18n="nbText">12/27 신규 코드 SEASUNBRINGER · 카프카·앨리스 1/1 13:00 오픈</span>
+      <span class="notice-txt" data-i18n="nbText">12/30 활성 리딤코드 8종 · 오늘 20:30 3.5 특별 방송 한정 코드 공개 예정 · 카프카·앨리스 1/1 13:00 오픈</span>
       <span class="notice-chev" data-i18n="nbChev">공지 ↗</span>
     </button>
 
@@ -660,14 +662,15 @@
 
     <!-- ===== TAB 02 : 리딤코드 ===== -->
     <section class="panel-view" id="tab-1" role="tabpanel">
-      <div class="s-head"><h3 data-i18n="secCodes">리딤코드</h3><span class="s-head-meta" data-i18n="secCodesMeta">2026-12-29 기준 · 활성 8종</span></div>
+      <div class="s-head"><h3 data-i18n="secCodes">리딤코드</h3><span class="s-head-meta" data-i18n="secCodesMeta">2026-12-30 기준 · 활성 8종</span></div>
       <div class="card card-pad">
         <div class="code-status">
           <span class="code-zero" id="codeZero" data-i18n="codeZero">활성 8종</span>
           <span class="code-pill" data-i18n="codePill">만료일 미표기</span>
+          <span class="code-pill hot" data-i18n="codePillBcast">오늘 20:30 3.5 방송 한정 코드 공개 예정</span>
           <span class="code-pill" id="codeDonePill">입력 완료 0 / 8</span>
         </div>
-        <p class="cmodal-note" data-i18n="codeNote">2026-12-29 기준 추적 사이트에서 활성으로 보도된 코드 8종이에요. 모두 만료일이 표기되지 않았고, 실제 게임 내 교환은 검증하지 않았어요(이미 사용한 계정·지역에 따라 실패할 수 있어요).</p>
+        <p class="cmodal-note" data-i18n="codeNote">2026-12-30 기준 추적 사이트(gachafeed · zenlesscodes · GuildMeta · game.guide)에서 활성으로 보도된 코드 8종이에요. 모두 만료일이 표기되지 않았고, AGENTVRELEASE34는 최대 사용 한도 도달·만료로 만료 목록으로 옮겼어요. 오늘(12/30) 20:30 KST 3.5 「우리들의 시대에」 특별 방송에서 한정 리딤코드가 공개될 예정이에요(공식 예고 기준 · 방송 후 확인 필요). 실제 게임 내 교환은 검증하지 않았어요(이미 사용한 계정·지역에 따라 실패할 수 있어요).</p>
         <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
           <a class="btn-link" href="https://zenless.hoyoverse.com/redemption" target="_blank" rel="noopener"><span data-i18n="codeBtn">공식 리딤 페이지 열기</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
         </div>
@@ -679,14 +682,12 @@
 
       <div class="code-list" id="codeList"></div>
 
-      <div class="s-head" style="margin-top:16px"><h3 data-i18n="secUnconfCodes">미확인 1종</h3><span class="s-head-meta" data-i18n="secUnconfMeta">활성 합계 제외</span></div>
-      <div class="code-list" id="codeUnconfList"></div>
-      <p class="cmodal-note" data-i18n="unconfNote">이 코드는 gachafeed 활성 목록에는 없지만 만료 처리되지도 않은 코드예요. 시도해 볼 수는 있지만 유효 여부는 미확인이라 활성 합계에서 뺐어요.</p>
+      <div class="code-list" id="codeUnconfList" style="display:none"></div>
 
       <details class="expired-box">
         <summary data-i18n="expiredTitle">이미 만료된 코드 보기</summary>
         <div class="expired-list" id="expiredList"></div>
-        <p class="cmodal-note" data-i18n="expiredNote">추적 사이트(zenlesscodes · gachafeed)가 만료로 분류한 코드예요.</p>
+        <p class="cmodal-note" data-i18n="expiredNote">추적 사이트(zenlesscodes · gachafeed)가 만료로 분류했거나 사용 한도에 도달한 코드예요.</p>
       </details>
     </section>
 
@@ -778,9 +779,9 @@
       </div>
       <div class="footer-row">
         <span class="footer-src" data-i18n="footerSrc">출처: 공식 3.4 업데이트 공지 · 공식 뉴스 · HoYoLAB · zenlesscodes · gacha.gg · gachafeed</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.2.3 · 공지·출처 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.2.4 · 공지·출처 ↗</button>
       </div>
-      <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2026-12-29 · 글로벌(Asia) · UTC+9 기준</div>
+      <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2026-12-30 · 글로벌(Asia) · UTC+9 기준</div>
       <div class="footer-ip" data-i18n="footerIp">비공식 팬 페이지 · Zenless Zone Zero © HOYOVERSE / COGNOSPHERE (제휴 · 후원 관계 없음)</div>
     </footer>
   </div>
@@ -798,7 +799,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmTitle">공지 · 출처 안내</h3>
-          <p class="cmodal-sub" data-i18n="nmSub">v1.2.3 · 확인 2026-12-29</p>
+          <p class="cmodal-sub" data-i18n="nmSub">v1.2.4 · 확인 2026-12-30</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
       </div>
@@ -806,10 +807,10 @@
         <div>
           <div class="nmodal-sec-title" data-i18n="nmSecNotice">최신 공지 요약</div>
           <div class="nmodal-list">
-            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow1K">신규</span><span class="nmodal-v" data-i18n="nmRow1V">12/27 리딤코드 SEASUNBRINGER — W-엔진 에너지 모듈×1 · 데니×20,000</span></div>
-            <div class="nmodal-row"><span class="nmodal-k">D-3</span><span class="nmodal-v" data-i18n="nmRow2V">1/1 13:00 카프카 · 앨리스 타임필드(복각) 변조 오픈</span></div>
-            <div class="nmodal-row"><span class="nmodal-k">D-14</span><span class="nmodal-v" data-i18n="nmRow3V">1/12 15:59 로빈 · 태양을 가져온 자 · 앨리스 변조 종료</span></div>
-            <div class="nmodal-row"><span class="nmodal-k">D-15</span><span class="nmodal-v" data-i18n="nmRow4V">1/13 07:00 3.4 종료 · 3.5 전환 (3.4 공식 종료 기준 · 3.5 공지 미게시)</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow1K">신규</span><span class="nmodal-v" data-i18n="nmRow1V">12/30 20:30 3.5 「우리들의 시대에」 특별 방송 — 한정 리딤코드 공개 예정</span></div>
+            <div class="nmodal-row"><span class="nmodal-k">D-2</span><span class="nmodal-v" data-i18n="nmRow2V">1/1 13:00 카프카 · 앨리스 타임필드(복각) 변조 오픈</span></div>
+            <div class="nmodal-row"><span class="nmodal-k">D-13</span><span class="nmodal-v" data-i18n="nmRow3V">1/12 15:59 로빈 · 태양을 가져온 자 · 앨리스 변조 종료</span></div>
+            <div class="nmodal-row"><span class="nmodal-k">D-14</span><span class="nmodal-v" data-i18n="nmRow4V">1/13 07:00 3.4 종료 · 3.5 전환 (3.4 공식 종료 기준 · 3.5 공지 미게시)</span></div>
           </div>
           <div class="cmodal-links">
             <a class="cmodal-link primary" href="https://zenless.hoyoverse.com/ko-kr/news/167559" target="_blank" rel="noopener" data-i18n="nmLink1">3.4 업데이트 공지 ↗</a>
@@ -821,7 +822,7 @@
           <div class="nmodal-sec-title" data-i18n="nmSecScope">기준 · 범위</div>
           <div class="nmodal-list">
             <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmScopeK1">서버</span><span class="nmodal-v" data-i18n="nmScopeV1">글로벌(Asia) 기준 · UTC+9(KST) 표기</span></div>
-            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmScopeK2">기준 시각</span><span class="nmodal-v" data-i18n="nmScopeV2">2026-12-29 조사 기준 · 일정은 KST(UTC+9)</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmScopeK2">기준 시각</span><span class="nmodal-v" data-i18n="nmScopeV2">2026-12-30 조사 기준 · 일정은 KST(UTC+9)</span></div>
             <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmScopeK3">표기</span><span class="nmodal-v" data-i18n="nmScopeV3">추정 · 미확인 · 미게시 항목은 배지로 구분</span></div>
           </div>
         </div>
@@ -1148,7 +1149,7 @@
         viewSimple: "Simple",
         viewFull: "Full",
         nbBadge: "NEW",
-        nbText: "New code SEASUNBRINGER (Dec 27) · Kafka & Alice open Jan 1 13:00",
+        nbText: "Dec 30 redeem codes settled at 8 active · 3.5 Special Program live codes tonight 20:30 · Kafka & Alice open Jan 1 13:00",
         nbChev: "Notice ↗",
         seasonPill: "3.4 “The Finality of the Day” · Global (Asia) · UTC+9",
         heroTitle: "Proxy Board",
@@ -1177,10 +1178,11 @@
         secRulesMeta: "Pity · guarantee",
         ruleNote: "Exclusive Channel and W-Engine Channel each share their own pity and guarantee, which carry over to the next channel of the same type. The soft-pity start point is not published officially, so it is not listed here.",
         secCodes: "Redeem codes",
-        secCodesMeta: "As of Dec 29, 2026 · 8 active",
+        secCodesMeta: "As of Dec 30, 2026 · 8 active",
         codeZero: "8 active",
         codePill: "No expiry listed",
-        codeNote: "8 codes reported active by trackers as of Dec 29, 2026. None list an expiry, and the actual in-game redemption was not verified (may fail on accounts or regions that already used them).",
+        codePillBcast: "3.5 stream live codes tonight 20:30",
+        codeNote: "8 codes reported active by trackers (gachafeed · zenlesscodes · GuildMeta · game.guide) as of Dec 30, 2026. None list an expiry; AGENTVRELEASE34 moved to the expired list after reaching its usage limit. Tonight (Dec 30) 20:30 KST, the 3.5 “In Our Times” Special Program will reveal a limited redeem code (per the official preview — check after the stream). The actual in-game redemption was not verified (may fail on accounts or regions that already used them).",
         codeBtn: "Open official redemption page",
         codeWarnT: "How to enter · notes",
         codeWarnB: "In game: Menu → More → Redeem code (or the official redemption page with login and server selection). Tap a code to select it — long-press to copy, then enter it. Expired or used-up codes may fail.",
@@ -1188,7 +1190,7 @@
         secUnconfMeta: "Excluded from the active count",
         unconfNote: "This code is absent from the gachafeed active list but was never marked expired. You can try it, but its validity is unconfirmed, so it is left out of the active count.",
         expiredTitle: "Show expired codes",
-        expiredNote: "Codes that trackers (zenlesscodes · gachafeed) classify as expired.",
+        expiredNote: "Codes that trackers (zenlesscodes · gachafeed) classify as expired or that reached their usage limit.",
         secShiyu: "Shiyu Defense",
         secShiyuMeta: "Shiyu Defense · Phase 2",
         secShiyuNext: "Shiyu Defense Phase 3",
@@ -1215,16 +1217,16 @@
         linksRowSub: "13 sites (official · trackers · wiki)",
         hubLink: "← Hub",
         footerSrc: "Sources: official 3.4 update notice · official news · HoYoLAB · zenlesscodes · gacha.gg · gachafeed",
-        footerVerBtn: "v1.2.3 · Notice & sources ↗",
-        footerMeta: "Last updated: 2026-12-29 · Global (Asia) · UTC+9 basis",
+        footerVerBtn: "v1.2.4 · Notice & sources ↗",
+        footerMeta: "Last updated: 2026-12-30 · Global (Asia) · UTC+9 basis",
         footerIp: "Unofficial fan page · Zenless Zone Zero © HOYOVERSE / COGNOSPHERE (no affiliation or endorsement)",
         closeBtn: "Close",
         lbAria: "View image larger",
         nmTitle: "Notice · sources",
-        nmSub: "v1.2.3 · checked 2026-12-29",
+        nmSub: "v1.2.4 · checked 2026-12-30",
         nmSecNotice: "Latest notice summary",
         nmRow1K: "NEW",
-        nmRow1V: "Dec 27 redeem code SEASUNBRINGER — W-Engine Energy Module ×1 · 20,000 Dennies",
+        nmRow1V: "Dec 30 20:30 3.5 “In Our Times” Special Program — limited redeem code to be revealed",
         nmRow2V: "Jan 1 13:00 Kafka & Alice Thymefield (rerun) channels open",
         nmRow3V: "Jan 12 15:59 Robin · Sunbringer · Alice channels close",
         nmRow4V: "Jan 13 07:00 3.4 ends · 3.5 transition (official 3.4 end; 3.5 notice not posted)",
@@ -1235,7 +1237,7 @@
         nmScopeK1: "Server",
         nmScopeV1: "Global (Asia) · times in UTC+9 (KST)",
         nmScopeK2: "Reference time",
-        nmScopeV2: "Researched 2026-12-29 · schedules in KST (UTC+9)",
+        nmScopeV2: "Researched 2026-12-30 · schedules in KST (UTC+9)",
         nmScopeK3: "Labels",
         nmScopeV3: "Estimated / unconfirmed / not posted items carry a badge",
         nmSecSrc: "Sources · images",
@@ -1686,12 +1688,14 @@
         { code: "HOLLOWRUN34", reward: { ko: "폴리크롬 20 · 데니×2,222", en: "20 Polychrome · 2,222 Dennies" }, note: { ko: "만료일 미표기", en: "No expiry listed" } },
         { code: "LEVELUP34", reward: { ko: "폴리크롬 20 · 데니×2,222", en: "20 Polychrome · 2,222 Dennies" }, note: { ko: "만료일 미표기", en: "No expiry listed" } },
         { code: "INKSHIFT34", reward: { ko: "폴리크롬 20 · 데니×2,222", en: "20 Polychrome · 2,222 Dennies" }, note: { ko: "만료일 미표기", en: "No expiry listed" } },
-        { code: "ZENLESSGIFT", reward: { ko: "폴리크롬 50 · 공식 조사관 일지×2 · W-엔진 전원 공급×3 · 방부 알고리즘 모듈×1", en: "50 Polychrome · Official Investigator Log ×2 · W-Engine Power Supply ×3 · Bangboo Algorithm Module ×1" }, note: { ko: "장기 유지 코드 (9월 등록)", en: "Long-running code (listed since September)" } }
+        { code: "ZENLESSGIFT", reward: { ko: "폴리크롬 50 · 공식 조사관 일지×2 · W-엔진 전원 공급×3 · 방부 알고리즘 모듈×1", en: "50 Polychrome · Official Investigator Log ×2 · W-Engine Power Supply ×3 · Bangboo Algorithm Module ×1" }, note: { ko: "장기 유지 코드 (2024-07 최초 등록)", en: "Long-running code (first listed Jul 2024)" } }
       ];
       var CODE_UNCONF = [
-        { code: "AGENTVRELEASE34", reward: { ko: "폴리크롬 30", en: "30 Polychrome" }, note: { ko: "미확인 — gachafeed 활성 목록엔 없음(만료 처리 안 됨) · 시도해 볼 수 있는 코드", en: "Unconfirmed — absent from the gachafeed active list (never marked expired) · try at your own risk" } }
+        // (none) — AGENTVRELEASE34 moved to CODE_EXPIRED (usage limit reached / expired)
       ];
-      var CODE_EXPIRED = ["3BRINGER1202", "SUNCHASER", "SUNBRINGERBANGBOO34", "SUNBRINGERCOMBAT34", "LEVELUP33", "INKSHIFT33", "HOLLOWRUN33", "SUNBRINGER", "JRNY2SKY"];
+      var CODE_EXPIRED = [
+        { code: "AGENTVRELEASE34", note: { ko: "최대 사용 한도 도달·만료 처리 · 유럽 서버 한정 코드라 아시아/한국 서버 사용 불가 · 폴리크롬 30", en: "Max usage limit reached · expired · European-server-only code, not usable on Asia/Korea servers · 30 Polychrome" } },
+        "3BRINGER1202", "SUNCHASER", "SUNBRINGERBANGBOO34", "SUNBRINGERCOMBAT34", "LEVELUP33", "INKSHIFT33", "HOLLOWRUN33", "SUNBRINGER", "JRNY2SKY"];
 
       var ATTRS = [
         { id: "physical", ko: "물리", en: "Physical" },
@@ -2023,7 +2027,7 @@
           items: [
             { id: "l_da", t: { ko: "위험한 강습전 2기 클리어", en: "Clear Deadly Assault Phase 2" }, sub: { ko: "~1/1 05:00 · 6별까지 폴리크롬", en: "Until Jan 1 05:00 · Polychrome per star (6)" } },
             { id: "l_shiyu", t: { ko: "시유 방어전 2기 클리어", en: "Clear Shiyu Defense Phase 2" }, sub: { ko: "~1/8 05:00", en: "Until Jan 8 05:00" } },
-            { id: "l_codes", t: { ko: "활성 리딤코드 입력 (8종)", en: "Enter active redeem codes (8)" }, sub: { ko: "02 리딤코드 탭에서 확인", en: "See the 02 Codes tab" } },
+            { id: "l_codes", t: { ko: "활성 리딤코드 입력 (8종)", en: "Enter active redeem codes (8)" }, sub: { ko: "02 리딤코드 탭 · 오늘 20:30 3.5 방송 코드 예정", en: "02 Codes tab · 3.5 stream codes tonight 20:30" } },
             { id: "l_robin", t: { ko: "「특별한 손님」 로빈 무료 수령", en: "Claim free Robin (“Special Visitor”)" }, sub: { ko: "~2027-02-24 06:59", en: "Until Feb 24 06:59" } },
             { id: "l_auction", t: { ko: "「기이한 미궁: 경매왕을 향해」 참여", en: "Play “Auction Tycoon”" }, sub: { ko: "~2027-01-13 06:59", en: "Until Jan 13 06:59" } }
           ]
@@ -2278,8 +2282,11 @@
         if (el) el.innerHTML = CODE_ACTIVE.map(function (c) { return codeCardHTML(c, false); }).join("");
         if (uel) uel.innerHTML = CODE_UNCONF.map(function (c) { return codeCardHTML(c, true); }).join("");
         var ex = document.getElementById("expiredList");
-        if (ex) ex.innerHTML = CODE_EXPIRED.map(function (c) { return '<span class="expired-code">' + esc(c) + "</span>"; }).join("");
-        decorateQuotes(el); decorateQuotes(uel);
+        if (ex) ex.innerHTML = CODE_EXPIRED.map(function (c) {
+          if (typeof c === "string") return '<span class="expired-code">' + esc(c) + "</span>";
+          return '<div class="expired-row"><span class="expired-code">' + esc(c.code) + '</span><span class="expired-note">' + esc(L(c.note)) + "</span></div>";
+        }).join("");
+        decorateQuotes(el); if (uel) decorateQuotes(uel);
         updateCodeSummary();
       }
 

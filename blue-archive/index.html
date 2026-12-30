@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  블루 아카이브 업데이트 대시보드 v1.2.4 (gacha-hub/blue-archive/)
+  블루 아카이브 업데이트 대시보드 v1.2.5 (gacha-hub/blue-archive/)
   v1.2.4: QA 수정 — 키릴 문자 lookalike(Druka) 교정 · 학생 명칭 「호시노(무장)」으로 용어 통일 · #codeZero EN i18n(활성 1종 → 1 active)
   v1.2.3: 마침표 뒤 문장 새 줄 시작(.sent) — 다중 문장 텍스트에서 다음 문장이 줄 끝에 걸쳐 잘리지 않도록 문장 단위 inline-block 정렬
   v1.2.2: 괄호 (...) 통째로 다음 줄 정렬(parenNB · .paren-nb) — 모든 탭·모달·일섭 토글 텍스트의 괄호 그룹을 inline-block으로 묶어 중간 줄바꿈 방지
@@ -607,7 +607,7 @@
     <button class="notice-banner" type="button" id="noticeBanner" aria-label="공지·출처 안내 열기" data-i18n-aria="nbAria">
       <span class="notice-dot" aria-hidden="true"></span>
       <span class="notice-badge" data-i18n="nbBadge">NEW</span>
-      <span class="notice-txt" data-i18n="nbText">12/25 쿠폰 SNOWYTEAPARTY26 (~12/31) · 12/29 대결전 시로&쿠로 시작 · 1/5 안나·에리나</span>
+      <span class="notice-txt" data-i18n="nbText">12/30 쿠폰 SNOWYTEAPARTY26 · 12/31 23:59 마감 D-1 · 12/29 대결전 시로&쿠로 · 1/5 안나·에리나</span>
       <span class="notice-chev" data-i18n="nbChev">공지 ↗</span>
     </button>
 
@@ -696,7 +696,7 @@
 
     <!-- ===== TAB 02 : 쿠폰·이벤트 ===== -->
     <section class="panel-view" id="tab-1" role="tabpanel">
-      <div class="s-head"><h3 data-i18n="secCodes">쿠폰</h3><span class="s-head-meta" data-i18n="secCodesMeta">2026-12-29 기준 · 활성 1종</span></div>
+      <div class="s-head"><h3 data-i18n="secCodes">쿠폰</h3><span class="s-head-meta" data-i18n="secCodesMeta">2026-12-30 기준 · 활성 1종</span></div>
       <div class="card card-pad">
         <div class="code-status">
           <span class="code-zero" id="codeZero" data-i18n="codeZero">활성 1종</span>
@@ -808,9 +808,9 @@
       </div>
       <div class="footer-row">
         <span class="footer-src" data-i18n="footerSrc">출처: 공식 12/22 업데이트·픽업 공지 · 공식 JP 뉴스 · bluearchive.wiki · 몰루로그 · SchaleDB · Prydwen · gachafeed</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.2.4 · 공지·출처 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.2.5 · 공지·출처 ↗</button>
       </div>
-      <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2026-12-29 · 한섭·GL + 일섭 · UTC+9(KST/JST) 기준</div>
+      <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2026-12-30 · 한섭·GL + 일섭 · UTC+9(KST/JST) 기준</div>
       <div class="footer-ip" data-i18n="footerIp">비공식 팬 페이지 · © 2021 NEXON Korea Corp. & NEXON Games Co., Ltd. / © Yostar (제휴 · 후원 관계 없음)</div>
     </footer>
   </div>
@@ -846,7 +846,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmTitle">공지 · 출처 안내</h3>
-          <p class="cmodal-sub" data-i18n="nmSub">v1.2.4 · 확인 2026-12-29</p>
+          <p class="cmodal-sub" data-i18n="nmSub">v1.2.5 · 확인 2026-12-30</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
       </div>
@@ -854,7 +854,7 @@
         <div>
           <div class="nmodal-sec-title" data-i18n="nmSecNotice">최신 공지 요약</div>
           <div class="nmodal-list">
-            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow1K">쿠폰</span><span class="nmodal-v" data-i18n="nmRow1V">12/25~12/31 SNOWYTEAPARTY26 — 청휘석 300 (계정당 1회)</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow1K">쿠폰</span><span class="nmodal-v" data-i18n="nmRow1V">12/25~12/31 SNOWYTEAPARTY26 — 청휘석 300 (계정당 1회 · 12/31 23:59 마감 D-1)</span></div>
             <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow2K">진행 중</span><span class="nmodal-v" data-i18n="nmRow2V">대결전 시즌 37 시로&쿠로(시가지) 12/29 11:00 ~ 1/5 03:59</span></div>
             <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow3K">예정</span><span class="nmodal-v" data-i18n="nmRow3V">1/5 11:00 안나·에리나 픽업 + It's our Engine! (~1/19)</span></div>
             <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow4K">일섭</span><span class="nmodal-v" data-i18n="nmRow4V">12/30 11:00 리콜렉트 모집 · 총력전 히에로니무스 (~1/6)</span></div>
@@ -869,7 +869,7 @@
           <div class="nmodal-sec-title" data-i18n="nmSecScope">기준 · 범위</div>
           <div class="nmodal-list">
             <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmScopeK1">서버</span><span class="nmodal-v" data-i18n="nmScopeV1">한섭·글로벌(KR/GL) 메인 + 일섭(JP) 미래시 병기</span></div>
-            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmScopeK2">기준 시각</span><span class="nmodal-v" data-i18n="nmScopeV2">2026-12-29 조사 기준 · 일정은 UTC+9(KST/JST)</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmScopeK2">기준 시각</span><span class="nmodal-v" data-i18n="nmScopeV2">2026-12-30 조사 기준 · 일정은 UTC+9(KST/JST)</span></div>
             <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmScopeK3">표기</span><span class="nmodal-v" data-i18n="nmScopeV3">추정 · 미확인 · 공지 미게시 항목은 배지로 구분</span></div>
           </div>
         </div>
@@ -1087,7 +1087,7 @@
         srvKr: "KR/GL",
         srvJp: "JP",
         nbBadge: "NEW",
-        nbText: "Dec 25 coupon SNOWYTEAPARTY26 (to Dec 31) · Dec 29 Grand Assault Shiro & Kuro starts · Jan 5 Anna & Erina",
+        nbText: "Dec 30 coupon SNOWYTEAPARTY26 · ends Dec 31 23:59, D-1 · Dec 29 Grand Assault · Jan 5 Anna & Erina",
         nbChev: "Notice ↗",
         nbAria: "Open notice and sources",
         navAria: "Blue Archive dashboard tabs",
@@ -1114,7 +1114,7 @@
         secRules: "Recruitment rules",
         secRulesMeta: "Pity · stack",
         secCodes: "Coupons",
-        secCodesMeta: "As of Dec 29, 2026 · 1 active",
+        secCodesMeta: "As of Dec 30, 2026 · 1 active",
         codeZero: "1 active",
         codeBtn: "Open Nexon coupon page",
         codeWarnT: "How to enter · notes",
@@ -1144,16 +1144,16 @@
         linksRowSub: "15 sites (official · trackers · wiki)",
         hubLink: "← Hub",
         footerSrc: "Sources: official Dec 22 update & pickup notices · official JP news · bluearchive.wiki · mollulog · SchaleDB · Prydwen · gachafeed",
-        footerVerBtn: "v1.2.4 · Notice & sources ↗",
-        footerMeta: "Last updated: 2026-12-29 · KR/GL + JP · UTC+9 (KST/JST) basis",
+        footerVerBtn: "v1.2.5 · Notice & sources ↗",
+        footerMeta: "Last updated: 2026-12-30 · KR/GL + JP · UTC+9 (KST/JST) basis",
         footerIp: "Unofficial fan page · © 2021 NEXON Korea Corp. & NEXON Games Co., Ltd. / © Yostar (no affiliation or endorsement)",
         closeBtn: "Close",
         lbAria: "View image larger",
         nmTitle: "Notice · sources",
-        nmSub: "v1.2.4 · checked 2026-12-29",
+        nmSub: "v1.2.5 · checked 2026-12-30",
         nmSecNotice: "Latest notice summary",
         nmRow1K: "Coupon",
-        nmRow1V: "Dec 25–31 SNOWYTEAPARTY26 — 300 Pyroxene (once per account)",
+        nmRow1V: "Dec 25–31 SNOWYTEAPARTY26 — 300 Pyroxene (once per account · ends Dec 31 23:59, D-1)",
         nmRow2K: "Live",
         nmRow2V: "Grand Assault Season 37 Shiro & Kuro (Urban) Dec 29 11:00 – Jan 5 03:59",
         nmRow3K: "Next",
@@ -1167,7 +1167,7 @@
         nmScopeK1: "Servers",
         nmScopeV1: "KR/Global main + JP future",
         nmScopeK2: "Reference time",
-        nmScopeV2: "Researched 2026-12-29 · times in UTC+9 (KST/JST)",
+        nmScopeV2: "Researched 2026-12-30 · times in UTC+9 (KST/JST)",
         nmScopeK3: "Labels",
         nmScopeV3: "Estimated / unconfirmed / notice not posted items carry a badge",
         nmSecSrc: "Sources · images",
@@ -2125,7 +2125,7 @@
       ];
       var CHECK_LIMITED = {
         kr: [
-          { id: "l_coupon", t: { ko: "크리스마스 쿠폰 입력 — SNOWYTEAPARTY26", en: "Enter Christmas coupon SNOWYTEAPARTY26" }, sub: { ko: "~12/31 23:59 · 청휘석 300", en: "Until Dec 31 23:59 · 300 Pyroxene" } },
+          { id: "l_coupon", t: { ko: "크리스마스 쿠폰 입력 — SNOWYTEAPARTY26", en: "Enter Christmas coupon SNOWYTEAPARTY26" }, sub: { ko: "~12/31 23:59 (D-1) · 청휘석 300", en: "Until Dec 31 23:59 (D-1) · 300 Pyroxene" } },
           { id: "l_xmas", t: { ko: "크리스마스 접속 선물 청휘석 300 수령", en: "Claim Christmas login gift 300 Pyroxene" }, sub: { ko: "~12/31 23:59 · 우편 확인", en: "Until Dec 31 23:59 · mailbox" } },
           { id: "l_comp", t: { ko: "12/22 점검 보상 청휘석 480 수령", en: "Claim Dec 22 compensation 480 Pyroxene" }, sub: { ko: "~12/29 23:59 · 오늘 마감", en: "Until Dec 29 23:59 · ends today" } },
           { id: "l_da", t: { ko: "대결전 시즌 37 시로&쿠로 클리어", en: "Clear Grand Assault S37 Shiro & Kuro" }, sub: { ko: "~1/5 03:59 · 보상 수령 ~1/26 10:59", en: "Until Jan 5 03:59 · claim until Jan 26 10:59" } },
@@ -2566,11 +2566,11 @@
         var note = document.getElementById("codeNote");
         if (note) {
           if (server === "jp") {
-            note.textContent = t("2026-12-29 기준 gachafeed가 활성으로 보도한 코드 1종. JP 공식 공지 원문은 확인되지 않았어요(서버별 쿠폰 분리 발행). 추적 사이트는 12/31까지 유효로 표기해요. 실제 게임 내 교환은 검증하지 않았어요.",
-              "One code reported active by gachafeed as of Dec 29, 2026. No official JP notice was found (coupons are issued per server); trackers list it as valid until Dec 31. Actual in-game redemption was not verified.");
+            note.textContent = t("2026-12-30 기준 gachafeed가 활성으로 보도한 코드 1종. JP 공식 공지 원문은 확인되지 않았어요(서버별 쿠폰 분리 발행 · 별도 JP 코드 없음). 추적 사이트는 12/31 23:59 KST(일섭 JST) 마감(D-1)으로 표기해요. 실제 게임 내 교환은 검증하지 않았어요.",
+              "One code reported active by gachafeed as of Dec 30, 2026. No official JP notice was found (coupons are issued per server; no separate JP code). Trackers list it as valid until Dec 31 23:59 KST/JST (D-1). Actual in-game redemption was not verified.");
           } else {
-            note.textContent = t("2026-12-29 기준 추적 사이트에서 활성으로 보도된 코드 1종. 공식 KR·GL 공지(12-25)에서 확인했어요. 실제 게임 내 교환은 검증하지 않았어요(이미 사용한 계정·지역에 따라 실패할 수 있어요).",
-              "One code reported active by trackers as of Dec 29, 2026, confirmed by the official KR/GL notice (Dec 25). Actual in-game redemption was not verified (may fail on accounts or regions that already used it).");
+            note.textContent = t("2026-12-30 기준 활성 코드 1종 — SNOWYTEAPARTY26(청휘석 300). 공식 KR·GL 공지(12-25)에서 확인했고 12/31 23:59 KST 마감(D-1)이라 하루 안에 입력해야 해요. 실제 게임 내 교환은 검증하지 않았어요(이미 사용한 계정·지역에 따라 실패할 수 있어요).",
+              "One active code as of Dec 30, 2026 — SNOWYTEAPARTY26 (300 Pyroxene). Confirmed by the official KR/GL notice (Dec 25); it ends Dec 31 23:59 KST (D-1), so enter it within a day. Actual in-game redemption was not verified (may fail on accounts or regions that already used it).");
           }
         }
         var warn = document.getElementById("codeWarnB");

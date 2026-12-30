@@ -455,7 +455,7 @@
     </section>
 
     <section class="panel-view" id="panel-2" data-panel="2">
-      <div class="s-head"><h3 data-i18n="secEndgame">도전 · 주간 콘텐츠</h3><span class="s-head-meta" data-i18n="secEndgameMeta">12/30 04:00 KST 기준</span></div>
+      <div class="s-head"><h3 data-i18n="secEndgame">도전 · 주간 콘텐츠</h3><span class="s-head-meta" data-i18n="secEndgameMeta">12/30 10:00 KST 기준</span></div>
       <div id="endgameWrap"></div>
       <div class="info-card" id="endgameNote"></div>
     </section>
@@ -488,7 +488,7 @@
     <div class="foot-actions">
       <a class="hub-link" id="hubLink" href="../" data-i18n="hubLink">← 종합 허브</a>
     </div>
-    <div class="ver" id="verLine" data-i18n="verLine">v1.0.0 · 2026-12-30 04:00 KST 기준 · KR/GL</div>
+    <div class="ver" id="verLine" data-i18n="verLine">v1.0.1 · 2026-12-30 10:00 KST 기준 · KR/GL</div>
   </footer>
 </div>
 
@@ -497,8 +497,8 @@
     <div class="modal-head">
       <div class="mh-main">
         <span class="modal-kicker" data-i18n="noticeKicker">실버 팰리스 대시보드 · 기준 안내</span>
-        <h3 class="modal-title" id="noticeTitle" data-i18n="noticeTitle">탐정 사건 수첩 v1.0.0</h3>
-        <p class="modal-sub" data-i18n="noticeSub">2026-12-30 04:00 KST 기준 · KR/GL(한섭·글로벌)</p>
+        <h3 class="modal-title" id="noticeTitle" data-i18n="noticeTitle">탐정 사건 수첩 v1.0.1</h3>
+        <p class="modal-sub" data-i18n="noticeSub">2026-12-30 10:00 KST 기준 · KR/GL(한섭·글로벌)</p>
       </div>
       <button class="modal-x" type="button" id="closeNoticeX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
     </div>
@@ -1315,10 +1315,10 @@
     { code: "SILVERGIFT", reward: { ko: "온스 ×20,000 · 『만물 연구』 확장편 ×2 · 재연의 도금 책갈피 ×2", en: "Ounces ×20,000 · The Science of All Things: Expanded ×2 · Gilded Bookmark of Simulation ×2" }, note: { ko: "출시일 코드. 커뮤니티 제보로 작동 확인, 만료일 미공지 [미검증].", en: "Launch-day code. Community-reported working; no expiry announced [not independently tested]." } }
   ];
   var CODES_UNVERIFIED = [
-    { code: "JPOOH", badge: { ko: "제보 엇갈림", en: "Conflicting reports" }, reward: { ko: "온스 ×20,000 · 『만물 연구』 확장편 ×2 · 재연의 도금 책갈피 ×2", en: "Ounces ×20,000 · The Science of All Things: Expanded ×2 · Gilded Bookmark of Simulation ×2" }, note: { ko: "12/20 사용 확인됐지만 12/22~23 이후 여러 추적 사이트가 만료로 표시. 일부 목록은 아직 작동으로 표기해 활성으로 세지 않음 [미확인].", en: "Worked Dec 20, but several trackers marked it expired after Dec 22–23 while others still list it. Not counted as active [unverified]." } },
-    { code: "SILVERPALACESPB", badge: { ko: "지역 제한설", en: "Region-limited?" }, reward: { ko: "온스 ×20,000 · 『만물 연구』 확장편 ×3 · 재연의 도금 책갈피 ×3 (추적 사이트 표기)", en: "Ounces ×20,000 · Expanded ×3 · Gilded Bookmark ×3 (per trackers)" }, note: { ko: "미주 서버 제한이라는 제보와 만료 표기가 섞임. 12/20 사용 확인 사례 있음. 활성으로 세지 않음 [미확인].", en: "Reports mix an Americas-server restriction with expiry listings; worked Dec 20. Not counted as active [unverified]." } }
   ];
   var CODES_EXPIRED = [
+    { code: "JPOOH", reward: { ko: "온스 ×20,000 · 『만물 연구』 확장편 ×2 · 재연의 도금 책갈피 ×2", en: "Ounces ×20,000 · The Science of All Things: Expanded ×2 · Gilded Bookmark of Simulation ×2" }, end: { ko: "다수 추적기 만료 · 게임 내 무효 제보 (12/22~23 이후)", en: "Marked expired by most trackers · reported invalid in game (after Dec 22–23)" } },
+    { code: "SILVERPALACESPB", reward: { ko: "온스 ×20,000 · 『만물 연구』 확장편 ×3 · 재연의 도금 책갈피 ×3 (추적 사이트 표기)", en: "Ounces ×20,000 · Expanded ×3 · Gilded Bookmark ×3 (per trackers)" }, end: { ko: "다수 추적기 만료 · 12/23 작동 중단 표기 (초기 지역 제한설)", en: "Marked expired by most trackers · stopped working Dec 23 (early region-limit reports)" } },
     { code: "SILVERPALACE1214", reward: { ko: "리액터 결정 ×1,600 · 온스 ×30,000 · 『만물 연구』 입문편 ×40 · 음모의 종이 책갈피 ×40 등 9종", en: "Reactor Crystal ×1,600 · Ounces ×30,000 · The Science of All Things: Volume I ×40 · Paper Bookmark of Conspiracy ×40 and more" }, end: { ko: "2026-12-22 00:59 KST 만료 (UTC+8 12/21 23:59)", en: "Expired Dec 22, 2026 00:59 UTC+9 (Dec 21 23:59 UTC+8)" } }
   ];
 
@@ -1350,7 +1350,7 @@
     tab0: "Banners", tab1: "Codes", tab2: "Challenges", tab3: "Events·Check", tab4: "Schedule·Links",
     secActive: "Live Repertoires & Monologues", secUpcoming: "Next up & version preview", secUpcomingMeta: "Jan 4 → Jan 25",
     secRules: "Revelation rules at a glance", rulesMeta: "100 / 80 · soft pity 66", rulesBtn: "Pity & carry-over rules →",
-    secCodes: "Redeem codes available now", secEndgame: "Challenges & weekly content", secEndgameMeta: "As of Dec 30 04:00 UTC+9",
+    secCodes: "Redeem codes available now", secEndgame: "Challenges & weekly content", secEndgameMeta: "As of Dec 30 10:00 UTC+9",
     secEvents: "Rewards & events", secEventsMeta: "Timed and permanent",
     secCheck: "Daily & weekly routine", secCheckMeta: "Resets 05:00 UTC+9",
     secCalc: "Pull calculator", secCalcMeta: "Pity 100 · Motive 80",
@@ -1359,10 +1359,10 @@
     secLinks: "Official · community · wiki", secLinksMeta: "Opens in a new tab",
     ipNote: "Unofficial fan page, not affiliated with or endorsed by Elementa. © Elementa. All rights reserved. Silver Palace is a trademark of Elementa.",
     hubLink: "← Main Hub",
-    noticeKicker: "Silver Palace Dashboard · Basis", noticeTitle: "Detective Casebook v1.0.0", noticeSub: "As of Dec 30, 2026 04:00 UTC+9 · KR/GL scope",
+    noticeKicker: "Silver Palace Dashboard · Basis", noticeTitle: "Detective Casebook v1.0.1", noticeSub: "As of Dec 30, 2026 10:00 UTC+9 · KR/GL scope",
     noticeFoot: "Sources: official notices, official banners, and cross-checked trackers",
     closeBtn: "Close",
-    verLine: "v1.0.0 · As of Dec 30, 2026 04:00 UTC+9 · KR/GL",
+    verLine: "v1.0.1 · As of Dec 30, 2026 10:00 UTC+9 · KR/GL",
     lightboxAria: "View banner enlarged"
   };
   var I18N_KO = {
@@ -1377,7 +1377,7 @@
     tab0: "수사·픽업", tab1: "리딤코드", tab2: "도전·콘텐츠", tab3: "이벤트·체크", tab4: "일정·링크",
     secActive: "진행 중 공연 · 독백", secUpcoming: "다음 차례 · 버전 예고", secUpcomingMeta: "1/4 → 1/25",
     secRules: "개막 규칙 한눈에", rulesMeta: "100 / 80 · 66 소프트 피티", rulesBtn: "천장 · 이월 규칙 설명 →",
-    secCodes: "지금 쓸 수 있는 리딤코드", secEndgame: "도전 · 주간 콘텐츠", secEndgameMeta: "12/30 04:00 KST 기준",
+    secCodes: "지금 쓸 수 있는 리딤코드", secEndgame: "도전 · 주간 콘텐츠", secEndgameMeta: "12/30 10:00 KST 기준",
     secEvents: "보상 · 이벤트", secEventsMeta: "기간 한정과 상시",
     secCheck: "일일 · 주간 루틴", secCheckMeta: "05:00 KST 초기화",
     secCalc: "뽑기 계산기", secCalcMeta: "천장 100 · 모티브 80",
@@ -1386,10 +1386,10 @@
     secLinks: "공식 · 커뮤니티 · 위키", secLinksMeta: "새 창으로 열기",
     ipNote: "비공식 팬 페이지이며 Elementa와 제휴·후원 관계가 없습니다. © Elementa. All rights reserved. Silver Palace는 Elementa의 상표입니다.",
     hubLink: "← 종합 허브",
-    noticeKicker: "실버 팰리스 대시보드 · 기준 안내", noticeTitle: "탐정 사건 수첩 v1.0.0", noticeSub: "2026-12-30 04:00 KST 기준 · KR/GL(한섭·글로벌)",
+    noticeKicker: "실버 팰리스 대시보드 · 기준 안내", noticeTitle: "탐정 사건 수첩 v1.0.1", noticeSub: "2026-12-30 10:00 KST 기준 · KR/GL(한섭·글로벌)",
     noticeFoot: "출처: 공식 공지·공식 배너·추적 사이트 교차 확인",
     closeBtn: "닫기",
-    verLine: "v1.0.0 · 2026-12-30 04:00 KST 기준 · KR/GL",
+    verLine: "v1.0.1 · 2026-12-30 10:00 KST 기준 · KR/GL",
     lightboxAria: "배너 크게 보기"
   };
   function applyStaticI18n() {
@@ -1539,23 +1539,25 @@
         '<p class="code-note">' + sentHTML(L(c.note)) + '</p></article>';
     }).join("");
 
-    html += '<div class="s-head" style="margin-top:12px"><h3>' + esc(t("미확인 · 제보 엇갈림", "Unverified & conflicting")) + '</h3><span class="s-head-meta">' + esc(t("활성 코드에 미포함", "Not counted as active")) + '</span></div>';
-    html += CODES_UNVERIFIED.map(function (c) {
-      return '<article class="code-card unverified"><div class="code-row"><span class="code-text">' + esc(c.code) + '</span><span class="mini-bdg warn">' + esc(L(c.badge)) + '</span></div>' +
-        '<p class="code-reward">' + esc(L(c.reward)) + '</p><p class="code-note">' + sentHTML(L(c.note)) + '</p></article>';
-    }).join("");
+    if (CODES_UNVERIFIED.length) {
+      html += '<div class="s-head" style="margin-top:12px"><h3>' + esc(t("미확인 · 제보 엇갈림", "Unverified & conflicting")) + '</h3><span class="s-head-meta">' + esc(t("활성 코드에 미포함", "Not counted as active")) + '</span></div>';
+      html += CODES_UNVERIFIED.map(function (c) {
+        return '<article class="code-card unverified"><div class="code-row"><span class="code-text">' + esc(c.code) + '</span><span class="mini-bdg warn">' + esc(L(c.badge)) + '</span></div>' +
+          '<p class="code-reward">' + esc(L(c.reward)) + '</p><p class="code-note">' + sentHTML(L(c.note)) + '</p></article>';
+      }).join("");
+    }
 
     html += '<div class="s-head" style="margin-top:12px"><h3>' + esc(t("다음 코드 일정", "Next code window")) + '</h3><span class="s-head-meta">' + esc(t("1/25 전 [추정]", "Before Jan 25 [est.]")) + '</span></div>' +
       '<div class="info-card"><p>' + sentHTML(t("1.1 「지난날의 소망과 첫눈」 프리뷰 방송은 1/25 전후로 예상 [추정]. 방송 중 공개된 코드는 보통 며칠 안에 만료되므로 방송 직후 입력해야 함.", "The 1.1 Of Bygone Dreams and First Snow preview is expected around Jan 25 [est.]. Broadcast codes usually expire within days, so enter them right away.")) + '</p></div>';
 
-    html += '<details class="expired-fold"><summary><span>' + esc(t("만료된 코드 1개 펼치기", "Show 1 expired code")) + '</span></summary><div class="expired-body">' +
+    html += '<details class="expired-fold"><summary><span>' + esc(t("만료된 코드 " + CODES_EXPIRED.length + "개 펼치기", "Show " + CODES_EXPIRED.length + " expired codes")) + '</span></summary><div class="expired-body">' +
       CODES_EXPIRED.map(function (c) {
         return '<div class="expired-item"><span class="expired-code">' + esc(c.code) + '</span><span class="expired-meta">' + esc(L(c.end)) + ' · ' + esc(L(c.reward)) + '</span></div>';
       }).join("") + '</div></details>';
     wrap.innerHTML = html;
 
     var cm = document.getElementById("codesMeta");
-    if (cm) cm.textContent = t("활성 5 · 미확인 2 · 만료 1", "5 active · 2 unverified · 1 expired");
+    if (cm) cm.textContent = t("활성 5 · 만료 3", "5 active · 3 expired");
 
     var help = document.getElementById("codeHelp");
     if (help) {
@@ -1785,14 +1787,14 @@
         '<p>' + sentHTML(t("1.0 「잿더미 신데렐라」 · 2026-12-14 12:00 ~ 2027-01-25 06:59 KST. 1/4 12:59:59 KST까지 신데렐라 · 그녀의 마음, 용광로 · Twitch Drops가 진행 중이고, 1/4 붉은 장미 · 장미 전쟁, 1/25 분젠 · 소망 없는 귀로가 이어짐. 현재 패치 v1.0.1.21(12/24).", "V1.0 “Burned to Cinders” · Dec 14, 2026 12:00 – Jan 25, 2027 06:59 UTC+9. Until Jan 4 12:59:59 UTC+9 Cinderella, Her Heart the Flames Within, and Twitch Drops are live; Red Rose and Wars of the Roses follow Jan 4, then Bunsen and Neither Longing nor Belonging on Jan 25. Current patch v1.0.1.21 (Dec 24).")) + '</p></div>' +
       '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("이번 기준 핵심 숫자", "Key numbers at this snapshot")) + '</div>' +
         '<dl class="m-kv">' +
-          '<dt>' + esc(t("활성 코드", "Active codes")) + '</dt><dd>' + esc(t("5종 (제보 기준) · 미확인 2 · 만료 1", "5 reported · 2 unverified · 1 expired")) + '</dd>' +
+          '<dt>' + esc(t("활성 코드", "Active codes")) + '</dt><dd>' + esc(t("5종 (제보 기준) · 만료 3", "5 reported · 3 expired")) + '</dd>' +
           '<dt>' + esc(t("한정 천장", "Limited pity")) + '</dt><dd>' + esc(t("캐릭터 100회 · 모티브 80회 · 이월", "Character 100 · Motive 80 · carries over")) + '</dd>' +
           '<dt>' + esc(t("다음 마감", "Next deadline")) + '</dt><dd>' + esc(t("1/4 12:59:59 KST 신데렐라 종료", "Jan 4 12:59:59 UTC+9 Cinderella ends")) + '</dd>' +
           '<dt>' + esc(t("1.1 시작", "V1.1 starts")) + '</dt><dd>' + esc(t("2027-01-25 06:59 KST 점검 · 분젠", "Jan 25, 2027 06:59 UTC+9 maintenance · Bunsen")) + '</dd>' +
           '<dt>' + esc(t("무료 보상", "Free rewards")) + '</dt><dd>' + esc(t("5★ 선택권 2종 · 탄환 30발 · 별을 줍는 밤", "Two 5★ selectors · 30 Shots · Starlight Gleaming")) + '</dd>' +
         '</dl></div>' +
       '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("기준 · 범위", "Scope & basis")) + '</div>' +
-        '<p>' + sentHTML(t("KR/GL(한섭·글로벌) 기준. 공식 공지는 서버 시간(UTC+8) 기준이므로 KST UTC+9로 +1시간 환산했고, 일일 초기화는 서버 04:00 = KST 05:00. 기준 시각은 2026-12-30 04:00 KST.", "KR/GL scope. Official notices use server time (UTC+8), converted here to UTC+9 (+1h). Daily reset is 04:00 server = 05:00 UTC+9. Snapshot time: Dec 30, 2026 04:00 UTC+9.")) + '</p></div>' +
+        '<p>' + sentHTML(t("KR/GL(한섭·글로벌) 기준. 공식 공지는 서버 시간(UTC+8) 기준이므로 KST UTC+9로 +1시간 환산했고, 일일 초기화는 서버 04:00 = KST 05:00. 기준 시각은 2026-12-30 10:00 KST.", "KR/GL scope. Official notices use server time (UTC+8), converted here to UTC+9 (+1h). Daily reset is 04:00 server = 05:00 UTC+9. Snapshot time: Dec 30, 2026 10:00 UTC+9.")) + '</p></div>' +
       '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("출처 · 이미지", "Sources & images")) + '</div>' +
         '<p>' + sentHTML(t("공식: 실버 팰리스 공식 뉴스·개막 규칙 공지(172·174·176·178·180), 배너 공지(258·294), 스튜디오 편지(378), 패치 노트(390), 버전 일정표(210). 교차 확인: Tooltip.GG, SilverPalace.life, Game8, The Games Wiki, Prydwen, silvernia.dev.", "Official: Silver Palace news and Revelation rule notices (172/174/176/178/180), banner notices (258/294), studio letter (378), patch notes (390), version calendar (210). Cross-checked with Tooltip.GG, SilverPalace.life, Game8, The Games Wiki, Prydwen, silvernia.dev.")) + '</p>' +
         '<p>' + sentHTML(t("배너: Elementa 공식 론칭 안내 이미지(공식 홈 KR/EN)에서 KR/EN 배너 카드를 추출해 960px·q82로 최적화. 분젠 초상은 공식 캐릭터 소개 이미지 기반 합성. 모든 이미지를 직접 눈으로 검수함.", "Banners: KR/EN banner cards cropped from Elementa's official launch overview images (official KR/EN site) and optimized to 960px q82. Bunsen uses a composite of the official character portrait. Every image was visually checked.")) + '</p>' +
@@ -1809,7 +1811,7 @@
     var box = document.getElementById("summaryRows");
     if (!box) return;
     box.innerHTML =
-      '<button class="s-row" type="button" data-goto-tab="1"><span class="sr-main"><span class="sr-title">' + esc(t("리딤코드", "Redeem codes")) + '</span><span class="sr-sub">' + esc(t("활성 5 · 미확인 2 · 만료 1", "5 active · 2 unverified · 1 expired")) + '</span></span><span class="sr-val">5</span><span class="sr-arrow">›</span></button>' +
+      '<button class="s-row" type="button" data-goto-tab="1"><span class="sr-main"><span class="sr-title">' + esc(t("리딤코드", "Redeem codes")) + '</span><span class="sr-sub">' + esc(t("활성 5 · 만료 3", "5 active · 3 expired")) + '</span></span><span class="sr-val">5</span><span class="sr-arrow">›</span></button>' +
       '<button class="s-row" type="button" data-goto-tab="2"><span class="sr-main"><span class="sr-title">' + esc(t("가상 실험 · 힐베르트 호텔", "Thought Experiment · Hilbert's Hotel")) + '</span><span class="sr-sub">' + esc(t("장기 과제 1,600결정 · 호텔 주 50결정", "Ongoing Project 1,600 Crystals · Hotel 50/week")) + '</span></span><span class="sr-val">1,600</span><span class="sr-arrow">›</span></button>' +
       '<button class="s-row" type="button" data-goto-tab="3"><span class="sr-main"><span class="sr-title">' + esc(t("스튜디오 편지 보상", "Studio letter rewards")) + '</span><span class="sr-sub">' + esc(t("탄환 30발 · 5★ 선택권 2종", "30 Shots · two 5★ selectors")) + '</span></span><span class="sr-val">30</span><span class="sr-arrow">›</span></button>';
     decorate(box);

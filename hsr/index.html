@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  붕괴: 스타레일 업데이트 대시보드 v1.0.2 (gacha-hub/hsr/)
+  붕괴: 스타레일 업데이트 대시보드 v1.0.3 (gacha-hub/hsr/)
   - 세계관 제목: 개척 운행 일지 / Trailblaze Log
   - 테마: 은하열차(아스트랄 익스프레스) — 스타라이트 크림 · 코스믹 미드나잇 · 익스프레스 골드 · 네뷸라 인디고 · 7속성 컬러 칩
   - 심플 모드(기본): 1줄 히어로 · 다음 마감 D 배지 카드 · 컴팩트 배너 + 설명 → · 하단 요약 행 3개 (전체 모드·요약 행·모달에 100% 정보 보존)
@@ -596,7 +596,7 @@
     <button class="notice-banner" type="button" id="noticeBanner" aria-label="공지·출처 안내 열기">
       <span class="notice-dot" aria-hidden="true"></span>
       <span class="notice-badge" data-i18n="nbBadge">NEW</span>
-      <span class="notice-txt" data-i18n="nbText">12/24 신규 리딤코드 5A5VAMGNBAV3 · 종말의 환영 새 회차 진행 중 · 1/13 후반 어벤츄린·웨이브</span>
+      <span class="notice-txt" data-i18n="nbText">12/30 활성 리딤코드 9종 정비 · STARRAILZZZERO 오늘 23:59 만료 유력 · 1/13 후반 어벤츄린·웨이브</span>
       <span class="notice-chev" data-i18n="nbChev">공지 ↗</span>
     </button>
 
@@ -634,7 +634,7 @@
       </div>
 
       <button class="s-row s-only" type="button" id="sumCodesRow" data-goto-tab="1">
-        <span class="sr-main"><span class="sr-title" data-i18n="sumCodesTitle">사용 가능한 리딤코드</span><span class="sr-sub" data-i18n="sumCodesSub">활성 9종 · 신규 2종 · 미확인 1종 분리</span></span>
+        <span class="sr-main"><span class="sr-title" data-i18n="sumCodesTitle">사용 가능한 리딤코드</span><span class="sr-sub" data-i18n="sumCodesSub">활성 9종 · 오늘 23:59 만료 유력 1종 · 미확인 1종 분리</span></span>
         <span class="sr-val"><span id="sumCodesVal" data-i18n="sumCodesVal">9</span> <span class="sr-arrow" aria-hidden="true">→</span></span>
       </button>
 
@@ -660,14 +660,14 @@
 
     <!-- ===== TAB 02 : 리딤코드 ===== -->
     <section class="panel-view" id="tab-1" role="tabpanel">
-      <div class="s-head"><h3 data-i18n="secCodes">리딤코드</h3><span class="s-head-meta" data-i18n="secCodesMeta">2026-12-29 밤 재검증 · 활성 9종</span></div>
+      <div class="s-head"><h3 data-i18n="secCodes">리딤코드</h3><span class="s-head-meta" data-i18n="secCodesMeta">2026-12-30 재검증 · 활성 9종</span></div>
       <div class="card card-pad">
         <div class="code-status">
           <span class="code-zero" id="codeZero" data-i18n="codeZero">활성 9종</span>
-          <span class="code-pill hot" data-i18n="codePillHot">신규 2종 (12/23~24)</span>
+          <span class="code-pill hot" data-i18n="codePillHot">오늘 23:59 만료 유력 1종</span>
           <span class="code-pill" id="codeDonePill">입력 완료 0 / 9</span>
         </div>
-        <p class="cmodal-note" data-i18n="codeNote">2026-12-29 22:40 KST 기준으로 추적 사이트(gacha.gg · gachacalculator · Game8 · HoyoBuild)를 다시 대조했어요. 신규 STARRAILZZZERO(12/23)·5A5VAMGNBAV3(12/24)를 반영했고, 4.8 방송 코드 3종과 7B4VU9SSYEVT·AEONAHA·NS4DU8AAGXBP은 만료로 분류했어요. 실제 게임 내 교환은 검증하지 않았어요(이미 사용했거나 우편 임무 미완료면 실패).</p>
+        <p class="cmodal-note" data-i18n="codeNote">2026-12-30 10:00 KST 기준으로 추적 사이트(gachafeed 09:09 · METAMMO 09:47 · gacha.gg·game.guide 12-29 · gachage 12-30)를 다시 대조했어요. 활성 9종은 그대로이며, STARRAILZZZERO는 연계 이벤트(「내가 추천하는 은하 관광 코스」)가 오늘(12/30) 23:59 KST에 끝나 만료가 유력하니 오늘 안에 입력하는 것이 좋아요. 4.8 방송 코드 3종과 7B4VU9SSYEVT·AEONAHA·NS4DU8AAGXBP은 만료로 분류했어요. 실제 게임 내 교환은 검증하지 않았어요(이미 사용했거나 우편 임무 미완료면 실패).</p>
         <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
           <a class="btn-link" id="redeemLink" href="https://hsr.hoyoverse.com/gift" target="_blank" rel="noopener"><span data-i18n="codeBtn">공식 리딤 페이지 열기</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
         </div>
@@ -681,7 +681,7 @@
 
       <div class="s-head" style="margin-top:16px"><h3 data-i18n="secUnconfCodes">미확인 1종</h3><span class="s-head-meta" data-i18n="secUnconfMeta">활성 합계 제외</span></div>
       <div class="code-list" id="codeUnconfList"></div>
-      <p class="cmodal-note" data-i18n="unconfNote">CTK5DRQVT48F는 gacha.gg·Game8 추적 목록이 12/23 추가 코드로 활성에 넣고 있지만 보상이 공개되지 않았고 오래된 코드일 수 있다는 표시가 있어요. 활성 9종 합계와 분리해 시도해 볼 수 있는 코드로 따로 뒀어요.</p>
+      <p class="cmodal-note" data-i18n="unconfNote">CTK5DRQVT48F는 gachafeed·METAMMO·gacha.gg·gachage가 12/30 점검에서 활성으로 표시하고 있지만 보상은 아직 공개되지 않았어요. 활성 9종 합계와 분리해 시도해 볼 수 있는 코드로 따로 뒀어요.</p>
 
       <details class="expired-box">
         <summary data-i18n="expiredTitle">이미 만료된 코드 보기</summary>
@@ -782,9 +782,9 @@
       </div>
       <div class="footer-row">
         <span class="footer-src" data-i18n="footerSrc">출처: 공식 4.8 업데이트 안내 · 공식 이벤트 워프 공지 · 공식 캐릭터 프리뷰 · HoYoLAB · gacha.gg · Tooltip.gg · pickupcal · Prydwen</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.0.2 · 공지·출처 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.0.3 · 공지·출처 ↗</button>
       </div>
-      <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2026-12-29 22:55 · 서버 시간(UTC+8) 공지 → UTC+9 환산</div>
+      <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2026-12-30 10:00 · 서버 시간(UTC+8) 공지 → UTC+9 환산</div>
       <div class="footer-ip" data-i18n="footerIp">비공식 팬 페이지 · © COGNOSPHERE. All rights reserved. Honkai: Star Rail is a trademark of HoYoverse. (제휴 · 후원 관계 없음)</div>
     </footer>
   </div>
@@ -802,7 +802,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmTitle">공지 · 출처 안내</h3>
-          <p class="cmodal-sub" data-i18n="nmSub">v1.0.2 · 확인 2026-12-29 22:40 KST</p>
+          <p class="cmodal-sub" data-i18n="nmSub">v1.0.3 · 확인 2026-12-30 10:00 KST</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
       </div>
@@ -810,11 +810,11 @@
         <div>
           <div class="nmodal-sec-title" data-i18n="nmSecNotice">최신 공지 요약</div>
           <div class="nmodal-list">
-            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow1K">NEW</span><span class="nmodal-v" data-i18n="nmRow1V">12/23·12/24 신규 리딤코드 STARRAILZZZERO · 5A5VAMGNBAV3 (만료일 미공지)</span></div>
-            <div class="nmodal-row"><span class="nmodal-k">D-13</span><span class="nmodal-v" data-i18n="nmRow2V">1/11 04:59 허구 이야기 「허구의 이치화」 종료 → 05:00 「붓끝의 풍경」 시작</span></div>
-            <div class="nmodal-row"><span class="nmodal-k">D-15</span><span class="nmodal-v" data-i18n="nmRow3V">1/13 12:59 로빈·서머레토 복각 종료 → 13:00 어벤츄린·웨이브 「넘실대는 금빛 파도」 시작</span></div>
-            <div class="nmodal-row"><span class="nmodal-k">D-27</span><span class="nmodal-v" data-i18n="nmRow4V">1/25 04:59 혼돈의 기억 「칠흑의 잔음」 종료 → 05:00 「전생의 연화」 시작</span></div>
-            <div class="nmodal-row"><span class="nmodal-k">D-34</span><span class="nmodal-v" data-i18n="nmRow5V">2/1 04:59 4.8 이벤트 워프·주요 이벤트 종료 · 07:00 4.8 버전 종료 (5.0 정보 미발표)</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow1K">NEW</span><span class="nmodal-v" data-i18n="nmRow1V">12/30 STARRAILZZZERO 오늘 23:59 KST 만료 유력 · 활성 리딤코드 9종</span></div>
+            <div class="nmodal-row"><span class="nmodal-k">D-12</span><span class="nmodal-v" data-i18n="nmRow2V">1/11 04:59 허구 이야기 「허구의 이치화」 종료 → 05:00 「붓끝의 풍경」 시작</span></div>
+            <div class="nmodal-row"><span class="nmodal-k">D-14</span><span class="nmodal-v" data-i18n="nmRow3V">1/13 12:59 로빈·서머레토 복각 종료 → 13:00 어벤츄린·웨이브 「넘실대는 금빛 파도」 시작</span></div>
+            <div class="nmodal-row"><span class="nmodal-k">D-26</span><span class="nmodal-v" data-i18n="nmRow4V">1/25 04:59 혼돈의 기억 「칠흑의 잔음」 종료 → 05:00 「전생의 연화」 시작</span></div>
+            <div class="nmodal-row"><span class="nmodal-k">D-33</span><span class="nmodal-v" data-i18n="nmRow5V">2/1 04:59 4.8 이벤트 워프·주요 이벤트 종료 · 07:00 4.8 버전 종료 (5.0 정보 미발표)</span></div>
           </div>
           <div class="cmodal-links">
             <a class="cmodal-link primary" href="https://hsr.hoyoverse.com/ko-kr/news/168353" target="_blank" rel="noopener" data-i18n="nmLink1">4.8 업데이트 안내 ↗</a>
@@ -826,7 +826,7 @@
           <div class="nmodal-sec-title" data-i18n="nmSecScope">기준 · 범위</div>
           <div class="nmodal-list">
             <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmScopeK1">서버</span><span class="nmodal-v" data-i18n="nmScopeV1">한국(아시아) 서버 · 공식 공지 시각은 서버 시간(UTC+8)이라 KST(UTC+9)로 +1시간 환산해 표기</span></div>
-            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmScopeK2">기준 시각</span><span class="nmodal-v" data-i18n="nmScopeV2">2026-12-29 22:40 KST · 리딤코드는 이 시각 추적 사이트 대조 결과</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmScopeK2">기준 시각</span><span class="nmodal-v" data-i18n="nmScopeV2">2026-12-30 10:00 KST · 리딤코드는 이 시각 추적 사이트 대조 결과</span></div>
             <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmScopeK3">표기</span><span class="nmodal-v" data-i18n="nmScopeV3">공식 · 추적 · 추정 · 미확인 배지로 구분, 리딤코드 실제 교환은 미검증</span></div>
           </div>
         </div>
@@ -1277,7 +1277,7 @@
         viewSimple: "Simple",
         viewFull: "Full",
         nbBadge: "NEW",
-        nbText: "New code 5A5VAMGNBAV3 (Dec 24) · new Apocalyptic Shadow cycle live · Aventurine • Waveflair Jan 13",
+        nbText: "Dec 30 redeem codes settled at 9 active · STARRAILZZZERO likely ends today 23:59 · Aventurine • Waveflair Jan 13",
         nbChev: "Notice ↗",
         seasonPill: "4.8 “Traveler from the Film Reel” · server time (UTC+8) shown in UTC+9",
         heroTitle: "Trailblaze Log",
@@ -1295,7 +1295,7 @@
         secUpcoming: "Opening Jan 13 13:00",
         secUpcomingMeta: "D-day auto",
         sumCodesTitle: "Redeem codes available",
-        sumCodesSub: "9 active · 2 new · 1 unconfirmed kept apart",
+        sumCodesSub: "9 active · 1 likely ends today 23:59 · 1 unconfirmed kept apart",
         sumCodesVal: "9",
         sumEndgameTitle: "Memory of Chaos · Pure Fiction · Apocalyptic Shadow",
         sumEndgameSub: "Current rotation · next reset",
@@ -1305,16 +1305,16 @@
         secRulesMeta: "Pity · 50/50 · LC 75/25 · shared pity",
         ruleNote: "Based on the official Event Warp notices. Rates and pity follow the 4.8 notices; results vary by your own warp history.",
         secCodes: "Redeem codes",
-        secCodesMeta: "Re-checked Dec 29 night · 9 active",
+        secCodesMeta: "Re-checked Dec 30 · 9 active",
         codeZero: "9 active",
-        codePillHot: "2 new (Dec 23–24)",
-        codeNote: "Re-checked at 22:40 KST on Dec 29, 2026 against trackers (gacha.gg · gachacalculator · Game8 · HoyoBuild). Added STARRAILZZZERO (Dec 23) and 5A5VAMGNBAV3 (Dec 24); the three 4.8 stream codes plus 7B4VU9SSYEVT, AEONAHA and NS4DU8AAGXBP are classed as expired. In-game redemption was not verified (it fails if already used or if the mail quest is not cleared).",
+        codePillHot: "1 likely ends today 23:59",
+        codeNote: "Matched against trackers at 10:00 KST on Dec 30, 2026 (gachafeed 09:09 · METAMMO 09:47 · gacha.gg and game.guide Dec 29 · gachage Dec 30). The 9 active codes are unchanged; STARRAILZZZERO is likely to end today (Dec 30) 23:59 KST when its linked event (the galaxy tour web event) closes, so enter it today. The three 4.8 stream codes plus 7B4VU9SSYEVT, AEONAHA and NS4DU8AAGXBP are classed as expired. In-game redemption was not verified (it fails if already used or if the mail quest is not cleared).",
         codeBtn: "Open official redemption page",
         codeWarnT: "How to enter · notes",
         codeWarnB: "In game: Phone Menu → ··· beside the profile → Redeem Code (on iOS use the official redemption page, pick server and character). Tap a code to select it — long-press to copy, then enter it. Codes are case-sensitive, once per account, and require clearing the Trailblaze Mission “A Moment of Peace” to unlock in-game mail.",
         secUnconfCodes: "Unconfirmed (1)",
         secUnconfMeta: "Excluded from the active count",
-        unconfNote: "CTK5DRQVT48F is listed as an active Dec 23 code by gacha.gg and Game8 trackers, but its rewards are not published and it may be an older code. It is kept apart from the 9 active codes as one you can still try.",
+        unconfNote: "CTK5DRQVT48F is marked active in the Dec 30 checks of gachafeed, METAMMO, gacha.gg and gachage, but its rewards are still unpublished. It is kept apart from the 9 active codes as one you can still try.",
         expiredTitle: "Show expired codes",
         expiredNote: "Codes that trackers class as expired. The three 4.8 preview stream codes expired Dec 14, and 7B4VU9SSYEVT, AEONAHA and NS4DU8AAGXBP expired Dec 23–25. Codes past their end date or dropped from the active list mostly no longer work.",
         secMoc: "Memory of Chaos",
@@ -1348,16 +1348,16 @@
         linksRowSub: "18 sites (official · trackers · wiki)",
         hubLink: "← Hub",
         footerSrc: "Sources: official 4.8 update details · official Event Warp notice · official Character Previews · HoYoLAB · gacha.gg · Tooltip.gg · pickupcal · Prydwen",
-        footerVerBtn: "v1.0.2 · Notice & sources ↗",
-        footerMeta: "Last updated: 2026-12-29 22:55 · server-time (UTC+8) notices converted to UTC+9",
+        footerVerBtn: "v1.0.3 · Notice & sources ↗",
+        footerMeta: "Last updated: 2026-12-30 10:00 · server-time (UTC+8) notices converted to UTC+9",
         footerIp: "Unofficial fan page · © COGNOSPHERE. All rights reserved. Honkai: Star Rail is a trademark of HoYoverse. (no affiliation or endorsement)",
         closeBtn: "Close",
         lbAria: "View image larger",
         nmTitle: "Notice · sources",
-        nmSub: "v1.0.2 · checked 2026-12-29 22:40 KST",
+        nmSub: "v1.0.3 · checked 2026-12-30 10:00 KST",
         nmSecNotice: "Latest notice summary",
         nmRow1K: "NEW",
-        nmRow1V: "New redeem codes STARRAILZZZERO (Dec 23) · 5A5VAMGNBAV3 (Dec 24) — no end date announced",
+        nmRow1V: "STARRAILZZZERO likely ends today Dec 30 23:59 KST · 9 active redeem codes",
         nmRow2V: "Jan 11 04:59 Pure Fiction “Fiction Made Truth” ends → 05:00 “Painted Mortal Realm” starts",
         nmRow3V: "Jan 13 12:59 Robin • Summeretto rerun ends → 13:00 Aventurine • Waveflair “Over the Gilded Tides” starts",
         nmRow4V: "Jan 25 04:59 Memory of Chaos “Echo of Darkness” ends → 05:00 “Lotus of Afterlife” starts",
@@ -1369,7 +1369,7 @@
         nmScopeK1: "Server",
         nmScopeV1: "Korea (Asia) server · official notices use server time (UTC+8), so KST (UTC+9) times are +1 hour",
         nmScopeK2: "Reference time",
-        nmScopeV2: "2026-12-29 22:40 KST · redeem codes matched against trackers at that time",
+        nmScopeV2: "2026-12-30 10:00 KST · redeem codes matched against trackers at that time",
         nmScopeK3: "Labels",
         nmScopeV3: "Official / tracker / estimated / unconfirmed badges · in-game redemption not verified",
         nmSecSrc: "Sources · images",
@@ -1809,7 +1809,7 @@
 
       var CODE_ACTIVE = [
         { code: "5A5VAMGNBAV3", reward: { ko: "성옥×50 · 신용 포인트×10,000", en: "50 Stellar Jade · 10,000 Credits" }, note: { ko: "신규 (12/24) · 공식 리딤코드 · 만료일 미공지 — 조기 종료될 수 있음", en: "New (Dec 24) · official redeem code · no end date announced — may end early" }, isNew: true, newLabel: { ko: "신규 12/24", en: "NEW Dec 24" } },
-        { code: "STARRAILZZZERO", reward: { ko: "여행 가이드×3 · ≪복슬복슬호≫ 다기능 응원봉×2", en: "3 Traveler's Guide · 2 The Fluffy Multi-Functional Fan Glowstick" }, note: { ko: "신규 (12/23) · ZZZ 콜라보 코드 · 공식 리딤코드 · 만료일 미공지 — 조기 종료될 수 있음", en: "New (Dec 23) · ZZZ collab code · official redeem code · no end date announced — may end early" }, isNew: true, newLabel: { ko: "신규 12/23", en: "NEW Dec 23" } },
+        { code: "STARRAILZZZERO", reward: { ko: "여행 가이드×3 · ≪복슬복슬호≫ 다기능 응원봉×2", en: "3 Traveler's Guide · 2 The Fluffy Multi-Functional Fan Glowstick" }, note: { ko: "신규 (12/23) · ZZZ 콜라보 코드 · 연계 이벤트가 오늘(12/30) 23:59 KST 마감이라 만료 유력 — 오늘 안에 입력 권장 · 공식 만료일 미공지", en: "New (Dec 23) · ZZZ collab code · its linked event closes today (Dec 30) 23:59 KST, so it likely ends then — enter it today · no official end date" }, isNew: true, newLabel: { ko: "신규 12/23", en: "NEW Dec 23" }, hotBadge: { ko: "오늘 23:59 만료 유력 · 오늘 입력 권장", en: "Likely ends today 23:59 · enter today" } },
         { code: "4TKSX77Y58QK", reward: { ko: "성옥×30 · 여행 가이드×3 · 응축한 에테르×5 · 유실된 황금 파편×4 · 신용 포인트×20,000", en: "30 Stellar Jade · 3 Traveler's Guide · 5 Condensed Aether · 4 Lost Gold Fragment · 20,000 Credits" }, note: { ko: "추적 사이트 활성 목록 · 만료일 미공지", en: "Tracker-listed active · no end date announced" } },
         { code: "5S6ZHRWTDNJB", reward: { ko: "성옥×60", en: "60 Stellar Jade" }, note: { ko: "추적 사이트 활성 목록 (12/23 재작동 확인) · 만료일 미공지", en: "Tracker-listed active (working again Dec 23) · no end date announced" } },
         { code: "CREATIONNYMPH", reward: { ko: "성옥×60 · 연료×1 · 영웅 변수×1", en: "60 Stellar Jade · 1 Fuel · 1 Heroic Variable" }, note: { ko: "상시 코드 (오케마 숨은 코드) · 만료일 미공지", en: "Permanent code (hidden in Okhema) · no end date" }, always: true },
@@ -1819,7 +1819,7 @@
         { code: "STARRAILGIFT", reward: { ko: "성옥×50 · 여행 가이드×2 · 병 소다×5 · 신용 포인트×10,000", en: "50 Stellar Jade · 2 Traveler's Guide · 5 Bottled Soda · 10,000 Credits" }, note: { ko: "출시 상시 코드 · 만료일 미공지", en: "Launch permanent code · no end date" }, always: true }
       ];
       var CODE_UNCONF = [
-        { code: "CTK5DRQVT48F", reward: { ko: "보상 미표기", en: "Rewards not listed" }, note: { ko: "gacha.gg·Game8 추적 목록에 12/23 추가된 활성 코드로 표기 · 보상 미공개 · 오래된 코드일 수 있음 · 활성 합계 제외", en: "Listed as an active Dec 23 code by gacha.gg and Game8 · rewards unpublished · may be an older code · excluded from the active count" } }
+        { code: "CTK5DRQVT48F", reward: { ko: "보상 미표기", en: "Rewards not listed" }, note: { ko: "gachafeed·METAMMO·gacha.gg·gachage 12/30 점검 활성 · 보상 미공개 · 활성 합계 제외", en: "Marked active in the Dec 30 checks of gachafeed, METAMMO, gacha.gg and gachage · rewards unpublished · excluded from the active count" } }
       ];
       var CODE_EXPIRED = ["HT4DV8SBYFTB", "7SLDDQTSZESF", "4A5DU8BBHXT3", "REDVELVETFR1", "2026HYFXOXO", "7B4VU9SSYEVT", "AEONAHA", "NS4DU8AAGXBP", "STARRAILFATE2026"];
 
@@ -2071,7 +2071,7 @@
             { id: "l_astra", t: { ko: "아스트라 야오 무료 수령", en: "Claim free Astra Yao" }, sub: { ko: "「교차하는 선율」 로그인 · 5.0 종료 전까지", en: "“Intersecting Melodies” login · until 5.0 ends" } },
             { id: "l_gift", t: { ko: "「별의 선물」 7일 출석", en: "“Gift of Odyssey” 7-day check-in" }, sub: { ko: "~ 2027-01-31 04:59 KST · 전용티켓×10 + 이아스", en: "Until Jan 31 04:59 KST · 10 passes + Eous" } },
             { id: "l_ennah", t: { ko: "「웅나」 낙원 교향곡! 진행", en: "Progress “En-nah” Arcadia Symphony!" }, sub: { ko: "~ 2/1 04:59 KST · 성옥 1,360 + 자가 변형성 레진", en: "Until Feb 1 04:59 KST · 1,360 jade + Self-Modeling Resin" } },
-            { id: "l_codes", t: { ko: "활성 리딤코드 입력 (9종)", en: "Enter active redeem codes (9)" }, sub: { ko: "02 리딤코드 탭 · 신규 2종", en: "02 Codes tab · 2 new codes" } }
+            { id: "l_codes", t: { ko: "활성 리딤코드 입력 (9종)", en: "Enter active redeem codes (9)" }, sub: { ko: "02 리딤코드 탭 · STARRAILZZZERO 오늘 23:59 만료 유력", en: "02 Codes tab · STARRAILZZZERO likely ends today 23:59" } }
           ]
         }
       ];
@@ -2354,6 +2354,7 @@
         var badges = "";
         if (c.isNew) badges += '<span class="cc-badge">' + esc(L(c.newLabel || { ko: "신규", en: "NEW" })) + "</span>";
         if (isUnconf) badges += '<span class="cc-badge unc">' + esc(t("미확인", "UNCONFIRMED")) + "</span>";
+        if (c.hotBadge) badges += '<span class="cc-badge hot">' + esc(L(c.hotBadge)) + "</span>";
         badges += expiryBadgeHTML(c);
         return '<article class="' + cls + '" data-code-card="' + esc(c.code) + '">' +
           '<div class="cc-top">' +

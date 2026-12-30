@@ -444,7 +444,7 @@
     </section>
 
     <section class="panel-view" id="panel-2" data-panel="2">
-      <div class="s-head"><h3 data-i18n="secEndgame">주기 엔드컨텐츠</h3><span class="s-head-meta" data-i18n="secEndgameMeta">12/29 23:00 KST 기준</span></div>
+      <div class="s-head"><h3 data-i18n="secEndgame">주기 엔드컨텐츠</h3><span class="s-head-meta" data-i18n="secEndgameMeta">12/30 10:00 KST 기준</span></div>
       <div id="endgameWrap"></div>
       <div class="info-card" id="endgameNote"></div>
     </section>
@@ -477,7 +477,7 @@
     <div class="foot-actions">
       <a class="hub-link" href="../" data-i18n="hubLink">← 종합 허브</a>
     </div>
-    <div class="ver" id="verLine" data-i18n="verLine">v1.0.2 · 2026-12-29 23:00 KST 기준 · Asia UTC+8 → KST +1h</div>
+    <div class="ver" id="verLine" data-i18n="verLine">v1.0.3 · 2026-12-30 10:00 KST 기준 · Asia UTC+8 → KST +1h</div>
   </footer>
 </div>
 
@@ -486,8 +486,8 @@
     <div class="modal-head">
       <div class="mh-main">
         <span class="modal-kicker" data-i18n="noticeKicker">명조 대시보드 · 기준 안내</span>
-        <h3 class="modal-title" id="noticeTitle" data-i18n="noticeTitle">방랑자 공명 수첩 v1.0.2</h3>
-        <p class="modal-sub" data-i18n="noticeSub">2026-12-29 23:00 KST 기준 · KR/GL 범위</p>
+        <h3 class="modal-title" id="noticeTitle" data-i18n="noticeTitle">방랑자 공명 수첩 v1.0.3</h3>
+        <p class="modal-sub" data-i18n="noticeSub">2026-12-30 10:00 KST 기준 · KR/GL 범위</p>
       </div>
       <button class="modal-x" type="button" id="closeNoticeX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
     </div>
@@ -787,6 +787,12 @@
     if (diff <= 0) return { label: t("종료", "ENDED"), cls: "ended", num: 0 };
     var d = Math.ceil(diff / DAY);
     return { label: "D-" + d + (startMode ? t(" 시작", " OPEN") : ""), cls: d <= 3 ? "hot" : "", num: d };
+  }
+  function ddayCalendar(ms) {
+    var dEnd = Math.floor((ms + 9 * 3600000) / DAY);
+    var dNow = Math.floor((NOW + 9 * 3600000) / DAY);
+    var n = dEnd - dNow;
+    return n > 0 ? "D-" + n : (n === 0 ? "D-DAY" : t("종료", "END"));
   }
   function ddayShort(ms, startMode) {
     var x = ddayInfo(ms, startMode);
@@ -1204,7 +1210,7 @@
     tab0: "Convenes", tab1: "Codes", tab2: "Tower·Wastes", tab3: "Events·Check", tab4: "Schedule·Links",
     secActive: "Live banners", secUpcoming: "Next phase & version", secUpcomingMeta: "Switches Jan 14 11:00",
     secRules: "Convene rules at a glance", rulesBtn: "Pity & carry-over rules →",
-    secCodes: "Redeem codes available now", secEndgame: "Rotating endgame", secEndgameMeta: "As of Dec 29 23:00 UTC+9",
+    secCodes: "Redeem codes available now", secEndgame: "Rotating endgame", secEndgameMeta: "As of Dec 30 10:00 UTC+9",
     secEvents: "Version 4.0 events", secEventsMeta: "4,000 timed + 1,010 permanent",
     secCheck: "Daily & weekly checklist", secCheckMeta: "Resets 05:00 UTC+9",
     secCalc: "Astrite calculator", secCalcMeta: "Pity 80 · guarantee 160",
@@ -1212,10 +1218,10 @@
     secNextVer: "Next version", secLinks: "Official · community · wiki", secLinksMeta: "Opens in a new tab",
     ipNote: "Unofficial fan page, not affiliated with or endorsed by KURO GAMES. © KURO GAMES. All rights reserved. Wuthering Waves is a trademark of Kuro Games.",
     hubLink: "← Main Hub",
-    noticeKicker: "WuWa Dashboard · Basis", noticeTitle: "Rover Log v1.0.2", noticeSub: "As of Dec 29, 2026 23:00 UTC+9 · KR/GL scope",
+    noticeKicker: "WuWa Dashboard · Basis", noticeTitle: "Rover Log v1.0.3", noticeSub: "As of Dec 30, 2026 10:00 UTC+9 · KR/GL scope",
     noticeFoot: "Sources: official notices, official banners, and cross-checked trackers",
     closeBtn: "Close",
-    verLine: "v1.0.2 · As of Dec 29, 2026 23:00 UTC+9 · Asia UTC+8 → KST +1h",
+    verLine: "v1.0.3 · As of Dec 30, 2026 10:00 UTC+9 · Asia UTC+8 → KST +1h",
     secNextVerMeta: "4.1 [Est.]",
     lightboxAria: "View banner enlarged"
   };
@@ -1231,7 +1237,7 @@
     tab0: "튜닝", tab1: "리딤코드", tab2: "역경의 탑·폐허", tab3: "이벤트·체크", tab4: "일정·링크",
     secActive: "진행 중 튜닝", secUpcoming: "다음 페이즈 · 버전", secUpcomingMeta: "1/14 11:00 전환",
     secRules: "튜닝 규칙 한눈에", rulesBtn: "천장 · 승계 규칙 설명 →",
-    secCodes: "지금 쓸 수 있는 리딤코드", secEndgame: "주기 엔드컨텐츠", secEndgameMeta: "12/29 23:00 KST 기준",
+    secCodes: "지금 쓸 수 있는 리딤코드", secEndgame: "주기 엔드컨텐츠", secEndgameMeta: "12/30 10:00 KST 기준",
     secEvents: "4.0 주요 이벤트", secEventsMeta: "기간 한정 4,000 + 상시 1,010",
     secCheck: "일일 · 주간 숙제", secCheckMeta: "05:00 KST 초기화",
     secCalc: "별의 소리 계산기", secCalcMeta: "천장 80 · 확정 160",
@@ -1239,10 +1245,10 @@
     secNextVer: "다음 버전", secLinks: "공식 · 커뮤니티 · 위키", secLinksMeta: "새 창으로 열기",
     ipNote: "비공식 팬 페이지이며 KURO GAMES와 제휴·후원 관계가 없습니다. © KURO GAMES. All rights reserved. Wuthering Waves is a trademark of Kuro Games.",
     hubLink: "← 종합 허브",
-    noticeKicker: "명조 대시보드 · 기준 안내", noticeTitle: "방랑자 공명 수첩 v1.0.2", noticeSub: "2026-12-29 23:00 KST 기준 · KR/GL 범위",
+    noticeKicker: "명조 대시보드 · 기준 안내", noticeTitle: "방랑자 공명 수첩 v1.0.3", noticeSub: "2026-12-30 10:00 KST 기준 · KR/GL 범위",
     noticeFoot: "출처: 공식 공지·공식 배너·추적 사이트 교차 확인",
     closeBtn: "닫기",
-    verLine: "v1.0.2 · 2026-12-29 23:00 KST 기준 · Asia UTC+8 → KST +1h",
+    verLine: "v1.0.3 · 2026-12-30 10:00 KST 기준 · Asia UTC+8 → KST +1h",
     secNextVerMeta: "4.1 [추정]",
     lightboxAria: "배너 크게 보기"
   };
@@ -1375,7 +1381,7 @@
   ];
   var CODES_UNVERIFIED = [
     { code: "WuwaTappo", badge: { ko: "별도 채널", en: "Other app" }, reward: { ko: "Wuwa Tappo 데스크톱 펫 앱 전용 · 양양: 클래식 1종 (별의 소리 없음)", en: "Wuwa Tappo desktop pet app only · Yangyang: Classic collectible (no Astrite)" }, note: { ko: "게임 내 리딤코드가 아님. 쿠로게임즈가 2026-10-26 영구 유효라고 안내한 앱 전용 코드 [추적].", en: "Not an in-game redemption code. Kuro's Oct 26, 2026 post says it is permanently valid in the desktop app [tracked]." } },
-    { code: "DVME2MOHOQJT", badge: { ko: "미확인", en: "Unverified" }, reward: { ko: "별의 소리 20 주장 · 단일 사이트만 게시", en: "Claimed 20 Astrite · single-site listing" }, note: { ko: "교차 검증된 두 번째 출처 없음. 입력 성공을 보장하지 않으며 활성 코드로 세지 않음.", en: "No second independent source. Success is not guaranteed and it is not counted as active." } }
+    { code: "DVME2MOHOQJT", badge: { ko: "만료 의심", en: "Likely expired" }, reward: { ko: "별의 소리 20 주장 · 클램 코인 10,000~20,000 주장 (사이트별 표기 상이)", en: "Claimed 20 Astrite · Shell Credit 10,000–20,000 (varies by site)" }, note: { ko: "다수 추적 사이트(Prydwen 만료 목록 · KeyGold · kodegg 등)가 만료 처리했고 실패 제보가 다수예요. 보상도 사이트마다 달라 교차 검증되지 않았으며 활성 코드로 세지 않아요.", en: "Multiple trackers (Prydwen expired list · KeyGold · kodegg and more) mark it expired, with many failure reports. Rewards also differ by site and are not cross-verified; it is not counted as active." } }
   ];
   var CODES_EXPIRED = [
     { code: "NEWFEDERATION", reward: { ko: "별의 소리 100 · 고급 공명 촉진제 3 · 고급 부활 흡입기 2", en: "Astrite ×100 · Premium Resonance Potion ×3 · Advanced Revival Inhaler ×2" }, end: { ko: "2026-12-14 01:00 KST 만료", en: "Expired Dec 14, 2026 01:00 UTC+9" } },
@@ -1405,7 +1411,8 @@
         '<p class="code-reward">' + esc(L(c.reward)) + '</p><p class="code-note">' + sentHTML(L(c.note)) + '</p></article>';
     }).join("");
 
-    html += '<div class="s-head" style="margin-top:12px"><h3>' + esc(t("다음 코드 일정", "Next code window")) + '</h3><span class="s-head-meta">' + esc(t("D-24 [추정]", "D-24 [Est.]")) + '</span></div>' +
+    var nextCodeDD = ddayCalendar(parseKST("2027-01-22T20:00:00+09:00"));
+    html += '<div class="s-head" style="margin-top:12px"><h3>' + esc(t("다음 코드 일정", "Next code window")) + '</h3><span class="s-head-meta">' + esc(t(nextCodeDD + " [추정]", nextCodeDD + " [Est.]")) + '</span></div>' +
       '<div class="info-card"><p>' + sentHTML(t("4.1 특별 방송은 1/22 20:00 KST 전후로 예상 [추정]. 방송 중 리딤코드 3종이 공개되면 보통 24~48시간 안에 만료되므로 방송 직후 입력해야 함.", "The 4.1 Special Broadcast is expected around Jan 22 20:00 UTC+9 [Est.]. Broadcast codes usually expire within 24–48 hours, so enter them immediately.")) + '</p></div>';
 
     html += '<details class="expired-fold"><summary><span>' + esc(t("만료된 코드 3개 펼치기", "Show 3 expired codes")) + '</span></summary><div class="expired-body">' +
@@ -1732,7 +1739,7 @@
           '<dt>' + esc(t("다음 버전", "Next version")) + '</dt><dd>' + esc(t("4.1 · 2/2 05:00 KST [추정]", "4.1 · Feb 2 05:00 UTC+9 [Est.]")) + '</dd>' +
         '</dl></div>' +
       '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("기준 · 범위", "Scope & basis")) + '</div>' +
-        '<p>' + sentHTML(t("KR/GL(한섭·글로벌) 기준. 공식 공지 시각은 서버 UTC+8이라 KST UTC+9로 +1시간 환산했고, 엔드컨텐츠 초기화는 서버 04:00 = KST 05:00. 기준 시각은 2026-12-29 23:00 KST.", "KR/GL scope. Official notices use server UTC+8; times are converted to UTC+9 (+1h), and endgame resets at 04:00 server = 05:00 UTC+9. Snapshot time: Dec 29, 2026 23:00 UTC+9.")) + '</p></div>' +
+        '<p>' + sentHTML(t("KR/GL(한섭·글로벌) 기준. 공식 공지 시각은 서버 UTC+8이라 KST UTC+9로 +1시간 환산했고, 엔드컨텐츠 초기화는 서버 04:00 = KST 05:00. 기준 시각은 2026-12-30 10:00 KST.", "KR/GL scope. Official notices use server UTC+8; times are converted to UTC+9 (+1h), and endgame resets at 04:00 server = 05:00 UTC+9. Snapshot time: Dec 30, 2026 10:00 UTC+9.")) + '</p></div>' +
       '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("출처 · 이미지", "Sources & images")) + '</div>' +
         '<p>' + sentHTML(t("공식: 4.0 업데이트 안내(KR 6066 / EN 6037), EN 4.0 픽업 공지(6027), 공식 KR 라운지 캐릭터 튜닝 공지, 공식 EN 3.4 콜라보 공지(4836·4852). 추적: GachaFans, CHCH Wiki, Game8, Namu Wiki, WUWABASE, Mobalytics, gacha.gg, GachaFeed.", "Official: 4.0 patch notes (KR 6066 / EN 6037), EN 4.0 Phase I convene (6027), official KR Lounge character notices, official EN 3.4 collab notices (4836/4852). Tracked: GachaFans, CHCH Wiki, Game8, Namu Wiki, WUWABASE, Mobalytics, gacha.gg, GachaFeed.")) + '</p>' +
         '<p>' + sentHTML(t("배너: KR 공식 라운지 배너 1678px, EN 공식 사이트 배너 1920px을 960×540·q78로 최적화. 캐릭터·배너 실물 대조 완료.", "Banners: official KR Lounge 1678px and EN official site 1920px images optimized to 960×540 q78 and visually checked.")) + '</p>' +

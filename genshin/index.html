@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  원신 업데이트 대시보드 v1.0.2 (gacha-hub/genshin/)
+  원신 업데이트 대시보드 v1.0.3 (gacha-hub/genshin/)
   - v1.0.2: QA 수정 — 문장 분할기가 `8s.`·`-50%p.` 같은 숫자+단위 마침표를 약어로 오인하던 문제 수정 (anastasya EN 모달·KO `.half-tip` 문장 걸침 해소)
   - v1.0.1: 마침표 뒤 문장 새 줄 시작(.sent) — 다중 문장 텍스트에서 다음 문장이 줄 끝에 걸쳐 잘리지 않도록 문장 단위 inline-block 정렬
   - 세계관 제목: 여행자 모험 수첩 / Traveler Log
@@ -308,6 +308,12 @@
     .expired-box summary { cursor: pointer; font-size: 12px; font-weight: 800; color: var(--ink-2); min-height: 44px; display: flex; align-items: center; gap: 6px; }
     .expired-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
     .expired-code { font-family: var(--font-mono); font-size: 11px; color: var(--muted); background: var(--card-2); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; text-decoration: line-through; }
+    .expired-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; width: 100%; }
+    .expired-note { font-size: 11px; color: var(--muted); line-height: 1.4; }
+    .variant-group { margin-top: 8px; font-size: 11.5px; color: var(--ink-2); line-height: 1.5; }
+    .variant-group b { font-size: 11.5px; color: var(--ink); }
+    .variant-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+    .variant-code { font-family: var(--font-mono); font-size: 11px; color: var(--ink-2); background: var(--gold-soft); border: 1px solid var(--gold-line); border-radius: 6px; padding: 2px 6px; user-select: all; -webkit-user-select: all; }
 
     /* ---------- Generic cards ---------- */
     .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
@@ -579,7 +585,7 @@
     <button class="notice-banner" type="button" id="noticeBanner" aria-label="공지·출처 안내 열기">
       <span class="notice-dot" aria-hidden="true"></span>
       <span class="notice-badge" data-i18n="nbBadge">NEW</span>
-      <span class="notice-txt" data-i18n="nbText">12/29 신규 코드 TSARITSA · PJ2KEBRAYSRM 오늘 밤 만료 · 1/5 후반 니콜·바르카</span>
+      <span class="notice-txt" data-i18n="nbText">12/30 활성 리딤코드 8종 정비 · 원신 디스코드 퀘스트 12/31 00:59 마감 · 1/5 후반 니콜·바르카</span>
       <span class="notice-chev" data-i18n="nbChev">공지 ↗</span>
     </button>
 
@@ -617,8 +623,8 @@
       </div>
 
       <button class="s-row s-only" type="button" id="sumCodesRow" data-goto-tab="1">
-        <span class="sr-main"><span class="sr-title" data-i18n="sumCodesTitle">사용 가능한 리딤코드</span><span class="sr-sub" data-i18n="sumCodesSub">활성 11종 · 오늘 밤 1종 만료</span></span>
-        <span class="sr-val"><span id="sumCodesVal" data-i18n="sumCodesVal">11</span> <span class="sr-arrow" aria-hidden="true">→</span></span>
+        <span class="sr-main"><span class="sr-title" data-i18n="sumCodesTitle">사용 가능한 리딤코드</span><span class="sr-sub" data-i18n="sumCodesSub">활성 8종 · 입력 완료 체크</span></span>
+        <span class="sr-val"><span id="sumCodesVal" data-i18n="sumCodesVal">8</span> <span class="sr-arrow" aria-hidden="true">→</span></span>
       </button>
 
       <button class="s-row s-only" type="button" id="sumEndgameRow" data-goto-tab="2">
@@ -643,14 +649,14 @@
 
     <!-- ===== TAB 02 : 리딤코드 ===== -->
     <section class="panel-view" id="tab-1" role="tabpanel">
-      <div class="s-head"><h3 data-i18n="secCodes">리딤코드</h3><span class="s-head-meta" data-i18n="secCodesMeta">2026-12-29 밤 재검증 · 활성 11종</span></div>
+      <div class="s-head"><h3 data-i18n="secCodes">리딤코드</h3><span class="s-head-meta" data-i18n="secCodesMeta">2026-12-30 재검증 · 활성 8종</span></div>
       <div class="card card-pad">
         <div class="code-status">
-          <span class="code-zero" id="codeZero" data-i18n="codeZero">활성 11종</span>
-          <span class="code-pill hot" data-i18n="codePillHot">오늘 밤 1종 만료</span>
-          <span class="code-pill" id="codeDonePill">입력 완료 0 / 11</span>
+          <span class="code-zero" id="codeZero" data-i18n="codeZero">활성 8종</span>
+          <span class="code-pill" data-i18n="codePillHot">디스코드 퀘스트 12/31 00:59 마감</span>
+          <span class="code-pill" id="codeDonePill">입력 완료 0 / 8</span>
         </div>
-        <p class="cmodal-note" data-i18n="codeNote">2026-12-29 21:30 KST 기준으로 추적 사이트(gachafeed 21:27 · GameWith 19:03 JST · gacha.gg 12-28)를 다시 대조했어요. 신규 TSARITSA(12/29)·HAPPYNEWYEAR(12/28)를 반영했고, PJ2KEBRAYSRM은 오늘 밤 만료 예정이에요. 실제 게임 내 교환은 검증하지 않았어요(이미 사용했거나 모험 등급 10 미만이면 실패).</p>
+        <p class="cmodal-note" data-i18n="codeNote">2026-12-30 10:00 KST 기준으로 추적 사이트(gachafeed 09:09 · METAMMO 09:32 · Kaption 09:16 · gacha.gg·game.guide 12-29)를 대조했어요. PJ2KEBRAYSRM(12/30 00:30 만료)·QYJWFB784MFL(12/29~30 만료)·GENSHINGIFT(12/23 이후 작동 중단 제보)는 만료 목록으로 옮겼고, 확실한 활성 코드는 8종이에요. 원신 7.3 디스코드 퀘스트는 12/31 00:59 KST까지이며(PC에서 디스코드 앱을 켜고 15분 플레이 → 개인 코드 지급, 선착순 90만 개) 공유 코드가 아니라 계정별 코드예요. 실제 게임 내 교환은 검증하지 않았어요(이미 사용했거나 모험 등급 10 미만이면 실패).</p>
         <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
           <a class="btn-link" id="redeemLink" href="https://genshin.hoyoverse.com/ko/gift" target="_blank" rel="noopener"><span data-i18n="codeBtn">공식 리딤 페이지 열기</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
         </div>
@@ -664,12 +670,22 @@
 
       <div class="s-head" style="margin-top:16px"><h3 data-i18n="secUnconfCodes">미확인 2종</h3><span class="s-head-meta" data-i18n="secUnconfMeta">활성 합계 제외</span></div>
       <div class="code-list" id="codeUnconfList"></div>
-      <p class="cmodal-note" data-i18n="unconfNote">gachafeed는 이 두 코드를 활성 목록에 넣으면서도 "일부 사용자 실패 신고"를 표시하고 있어요. IVYY41SS212I는 보상도 확인되지 않았고 ULBBS93Q1I7R은 보상은 알려졌지만 실패 신고가 있어, 둘 다 활성 11종 합계와 분리해 시도해 볼 수 있는 코드로 따로 뒀어요.</p>
+      <p class="cmodal-note" data-i18n="unconfNote">ULBBS93Q1I7R은 여러 추적 사이트(Fandom·Kaption·AllThingsHow·METAMMO·KodeGG 등)가 활성으로 표시하지만 gachafeed에는 ‘일부 안 됨’ 신고가 남아 있어요. IVYY41SS212I는 BDDXLL2RKD9S와 같은 보상(원석 60 · 모험가의 경험×5)의 변형 그룹(세트당 계정 1회)이라 이미 BDDX를 쓴 계정은 사용할 수 없어요. 둘 다 활성 8종 합계와 분리해 시도해 볼 수 있는 코드로 따로 뒀어요.</p>
 
+      <details class="expired-box variant-box">
+        <summary data-i18n="variantTitle">같은 보상 변형 예비 코드 7종 보기</summary>
+        <div class="variant-group"><b data-i18n="variantBDDXLabel">BDDX 세트 (BDDXLL2RKD9S · 원석 60 · 모험가의 경험×5)</b>
+          <div class="variant-list"><span class="variant-code">QIZSPTZEZGVG</span><span class="variant-code">YSUQJBOHAYII</span><span class="variant-code">IVYY6F3FI6ZM</span><span class="variant-code">IVYYO2VAPJW4</span></div>
+        </div>
+        <div class="variant-group"><b data-i18n="variantGS73Label">GS73 세트 (GS73XIABBB·GS73XOQOTQ · 모라 30,000 · 영웅의 경험×3 · 정제용 마법 광물×5)</b>
+          <div class="variant-list"><span class="variant-code">GS73XANLRT</span><span class="variant-code">GS73XANALH</span><span class="variant-code">GS73XDGELU</span></div>
+        </div>
+        <p class="cmodal-note" data-i18n="variantNote">새 보상이 아니라 같은 보상 그룹의 예비 코드예요. 세트당 계정 1개만 사용할 수 있어요. 일부 코드(GS73XANLRT 등)는 추적 사이트마다 활성·만료 표기가 갈려요.</p>
+      </details>
       <details class="expired-box">
         <summary data-i18n="expiredTitle">이미 만료된 코드 보기</summary>
         <div class="expired-list" id="expiredList"></div>
-        <p class="cmodal-note" data-i18n="expiredNote">gachafeed가 만료로 분류한 코드예요. 만료일이 지났거나 활성 목록에서 빠진 코드는 다시 시도해도 대부분 동작하지 않아요.</p>
+        <p class="cmodal-note" data-i18n="expiredNote">만료됐거나 작동이 멈춘 코드예요(12-30 추적 사이트 대조 기준). 만료일이 지났거나 활성 목록에서 빠진 코드는 다시 시도해도 대부분 동작하지 않아요.</p>
       </details>
     </section>
 
@@ -758,9 +774,9 @@
       </div>
       <div class="footer-row">
         <span class="footer-src" data-i18n="footerSrc">출처: 공식 7.3 업데이트 안내 · 공식 공지 API(ko·en) · 공식 X · HoYoLAB · gachafeed · GameWith · gacha.gg · Prydwen</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.0.2 · 공지·출처 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.0.3 · 공지·출처 ↗</button>
       </div>
-      <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2026-12-29 21:50 · 아시아 서버(UTC+8) 공지 → UTC+9 환산</div>
+      <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2026-12-30 10:00 · 아시아 서버(UTC+8) 공지 → UTC+9 환산</div>
       <div class="footer-ip" data-i18n="footerIp">비공식 팬 페이지 · © HoYoverse. All rights reserved. Genshin Impact is a trademark of HoYoverse. (제휴 · 후원 관계 없음)</div>
     </footer>
   </div>
@@ -778,7 +794,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmTitle">공지 · 출처 안내</h3>
-          <p class="cmodal-sub" data-i18n="nmSub">v1.0.2 · 확인 2026-12-29 21:30 KST</p>
+          <p class="cmodal-sub" data-i18n="nmSub">v1.0.3 · 확인 2026-12-30 10:00 KST</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
       </div>
@@ -787,10 +803,10 @@
           <div class="nmodal-sec-title" data-i18n="nmSecNotice">최신 공지 요약</div>
           <div class="nmodal-list">
             <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow1K">NEW</span><span class="nmodal-v" data-i18n="nmRow1V">12/29 리딤코드 TSARITSA — 원석 30 · 모라 20,000 · 영웅의 경험×2</span></div>
-            <div class="nmodal-row"><span class="nmodal-k">D-1</span><span class="nmodal-v" data-i18n="nmRow2V">12/30 00:30 리딤코드 PJ2KEBRAYSRM 만료 (원석 60)</span></div>
-            <div class="nmodal-row"><span class="nmodal-k">D-7</span><span class="nmodal-v" data-i18n="nmRow3V">1/5 18:59 전반 기원(아나스타샤·다니카) 종료 → 19:00 니콜·바르카 복각</span></div>
-            <div class="nmodal-row"><span class="nmodal-k">D-3</span><span class="nmodal-v" data-i18n="nmRow4V">1/1 05:00 현실 속 환상극 새 회차(번개·얼음·바람) · 1/16 05:00 나선 비경 갱신</span></div>
-            <div class="nmodal-row"><span class="nmodal-k">D-29</span><span class="nmodal-v" data-i18n="nmRow5V">1/27 07:00 7.3 종료 · 7.4 전환 [추정] (7.4 공식 미발표)</span></div>
+            <div class="nmodal-row"><span class="nmodal-k">D-1</span><span class="nmodal-v" data-i18n="nmRow2V">12/31 00:59 원신 7.3 디스코드 퀘스트 마감 (PC 15분 플레이 · 개인 코드 선착순 90만 개)</span></div>
+            <div class="nmodal-row"><span class="nmodal-k">D-6</span><span class="nmodal-v" data-i18n="nmRow3V">1/5 18:59 전반 기원(아나스타샤·다니카) 종료 → 19:00 니콜·바르카 복각</span></div>
+            <div class="nmodal-row"><span class="nmodal-k">D-2</span><span class="nmodal-v" data-i18n="nmRow4V">1/1 05:00 현실 속 환상극 새 회차(번개·얼음·바람) · 1/16 05:00 나선 비경 갱신</span></div>
+            <div class="nmodal-row"><span class="nmodal-k">D-28</span><span class="nmodal-v" data-i18n="nmRow5V">1/27 07:00 7.3 종료 · 7.4 전환 [추정] (7.4 공식 미발표)</span></div>
           </div>
           <div class="cmodal-links">
             <a class="cmodal-link primary" href="https://genshin.hoyoverse.com/ko/news/detail/168359" target="_blank" rel="noopener" data-i18n="nmLink1">7.3 업데이트 안내 ↗</a>
@@ -802,7 +818,7 @@
           <div class="nmodal-sec-title" data-i18n="nmSecScope">기준 · 범위</div>
           <div class="nmodal-list">
             <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmScopeK1">서버</span><span class="nmodal-v" data-i18n="nmScopeV1">아시아 서버 · 공식 공지 시각은 UTC+8이라 KST(UTC+9)로 +1시간 환산해 표기</span></div>
-            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmScopeK2">기준 시각</span><span class="nmodal-v" data-i18n="nmScopeV2">2026-12-29 21:30 KST · 리딤코드는 이 시각 추적 사이트 대조 결과</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmScopeK2">기준 시각</span><span class="nmodal-v" data-i18n="nmScopeV2">2026-12-30 10:00 KST · 리딤코드는 이 시각 추적 사이트 대조 결과</span></div>
             <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmScopeK3">표기</span><span class="nmodal-v" data-i18n="nmScopeV3">공식 · 추적 · 추정 · 미확인 배지로 구분, 리딤코드 실제 교환은 미검증</span></div>
           </div>
         </div>
@@ -1063,7 +1079,7 @@
         viewSimple: "Simple",
         viewFull: "Full",
         nbBadge: "NEW",
-        nbText: "New code TSARITSA (Dec 29) · PJ2KEBRAYSRM ends tonight · Nicole & Varka rerun Jan 5",
+        nbText: "Dec 30 redeem codes settled at 8 active · Genshin Discord quest ends Dec 31 00:59 · Nicole & Varka rerun Jan 5",
         nbChev: "Notice ↗",
         seasonPill: "7.3 “The World She Loves” · Asia server (UTC+8) · shown in UTC+9",
         heroTitle: "Traveler Log",
@@ -1081,8 +1097,8 @@
         secUpcoming: "Opening Jan 5 19:00",
         secUpcomingMeta: "D-day auto",
         sumCodesTitle: "Redeem codes available",
-        sumCodesSub: "11 active · 1 ends tonight",
-        sumCodesVal: "11",
+        sumCodesSub: "8 active · tap to check off",
+        sumCodesVal: "8",
         sumEndgameTitle: "Spiral Abyss · Imaginarium Theater",
         sumEndgameSub: "Current rotation · next reset",
         sumEventTitle: "7.3 key events",
@@ -1091,18 +1107,22 @@
         secRulesMeta: "Pity · guarantee · Epitomized Path",
         ruleNote: "Based on the official wish notices. Rates and pity follow the post-5.0 rules; results vary by your current wish history.",
         secCodes: "Redeem codes",
-        secCodesMeta: "Re-checked Dec 29 night · 11 active",
-        codeZero: "11 active",
-        codePillHot: "1 ends tonight",
-        codeNote: "Re-checked at 21:30 KST on Dec 29, 2026 against trackers (gachafeed 21:27 · GameWith 19:03 JST · gacha.gg Dec 28). Added TSARITSA (Dec 29) and HAPPYNEWYEAR (Dec 28); PJ2KEBRAYSRM ends tonight. In-game redemption was not verified (it fails if already used or below AR 10).",
+        secCodesMeta: "Re-checked Dec 30 · 8 active",
+        codeZero: "8 active",
+        codePillHot: "Discord quest ends Dec 31 00:59",
+        codeNote: "Matched against trackers at 10:00 KST on Dec 30, 2026 (gachafeed 09:09 · METAMMO 09:32 · Kaption 09:16 · gacha.gg and game.guide Dec 29). PJ2KEBRAYSRM (ended Dec 30 00:30), QYJWFB784MFL (ended Dec 29–30) and GENSHINGIFT (reported stopped after Dec 23) moved to the expired list; 8 codes are confirmed active. The 7.3 Discord quest runs until Dec 31 00:59 KST (play 15 minutes on PC with the Discord app open → personal code, first 900,000), and it is a per-account code, not a shared one. In-game redemption was not verified (it fails if already used or below AR 10).",
         codeBtn: "Open official redemption page",
         codeWarnT: "How to enter · notes",
         codeWarnB: "In game: Paimon Menu → Settings → Account → Redeem Code (or the official redemption page with login and server selection). Tap a code to select it — long-press to copy, then enter it. Requires Adventure Rank 10 and works once per account.",
         secUnconfCodes: "Unconfirmed (2)",
         secUnconfMeta: "Excluded from the active count",
-        unconfNote: "gachafeed lists these two as active while showing “some players say it didn't work”. IVYY41SS212I has no confirmed rewards and ULBBS93Q1I7R has known rewards but failure reports, so both are kept apart from the 11 active codes as codes you can still try.",
+        unconfNote: "ULBBS93Q1I7R is listed active by several trackers (Fandom, Kaption, AllThingsHow, METAMMO, KodeGG and more) while gachafeed still flags some failure reports. IVYY41SS212I belongs to the BDDXLL2RKD9S variant group (same rewards, 60 Primogems · 5 Adventurer's Experience; one per account per set), so accounts that already used BDDX cannot redeem it. Both are kept apart from the 8 active codes as codes you can still try.",
         expiredTitle: "Show expired codes",
-        expiredNote: "Codes that gachafeed classes as expired. Codes past their end date or dropped from the active list mostly no longer work.",
+        expiredNote: "Expired or stopped codes (matched against trackers on Dec 30). Codes past their end date or dropped from the active list mostly no longer work.",
+        variantTitle: "Show 7 alternate reward-variant codes",
+        variantBDDXLabel: "BDDX set (BDDXLL2RKD9S · 60 Primogems · 5 Adventurer's Experience)",
+        variantGS73Label: "GS73 set (GS73XIABBB · GS73XOQOTQ · 30,000 Mora · 3 Hero's Wit · 5 Mystic Enhancement Ore)",
+        variantNote: "These are spare codes for the same reward group, not new rewards. Each account can use one per set. A few of them (such as GS73XANLRT) are marked active by some trackers and expired by others.",
         secAbyss: "Spiral Abyss",
         secAbyssMeta: "Abyssal Moon Spire F9–12 · resets on the 16th",
         secAbyssNext: "Next Spiral Abyss",
@@ -1132,17 +1152,17 @@
         linksRowSub: "15 sites (official · trackers · wiki)",
         hubLink: "← Hub",
         footerSrc: "Sources: official 7.3 update details · official announcement API (ko·en) · official X · HoYoLAB · gachafeed · GameWith · gacha.gg · Prydwen",
-        footerVerBtn: "v1.0.2 · Notice & sources ↗",
-        footerMeta: "Last updated: 2026-12-29 21:50 · Asia server (UTC+8) notices converted to UTC+9",
+        footerVerBtn: "v1.0.3 · Notice & sources ↗",
+        footerMeta: "Last updated: 2026-12-30 10:00 · Asia server (UTC+8) notices converted to UTC+9",
         footerIp: "Unofficial fan page · © HoYoverse. All rights reserved. Genshin Impact is a trademark of HoYoverse. (no affiliation or endorsement)",
         closeBtn: "Close",
         lbAria: "View image larger",
         nmTitle: "Notice · sources",
-        nmSub: "v1.0.2 · checked 2026-12-29 21:30 KST",
+        nmSub: "v1.0.3 · checked 2026-12-30 10:00 KST",
         nmSecNotice: "Latest notice summary",
         nmRow1K: "NEW",
         nmRow1V: "Dec 29 redeem code TSARITSA — 30 Primogems · 20,000 Mora · 2 Hero's Wit",
-        nmRow2V: "Dec 30 00:30 redeem code PJ2KEBRAYSRM ends (60 Primogems)",
+        nmRow2V: "Dec 31 00:59 Genshin 7.3 Discord quest ends (play 15 min on PC · personal code, first 900,000)",
         nmRow3V: "Jan 5 18:59 Phase 1 wishes (Anastasya · Danica) close → 19:00 Nicole · Varka rerun",
         nmRow4V: "Jan 1 05:00 new Imaginarium Theater season (Electro · Cryo · Anemo) · Jan 16 05:00 Spiral Abyss reset",
         nmRow5V: "Jan 27 07:00 7.3 ends · 7.4 transition [est.] (no official 7.4 date yet)",
@@ -1153,7 +1173,7 @@
         nmScopeK1: "Server",
         nmScopeV1: "Asia server · official notices use UTC+8, so KST (UTC+9) times are +1 hour",
         nmScopeK2: "Reference time",
-        nmScopeV2: "2026-12-29 21:30 KST · redeem codes matched against trackers at that time",
+        nmScopeV2: "2026-12-30 10:00 KST · redeem codes matched against trackers at that time",
         nmScopeK3: "Labels",
         nmScopeV3: "Official / tracker / estimated / unconfirmed badges · in-game redemption not verified",
         nmSecSrc: "Sources · images",
@@ -1596,7 +1616,7 @@
       };
 
       var STRIP = [
-        { label: { ko: "PJ2KEBRAYSRM", en: "PJ2KEBRAYSRM" }, end: "2026-12-30T00:30:00+09:00" },
+        { label: { ko: "디스코드 퀘스트 마감", en: "Discord quest ends" }, end: "2026-12-31T00:59:00+09:00" },
         { label: { ko: "메인 이벤트", en: "Main event" }, start: "2026-12-31T11:00:00+09:00" },
         { label: { ko: "환상극 새 회차", en: "Theater season" }, start: "2027-01-01T05:00:00+09:00" },
         { label: { ko: "지맥 폭주 종료", en: "Outbreak ends" }, end: "2027-01-02T04:59:00+09:00" },
@@ -1622,16 +1642,17 @@
         { code: "GS73XIABBB", reward: { ko: "모라 30,000 · 영웅의 경험×3 · 정제용 마법 광물×5", en: "30,000 Mora · 3 Hero's Wit · 5 Mystic Enhancement Ore" }, note: { ko: "GS73XOQOTQ와 같은 보상 · 둘 중 하나만 사용 가능", en: "Same rewards as GS73XOQOTQ · only one of the pair can be used" } },
         { code: "GS73XOQOTQ", reward: { ko: "모라 30,000 · 영웅의 경험×3 · 정제용 마법 광물×5", en: "30,000 Mora · 3 Hero's Wit · 5 Mystic Enhancement Ore" }, note: { ko: "GS73XIABBB와 같은 보상 · 둘 중 하나만 사용 가능", en: "Same rewards as GS73XIABBB · only one of the pair can be used" } },
         { code: "ANASTASYA", reward: { ko: "모라 20,000 · 영웅의 경험×2 · 정제용 마법 광물×2", en: "20,000 Mora · 2 Hero's Wit · 2 Mystic Enhancement Ore" }, note: { ko: "공식 X 유래 · 만료일 미표기", en: "From official X · no expiry listed" } },
-        { code: "BDDXLL2RKD9S", reward: { ko: "원석 60 · 모험가의 경험×5", en: "60 Primogems · 5 Adventurer's Experience" }, note: { ko: "만료일 미표기", en: "No expiry listed" } },
-        { code: "QYJWFB784MFL", reward: { ko: "원석 60 · 모험가의 경험×5", en: "60 Primogems · 5 Adventurer's Experience" }, note: { ko: "만료일 미표기 · 11월 등록 코드", en: "No expiry listed · listed since November" } },
-        { code: "PJ2KEBRAYSRM", reward: { ko: "원석 60 · 모험가의 경험×5", en: "60 Primogems · 5 Adventurer's Experience" }, note: { ko: "오늘(12/29) 밤 만료 예정 · 21:27 KST 기준 약 3시간 남음", en: "Ends tonight (Dec 29) · about 3 hours left at 21:27 KST" }, end: "2026-12-30T00:30:00+09:00", isHot: true },
-        { code: "GENSHINGIFT", reward: { ko: "원석 50 · 영웅의 경험×3", en: "50 Primogems · 3 Hero's Wit" }, note: { ko: "상시 코드 (간헐 소진) · gacha.gg 12/23 일시 중단 표기, GameWith는 무기한으로 기재", en: "Permanent (periodically capped) · gacha.gg listed it stopped Dec 23; GameWith keeps it as no-expiry" }, always: true }
+        { code: "BDDXLL2RKD9S", reward: { ko: "원석 60 · 모험가의 경험×5", en: "60 Primogems · 5 Adventurer's Experience" }, note: { ko: "만료일 미표기 · IVYY41SS212I와 같은 변형 그룹(세트당 계정 1회)", en: "No expiry listed · same variant group as IVYY41SS212I (one per account per set)" } }
       ];
       var CODE_UNCONF = [
-        { code: "ULBBS93Q1I7R", reward: { ko: "모라 10,000 · 모험가의 경험×10 · 정제용 광물×5 · 생선 볶음면×5 · 절운고추 치킨×5", en: "10,000 Mora · 10 Adventurer's Experience · 5 Fine Enhancement Ore · 5 Stir-Fried Fish Noodles · 5 Jueyun Chili Chicken" }, note: { ko: "gachafeed 활성 목록에 있으나 ‘일부 안 됨’ 신고 표시 · gacha.gg는 작동으로 표기 · 보상은 확인됨 · 활성 합계 제외", en: "In gachafeed's active list but flagged with failure reports · gacha.gg lists it as working · rewards known · excluded from the active count" } },
-        { code: "IVYY41SS212I", reward: { ko: "보상 미표기", en: "Rewards not listed" }, note: { ko: "gachafeed 활성 목록에 있으나 보상 미확인 · ‘일부 안 됨’ 신고 · 활성 합계 제외", en: "In gachafeed's active list but rewards unconfirmed · failure reports · excluded from the active count" } }
+        { code: "ULBBS93Q1I7R", reward: { ko: "모라 10,000 · 모험가의 경험×10 · 정제용 광물×5 · 생선 볶음면×5 · 절운고추 치킨×5", en: "10,000 Mora · 10 Adventurer's Experience · 5 Fine Enhancement Ore · 5 Stir-Fried Fish Noodles · 5 Jueyun Chili Chicken" }, note: { ko: "다수 트래커 활성(Fandom·Kaption·AllThingsHow·METAMMO·KodeGG 등) · gachafeed ‘일부 안 됨’ 신고 유지 · 활성 합계 제외", en: "Listed active by several trackers (Fandom · Kaption · AllThingsHow · METAMMO · KodeGG and more) · gachafeed still flags some failures · excluded from the active count" } },
+        { code: "IVYY41SS212I", reward: { ko: "원석 60 · 모험가의 경험×5", en: "60 Primogems · 5 Adventurer's Experience" }, note: { ko: "BDDXLL2RKD9S 변형 그룹(세트당 계정 1회) · gachafeed ‘일부 안 됨’ 신고 · 활성 합계 제외", en: "BDDXLL2RKD9S variant group (one per account per set) · gachafeed flags some failures · excluded from the active count" } }
       ];
-      var CODE_EXPIRED = ["THEHEADMAID", "CRYOARCHONAFS", "THEWORLDSHELOVES", "AZHGG7H2ZQZS", "POYMANSXF877", "ARCHONSANSWERS", "CDOF4X83H7X2", "MIJIQ23V2437", "KEEPUPWITHMITYA", "PHOTOTIME"];
+      var CODE_EXPIRED = [
+        { code: "PJ2KEBRAYSRM", note: { ko: "2026-12-30 00:30 KST 만료 확정 · 원석 60 · 모험가의 경험×5", en: "Confirmed expired Dec 30 00:30 KST · 60 Primogems · 5 Adventurer's Experience" } },
+        { code: "QYJWFB784MFL", note: { ko: "2026-12-29~30 다수 트래커 만료 처리 · 원석 60 · 모험가의 경험×5", en: "Marked expired Dec 29–30 by most trackers · 60 Primogems · 5 Adventurer's Experience" } },
+        { code: "GENSHINGIFT", note: { ko: "상시 중단 의심 · 12/23 이후 작동 중단 제보 (gacha.gg·game.guide) · 원석 50 · 영웅의 경험×3", en: "Likely retired · reported stopped after Dec 23 (gacha.gg, game.guide) · 50 Primogems · 3 Hero's Wit" } },
+         "THEHEADMAID", "CRYOARCHONAFS", "THEWORLDSHELOVES", "AZHGG7H2ZQZS", "POYMANSXF877", "ARCHONSANSWERS", "CDOF4X83H7X2", "MIJIQ23V2437", "KEEPUPWITHMITYA", "PHOTOTIME"];
 
       // ---- Endgame data ----
       var ABYSS = {
@@ -1790,7 +1811,7 @@
         {
           id: "webevent", main: false, ph: "gold", phBig: "WEB", phK: "WINTER NEARS ITS END", phT: { ko: "겨울이 끝나간다", en: "Winter Nears Its End" }, src: "official",
           title: { ko: "웹 이벤트 「겨울이 끝나간다」", en: "Web event “Winter Nears Its End”" },
-          sub: { ko: "원석 보상 · 오늘 밤 종료", en: "Primogem rewards · ends tonight" },
+          sub: { ko: "원석 보상 · 12/30 00:59 종료", en: "Primogem rewards · ended Dec 30 00:59" },
           start: "2026-12-16T13:00:00+09:00", end: "2026-12-30T00:59:00+09:00",
           rewards: {
             ko: ["원석 · 육성 재료"],
@@ -1844,7 +1865,7 @@
             { id: "l_wind", t: { ko: "「바람의 노래와 꽃의 이름」 진행", en: "Progress “The Wind's Refrain, the Flower's Name”" }, sub: { ko: "12/31 11:00 ~ 1/18 04:59 · 원석 920 + 무료 양손검", en: "Dec 31 11:00 – Jan 18 04:59 · 920 gems + free claymore" } },
             { id: "l_archon", t: { ko: "마신 임무 7장 7~8막 한정 보상", en: "Archon Quest Ch.7 Acts 7–8 limited rewards" }, sub: { ko: "~1/26 15:59 · 원석 620", en: "Until Jan 26 15:59 · 620 Primogems" } },
             { id: "l_stygian", t: { ko: "지맥 제압전 · 폭주 기간", en: "Stygian Onslaught · Outbreak" }, sub: { ko: "~1/26 04:59 · 폭주는 ~1/2 04:59", en: "Until Jan 26 04:59 · Outbreak ends Jan 2 04:59" } },
-            { id: "l_codes", t: { ko: "활성 리딤코드 입력 (11종)", en: "Enter active redeem codes (11)" }, sub: { ko: "02 리딤코드 탭 · PJ2KEBRAYSRM 오늘 밤 만료", en: "02 Codes tab · PJ2KEBRAYSRM ends tonight" } }
+            { id: "l_codes", t: { ko: "활성 리딤코드 입력 (8종)", en: "Enter active redeem codes (8)" }, sub: { ko: "02 리딤코드 탭 · 원신 디스코드 퀘스트 12/31 00:59 마감", en: "02 Codes tab · Discord quest ends Dec 31 00:59" } }
           ]
         }
       ];
@@ -1861,7 +1882,8 @@
 
       var TIMELINE = [
         { at: "2026-12-29", kind: "start", title: { ko: "신규 리딤코드 TSARITSA 공개", en: "New redeem code TSARITSA" }, note: { ko: "원석 30 · 모라 20,000 · 영웅의 경험×2 (12/29 추가)", en: "30 Primogems · 20,000 Mora · 2 Hero's Wit (added Dec 29)" } },
-        { at: "2026-12-30T00:30:00+09:00", kind: "end", title: { ko: "리딤코드 PJ2KEBRAYSRM 만료", en: "Redeem code PJ2KEBRAYSRM ends" }, note: { ko: "원석 60 · 모험가의 경험×5 · 21:27 기준 약 3시간 남음", en: "60 Primogems · 5 Adventurer's Experience · about 3h left at 21:27 KST" } },
+        { at: "2026-12-30T00:30:00+09:00", kind: "end", title: { ko: "리딤코드 PJ2KEBRAYSRM 만료", en: "Redeem code PJ2KEBRAYSRM ends" }, note: { ko: "원석 60 · 모험가의 경험×5 · 12/30 00:30 만료 확정", en: "60 Primogems · 5 Adventurer's Experience · confirmed expired Dec 30 00:30 KST" } },
+        { at: "2026-12-31T00:59:00+09:00", kind: "end", title: { ko: "원신 7.3 디스코드 퀘스트 마감", en: "Genshin 7.3 Discord quest ends" }, note: { ko: "PC에서 디스코드 앱을 켜고 15분 플레이 → 개인 코드 지급(계정별 · 선착순 90만 개) · 코드 교환은 2027-01-27 00:59까지", en: "Play 15 min on PC with the Discord app open → personal code (per account, first 900,000) · redeem by Jan 27 00:59 KST" } },
         { at: "2026-12-30T00:59:00+09:00", kind: "end", title: { ko: "웹 이벤트 「겨울이 끝나간다」 종료", en: "Web event “Winter Nears Its End” ends" }, note: { ko: "공지 표기 2026-12-29 23:59:59 (UTC+8) → KST 12/30 00:59", en: "Notice end 2026-12-29 23:59:59 (UTC+8) → Dec 30 00:59 KST" } },
         { at: "2026-12-31T11:00:00+09:00", kind: "start", title: { ko: "「바람의 노래와 꽃의 이름」 시작", en: "“The Wind's Refrain, the Flower's Name” starts" }, note: { ko: "원석 920 + 무료 4★ 양손검 「라이언의 열정」 · ~1/18 04:59", en: "920 Primogems + free 4★ claymore “Blazing Lionfang” · to Jan 18 04:59" } },
         { at: "2027-01-01T05:00:00+09:00", kind: "start", title: { ko: "현실 속 환상극 새 회차 (번개·얼음·바람)", en: "New Imaginarium Theater season (Electro · Cryo · Anemo)" }, note: { ko: "~2/1 05:00 · 개막 야에 미코·북두·산드로네·샤를로트·미즈키·야호다", en: "To Feb 1 05:00 · opening Yae Miko · Beidou · Sandrone · Charlotte · Mizuki · Jahoda" } },
@@ -2145,8 +2167,11 @@
         if (el) el.innerHTML = CODE_ACTIVE.map(function (c) { return codeCardHTML(c, false); }).join("");
         if (uel) uel.innerHTML = CODE_UNCONF.map(function (c) { return codeCardHTML(c, true); }).join("");
         var ex = document.getElementById("expiredList");
-        if (ex) ex.innerHTML = CODE_EXPIRED.map(function (c) { return '<span class="expired-code">' + esc(c) + "</span>"; }).join("");
-        decorateQuotes(el); decorateQuotes(uel);
+        if (ex) ex.innerHTML = CODE_EXPIRED.map(function (c) {
+          if (typeof c === "string") return '<span class="expired-code">' + esc(c) + "</span>";
+          return '<div class="expired-row"><span class="expired-code">' + esc(c.code) + '</span><span class="expired-note">' + esc(L(c.note)) + "</span></div>";
+        }).join("");
+        decorateQuotes(el); decorateQuotes(uel); if (ex) decorateQuotes(ex);
         updateCodeSummary();
       }
       function updateCodeSummary() {
