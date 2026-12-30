@@ -1,0 +1,440 @@
+<!doctype html>
+<!--
+  ☕ 후원 거부 선언 (Easter egg /support/) — 웹 배포본
+  - 정적 단일 페이지 · 외부 요청 0 (CSS/JS 내장 · assets/hero_mascot.webp 상대경로)
+  - 실제 결제·광고·입력 폼 없음. 순수 이스터에그(농담) 페이지.
+  - #hubLink / .back: 종합 허브(../)로 이동하는 상대경로 링크
+  - #langBtn: KR | EN 언어 전환 (localStorage: gh_support_lang)
+  - 오늘의 가챠 운세 1뽑: localStorage gh_support_pulls_v1 에 뽑은 횟수 저장
+-->
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FDF1DC">
+<title>☕ 후원 거부 선언 — 서브컬처 업데이트 허브</title>
+<style>
+:root{
+  --cream-0:#FFF9EE; --cream-1:#FDF1DC; --cream-2:#F8E5C5;
+  --card:#FFFDF9; --ink:#2D231C; --ink-2:#4A3A2C; --muted:#77624D;
+  --line:#EBD6B4; --line-2:#DCC094;
+  --amber:#F2A22E; --amber-soft:#FFE9BE; --amber-soft-2:#FDF1DC; --highlight:#FFD786;
+  --shadow:0 14px 34px rgba(150,100,40,.16), 0 2px 6px rgba(150,100,40,.10);
+  --font: Pretendard, 'Noto Sans KR', 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, -apple-system, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; min-height:100dvh; color:var(--ink); font-family:var(--font);
+  font-size:14px; line-height:1.45; word-break:keep-all; overflow-wrap:break-word;
+  font-variant-numeric:tabular-nums; -webkit-tap-highlight-color:transparent;
+  background:linear-gradient(180deg, var(--cream-0) 0%, var(--cream-1) 52%, var(--cream-2) 100%) fixed;
+}
+html[lang="en"] body{word-break:normal}
+a{color:inherit}
+button{font:inherit; color:inherit}
+img{max-width:100%}
+
+.app{max-width:440px; margin:0 auto; padding:12px 14px calc(16px + env(safe-area-inset-bottom))}
+.card{
+  position:relative; background:var(--card); border:1px solid rgba(214,178,124,.36);
+  border-radius:28px; box-shadow:var(--shadow); padding:13px 16px 15px;
+}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px}
+.back{
+  display:inline-flex; align-items:center; gap:3px; min-height:34px; padding:0 12px 0 9px;
+  border-radius:999px; background:var(--amber-soft-2); border:1px solid var(--line);
+  color:var(--ink); font-size:12.5px; font-weight:800; text-decoration:none; white-space:nowrap;
+  transition:transform .12s ease-out, background .15s ease-out;
+}
+.back:active{transform:scale(.97)}
+.lang-switch{display:inline-flex; gap:2px; background:#F3E7D3; border-radius:999px; padding:3px; flex-shrink:0}
+.lang-switch button{
+  appearance:none; border:0; background:transparent; color:var(--muted);
+  font-size:12px; font-weight:800; letter-spacing:.02em; padding:0 11px; height:32px;
+  min-width:44px; border-radius:999px; cursor:pointer;
+  transition:background .15s ease-out, color .15s ease-out;
+}
+.lang-switch button[aria-pressed="true"]{background:#FFFFFF; color:var(--ink); box-shadow:0 1px 2px rgba(120,80,30,.18)}
+
+/* ---------- stamp badge ---------- */
+.badge-row{display:flex; justify-content:center; margin:2px 0 4px}
+.stamp{
+  display:inline-flex; align-items:center; gap:6px; background:var(--ink); color:#FFF4DC;
+  font-size:12px; font-weight:800; letter-spacing:.05em; padding:5px 14px; border-radius:999px;
+  transform:rotate(-1.6deg); box-shadow:0 3px 0 rgba(45,35,28,.16); white-space:nowrap;
+}
+
+/* ---------- hero mascot ---------- */
+.hero{display:flex; justify-content:center; margin:0 -2px}
+.hero img{
+  width:min(100%, 292px); height:auto; display:block;
+  transform-origin:50% 92%; will-change:transform;
+  animation:bob 3.6s ease-in-out infinite;
+  filter:drop-shadow(0 8px 14px rgba(160,110,50,.10));
+}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-.7deg)}50%{transform:translateY(-7px) rotate(.7deg)}}
+@media (prefers-reduced-motion: reduce){
+  .hero img{animation:none}
+  .result.is-spinning{animation:none}
+  .result.is-pop{animation:none}
+  .toast{transition:none}
+}
+
+/* ---------- punchline ---------- */
+.punch{
+  margin:4px 0 0; text-align:center; font-weight:900; letter-spacing:-.025em;
+  font-size:clamp(22px, 6.6vw, 27px); line-height:1.22; text-wrap:balance;
+}
+.punch .ln{display:block}
+.punch em{
+  font-style:normal; display:inline-block; padding:0 .06em; border-radius:4px;
+  background:linear-gradient(transparent 58%, var(--highlight) 58%, var(--highlight) 93%, transparent 93%);
+}
+.sub{margin:7px 0 0; text-align:center; font-size:13px; line-height:1.5; font-weight:600; color:var(--ink-2); text-wrap:pretty}
+.paren-nb{display:inline-block; max-width:100%; word-break:keep-all; white-space:nowrap}
+.caption{margin:5px 0 0; text-align:center; font-size:11.5px; line-height:1.4; color:var(--muted); font-weight:600}
+
+/* ---------- luck toy ---------- */
+.toy{margin-top:11px}
+.luck-btn{
+  width:100%; min-height:48px; border:0; border-radius:999px; cursor:pointer;
+  font-weight:900; font-size:15px; letter-spacing:-.01em; color:#3A2405;
+  background:linear-gradient(180deg, #FFD26E 0%, #FFB23F 100%);
+  box-shadow:0 4px 0 #D98A16, 0 8px 18px rgba(220,140,30,.26);
+  display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:0 14px;
+  transition:transform .1s ease-out, box-shadow .1s ease-out; touch-action:manipulation;
+}
+.luck-btn:active{transform:translateY(3px); box-shadow:0 1px 0 #D98A16, 0 3px 8px rgba(220,140,30,.24)}
+.luck-btn[disabled]{cursor:default; opacity:.9}
+.result{
+  margin:9px auto 0; display:flex; align-items:center; justify-content:center;
+  min-height:38px; padding:6px 12px; border-radius:14px;
+  background:var(--amber-soft-2); border:1.5px dashed var(--line-2);
+  font-size:12.5px; font-weight:700; line-height:1.35; color:var(--ink-2); text-align:center;
+  text-wrap:balance;
+}
+.result.is-spinning{
+  border-style:solid; border-color:var(--line-2);
+  background:linear-gradient(90deg, #FFF6E2 0%, #FFE3A9 50%, #FFF6E2 100%); background-size:200% 100%;
+  animation:shine .7s linear;
+}
+.result.is-pop{animation:pop .34s cubic-bezier(.2,1.4,.4,1)}
+@keyframes shine{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes pop{0%{transform:scale(.86)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+.pullcount{margin:5px 0 0; text-align:center; font-size:11px; line-height:1.4; color:var(--muted); font-weight:600}
+.pullcount[hidden]{display:none}
+
+/* ---------- share + footer ---------- */
+.actions{margin-top:9px; display:flex; justify-content:center}
+.share-btn{
+  width:100%; min-height:44px; border-radius:999px; border:1.5px solid var(--line-2);
+  background:#FFFDF9; color:var(--ink); font-weight:800; font-size:13.5px;
+  display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:0 14px;
+  cursor:pointer; transition:transform .1s ease-out, background .15s ease-out;
+  touch-action:manipulation;
+}
+.share-btn:active{transform:scale(.985); background:#FFF4DE}
+.foot{margin-top:12px; text-align:center; font-size:11px; line-height:1.55; color:var(--muted)}
+.foot span{display:block}
+.foot .cr{font-weight:800; color:var(--ink-2)}
+.hub-link{
+  display:flex; align-items:center; justify-content:center; width:100%; min-height:44px;
+  margin-top:10px; border-radius:14px; background:var(--ink); color:#FFF4DC;
+  font-size:13px; font-weight:800; letter-spacing:.01em; text-decoration:none; white-space:nowrap;
+  transition:transform .12s ease-out;
+}
+.hub-link:active{transform:scale(.99)}
+
+.toast{
+  position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom));
+  transform:translate(-50%, 10px); background:var(--ink); color:#FFF4DC;
+  font-size:12.5px; font-weight:700; padding:9px 16px; border-radius:999px;
+  opacity:0; pointer-events:none; transition:opacity .18s ease-out, transform .18s ease-out;
+  z-index:80; max-width:calc(100vw - 32px); text-align:center; box-shadow:var(--shadow);
+}
+.toast.show{opacity:1; transform:translate(-50%, 0)}
+@media (min-width:720px){
+  .app{padding-top:8px; padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <main class="card">
+    <div class="topbar">
+      <a class="back" href="../" data-i18n="back">← 종합 허브</a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" id="langBtn" data-lang-btn="ko" aria-pressed="true">KR</button>
+        <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+
+    <div class="badge-row"><span class="stamp" data-i18n="badge">☕ 후원 거부 선언</span></div>
+
+    <div class="hero">
+      <img src="assets/hero_mascot.webp" width="1000" height="1000" alt="탄누키 후드 치비 마스코트 — 손 흔들기 · 고민 · 3D 안경 팝콘" data-i18n-alt="heroAlt" fetchpriority="high" decoding="async">
+    </div>
+
+    <h1 class="punch">
+      <span class="ln" data-i18n="punch1">저 주지 말고,</span>
+      <span class="ln"><span data-i18n="punch2a">가서 </span><em data-i18n="punch2b">과금</em><span data-i18n="punch2c">하세요!!</span></span>
+    </h1>
+    <p class="sub"><span data-i18n="sub1">그 돈으로 픽업 가챠 한 번이라도 더…!</span> <span class="paren-nb" data-i18n="sub2">(픽뚫 안 나길 🙏)</span></p>
+    <p class="caption" data-i18n="cap">🍿 전 옆에서 팝콘 먹으며 구경할게요</p>
+
+    <div class="toy">
+      <button type="button" class="luck-btn" id="luckBtn" data-i18n="luck">🎲 오늘의 가챠 운세 1뽑</button>
+      <div class="result" id="luckResult" aria-live="polite" data-i18n="idle">아직 안 뽑았어요 · 눌러서 1뽑 해보세요</div>
+      <p class="pullcount" id="pullCount" hidden></p>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="share-btn" id="shareBtn" data-i18n="share">🔗 링크 공유</button>
+    </div>
+
+    <footer class="foot">
+      <span data-i18n="foot1">비공식 팬 프로젝트 · 실제 결제·광고 없음</span>
+      <span class="cr" data-i18n="foot2">제작 김호마 (KIM_HOMA)</span>
+    </footer>
+  </main>
+  <a class="hub-link" id="hubLink" href="../" data-i18n="hubLink">← 종합 허브</a>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  var SHARE_URL = 'https://gacha-hub.kimhoma.workers.dev/support/';
+  var LANG_KEY = 'gh_support_lang';
+  var PULL_KEY = 'gh_support_pulls_v1';
+
+  var I18N = {
+    ko: {
+      title: '☕ 후원 거부 선언 — 서브컬처 업데이트 허브',
+      back: '← 종합 허브',
+      badge: '☕ 후원 거부 선언',
+      punch1: '저 주지 말고,',
+      punch2a: '가서 ',
+      punch2b: '과금',
+      punch2c: '하세요!!',
+      sub1: '그 돈으로 픽업 가챠 한 번이라도 더…!',
+      sub2: '(픽뚫 안 나길 🙏)',
+      cap: '🍿 전 옆에서 팝콘 먹으며 구경할게요',
+      luck: '🎲 오늘의 가챠 운세 1뽑',
+      luckSpin: '✨ 뽑는 중…',
+      idle: '아직 안 뽑았어요 · 눌러서 1뽑 해보세요',
+      share: '🔗 링크 공유',
+      shareDone: '✅ 복사했어요!',
+      toast: '링크를 복사했어요!',
+      toastFail: '복사가 안 됐어요. 주소창의 링크를 복사해 주세요.',
+      foot1: '비공식 팬 프로젝트 · 실제 결제·광고 없음',
+      foot2: '제작 김호마 (KIM_HOMA)',
+      hubLink: '← 종합 허브',
+      heroAlt: '탄누키 후드 치비 마스코트 — 손 흔들기 · 고민 · 3D 안경 팝콘',
+      count: function(today, total){ return '오늘 ' + today + '뽑 · 누적 ' + total + '뽑 뽑았어요'; }
+    },
+    en: {
+      title: '☕ No Donations — Gacha Update Hub',
+      back: '← Hub',
+      badge: '☕ NO DONATIONS',
+      punch1: 'Don’t give it to me —',
+      punch2a: 'go ',
+      punch2b: 'pull',
+      punch2c: ' on the banner!!',
+      sub1: 'Save that cash for your next pity!',
+      sub2: '(May you win the 50/50)',
+      cap: '🍿 I’ll be watching with popcorn.',
+      luck: '🎲 Test Your Pull Luck',
+      luckSpin: '✨ Pulling…',
+      idle: 'Not pulled yet · tap to pull once',
+      share: '🔗 Copy Link',
+      shareDone: '✅ Copied!',
+      toast: 'Link copied!',
+      toastFail: 'Couldn’t copy — please copy the link from the address bar.',
+      foot1: 'No real payments · No ads · Just for laughs',
+      foot2: 'Made by KIM_HOMA',
+      hubLink: '← Hub',
+      heroAlt: 'Chibi mascot in a tanuki hood — waving, thinking, and watching in 3D glasses with popcorn',
+      count: function(today, total){ return 'Today: ' + today + ' · Total: ' + total + ' pulls'; }
+    }
+  };
+
+  var FORTUNES = [
+    {ko:'🌈 무지개! 오늘 비틱 각! 10연차 안에 뜸', en:'🌈 Rainbow! Lucky day — SSR within 10 pulls'},
+    {ko:'⚡ 단차 기적? 1뽑은 국룰', en:'⚡ Single-pull miracle? One pull is the way'},
+    {ko:'🚨 주의: 픽뚫 경보… 지갑 잠그세요', en:'🚨 Warning: off-banner alert… lock your wallet'},
+    {ko:'🍿 팝콘 리필 완료. 다음 픽업 존버!', en:'🍿 Popcorn refilled. Save for the next banner!'},
+    {ko:'✨ 천장까지 3뽑 남음… 느낌이 좋다', en:'✨ 3 pulls to pity… I’ve got a good feeling'},
+    {ko:'🧧 오늘 리딤코드 하나는 먹힐 운세', en:'🧧 A good day to try a redeem code'},
+    {ko:'🐢 픽업은 천천히, 가챠는 가볍게', en:'🐢 Take the banner slow, keep the pulls light'},
+    {ko:'🎯 50/50 승리 예감… 반반은 반반', en:'🎯 50/50 vibes… it’s still a coin flip'},
+    {ko:'💸 오늘의 과금은 내일의 나에게', en:'💸 Today’s spending is tomorrow-you’s problem'},
+    {ko:'🌙 무리하지 말고 푹 자고 내일 뽑기', en:'🌙 Don’t push it — sleep well and pull tomorrow'}
+  ];
+
+  var lang = 'ko';
+  var spinning = false;
+  var fortuneIdx = -1;
+  var shareTimer = null;
+  var toastTimer = null;
+
+  var btnLuck = document.getElementById('luckBtn');
+  var elResult = document.getElementById('luckResult');
+  var elCount = document.getElementById('pullCount');
+  var btnShare = document.getElementById('shareBtn');
+  var elToast = document.getElementById('toast');
+
+  function todayKey(){
+    var d = new Date();
+    var m = ('0' + (d.getMonth() + 1)).slice(-2);
+    var day = ('0' + d.getDate()).slice(-2);
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+  function loadPulls(){
+    try {
+      var raw = localStorage.getItem(PULL_KEY);
+      var o = raw ? JSON.parse(raw) : null;
+      if (!o || typeof o !== 'object') return {d: todayKey(), today: 0, total: 0};
+      var today = (o.d === todayKey()) ? (o.today | 0) : 0;
+      return {d: todayKey(), today: today, total: o.total | 0};
+    } catch (e) { return {d: todayKey(), today: 0, total: 0}; }
+  }
+  function savePulls(o){
+    try { localStorage.setItem(PULL_KEY, JSON.stringify(o)); } catch (e) {}
+  }
+  var pulls = loadPulls();
+
+  function t(key){ return I18N[lang][key]; }
+
+  function renderDynamic(){
+    if (spinning){
+      elResult.textContent = t('luckSpin');
+      btnLuck.textContent = t('luckSpin');
+    } else if (fortuneIdx >= 0){
+      elResult.textContent = FORTUNES[fortuneIdx][lang];
+      btnLuck.textContent = t('luck');
+    } else {
+      elResult.textContent = t('idle');
+      btnLuck.textContent = t('luck');
+    }
+    if (pulls.total > 0){
+      elCount.hidden = false;
+      elCount.textContent = t('count')(pulls.today, pulls.total);
+    } else {
+      elCount.hidden = true;
+    }
+    if (!shareTimer) btnShare.textContent = t('share');
+  }
+
+  function applyLang(next){
+    lang = (next === 'en') ? 'en' : 'ko';
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+    document.documentElement.lang = lang;
+    document.title = t('title');
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k = el.getAttribute('data-i18n');
+      var v = I18N[lang][k];
+      if (typeof v === 'string'){
+        if (el.id === 'luckBtn') return; // updated in renderDynamic
+        if (el.id === 'luckResult') return;
+        el.textContent = v;
+      }
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function(el){
+      var k = el.getAttribute('data-i18n-alt');
+      if (typeof I18N[lang][k] === 'string') el.setAttribute('alt', I18N[lang][k]);
+    });
+    document.querySelectorAll('[data-lang-btn]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang-btn') === lang));
+    });
+    if (!elToast.classList.contains('show')) elToast.textContent = '';
+    renderDynamic();
+  }
+
+  function showToast(msg){
+    elToast.textContent = msg;
+    elToast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ elToast.classList.remove('show'); }, 2000);
+  }
+
+  function doPull(){
+    if (spinning) return;
+    spinning = true;
+    btnLuck.disabled = true;
+    elResult.classList.remove('is-pop');
+    elResult.classList.add('is-spinning');
+    elResult.textContent = t('luckSpin');
+    btnLuck.textContent = t('luckSpin');
+    setTimeout(function(){
+      var next = Math.floor(Math.random() * FORTUNES.length);
+      if (FORTUNES.length > 1 && next === fortuneIdx) next = (next + 1 + Math.floor(Math.random() * (FORTUNES.length - 1))) % FORTUNES.length;
+      fortuneIdx = next;
+      spinning = false;
+      btnLuck.disabled = false;
+      elResult.classList.remove('is-spinning');
+      // restart pop animation
+      void elResult.offsetWidth;
+      elResult.classList.add('is-pop');
+      pulls = loadPulls();
+      if (pulls.d !== todayKey()){ pulls = {d: todayKey(), today: 0, total: pulls.total}; }
+      pulls.today += 1;
+      pulls.total += 1;
+      savePulls(pulls);
+      renderDynamic();
+      if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} }
+    }, 700);
+  }
+
+  function copyLegacy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function onCopied(ok){
+    if (ok){
+      showToast(t('toast'));
+      btnShare.textContent = t('shareDone');
+      clearTimeout(shareTimer);
+      shareTimer = setTimeout(function(){ shareTimer = null; renderDynamic(); }, 1800);
+    } else {
+      showToast(t('toastFail'));
+    }
+  }
+  function doShare(){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(SHARE_URL).then(function(){ onCopied(true); }, function(){ onCopied(copyLegacy(SHARE_URL)); });
+    } else {
+      onCopied(copyLegacy(SHARE_URL));
+    }
+  }
+
+  document.addEventListener('click', function(e){
+    var tgt = e.target;
+    if (!(tgt instanceof Element)) return;
+    var lb = tgt.closest('[data-lang-btn]');
+    if (lb){ applyLang(lb.getAttribute('data-lang-btn')); return; }
+    if (tgt.closest('#luckBtn')){ doPull(); return; }
+    if (tgt.closest('#shareBtn')){ doShare(); return; }
+  });
+
+  // init language
+  var saved = null;
+  try { saved = localStorage.getItem(LANG_KEY); } catch (e) {}
+  applyLang(saved === 'en' ? 'en' : 'ko');
+})();
+</script>
+</body>
+</html>

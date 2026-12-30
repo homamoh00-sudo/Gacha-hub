@@ -262,6 +262,10 @@ footer{margin-top:26px;padding:18px 0 calc(30px + env(safe-area-inset-bottom));b
 @media (max-width:719px){ .foot-copy > span{display:block} .foot-copy > span + span{margin-top:3px} }
 .foot-meta{display:flex;flex-direction:column;gap:2px;margin:0}
 .foot-meta b{color:var(--text);font-weight:700}
+.foot-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:13px}
+.support-link{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 16px;border-radius:999px;background:#FDF1DC;border:1px solid #E6CDA0;color:#2D231C;font-size:12.5px;font-weight:800;text-decoration:none;transition:transform .12s ease-out,background .15s ease-out}
+.support-link:active{transform:scale(.97)}
+@media (prefers-color-scheme: dark){ .support-link{background:rgba(245,176,80,.16);border-color:rgba(245,176,80,.42);color:#FFD9A0} }
 
 /* ---------- modal ---------- */
 .modal{position:fixed;inset:0;z-index:60;display:none}
@@ -1999,7 +2003,8 @@ function renderFooter(){
     '<p class="foot-copy">' + notices.map(function(x){ return '<span>' + x + '</span>'; }).join(' ') + '</p>' +
     '<div class="foot-meta"><span><b>' + t('최종 확인', 'Last verified') + ': 2026-12-30</b> ' + escRich('(' + t('기준 시각 2026-12-30 10:00 KST', 'snapshot 2026-12-30 10:00 KST') + ')') + '</span>' +
     '<span>' + t('리딤코드는 기준 시각에 활성으로 보도된 값이며, 실제 교환·만료 여부는 게임 내에서 확인하세요.',
-      'Codes were reported active at the snapshot time; actual validity can change in-game.') + '</span></div>';
+      'Codes were reported active at the snapshot time; actual validity can change in-game.') + '</span></div>' +
+    '<div class="foot-actions"><a class="support-link" href="./support/">' + t('☕ 후원하기', '☕ Support') + '</a></div>';
 }
 
 /* ============================================================
