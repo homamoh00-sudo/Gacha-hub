@@ -7,7 +7,7 @@
 <title>서브컬처 업데이트 허브</title>
 <style>
 :root{
-  --ground:#F5F6F8; --card:#FFFFFF; --border:#E5E7EB; --fill:#F3F4F6;
+  --ground:#F5F6F8; --ground-rgb:245,246,248; --card:#FFFFFF; --border:#E5E7EB; --fill:#F3F4F6;
   --text:#111827; --quiet:#4B5563; --faint:#9CA3AF;
   --red-ink:#B42318; --red-bg:#FEF0EF;
   --amber-ink:#93370D; --amber-bg:#FEF6E7;
@@ -18,7 +18,7 @@
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --ground:#101114; --card:#1B1D22; --border:#2A2D35; --fill:#23262D;
+    --ground:#101114; --ground-rgb:16,17,20; --card:#1B1D22; --border:#2A2D35; --fill:#23262D;
     --text:#F4F5F7; --quiet:#B6BAC4; --faint:#7E8490;
     --red-ink:#FCA5A5; --red-bg:rgba(240,68,56,.18);
     --amber-ink:#FCD34D; --amber-bg:rgba(217,119,6,.20);
@@ -28,6 +28,7 @@
   }
 }
 *{box-sizing:border-box}
+html,body{overflow-x:clip}
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0; background:var(--ground); color:var(--text);
@@ -75,7 +76,7 @@ h1{font-size:19px;line-height:1.15;margin:0;letter-spacing:-.02em;font-weight:80
 .schip strong{color:var(--text);font-weight:800}
 .schip .dot{width:7px;height:7px;border-radius:50%;background:var(--faint);flex-shrink:0}
 .schip .dot.red{background:#D92D20}
-nav.tabs{display:flex;gap:2px;margin-top:10px;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
+nav.tabs{display:flex;gap:2px;margin-top:10px;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:40;background:rgba(var(--ground-rgb),.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 4px 12px -6px rgba(15,23,42,.20)}
 nav.tabs::-webkit-scrollbar{display:none}
 nav.tabs button{flex:1 0 auto;appearance:none;border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:var(--quiet);padding:8px 8px 12px;min-height:44px;position:relative;white-space:nowrap;cursor:pointer;transition:color .15s ease-out}
 nav.tabs button[aria-selected="true"]{color:var(--text);font-weight:800}
@@ -148,7 +149,6 @@ nav.tabs button[aria-selected="true"]::after{content:"";position:absolute;left:1
 @media (min-width:720px){ .banners{display:flex;flex-wrap:wrap;justify-content:center;gap:14px} }
 .bwrap{min-width:0;display:flex;flex-direction:column;gap:5px}
 @media (min-width:720px){ .bwrap{flex:0 0 calc(50% - 7px);max-width:calc(50% - 7px)} }
-@media (min-width:1100px){ .bwrap{flex-basis:calc((100% - 28px)/3);max-width:calc((100% - 28px)/3)} }
 .banner{position:relative;display:block;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#111315;color:#fff;text-decoration:none;isolation:isolate;box-shadow:0 1px 2px rgba(15,23,42,.10),0 10px 26px rgba(15,23,42,.16);transition:transform .16s ease-out,box-shadow .16s ease-out}
 .banner:active{transform:scale(.985)}
 @media (hover:hover){ .banner:hover{box-shadow:0 2px 4px rgba(15,23,42,.12),0 16px 36px rgba(15,23,42,.24)} .banner:hover .bn-img{transform:scale(1.035)} }
@@ -157,6 +157,8 @@ nav.tabs button[aria-selected="true"]::after{content:"";position:absolute;left:1
 .bwrap[data-game="zzz"] .bn-img{object-position:64% 42%}
 .bwrap[data-game="ak"] .bn-img{object-position:58% 42%}
 .bwrap[data-game="genshin"] .bn-img{object-position:30% 42%}
+.bwrap[data-game="umamusume"] .bn-img{object-position:100% 50%}
+html[lang="en"] .bwrap[data-game="umamusume"] .bn-img{object-position:50% 8%}
 .bn-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(6,8,12,.52) 0%,rgba(6,8,12,.14) 18%,rgba(6,8,12,0) 32%),linear-gradient(to top,rgba(6,8,12,.98) 0%,rgba(6,8,12,.93) 18%,rgba(6,8,12,.66) 38%,rgba(6,8,12,.28) 56%,rgba(6,8,12,0) 74%)}
 .bn-top,.bn-bot{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 11px}
 .bn-top{top:0;padding-top:10px}
@@ -320,8 +322,8 @@ footer{margin-top:26px;padding:18px 0 calc(30px + env(safe-area-inset-bottom));b
       </div>
     </div>
     <div class="summary" id="summaryRow"></div>
-    <nav class="tabs" role="tablist" id="tabBar" aria-label="Sections"></nav>
   </header>
+  <nav class="tabs" role="tablist" id="tabBar" aria-label="Sections"></nav>
   <main>
     <section class="view" id="view-overview" role="tabpanel"></section>
     <section class="view" id="view-schedule" role="tabpanel"></section>
@@ -353,8 +355,8 @@ const GAMES = [
 {
   id:'nikke',
   name:{ko:'니케', en:'NIKKE'},
-  version:{ko:'v1.2.27', en:'v1.2.27'},
-  pubLine:{ko:'승리의 여신: 니케 · SHIFT UP · 콘텐츠 v34 · 에셋 44장', en:'GODDESS OF VICTORY: NIKKE · SHIFT UP · content v34 · 44 assets'},
+  version:{ko:'v1.2.28', en:'v1.2.28'},
+  pubLine:{ko:'승리의 여신: 니케 · SHIFT UP · 콘텐츠 v35 · 에셋 44장', en:'GODDESS OF VICTORY: NIKKE · SHIFT UP · content v35 · 44 assets'},
   gc:'#FF4D6D', grgb:'255,77,109', ink:'#BE123C', inkD:'#FF8FA3',
   dna:{ko:'버스트 · 속성 · 레이드 10% 컷', en:'Burst · Element · Raid 10% cut'},
   pickups:[
@@ -1154,6 +1156,86 @@ const GAMES = [
       {label:{ko:'Tooltip.GG', en:'Tooltip.GG'}, url:'https://tooltip.gg/silver-palace/'}
     ]
   }
+},
+/* ------------------------------------------------------------ 10. UMAMUSUME */
+{
+  id:'umamusume',
+  name:{ko:'우마무스메', en:'Umamusume'},
+  version:{ko:'v1.0.0', en:'v1.0.0'},
+  pubLine:{ko:'Cygames / Kakao Games · 4.5th Anniversary 캠페인 제3탄 · 에셋 22장', en:'Cygames / Kakao Games · 4.5th Anniversary Campaign Part 3 · 22 assets'},
+  gc:'#0E6B4A', grgb:'14,107,74', ink:'#0B4B34', inkD:'#7FD4A8',
+  dna:{ko:'픽업 · 챔피언스 미팅 · 육성 · 인자', en:'Scouts · Champions Meeting · Careers · Factors'},
+  pickups:[
+    {name:{ko:'에스푸아르 시티 (신규 ★3)', en:'Espoir City (new ★3)'},
+      detail:{ko:'[Red Devil Gear] · 픽업 프리티 더비 뽑기 · ★3 3% · 픽업 0.75% · 200 교환 Pt(30,000 쥬얼)', en:'[Red Devil Gear] · Pickup Pretty Derby Scout · 3% ★3 · 0.75% featured · 200-pt exchange (30,000 jewels)'},
+      start:'2026-12-29T12:00:00+09:00', end:'2027-01-08T11:59:59+09:00', src:'official'},
+    {name:{ko:'스틸 인 러브 (4.5th ★3)', en:'Still in Love (4.5th ★3)'},
+      detail:{ko:'[진홍빛 염원의 서의] · 4.5th Anniv. 프리미엄 뽑기 ★3 4.5%(1.5배) · 픽업 0.75%', en:'[Crimson Prayer’s Robe] · 4.5th Anniv. Premium Scout 4.5% ★3 (1.5x) · 0.75% featured'},
+      start:'2026-12-13T16:00:00+09:00', end:'2027-01-08T11:59:59+09:00', src:'official'},
+    {name:{ko:'다이이치 루비 · 비코 페가수스 (서포트 카드)', en:'Daiichi Ruby · Biko Pegasus (support cards)'},
+      detail:{ko:'SSR [Inseparable] 다이이치 루비 · SR [정말 멋진 히어로다옹] 비코 페가수스 · SSR 3% · 픽업 0.75%', en:'SSR [Inseparable] Daiichi Ruby · SR [Truly Wonderful Hero] Biko Pegasus · SSR 3% · 0.75% featured'},
+      start:'2026-12-29T12:00:00+09:00', end:'2027-01-08T11:59:59+09:00', src:'official'},
+    {name:{ko:'스테이 골드 · 어드마이어 그루브 (4.5th 서포트 카드)', en:'Stay Gold · Admire Groove (4.5th support cards)'},
+      detail:{ko:'SSR [변덕스러운 나그네별] 스테이 골드 · SSR [고요한 빙원] 어드마이어 그루브 · 유료 쥬얼 1,500 10연 SSR 확정(계정당 1회)', en:'SSR [Whimsical Traveler’s Star] Stay Gold · SSR [Silent Ice Field] Admire Groove · paid 1,500-jewel 10-pull guarantees SSR (once per account)'},
+      start:'2026-12-13T16:00:00+09:00', end:'2027-01-08T11:59:59+09:00', src:'official'},
+    {name:{ko:'SSR 셀렉트 스텝 업 뽑기', en:'SSR Select Step-Up Scout'},
+      detail:{ko:'4.5th Anniversary · 계정당 2회 한정 · ~1/29 11:59', en:'4.5th Anniversary · up to twice per account · to Jan 29 11:59'},
+      start:'2026-12-13T16:00:00+09:00', end:'2027-01-29T11:59:59+09:00', src:'official'},
+    {name:{ko:'(예고) 다음 픽업 · 신년 업데이트 [추정]', en:'(Upcoming) Next scouts & New Year update [est.]'},
+      detail:{ko:'4개 픽업 동시 종료 직후 · 1/8 12:00 유력 [추정] · 1월 스케줄 공지 전 [미확인]', en:'Right after all four scouts end · Jan 8 12:00 likely [est.] · January schedule not posted [unverified]'},
+      start:'2027-01-08T12:00:00+09:00', src:'est'}
+  ],
+  updates:[
+    {name:{ko:'4.5th Anniversary 캠페인 제3탄', en:'4.5th Anniversary Campaign Part 3'},
+      detail:{ko:'2026-12-13 ~ 2027-01-19 · 12/29 12:00 에스푸아르 시티·서포트 2종·아그네스 타키온의 인자 연구 시작 · 1/8 11:59 4개 픽업 동시 종료', en:'Dec 13, 2026 – Jan 19, 2027 · Dec 29 12:00 Espoir City, two support banners and Agnes Tachyon’s Factor Research started · all four scouts end Jan 8 11:59'},
+      start:'2026-12-13T12:00:00+09:00', end:'2027-01-19T04:59:59+09:00', src:'official'},
+    {name:{ko:'(예고) 다음 업데이트 · 신년 캠페인 [추정]', en:'(Upcoming) Next update & New Year campaigns [est.]'},
+      detail:{ko:'1/8 12:00 [추정] · 1월 스케줄·신년 캠페인 미게시 [미확인]', en:'Jan 8 12:00 [est.] · January schedule and New Year campaigns not posted yet [unverified]'},
+      start:'2027-01-08T12:00:00+09:00', src:'est'}
+  ],
+  events:[
+    {name:{ko:'아그네스 타키온의 인자 연구', en:'Agnes Tachyon’s Factor Research'},
+      detail:{ko:'연구 성과 보상 · [인자 연구 리포트] · 본편 ~1/8 11:59 · 보상 수령·인자 강화 1/8 12:00 ~ 1/11 11:59', en:'Research rewards · Factor Research Report · event to Jan 8 11:59 · rewards & enhancement Jan 8 12:00 – Jan 11 11:59'},
+      start:'2026-12-29T12:00:00+09:00', end:'2027-01-08T11:59:59+09:00', src:'official'},
+    {name:{ko:'스토리 이벤트 「말·마음·울려라」 보상 수령', en:'Story Event “Soul, Heart, Ring Out” reward collection'},
+      detail:{ko:'SSR [오늘이 즐거웠으니까,] 단츠 플레임 · 칭호 · ~1/1 11:59 KST', en:'SSR [Because Today Was Fun] Dantsu Flame · title · to Jan 1 11:59 UTC+9'},
+      start:'2026-12-29T12:00:00+09:00', end:'2027-01-01T11:59:59+09:00', src:'official'},
+    {name:{ko:'우마무스메 × GS25 컬래버', en:'Umamusume × GS25 Collaboration'},
+      detail:{ko:'도시락 5종(~1/26) 게임 쿠폰 · 햄버거 4종(~2/9) 포토카드 34종 · GS Pay 스탬프(12/30 10:00 ~ 2/9) · ~2/9', en:'5 lunchboxes (to Jan 26) with game coupon · 4 burgers (to Feb 9) with 34 photo cards · GS Pay stamp event (Dec 30 10:00 – Feb 9) · to Feb 9'},
+      start:'2026-12-30', end:'2027-02-09', src:'official'},
+    {name:{ko:'4.5th Anniversary 캠페인 1·2탄', en:'4.5th Anniversary Campaign Parts 1–2'},
+      detail:{ko:'쥬얼 3,000개 · 매일 300개 로그인 보너스 · SSR 크로노 제네시스 · TP 소비 1/2 · 한정 투어(~1/18 11:59)', en:'3,000 jewels · 300/day login bonus · SSR Chrono Genesis · half TP cost · Limited Tour (to Jan 18 11:59)'},
+      start:'2026-12-03T12:00:00+09:00', end:'2027-01-19T04:59:59+09:00', src:'official'},
+    {name:{ko:'데일리 레전드 레이스 티켓 +1', en:'+1 Daily Legend Race ticket'},
+      detail:{ko:'매일 1장 추가 지급 · 12/30 05:00 ~ 1/9 04:59 KST', en:'One extra ticket each day · Dec 30 05:00 – Jan 9 04:59 UTC+9'},
+      start:'2026-12-30T05:00:00+09:00', end:'2027-01-09T04:59:59+09:00', src:'official'},
+    {name:{ko:'챔피언스 미팅 CLASSIC', en:'Champions Meeting CLASSIC'},
+      detail:{ko:'1/11 12:00 ~ 1/17 11:59 · 교토 잔디 2000m(중거리) · 리그 선택 1/8 12:00 ~ 1/15 11:59', en:'Jan 11 12:00 – Jan 17 11:59 · Kyoto turf 2000m (medium) · league pick Jan 8 12:00 – Jan 15 11:59'},
+      start:'2027-01-11T12:00:00+09:00', end:'2027-01-17T11:59:59+09:00', src:'official'},
+    {name:{ko:'7th EVENT WORLD TOUR in SEOUL', en:'7th EVENT WORLD TOUR in SEOUL'},
+      detail:{ko:'2027.3.13~14 고려대 화정체육관 · 첫 내한 공연', en:'Mar 13–14, 2027 · Korea University Hwajeong Gymnasium · first Seoul concert'},
+      start:'2027-03-13T18:00:00+09:00', end:'2027-03-14T20:00:00+09:00', src:'official'}
+  ],
+  codes:[],
+  codePage:null,
+  codeNote:{ko:'활성 공개 리딤코드 0종(2026-12-30 10:00 KST 기준). 한섭 공식 카페·카카오톡 채널·공식 X에도 공개 코드가 없습니다. GS25 콜라보 도시락 5종(~1/26)에 동봉된 1회용 스크래치 쿠폰은 구매 동봉 코드라 공개 코드 합계에서 제외합니다 — 게임 [메뉴] → [쿠폰]에서 입력, 등록 ~3/8 23:59. 글로벌 마지막 코드 Grandmasters1201은 12/7 만료.',
+            en:'0 active public redeem codes (as of Dec 30, 2026 10:00 UTC+9). No public code is posted on the KR cafe, KakaoTalk channel or official X. The single-use scratch coupon inside the five GS25 lunchbox collab items (to Jan 26) is a purchase-only code and is excluded from the active total — enter in Menu → Coupon, register by Mar 8 23:59. Global’s last code Grandmasters1201 expired Dec 7.'},
+  guide:{
+    points:[
+      {ko:'200 교환 Pt = 천장(30,000 쥬얼) · 이월되지 않음', en:'200 exchange points = ceiling (30,000 jewels) · no carry-over'},
+      {ko:'4.5th 프리미엄 뽑기는 ★3 전체 4.5%(1.5배) · 픽업 0.75%는 동일', en:'4.5th Premium scout pays 4.5% total ★3 (1.5x); the featured rate stays 0.75%'},
+      {ko:'모든 현재 픽업이 1/8 11:59 동시 종료 · 챔피언스 미팅 CLASSIC 1/11 12:00 개최', en:'Every current scout ends Jan 8 11:59 · Champions Meeting CLASSIC opens Jan 11 12:00'}
+    ],
+    links:[
+      {label:{ko:'공식 사이트 (한섭)', en:'Official Site (KR)'}, url:'https://umamusume.kakaogames.com/'},
+      {label:{ko:'공식 카페 공지 (한섭)', en:'Official Cafe Notices (KR)'}, url:'https://cafe.daum.net/umamusume-kor/Z4os'},
+      {label:{ko:'공식 X (한섭)', en:'Official X (KR)'}, url:'https://x.com/umamusume_kor'},
+      {label:{ko:'Global 공식 사이트', en:'Global Official Site'}, url:'https://umamusume.com/news/'},
+      {label:{ko:'일섭 공식 사이트', en:'JP Official Site'}, url:'https://umamusume.jp/news/'},
+      {label:{ko:'GameTora 우마무스메', en:'GameTora Umamusume'}, url:'https://gametora.com/ko/umamusume/gacha'},
+      {label:{ko:'우마무스메 DB', en:'UmamusumeDB'}, url:'https://umamusumedb.com/ko/'}
+    ]
+  }
 }
 ];
 
@@ -1187,6 +1269,7 @@ const EMBLEMS = {
   ak: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M16 4.2l11 22.2H5z" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="M16 12.4v8.4M12.4 16.8h7.2" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>'
   ,limbus: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><circle cx="16" cy="16" r="11.2" stroke="currentColor" stroke-width="2.8"/><path d="M16 9.2v7l4.8 2.8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   ,'silver-palace': '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><circle cx="14" cy="14" r="8.2" stroke="currentColor" stroke-width="2.8"/><path d="M20.3 20.3L27.2 27.2" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>'
+  ,umamusume: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M9.6 26.6V15.2a6.4 6.4 0 0 1 12.8 0v11.4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M25.6 6.4l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1z" fill="currentColor"/></svg>'
 };
 const SVG_EXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
 const SVG_CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
@@ -1622,7 +1705,14 @@ const BANNERS = [
     alt:{ ko:'실버 팰리스 픽업 배너 — 신데렐라', en:'Silver Palace pickup banner — Cinderella' },
     title:{ ko:'1.0 · 신데렐라 · 「그녀의 마음, 용광로」', en:'1.0 · Cinderella · Her Heart, the Flames Within' },
     aria:{ ko:'실버 팰리스 전용 대시보드 열기', en:'Open Silver Palace dashboard' },
-    dday:{ iso:'2027-01-04T12:59:59+09:00', label:{ ko:'~1/4', en:'To Jan 4' } } }
+    dday:{ iso:'2027-01-04T12:59:59+09:00', label:{ ko:'~1/4', en:'To Jan 4' } } },
+  { id:'umamusume', href:'./umamusume/', ext:false,
+    accent:'#F1D28A', accentInk:'#0A4A34',
+    img:{ ko:'./umamusume/assets/kr_espoir.jpg', en:'./umamusume/assets/art_espoir.webp' },
+    alt:{ ko:'우마무스메 픽업 배너 — 에스푸아르 시티', en:'Umamusume pickup banner — Espoir City' },
+    title:{ ko:'에스푸아르 시티 · 스틸 인 러브 · 다이이치 루비', en:'Espoir City · Still in Love · Daiichi Ruby' },
+    aria:{ ko:'우마무스메 전용 대시보드 열기', en:'Open Umamusume dashboard' },
+    dday:{ iso:'2027-01-08T11:59:59+09:00', label:{ ko:'~1/8 11:59', en:'To Jan 8 11:59' } } }
 ];
 const DASH = {
   nikke:   { href:'https://nikke-dashboard.kimhoma.workers.dev/', ext:true, label:{ ko:'니케 전용 대시보드', en:'NIKKE dashboard' } },
@@ -1633,7 +1723,8 @@ const DASH = {
   hsr:     { href:'./hsr/', label:{ ko:'붕괴: 스타레일 전용 대시보드', en:'Honkai: Star Rail dashboard' } },
   wuwa:    { href:'./wuwa/', label:{ ko:'명조 전용 대시보드', en:'Wuthering Waves dashboard' } },
   limbus:  { href:'./limbus/', label:{ ko:'림버스 컴퍼니 전용 대시보드', en:'Limbus Company dashboard' } },
-  'silver-palace': { href:'./silver-palace/', label:{ ko:'실버 팰리스 전용 대시보드', en:'Silver Palace dashboard' } }
+  'silver-palace': { href:'./silver-palace/', label:{ ko:'실버 팰리스 전용 대시보드', en:'Silver Palace dashboard' } },
+  umamusume: { href:'./umamusume/', label:{ ko:'우마무스메 전용 대시보드', en:'Umamusume dashboard' } }
 };
 function activeCodeCount(g){ return g.codes.filter(function(c){ return c.status !== 'unconfirmed' && !isExpired(c); }).length; }
 function ddayPill(d){
@@ -1652,7 +1743,7 @@ function bannerHTML(b, g){
       '<span class="bn-scrim" aria-hidden="true"></span>' +
       '<span class="bn-top">' +
         '<span class="bn-brand">' + emblemHTML(g) + escRich(L(g.name)) + '</span>' +
-        '<span class="bn-pill">' + escRich(ddayPill(b.dday)) + '</span>' +
+        '<span class="bn-pill">' + esc(ddayPill(b.dday)) + '</span>' +
       '</span>' +
       '<span class="bn-bot">' +
         '<span class="bn-title">' + escRich(L(b.title)) + '</span>' +
@@ -1670,7 +1761,7 @@ function renderOverview(){
     return g ? bannerHTML(b, g) : '';
   }).join('');
   el.innerHTML =
-    '<div class="sec-head ov-head"><h2>' + t('대시보드 허브', 'Dashboard Hub') + '</h2><p>' + t('9종', '9 ready') + '</p></div>' +
+    '<div class="sec-head ov-head"><h2>' + t('대시보드 허브', 'Dashboard Hub') + '</h2><p>' + t('10종', '10 ready') + '</p></div>' +
     '<div class="banners">' + bannerItems + '</div>';
 }
 
@@ -1861,8 +1952,8 @@ function renderGuides(){
   const el = document.getElementById('view-guides');
   let html = '<div class="note-card">' +
     '<h2>' + t('게임별 공략 DNA 비교', 'Guide DNA at a glance') + '</h2>' +
-    '<p>' + escRich(t('9개 게임이 각자 무엇을 우선해 봐야 하는지 한눈에 정리했습니다. 2단계에서는 게임별 심화 공략 페이지(픽업별 셋팅·파티·주간 숙제)를 추가할 예정입니다.',
-      'What each of the nine games asks you to focus on. Phase 2 will add per-game deep guides (per-banner builds, teams, weekly chores).')) + '</p>' +
+    '<p>' + escRich(t('10개 게임이 각자 무엇을 우선해 봐야 하는지 한눈에 정리했습니다. 2단계에서는 게임별 심화 공략 페이지(픽업별 셋팅·파티·주간 숙제)를 추가할 예정입니다.',
+      'What each of the ten games asks you to focus on. Phase 2 will add per-game deep guides (per-banner builds, teams, weekly chores).')) + '</p>' +
   '</div><div class="grid">';
   GAMES.forEach(function(g){
     const points = g.guide.points.map(function(p){ return '<li>' + escRich(L(p)) + '</li>'; }).join('');
@@ -1899,7 +1990,8 @@ function renderFooter(){
     'Copyright © COGNOSPHERE. ' + nw('All Rights Reserved.'),
     '© KURO GAMES. All rights reserved. Wuthering Waves is a trademark of Kuro Games.',
     '© Project Moon. All rights reserved. Limbus Company is a trademark of Project Moon.',
-    '© Elementa. All rights reserved. Silver Palace is a trademark of Elementa.'
+    '© Elementa. All rights reserved. Silver Palace is a trademark of Elementa.',
+    '© Cygames, Inc. / Kakao Games Corp. ' + nw('All Rights Reserved.') + ' Umamusume: Pretty Derby is a trademark of Cygames, Inc.'
   ];
   el.innerHTML =
     '<p class="foot-strong">' + t('비공식 팬 프로젝트입니다. 각 게임의 로고·이미지·공지 원문의 저작권은 원 권리자에게 있습니다.',
