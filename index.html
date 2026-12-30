@@ -68,9 +68,30 @@ header.top{padding-top:16px}
 .brand-left{display:flex;align-items:center;gap:9px;min-width:0}
 .brand-mark{width:26px;height:26px;flex-shrink:0;color:var(--text)}
 h1{font-size:19px;line-height:1.15;margin:0;letter-spacing:-.02em;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.head-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.support-pill{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 12px;border-radius:999px;background:#FDF1DC;border:1px solid #E6CDA0;color:#2D231C;font-size:12px;font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap;text-decoration:none;flex-shrink:0;transition:transform .12s ease-out,background .15s ease-out}
+.support-pill:active{transform:scale(.97)}
+@media (hover:hover){ .support-pill:hover{background:#FBEACB} }
+@media (prefers-color-scheme: dark){ .support-pill{background:rgba(245,176,80,.16);border-color:rgba(245,176,80,.42);color:#FFD9A0} }
 .lang-switch{display:inline-flex;gap:2px;background:var(--fill);border-radius:999px;padding:3px;flex-shrink:0}
 .lang-switch button{appearance:none;border:0;background:transparent;color:var(--quiet);font:inherit;font-size:12px;font-weight:700;letter-spacing:.02em;padding:0 11px;height:38px;min-width:44px;border-radius:999px;cursor:pointer;transition:background .15s ease-out,color .15s ease-out}
 .lang-switch button[aria-pressed="true"]{background:var(--card);color:var(--text);box-shadow:0 1px 2px rgba(15,23,42,.10)}
+@media (max-width:419px){
+  .brand-row{gap:8px}
+  h1{font-size:17px}
+  .lang-switch button{min-width:40px;padding:0 9px}
+  .support-pill{padding:0 9px}
+}
+@media (max-width:379px){
+  .wrap{padding:0 14px}
+  .brand-row{gap:6px}
+  .brand-left{gap:7px}
+  .brand-mark{width:22px;height:22px}
+  h1{font-size:15px}
+  .head-actions{gap:5px}
+  .lang-switch button{min-width:38px;padding:0 8px}
+  .support-pill{padding:0 8px;font-size:11.5px}
+}
 .summary{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .schip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--quiet);background:var(--card);border:1px solid var(--border);border-radius:999px;padding:4px 10px;white-space:nowrap}
 .schip strong{color:var(--text);font-weight:800}
@@ -262,10 +283,6 @@ footer{margin-top:26px;padding:18px 0 calc(30px + env(safe-area-inset-bottom));b
 @media (max-width:719px){ .foot-copy > span{display:block} .foot-copy > span + span{margin-top:3px} }
 .foot-meta{display:flex;flex-direction:column;gap:2px;margin:0}
 .foot-meta b{color:var(--text);font-weight:700}
-.foot-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:13px}
-.support-link{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 16px;border-radius:999px;background:#FDF1DC;border:1px solid #E6CDA0;color:#2D231C;font-size:12.5px;font-weight:800;text-decoration:none;transition:transform .12s ease-out,background .15s ease-out}
-.support-link:active{transform:scale(.97)}
-@media (prefers-color-scheme: dark){ .support-link{background:rgba(245,176,80,.16);border-color:rgba(245,176,80,.42);color:#FFD9A0} }
 
 /* ---------- modal ---------- */
 .modal{position:fixed;inset:0;z-index:60;display:none}
@@ -320,9 +337,12 @@ footer{margin-top:26px;padding:18px 0 calc(30px + env(safe-area-inset-bottom));b
         <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="11.5" height="11.5" rx="3.6" fill="currentColor"/><rect x="17.5" y="3" width="11.5" height="11.5" rx="3.6" fill="#FF4D6D"/><rect x="3" y="17.5" width="11.5" height="11.5" rx="3.6" fill="#4CA6F2"/><rect x="17.5" y="17.5" width="11.5" height="11.5" rx="3.6" fill="currentColor"/></svg>
         <h1 id="appTitle">서브컬처 업데이트 허브</h1>
       </div>
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button type="button" data-lang-btn="ko" aria-pressed="true">KR</button>
-        <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      <div class="head-actions">
+        <a class="support-pill" id="supportPill" href="./support/">☕ 후원</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang-btn="ko" aria-pressed="true">KR</button>
+          <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
       </div>
     </div>
     <div class="summary" id="summaryRow"></div>
@@ -2003,8 +2023,7 @@ function renderFooter(){
     '<p class="foot-copy">' + notices.map(function(x){ return '<span>' + x + '</span>'; }).join(' ') + '</p>' +
     '<div class="foot-meta"><span><b>' + t('최종 확인', 'Last verified') + ': 2026-12-30</b> ' + escRich('(' + t('기준 시각 2026-12-30 10:00 KST', 'snapshot 2026-12-30 10:00 KST') + ')') + '</span>' +
     '<span>' + t('리딤코드는 기준 시각에 활성으로 보도된 값이며, 실제 교환·만료 여부는 게임 내에서 확인하세요.',
-      'Codes were reported active at the snapshot time; actual validity can change in-game.') + '</span></div>' +
-    '<div class="foot-actions"><a class="support-link" href="./support/">' + t('☕ 후원하기', '☕ Support') + '</a></div>';
+      'Codes were reported active at the snapshot time; actual validity can change in-game.') + '</span></div>';
 }
 
 /* ============================================================
@@ -2110,6 +2129,7 @@ function setLang(next){
 function renderAll(){
   document.documentElement.lang = lang === 'en' ? 'en' : 'ko';
   document.getElementById('appTitle').textContent = t('서브컬처 업데이트 허브', 'Gacha Update Hub');
+  document.getElementById('supportPill').textContent = t('☕ 후원', '☕ Support');
   document.querySelectorAll('[data-lang-btn]').forEach(function(b){
     b.setAttribute('aria-pressed', String(b.getAttribute('data-lang-btn') === lang));
   });
