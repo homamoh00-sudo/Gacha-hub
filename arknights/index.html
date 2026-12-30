@@ -52,7 +52,7 @@
       color: var(--ink);
       font-family: var(--font-sans);
       line-height: 1.38;
-      overflow-x: hidden;
+      overflow-x: clip;
       -webkit-text-size-adjust: 100%;
       word-break: keep-all;
       overflow-wrap: break-word;
@@ -139,7 +139,7 @@
     .dd-chip.ended { opacity: .5; }
 
     /* ---------- Tabs (underline) ---------- */
-    .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--line); margin: 10px 0 12px; position: sticky; top: 0; z-index: 20; background: rgba(245, 247, 249, .92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--line); margin: 10px 0 12px; position: sticky; top: 0; z-index: 40; background: rgba(245, 247, 249, .92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 4px 12px -6px rgba(30, 42, 56, .22); }
     .tab-btn { appearance: none; border: 0; background: none; border-bottom: 3px solid transparent; padding: 7px 2px 8px; min-height: 50px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; color: var(--muted); min-width: 0; }
     .tab-btn .num { font-family: var(--font-cond); font-size: 10.5px; letter-spacing: .08em; color: var(--amber); font-weight: 800; line-height: 1.1; }
     .tab-btn .lbl { font-size: 11px; font-weight: 700; line-height: 1.2; white-space: nowrap; letter-spacing: -.02em; }
