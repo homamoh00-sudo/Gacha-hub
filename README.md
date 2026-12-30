@@ -18,7 +18,7 @@ Unofficial fan project — a single-page hub that gathers pickup banners, mainte
 | `limbus/index.html` | 림버스 컴퍼니 업데이트 대시보드 v1.0.1 — 관리자 업무 일지 (KR/GL) |
 | `silver-palace/index.html` | 실버 팰리스 업데이트 대시보드 v1.0.1 — 탐정 사건 수첩 (KR/GL) |
 | `umamusume/index.html` | 우마무스메 프리티 더비 업데이트 대시보드 v1.0.0 — 트레이너 훈련 일지 (KR · Global · JP) |
-| `support/index.html` | ☕ 후원 거부 선언 — 이스터에그 페이지 (실제 결제·광고 없음 · 오늘의 가챠 운세 1뽑 · KR/EN) |
+| `support/index.html` | 🦝 저 줄 돈으로 가챠를 더 하십쇼 — 흑백 미어캣 이스터에그 페이지 (실제 결제·광고 없음 · KR/EN · OG 미리보기) |
 | `assets/`, `*/assets/` | 허브 · 게임별 배너와 캐릭터 이미지 |
 | `wrangler.jsonc` | Cloudflare Workers Static Assets 설정 |
 
@@ -38,7 +38,7 @@ Static site — no build step. Served with Cloudflare Workers Static Assets.
 | 림버스 컴퍼니 | https://gacha-hub.kimhoma.workers.dev/limbus/ |
 | 실버 팰리스 | https://gacha-hub.kimhoma.workers.dev/silver-palace/ |
 | 우마무스메 프리티 더비 | https://gacha-hub.kimhoma.workers.dev/umamusume/ |
-| ☕ 후원 거부 선언 (Easter egg) | https://gacha-hub.kimhoma.workers.dev/support/ |
+| 🦝 저 줄 돈으로 가챠를 더 하십쇼 (Easter egg) | https://gacha-hub.kimhoma.workers.dev/support/ |
 | 니케 (전용 대시보드) | https://nikke-dashboard.kimhoma.workers.dev/ |
 
 ## Notes

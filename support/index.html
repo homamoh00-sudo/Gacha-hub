@@ -1,25 +1,41 @@
 <!doctype html>
 <!--
-  ☕ 후원 거부 만화 (Easter egg /support/) — 웹 배포본
-  - 정적 단일 페이지 · 외부 요청 0 (CSS/JS 내장 · assets/comic_2panel.webp 상대경로)
+  /support/ — 흑백 미어캣 후원 거부 페이지 (Easter egg, 웹 배포본)
+  - 정적 단일 페이지 · 외부 요청 0 (CSS/JS 내장 · assets/meerkat_bw.webp 상대경로)
   - 실제 결제·광고·입력 폼 없음. 순수 이스터에그(농담) 페이지.
   - .back / #hubLink: 종합 허브(../)로 이동하는 상대경로 링크
   - #langBtn / [data-lang-btn]: KR | EN 언어 전환 (localStorage: gh_support_lang)
-  - 말풍선 글자는 이미지 위에 % 좌표 + cqw 글자 크기로 비례 배치 (모든 폭에서 동일 비율)
+  - OG / Twitter Card: assets/og_support.jpg (1200×630)
 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#FBF2E1">
-<title>☕ 후원 거부 선언 — 서브컬처 업데이트 허브</title>
+<meta name="theme-color" content="#F5F5F4">
+<title>저 줄 돈으로 가챠를 더 하십쇼 — 서브컬처 업데이트 허브</title>
+<meta name="description" content="후원은 사양합니다. 저 줄 돈으로 가챠를 더 하십쇼.">
+<link rel="canonical" href="https://gacha-hub.kimhoma.workers.dev/support/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="서브컬처 업데이트 허브">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://gacha-hub.kimhoma.workers.dev/support/">
+<meta property="og:title" content="저 줄 돈으로 가챠를 더 하십쇼">
+<meta property="og:description" content="후원은 사양합니다. 저 줄 돈으로 가챠를 더 하십쇼.">
+<meta property="og:image" content="https://gacha-hub.kimhoma.workers.dev/support/assets/og_support.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="흑백 사진 — 판다 프린트 후드를 입은 미어캣이 주머니에 작은 인형 미어캣을 넣고 무표정으로 앉아 있는 모습">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="저 줄 돈으로 가챠를 더 하십쇼">
+<meta name="twitter:description" content="후원은 사양합니다. 저 줄 돈으로 가챠를 더 하십쇼.">
+<meta name="twitter:image" content="https://gacha-hub.kimhoma.workers.dev/support/assets/og_support.jpg">
 <style>
 :root{
-  --cream-0:#FEF9F0; --cream-1:#FBF1DF; --cream-2:#F5E6CC;
-  --card:#FFFFFF; --ink:#261B15; --ink-2:#4A3A2C; --muted:#77624D;
-  --line:#EAD5B3; --line-2:#DCC094; --amber-soft:#FFF4DE;
-  --shadow:0 16px 36px rgba(150,100,40,.16), 0 2px 6px rgba(150,100,40,.10);
+  --bg-0:#FFFFFF; --bg-1:#F5F5F4; --bg-2:#ECECE9;
+  --card:#FFFFFF; --ink:#141414; --ink-2:#333331; --muted:#6B6B68;
+  --line:#DCDCD8; --line-2:#C9C9C4; --fill:#ECECE9;
+  --shadow:0 12px 28px rgba(20,20,20,.16);
   --font: Pretendard, 'Noto Sans KR', 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, -apple-system, sans-serif;
 }
 *{box-sizing:border-box}
@@ -29,7 +45,7 @@ body{
   margin:0; min-height:100dvh; color:var(--ink); font-family:var(--font);
   font-size:14px; line-height:1.45; word-break:keep-all; overflow-wrap:break-word;
   -webkit-tap-highlight-color:transparent;
-  background:linear-gradient(180deg, var(--cream-0) 0%, var(--cream-1) 52%, var(--cream-2) 100%) fixed;
+  background:linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 52%, var(--bg-2) 100%) fixed;
 }
 html[lang="en"] body{word-break:normal}
 a{color:inherit}
@@ -39,70 +55,69 @@ img{max-width:100%}
 .sr{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
 
 .app{
-  max-width:548px; margin:0 auto;
-  padding:12px 14px calc(14px + env(safe-area-inset-bottom));
+  max-width:548px; width:100%; margin:0 auto; min-height:100dvh;
+  padding:12px 16px calc(14px + env(safe-area-inset-bottom));
   display:flex; flex-direction:column;
 }
 
 /* ---------- top bar ---------- */
-.topbar{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px}
+.topbar{display:flex; align-items:center; justify-content:space-between; gap:10px; flex:0 0 auto}
 .back{
   display:inline-flex; align-items:center; gap:3px; min-height:34px; padding:0 13px 0 10px;
-  border-radius:999px; background:var(--amber-soft); border:1px solid var(--line);
+  border-radius:999px; background:#FFFFFF; border:1px solid var(--line);
   color:var(--ink); font-size:12.5px; font-weight:800; text-decoration:none; white-space:nowrap;
   transition:transform .12s ease-out, background .15s ease-out;
 }
-.back:active{transform:scale(.97)}
-.lang-switch{display:inline-flex; gap:2px; background:#F3E7D3; border-radius:999px; padding:3px; flex-shrink:0}
+.back:active{transform:scale(.97); background:var(--fill)}
+.lang-switch{display:inline-flex; gap:2px; background:var(--fill); border-radius:999px; padding:3px; flex-shrink:0}
 .lang-switch button{
   appearance:none; border:0; background:transparent; color:var(--muted);
   font-size:12px; font-weight:800; letter-spacing:.02em; padding:0 11px; height:30px;
   min-width:44px; border-radius:999px; cursor:pointer;
   transition:background .15s ease-out, color .15s ease-out;
 }
-.lang-switch button[aria-pressed="true"]{background:#FFFFFF; color:var(--ink); box-shadow:0 1px 2px rgba(120,80,30,.18)}
+.lang-switch button[aria-pressed="true"]{background:#FFFFFF; color:var(--ink); box-shadow:0 1px 2px rgba(20,20,20,.14)}
 
-/* ---------- 2-panel comic card ---------- */
-.comic-card{
-  position:relative; width:100%; max-width:520px; margin:0 auto;
-  background:var(--card); border-radius:20px; overflow:hidden;
-  box-shadow:var(--shadow);
-}
-.comic{position:relative; display:block; container-type:inline-size; aspect-ratio:4 / 3; background:#FFFFFF}
-.comic img{display:block; width:100%; height:100%; object-fit:contain}
-
-/* speech bubble lettering — positioned in % of the image, scaled with cqw */
-.say{
-  position:absolute; margin:0; padding:0;
+/* ---------- centered meme stage ---------- */
+.stage{
+  flex:1 1 auto; min-height:0;
   display:flex; flex-direction:column; align-items:center; justify-content:center;
-  text-align:center; color:var(--ink);
-  font-weight:900; font-size:4.8cqw; line-height:1.16; letter-spacing:-.01em;
-  pointer-events:none; user-select:none; -webkit-user-select:none;
+  padding:6px 0 4px;
 }
-.say .ln{display:block; white-space:nowrap}
-.say-l{left:6.31%; width:38.6%; top:4.2%; height:28.2%}
-.say-r{left:55.01%; width:38.6%; top:4.2%; height:28.2%}
+.meme{
+  margin:0; text-align:center; color:var(--ink);
+  font-size:clamp(30px, 9.2vw, 44px); font-weight:900; line-height:1.14; letter-spacing:-.03em;
+  text-wrap:balance;
+}
+.meme .ln{display:block; white-space:nowrap}
+.meme .ln:empty{display:none}
+html[lang="en"] .meme{font-size:clamp(22px, 6.5vw, 34px); letter-spacing:-.02em}
+.meerkat{
+  display:block; width:clamp(220px, 72vw, 292px); height:auto; margin-top:10px;
+  filter:drop-shadow(0 18px 20px rgba(20,20,20,.16));
+  user-select:none; -webkit-user-select:none; pointer-events:none;
+}
 
 /* ---------- share button ---------- */
-.actions{margin-top:12px; display:flex; justify-content:center}
+.actions{flex:0 0 auto; display:flex; justify-content:center; margin-top:10px}
 .share-btn{
-  min-height:46px; padding:0 26px; border-radius:999px;
-  border:1.5px solid var(--line-2); background:#FFFDF8; color:var(--ink);
+  min-height:44px; padding:0 24px; border-radius:999px;
+  border:1.5px solid var(--ink); background:#FFFFFF; color:var(--ink);
   font-weight:800; font-size:13.5px; letter-spacing:-.005em;
   display:inline-flex; align-items:center; justify-content:center; gap:7px;
   cursor:pointer; touch-action:manipulation; white-space:nowrap;
-  box-shadow:0 2px 0 rgba(190,150,90,.20);
+  box-shadow:0 2px 0 rgba(20,20,20,.14);
   transition:transform .1s ease-out, background .15s ease-out, box-shadow .1s ease-out;
 }
-.share-btn:active{transform:translateY(2px); box-shadow:0 0 0 rgba(190,150,90,.20); background:var(--amber-soft)}
+.share-btn:active{transform:translateY(2px); box-shadow:0 0 0 rgba(20,20,20,.14); background:var(--fill)}
 
 /* ---------- footer + hub link ---------- */
-.foot{margin-top:12px; text-align:center; font-size:11px; line-height:1.6; color:var(--muted)}
+.foot{flex:0 0 auto; margin-top:10px; text-align:center; font-size:11px; line-height:1.55; color:var(--muted)}
 .foot span{display:block}
 .foot .cr{font-weight:800; color:var(--ink-2)}
 .hub-link{
-  display:flex; align-items:center; justify-content:center; width:100%; min-height:44px;
-  margin-top:10px; border-radius:14px; background:var(--ink); color:#FFF4DC;
+  flex:0 0 auto; display:flex; align-items:center; justify-content:center; width:100%; min-height:44px;
+  margin-top:8px; border-radius:14px; background:var(--ink); color:#FFFFFF;
   font-size:13px; font-weight:800; letter-spacing:.01em; text-decoration:none; white-space:nowrap;
   transition:transform .12s ease-out;
 }
@@ -110,7 +125,7 @@ img{max-width:100%}
 
 .toast{
   position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom));
-  transform:translate(-50%, 10px); background:var(--ink); color:#FFF4DC;
+  transform:translate(-50%, 10px); background:var(--ink); color:#FFFFFF;
   font-size:12.5px; font-weight:700; padding:9px 16px; border-radius:999px;
   opacity:0; pointer-events:none; transition:opacity .18s ease-out, transform .18s ease-out;
   z-index:80; max-width:calc(100vw - 32px); text-align:center; box-shadow:var(--shadow);
@@ -120,7 +135,13 @@ img{max-width:100%}
   .back,.share-btn,.hub-link,.toast,.lang-switch button{transition:none}
 }
 @media (min-width:720px){
-  .app{padding-top:16px}
+  .app{padding-top:14px}
+  .meerkat{width:296px}
+}
+@media (max-height:720px){
+  .meerkat{width:clamp(190px, 60vw, 240px)}
+  .meme{font-size:clamp(26px, 8vw, 38px)}
+  html[lang="en"] .meme{font-size:clamp(19px, 5.6vw, 29px)}
 }
 </style>
 </head>
@@ -134,13 +155,13 @@ img{max-width:100%}
     </div>
   </header>
 
-  <main class="comic-card">
-    <h1 class="sr" data-i18n="h1">☕ 후원 거부 선언</h1>
-    <div class="comic">
-      <img src="assets/comic_2panel.webp" width="1100" height="825" alt="2칸 만화 — 왼쪽: 탄누키 후드를 쓴 캐릭터가 파란 속도선 속에서 진지하게 손을 뻗으며 말하고, 오른쪽: 같은 캐릭터가 반짝이는 분홍 배경에서 활짝 웃으며 대답하는 모습" data-i18n-alt="alt" fetchpriority="high" decoding="async">
-      <p class="say say-l"><span class="ln" data-i18n="l1">후원할 돈 아껴도</span><span class="ln" data-i18n="l2">쓰알을 못 뽑을</span><span class="ln" data-i18n="l3">가능성도 있어요!</span></p>
-      <p class="say say-r"><span class="ln" data-i18n="r1">그러니 가서</span><span class="ln" data-i18n="r2">가챠를 더</span><span class="ln" data-i18n="r3">하세요!</span></p>
-    </div>
+  <main class="stage">
+    <h1 class="meme" aria-label="저 줄 돈으로 가챠를 더 하십쇼">
+      <span class="ln" data-i18n="l1">저 줄 돈으로</span>
+      <span class="ln" data-i18n="l2">가챠를 더 하십쇼</span>
+      <span class="ln" data-i18n="l3"></span>
+    </h1>
+    <img class="meerkat" src="assets/meerkat_bw.webp" width="686" height="917" alt="흑백 사진 — 판다 프린트 후드를 입은 미어캣이 주머니에 작은 인형 미어캣을 넣고 무표정으로 앉아 있는 모습" data-i18n-alt="alt" fetchpriority="high" decoding="async">
   </main>
 
   <div class="actions">
@@ -163,15 +184,12 @@ img{max-width:100%}
 
   var I18N = {
     ko: {
-      title: '☕ 후원 거부 선언 — 서브컬처 업데이트 허브',
-      h1: '☕ 후원 거부 선언',
+      title: '저 줄 돈으로 가챠를 더 하십쇼 — 서브컬처 업데이트 허브',
+      desc: '후원은 사양합니다. 저 줄 돈으로 가챠를 더 하십쇼.',
       back: '← 종합 허브',
-      l1: '후원할 돈 아껴도',
-      l2: '쓰알을 못 뽑을',
-      l3: '가능성도 있어요!',
-      r1: '그러니 가서',
-      r2: '가챠를 더',
-      r3: '하세요!',
+      l1: '저 줄 돈으로',
+      l2: '가챠를 더 하십쇼',
+      l3: '',
       share: '🔗 링크 공유',
       shareDone: '✅ 복사했어요!',
       toast: '링크를 복사했어요!',
@@ -179,18 +197,15 @@ img{max-width:100%}
       foot1: '비공식 팬 프로젝트 · 실제 결제·광고 없음',
       foot2: '제작 김호마 (KIM_HOMA)',
       hubLink: '← 종합 허브',
-      alt: '2칸 만화 — 왼쪽: 탄누키 후드를 쓴 캐릭터가 파란 속도선 속에서 진지하게 손을 뻗으며 말하고, 오른쪽: 같은 캐릭터가 반짝이는 분홍 배경에서 활짝 웃으며 대답하는 모습'
+      alt: '흑백 사진 — 판다 프린트 후드를 입은 미어캣이 주머니에 작은 인형 미어캣을 넣고 무표정으로 앉아 있는 모습'
     },
     en: {
-      title: '☕ No Donations — Gacha Update Hub',
-      h1: '☕ No Donations',
+      title: 'Put that money toward your next pity — Gacha Update Hub',
+      desc: 'No donations, please. Put that money toward your next pity, friend.',
       back: '← Hub',
-      l1: 'Even saving your',
-      l2: 'tip money might',
-      l3: 'not hit pity!',
-      r1: 'So go pull',
-      r2: 'even more',
-      r3: 'banners!',
+      l1: 'Put that money',
+      l2: 'toward your next',
+      l3: 'pity, friend.',
       share: '🔗 Copy Link',
       shareDone: '✅ Copied!',
       toast: 'Link copied!',
@@ -198,7 +213,7 @@ img{max-width:100%}
       foot1: 'No real payments · No ads · Just for laughs',
       foot2: 'Made by KIM_HOMA',
       hubLink: '← Hub',
-      alt: 'Two-panel comic — left: a chibi character in a tanuki hood reaching out in earnest amid blue speedlines; right: the same character beaming with a big grin on a sparkling pink background'
+      alt: 'Black-and-white photo — a meerkat in a panda-print hoodie sitting deadpan with a tiny plush meerkat in its pocket'
     }
   };
 
@@ -207,6 +222,8 @@ img{max-width:100%}
   var toastTimer = null;
   var btnShare = document.getElementById('shareBtn');
   var elToast = document.getElementById('toast');
+  var elMeme = document.querySelector('.meme');
+  var elDesc = document.querySelector('meta[name="description"]');
 
   function t(key){ return I18N[lang][key]; }
 
@@ -215,6 +232,7 @@ img{max-width:100%}
     try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
     document.documentElement.lang = lang;
     document.title = t('title');
+    if (elDesc) elDesc.setAttribute('content', t('desc'));
     document.querySelectorAll('[data-i18n]').forEach(function(el){
       var v = I18N[lang][el.getAttribute('data-i18n')];
       if (typeof v === 'string' && el !== btnShare) el.textContent = v;
@@ -223,6 +241,7 @@ img{max-width:100%}
       var v = I18N[lang][el.getAttribute('data-i18n-alt')];
       if (typeof v === 'string') el.setAttribute('alt', v);
     });
+    if (elMeme) elMeme.setAttribute('aria-label', t('l1') + ' ' + t('l2') + (t('l3') ? ' ' + t('l3') : ''));
     document.querySelectorAll('[data-lang-btn]').forEach(function(b){
       b.setAttribute('aria-pressed', String(b.getAttribute('data-lang-btn') === lang));
     });
