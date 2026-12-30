@@ -1,6 +1,7 @@
 <!doctype html>
 <!--
-  젠레스 존 제로 업데이트 대시보드 v1.2.5 (웹 배포본)
+  젠레스 존 제로 업데이트 대시보드 v1.2.6 (웹 배포본)
+  - v1.2.6: 3.5 「우리들의 시대에」 특별 방송 리딤코드 WITHCECILIA 반영 — 활성 9종(3.5 방송 코드 최상단 · 만료 1/2 00:59 KST D-day 동적 배지 · 선착순 한정 수량 · 공식 페이지 코드 바로 입력 링크) · 방송 코드 예고를 실제 공개 안내로 교체 · 타임라인·D-day 칩·공지 모달·체크리스트 갱신
   - v1.2.3: QA 수정 — 닫는 기호+조사 nowrap 접착(decorateJos · alice 모달 `[혼돈]을`) · 문장 분할기가 `20s.`·`13s.` 같은 숫자+단위 마침표를 약어로 오인하던 문제 수정 · EN 잔존 한글 정리(#codeZero `8 active` · `3.4 Phase 2` · 보스 부제 영문)
   - v1.2.2: 마침표 뒤 문장 새 줄 시작(.sent) — 다중 문장 텍스트에서 다음 문장이 줄 끝에 걸쳐 잘리지 않도록 문장 단위 inline-block 정렬
   - v1.2.1: 괄호 (...) 통째로 다음 줄 정렬(parenNB · .paren-nb) — 모든 탭·모달·라이트박스 캡션의 괄호 그룹을 inline-block으로 묶어 중간 줄바꿈 방지
@@ -313,6 +314,10 @@
     .cc-note { font-size: 11px; color: var(--muted); line-height: 1.4; }
     .cc-badge { display: inline-flex; align-items: center; font-family: var(--font-cond); font-size: 11.5px; font-weight: 800; padding: 1px 7px; border-radius: 6px; background: var(--ink); color: var(--lime); letter-spacing: .03em; }
     .cc-badge.unc { background: #fff; color: var(--lime-ink); border: 1px solid var(--lime-line); }
+    .cc-badge.hot { display: inline-block; background: var(--danger); color: #FFFFFF; }
+    .code-card.hot { border-color: var(--danger); }
+    .code-pill.hot { background: var(--danger); color: #FFFFFF; border-color: var(--danger); }
+    .cc-direct { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; font-size: 12px; font-weight: 800; color: var(--lime-ink); text-decoration: underline; text-underline-offset: 2px; }
     .warn-box { margin-top: 8px; background: var(--lime-soft); border: 1px solid var(--lime-line); border-radius: 10px; padding: 8px 10px; font-size: 12px; color: var(--ink-2); line-height: 1.45; }
     .warn-box b { display: block; font-size: 12.5px; margin-bottom: 2px; color: var(--ink); }
     .btn-link { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--ink); color: var(--lime); font-size: 13px; font-weight: 800; text-decoration: none; }
@@ -604,7 +609,7 @@
     <button class="notice-banner" type="button" id="noticeBanner" aria-label="공지·출처 안내 열기">
       <span class="notice-dot" aria-hidden="true"></span>
       <span class="notice-badge" data-i18n="nbBadge">NEW</span>
-      <span class="notice-txt" data-i18n="nbText">12/30 공식 공지 3건 반영 — 찰칵! 핫이슈를 찾아서! · 서프라이즈 배송 중 · 3.4 하반기 채널 · 활성 리딤코드 8종</span>
+      <span class="notice-txt" data-i18n="nbText">3.5 방송 코드 WITHCECILIA 공개 (~1/2 00:59 KST) · 활성 리딤코드 9종</span>
       <span class="notice-chev" data-i18n="nbChev">공지 ↗</span>
     </button>
 
@@ -642,8 +647,8 @@
       </div>
 
       <button class="s-row s-only" type="button" id="sumCodesRow" data-goto-tab="1">
-        <span class="sr-main"><span class="sr-title" data-i18n="sumCodesTitle">사용 가능한 리딤코드</span><span class="sr-sub" data-i18n="sumCodesSub">활성 8종 · 탭해서 코드 보기</span></span>
-        <span class="sr-val"><span id="sumCodesVal" data-i18n="sumCodesVal">8</span> <span class="sr-arrow" aria-hidden="true">→</span></span>
+        <span class="sr-main"><span class="sr-title" data-i18n="sumCodesTitle">사용 가능한 리딤코드</span><span class="sr-sub" data-i18n="sumCodesSub">활성 9종 · 탭해서 코드 보기</span></span>
+        <span class="sr-val"><span id="sumCodesVal" data-i18n="sumCodesVal">9</span> <span class="sr-arrow" aria-hidden="true">→</span></span>
       </button>
 
       <button class="s-row s-only" type="button" id="sumEndgameRow" data-goto-tab="2">
@@ -668,15 +673,15 @@
 
     <!-- ===== TAB 02 : 리딤코드 ===== -->
     <section class="panel-view" id="tab-1" role="tabpanel">
-      <div class="s-head"><h3 data-i18n="secCodes">리딤코드</h3><span class="s-head-meta" data-i18n="secCodesMeta">2026-12-30 기준 · 활성 8종</span></div>
+      <div class="s-head"><h3 data-i18n="secCodes">리딤코드</h3><span class="s-head-meta" data-i18n="secCodesMeta">2026-12-30 기준 · 활성 9종</span></div>
       <div class="card card-pad">
         <div class="code-status">
-          <span class="code-zero" id="codeZero" data-i18n="codeZero">활성 8종</span>
+          <span class="code-zero" id="codeZero" data-i18n="codeZero">활성 9종</span>
           <span class="code-pill" data-i18n="codePill">만료일 미표기</span>
-          <span class="code-pill hot" data-i18n="codePillBcast">오늘 20:30 3.5 방송 한정 코드 공개 예정</span>
-          <span class="code-pill" id="codeDonePill">입력 완료 0 / 8</span>
+          <span class="code-pill hot" data-i18n="codePillBcast">3.5 방송 코드 WITHCECILIA 공개 (~1/2 00:59 KST)</span>
+          <span class="code-pill" id="codeDonePill">입력 완료 0 / 9</span>
         </div>
-        <p class="cmodal-note" data-i18n="codeNote">2026-12-30 기준 추적 사이트(gachafeed · zenlesscodes · GuildMeta · game.guide)에서 활성으로 보도된 코드 8종이에요. 모두 만료일이 표기되지 않았고, AGENTVRELEASE34는 최대 사용 한도 도달·만료로 만료 목록으로 옮겼어요. 오늘(12/30) 20:30 KST 3.5 「우리들의 시대에」 특별 방송에서 한정 리딤코드가 공개될 예정이에요(공식 예고 기준 · 방송 후 확인 필요). 실제 게임 내 교환은 검증하지 않았어요(이미 사용한 계정·지역에 따라 실패할 수 있어요).</p>
+        <p class="cmodal-note" data-i18n="codeNote">2026-12-30 3.5 「우리들의 시대에」 특별 방송에서 공개된 WITHCECILIA를 포함해 활성 9종이에요. WITHCECILIA는 2027-01-02 00:59 KST(2027-01-01 23:59 UTC+8)까지이며 선착순 한정 수량이라 조기에 소진될 수 있어요. 나머지 8종은 추적 사이트(gachafeed · zenlesscodes · GuildMeta · game.guide)에서 활성으로 보도된 코드로 만료일이 표기되지 않았고, AGENTVRELEASE34는 최대 사용 한도 도달·만료로 만료 목록으로 옮겼어요. 실제 게임 내 교환은 검증하지 않았어요(이미 사용한 계정·지역에 따라 실패할 수 있어요).</p>
         <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
           <a class="btn-link" href="https://zenless.hoyoverse.com/redemption" target="_blank" rel="noopener"><span data-i18n="codeBtn">공식 리딤 페이지 열기</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
         </div>
@@ -785,7 +790,7 @@
       </div>
       <div class="footer-row">
         <span class="footer-src" data-i18n="footerSrc">출처: 공식 3.4 업데이트 공지 · 12/30 공식 공지 · 공식 뉴스 · HoYoLAB · zenlesscodes · gacha.gg · gachafeed</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.2.5 · 공지·출처 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.2.6 · 공지·출처 ↗</button>
       </div>
       <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2026-12-30 · 글로벌(Asia) · UTC+9 기준</div>
       <div class="footer-ip" data-i18n="footerIp">비공식 팬 페이지 · Zenless Zone Zero © HOYOVERSE / COGNOSPHERE (제휴 · 후원 관계 없음)</div>
@@ -805,7 +810,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmTitle">공지 · 출처 안내</h3>
-          <p class="cmodal-sub" data-i18n="nmSub">v1.2.5 · 확인 2026-12-30</p>
+          <p class="cmodal-sub" data-i18n="nmSub">v1.2.6 · 확인 2026-12-30</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
       </div>
@@ -816,8 +821,8 @@
             <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow1K">신규</span><span class="nmodal-v" data-i18n="nmRow1V">12/30 공식 공지 3건 — 3.4 버전 기간 한정 채널(하반기) · 「찰칵! 핫이슈를 찾아서!」 · 「서프라이즈 배송 중」 반영</span></div>
             <div class="nmodal-row"><span class="nmodal-k">D-2</span><span class="nmodal-v" data-i18n="nmRow2V">1/1 13:00 카프카 · 앨리스 변조 · 공개 오디션 체험 스테이지 오픈</span></div>
             <div class="nmodal-row"><span class="nmodal-k">D-13</span><span class="nmodal-v" data-i18n="nmRow3V">1/12 15:59 로빈 · 태양을 가져온 자 · 앨리스 변조 종료</span></div>
-            <div class="nmodal-row"><span class="nmodal-k">D-14</span><span class="nmodal-v" data-i18n="nmRow4V">1/13 07:00 3.4 종료 · 3.5 전환 (3.4 공식 종료 기준 · 3.5 공지 미게시)</span></div>
-            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow5K">오늘</span><span class="nmodal-v" data-i18n="nmRow5V">20:30 3.5 「우리들의 시대에」 특별 방송 — 한정 리딤코드 공개 예정</span></div>
+            <div class="nmodal-row"><span class="nmodal-k">D-14</span><span class="nmodal-v" data-i18n="nmRow4V">1/13 07:00 3.4 종료 · 3.5 「우리들의 시대에」 전환 (3.4 공식 종료 기준 · 3.5 상세 공지 미게시 · 해외 방송 요약 기준 세실리아·비비안 / 휴기·레미엘 [미확인])</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow5K">코드</span><span class="nmodal-v" data-i18n="nmRow5V">3.5 방송 리딤코드 WITHCECILIA 공개 — 폴리크롬×300 등 · ~1/2 00:59 KST 마감 (선착순 한정 수량)</span></div>
           </div>
           <div class="cmodal-links">
             <a class="cmodal-link primary" href="https://zenless.hoyoverse.com/ko-kr/news/167559" target="_blank" rel="noopener" data-i18n="nmLink1">3.4 업데이트 공지 ↗</a>
@@ -1158,7 +1163,7 @@
         viewSimple: "Simple",
         viewFull: "Full",
         nbBadge: "NEW",
-        nbText: "Dec 30 official notices (3) applied — Snap! Tracking Hot Topics!, Surprises Are on the Way, V3.4 Phase II channels · 8 active codes",
+        nbText: "3.5 stream code WITHCECILIA live · ends Jan 2 00:59 UTC+9 · 9 active codes",
         nbChev: "Notice ↗",
         seasonPill: "3.4 “The Finality of the Day” · Global (Asia) · UTC+9",
         heroTitle: "Proxy Board",
@@ -1174,8 +1179,8 @@
         rowUpTitle: "Kafka · Alice rerun",
         rowUpSub: "Jan 1 13:00 start · tap to check",
         sumCodesTitle: "Redeem codes available",
-        sumCodesSub: "8 active · tap to view codes",
-        sumCodesVal: "8",
+        sumCodesSub: "9 active · tap to view codes",
+        sumCodesVal: "9",
         sumEndgameTitle: "Assault · Shiyu weakness",
         sumEndgameSub: "Current season bosses · weak elements",
         sumEndgameVal: "View",
@@ -1187,11 +1192,11 @@
         secRulesMeta: "Pity · guarantee",
         ruleNote: "Exclusive Channel and W-Engine Channel each share their own pity and guarantee, which carry over to the next channel of the same type. The soft-pity start point is not published officially, so it is not listed here.",
         secCodes: "Redeem codes",
-        secCodesMeta: "As of Dec 30, 2026 · 8 active",
-        codeZero: "8 active",
+        secCodesMeta: "As of Dec 30, 2026 · 9 active",
+        codeZero: "9 active",
         codePill: "No expiry listed",
-        codePillBcast: "3.5 stream live codes tonight 20:30",
-        codeNote: "8 codes reported active by trackers (gachafeed · zenlesscodes · GuildMeta · game.guide) as of Dec 30, 2026. None list an expiry; AGENTVRELEASE34 moved to the expired list after reaching its usage limit. Tonight (Dec 30) 20:30 KST, the 3.5 “In Our Times” Special Program will reveal a limited redeem code (per the official preview — check after the stream). The actual in-game redemption was not verified (may fail on accounts or regions that already used them).",
+        codePillBcast: "3.5 stream code WITHCECILIA live (ends Jan 2 00:59 UTC+9)",
+        codeNote: "9 codes active as of Dec 30, 2026, including WITHCECILIA from the 3.5 “In Our Times” Special Program. WITHCECILIA ends Jan 2 00:59 KST (Jan 1 23:59 UTC+8) and has a limited redemption count, so it may run out early. The other 8 are reported active by trackers (gachafeed · zenlesscodes · GuildMeta · game.guide) with no expiry listed; AGENTVRELEASE34 moved to the expired list after reaching its usage limit. The actual in-game redemption was not verified (may fail on accounts or regions that already used them).",
         codeBtn: "Open official redemption page",
         codeWarnT: "How to enter · notes",
         codeWarnB: "In game: Menu → More → Redeem code (or the official redemption page with login and server selection). Tap a code to select it — long-press to copy, then enter it. Expired or used-up codes may fail.",
@@ -1226,21 +1231,21 @@
         linksRowSub: "16 sites (official · trackers · wiki)",
         hubLink: "← Hub",
         footerSrc: "Sources: official 3.4 update notice · Dec 30 official notices · official news · HoYoLAB · zenlesscodes · gacha.gg · gachafeed",
-        footerVerBtn: "v1.2.5 · Notice & sources ↗",
+        footerVerBtn: "v1.2.6 · Notice & sources ↗",
         footerMeta: "Last updated: 2026-12-30 · Global (Asia) · UTC+9 basis",
         footerIp: "Unofficial fan page · Zenless Zone Zero © HOYOVERSE / COGNOSPHERE (no affiliation or endorsement)",
         closeBtn: "Close",
         lbAria: "View image larger",
         nmTitle: "Notice · sources",
-        nmSub: "v1.2.5 · checked 2026-12-30",
+        nmSub: "v1.2.6 · checked 2026-12-30",
         nmSecNotice: "Latest notice summary",
         nmRow1K: "NEW",
         nmRow1V: "Dec 30 official notices (3) — V3.4 Limited-Time Channels (Phase II) · “Snap! Tracking Hot Topics!” · “Surprises Are on the Way” applied",
         nmRow2V: "Jan 1 13:00 Kafka & Alice channels · Audition Stage trial stages open",
         nmRow3V: "Jan 12 15:59 Robin · Sunbringer · Alice channels close",
-        nmRow4V: "Jan 13 07:00 3.4 ends · 3.5 transition (official 3.4 end; 3.5 notice not posted)",
-        nmRow5K: "TODAY",
-        nmRow5V: "20:30 3.5 “In Our Times” Special Program — limited redeem code to be revealed",
+        nmRow4V: "Jan 13 07:00 3.4 ends · 3.5 “In Our Times” begins (official 3.4 end · full 3.5 notice not posted · overseas stream summary lists Cecilia · Vivian / Hugie · Remiel [unconfirmed])",
+        nmRow5K: "CODE",
+        nmRow5V: "3.5 stream redeem code WITHCECILIA live — 300 Polychrome and more · ends Jan 2 00:59 UTC+9 (limited redemption count)",
         nmLink1: "3.4 update notice ↗",
         nmLink2: "Official redemption page ↗",
         nmLink3: "Official news (KR) ↗",
@@ -1679,6 +1684,7 @@
       };
 
       var STRIP = [
+        { label: { ko: "WITHCECILIA 만료", en: "WITHCECILIA ends" }, end: "2027-01-02T00:59:00+09:00" },
         { label: { ko: "강습전 리셋", en: "Assault reset" }, end: "2027-01-01T05:00:00+09:00" },
         { label: { ko: "카프카·앨리스", en: "Kafka · Alice" }, start: "2027-01-01T13:00:00+09:00" },
         { label: { ko: "시유 리셋", en: "Shiyu reset" }, end: "2027-01-08T05:00:00+09:00" },
@@ -1697,6 +1703,7 @@
       ];
 
       var CODE_ACTIVE = [
+        { code: "WITHCECILIA", reward: { ko: "폴리크롬 ×300 · 선임 조사원 기록 ×2 · W-엔진 에너지 모듈 ×3 · 데니 ×30,000", en: "Polychrome ×300 · Senior Investigator Log ×2 · W-Engine Energy Module ×3 · Denny ×30,000" }, end: "2027-01-02T00:59:00+09:00", isHot: true, link: "https://zenless.hoyoverse.com/redemption?code=WITHCECILIA", note: { ko: "3.5 「우리들의 시대에」 특별 방송 코드 · 선착순 한정 수량이라 조기 종료될 수 있어요", en: "3.5 “In Our Times” Special Program code · limited redemption count, may end early" } },
         { code: "SEASUNBRINGER", reward: { ko: "W-엔진 에너지 모듈×1 · 데니×20,000", en: "W-Engine Energy Module ×1 · 20,000 Dennies" }, note: { ko: "신규(12-27) · 공식 X 게시", en: "New (Dec 27) · posted on official X" }, isNew: true },
         { code: "RETURN2ZZZ", reward: { ko: "폴리크롬 60 · 데니×6,666", en: "60 Polychrome · 6,666 Dennies" }, note: { ko: "ZZZ34SUNBRINGER와 중복 사용 불가로 보도", en: "Reported as not stackable with ZZZ34SUNBRINGER" } },
         { code: "ZZZ34SUNBRINGER", reward: { ko: "폴리크롬 60 · 데니×6,666", en: "60 Polychrome · 6,666 Dennies" }, note: { ko: "3.4 방송 코드", en: "3.4 stream code" } },
@@ -2059,7 +2066,7 @@
           items: [
             { id: "l_da", t: { ko: "위험한 강습전 2기 클리어", en: "Clear Deadly Assault Phase 2" }, sub: { ko: "~1/1 05:00 · 6별까지 폴리크롬", en: "Until Jan 1 05:00 · Polychrome per star (6)" } },
             { id: "l_shiyu", t: { ko: "시유 방어전 2기 클리어", en: "Clear Shiyu Defense Phase 2" }, sub: { ko: "~1/8 05:00", en: "Until Jan 8 05:00" } },
-            { id: "l_codes", t: { ko: "활성 리딤코드 입력 (8종)", en: "Enter active redeem codes (8)" }, sub: { ko: "02 리딤코드 탭 · 오늘 20:30 3.5 방송 코드 예정", en: "02 Codes tab · 3.5 stream codes tonight 20:30" } },
+            { id: "l_codes", t: { ko: "활성 리딤코드 입력 (9종)", en: "Enter active redeem codes (9)" }, sub: { ko: "02 리딤코드 탭 · 3.5 방송 코드 WITHCECILIA (~1/2 00:59 마감)", en: "02 Codes tab · 3.5 stream code WITHCECILIA (ends Jan 2 00:59)" } },
             { id: "l_robin", t: { ko: "「특별한 손님」 로빈 무료 수령", en: "Claim free Robin (“Special Visitor”)" }, sub: { ko: "~2027-02-24 06:59", en: "Until Feb 24 06:59" } },
             { id: "l_snap", t: { ko: "「찰칵! 핫이슈를 찾아서!」 스테이지 참여", en: "Play “Snap! Tracking Hot Topics!” stages" }, sub: { ko: "~1/12 04:59 · 매일 1개 개방 · 집중 촬영", en: "Until Jan 12 04:59 · 1 stage daily · Hyperfocus Shot" } },
             { id: "l_auction", t: { ko: "「기이한 미궁: 경매왕을 향해」 참여", en: "Play “Auction Tycoon”" }, sub: { ko: "~2027-01-13 06:59", en: "Until Jan 13 06:59" } }
@@ -2076,6 +2083,7 @@
         { at: "2027-01-01T11:00:00+09:00", kind: "start", title: { ko: "「찰칵! 핫이슈를 찾아서!」 시작", en: "“Snap! Tracking Hot Topics!” starts" }, note: { ko: "6개 테마 스테이지 매일 1개 개방 · 「찰칵 플래시」 · 「집중 촬영」 (~1/12 04:59)", en: "6 themed stages, 1 unlocked daily · “Flash of Insight” · “Hyperfocus Shot” (to Jan 12 04:59)" } },
         { at: "2027-01-01T13:00:00+09:00", kind: "start", title: { ko: "카프카 · 앨리스 타임필드 변조 · 공개 오디션 체험 스테이지 오픈", en: "Kafka & Alice Thymefield channels · Audition Stage trial open" }, note: { ko: "서버 시간 12:00 · 카프카 「종막을 향한 야상곡」 · 앨리스 「고결한 백리향의 맹세」 · 공개 오디션 체험 스테이지", en: "Server time 12:00 · Kafka “Final Act's Nocturne” · Alice “Sworn to Noble Courage” · Audition Stage trials" } },
         { at: "2027-01-02T00:59:00+09:00", kind: "end", title: { ko: "문제 수정 보상 수령 마감", en: "Issue fix compensation claim deadline" }, note: { ko: "공지 표기 2027/01/01 24:59(KST) 그대로 · 폴리크롬 300", en: "Notice reads 2027/01/01 24:59 KST · 300 Polychrome" } },
+        { at: "2027-01-02T00:59:00+09:00", kind: "end", title: { ko: "3.5 방송 코드 WITHCECILIA 만료", en: "3.5 stream code WITHCECILIA expires" }, note: { ko: "2027-01-01 23:59 UTC+8 = 1/2 00:59 KST · 선착순 한정 수량이라 조기 종료될 수 있어요", en: "Jan 1 23:59 UTC+8 = Jan 2 00:59 KST · limited redemption count, may end early" } },
         { at: "2027-01-04T04:59:00+09:00", kind: "end", title: { ko: "「다과회에선 마음껏 털어놓자!」 · 「알 수 없는 마음!」 종료", en: "“Tea Party” & “An Unknown Heart!” end" }, note: { ko: "다과회 명함 · 마음 편지 보상", en: "Tea Party namecard · Heart Letter rewards" } },
         { at: "2027-01-08T05:00:00+09:00", kind: "end", title: { ko: "시유 방어전 2기 종료 · 3기 시작", en: "Shiyu Defense Phase 2 ends · Phase 3 begins" }, note: { ko: "서버 04:00 리셋 · 3기 버프는 공식, 적 구성은 미확인", en: "Server 04:00 reset · Phase 3 buffs official, enemies unconfirmed" }, unc: true },
         { at: "2027-01-12T04:59:00+09:00", kind: "end", title: { ko: "서프라이즈 배송 · 별빛 여정 · 연극 같은 꿈 · 신규 프로그램 등 종료", en: "Surprises · Starbound Rendezvous · Theatrical Dream · New Program end" }, note: { ko: "기간 한정 로그인·이벤트 일괄 마감", en: "Limited login & event rewards close together" } },
@@ -2302,15 +2310,33 @@
       function codeCardHTML(c, isUnconf) {
         var used = getFlag("zzz_code_" + c.code);
         var checked = used ? "true" : "false";
-        var cls = "code-card" + (c.isNew ? " new" : "") + (used ? " used" : "");
-        var badge = c.isNew ? '<span class="cc-badge">' + esc(t("신규 12/27", "NEW Dec 27")) + "</span>" : (isUnconf ? '<span class="cc-badge unc">' + esc(t("미확인", "UNCONFIRMED")) + "</span>" : "");
+        var cls = "code-card" + (c.isNew ? " new" : "") + (c.isHot && !used ? " hot" : "") + (used ? " used" : "");
+        var badges = "";
+        var dd = c.end ? ddOf(null, c.end, false) : null;
+        var ended = !!(dd && dd.kind === "ended");
+        if (c.end && dd) {
+          if (ended) {
+            badges += '<span class="cc-badge unc">' + esc(t("만료됨", "Ended")) + "</span>";
+          } else {
+            var expLabel = lang === "en" ? ("Ends " + enPointShort(c.end) + " (UTC+9) · " + dd.label) : ("~" + koPointShort(c.end) + " 마감 · " + dd.label);
+            badges += '<span class="cc-badge hot">' + esc(expLabel) + "</span>";
+          }
+        }
+        if (c.isNew) badges += '<span class="cc-badge">' + esc(t("신규 12/27", "NEW Dec 27")) + "</span>";
+        if (isUnconf) badges += '<span class="cc-badge unc">' + esc(t("미확인", "UNCONFIRMED")) + "</span>";
+        var localLine = "";
+        if (c.end && dd && !ended && lang === "en" && !browserIsUtc9()) {
+          localLine = '<span class="tz-local">' + esc("Local: " + locSeg(c.end, true) + (localTzAbbr() ? " " + localTzAbbr() : "")) + "</span>";
+        }
+        var linkHTML = c.link ? '<a class="cc-direct" href="' + esc(c.link) + '" target="_blank" rel="noopener">' + esc(t("공식 리딤 페이지에서 코드 바로 입력 ↗", "Open official page with this code ↗")) + "</a>" : "";
         return '<article class="' + cls + '" data-code-card="' + esc(c.code) + '">' +
           '<div class="cc-top">' +
-            '<button class="code-btn" type="button" data-select-code="' + esc(c.code) + '" aria-label="' + esc(t("코드 선택: ", "Select code: ") + c.code) + '">' + esc(c.code) + "</button>" +
+            '<button class="code-btn" type="button" data-select-code="' + esc(c.code) + '" aria-label="' + esc(t("코드 선택: ", "Select code: ")) + esc(c.code) + '">' + esc(c.code) + "</button>" +
             '<button class="code-check" type="button" data-code="' + esc(c.code) + '" aria-pressed="' + checked + '"><span class="chk-box">' + ICON_CHECK + "</span><span>" + esc(t("입력 완료", "Used")) + "</span></button>" +
           "</div>" +
           '<div class="cc-reward">' + esc(L(c.reward)) + "</div>" +
-          '<div class="cc-note">' + badge + (badge ? " " : "") + esc(L(c.note)) + "</div>" +
+          '<div class="cc-note">' + (badges ? badges + " " : "") + esc(L(c.note)) + localLine + "</div>" +
+          linkHTML +
           "</article>";
       }
 
