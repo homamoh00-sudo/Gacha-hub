@@ -280,6 +280,8 @@
     .event-body p { margin: 0; font-size: 11.5px; color: var(--ink-2); line-height: 1.55; }
     .event-card.permanent { background: #FCFAF3; }
     .event-card.upcoming { background: #FFFCF4; border-style: dashed; box-shadow: none; }
+    .event-banner { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; margin: 0 0 10px; padding: 0; border: 1px solid var(--line); border-radius: 11px; overflow: hidden; background: #2B2418; cursor: zoom-in; }
+    .event-banner img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
     /* ---------- Checklist ---------- */
     .chk-card { padding: 12px 13px; margin-bottom: 9px; }
@@ -455,7 +457,7 @@
     </section>
 
     <section class="panel-view" id="panel-2" data-panel="2">
-      <div class="s-head"><h3 data-i18n="secEndgame">도전 · 주간 콘텐츠</h3><span class="s-head-meta" data-i18n="secEndgameMeta">12/30 10:00 KST 기준</span></div>
+      <div class="s-head"><h3 data-i18n="secEndgame">도전 · 주간 콘텐츠</h3><span class="s-head-meta" data-i18n="secEndgameMeta">12/31 05:45 KST 기준</span></div>
       <div id="endgameWrap"></div>
       <div class="info-card" id="endgameNote"></div>
     </section>
@@ -488,7 +490,7 @@
     <div class="foot-actions">
       <a class="hub-link" id="hubLink" href="../" data-i18n="hubLink">← 종합 허브</a>
     </div>
-    <div class="ver" id="verLine" data-i18n="verLine">v1.0.1 · 2026-12-30 10:00 KST 기준 · KR/GL</div>
+    <div class="ver" id="verLine" data-i18n="verLine">v1.0.2 · 2026-12-31 05:45 KST 기준 · KR/GL</div>
   </footer>
 </div>
 
@@ -497,8 +499,8 @@
     <div class="modal-head">
       <div class="mh-main">
         <span class="modal-kicker" data-i18n="noticeKicker">실버 팰리스 대시보드 · 기준 안내</span>
-        <h3 class="modal-title" id="noticeTitle" data-i18n="noticeTitle">탐정 사건 수첩 v1.0.1</h3>
-        <p class="modal-sub" data-i18n="noticeSub">2026-12-30 10:00 KST 기준 · KR/GL(한섭·글로벌)</p>
+        <h3 class="modal-title" id="noticeTitle" data-i18n="noticeTitle">탐정 사건 수첩 v1.0.2</h3>
+        <p class="modal-sub" data-i18n="noticeSub">2026-12-31 05:45 KST 기준 · KR/GL(한섭·글로벌)</p>
       </div>
       <button class="modal-x" type="button" id="closeNoticeX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
     </div>
@@ -1236,13 +1238,13 @@
       src: "official Twitch bind page + Tooltip.GG events"
     },
     {
-      id: "jaunt",
+      id: "jaunt", hot: true, img: "ev_jaunt",
       title: { ko: "가벼운 여행 가이드", en: "Handbook to Short Jaunts" },
-      start: parseKST("2026-12-31T00:00:00+09:00"), dateOnly: true, end: parseKST("2027-01-17T23:59:59+09:00"),
-      reward: { ko: "리액터 결정 ×120", en: "Reactor Crystal ×120" },
-      desc: { ko: "12/31 시작하는 기간 한정 미니 이벤트. 공식 일정표와 1.0 정리 글에 보상 120 결정으로 표기.", en: "A mini event starting Dec 31. Listed at 120 Reactor Crystals in the 1.0 summaries." },
-      tip: { ko: "공식 일정표는 시작일만 공개. 종료일은 다음 항목(1/17 일상 조달) 시작일 기준으로 표시.", en: "The official calendar gives only the start date; the end shown is the next entry's start (Jan 17 Daily Procurement)." },
-      src: "official version calendar + SilverPalace.life events"
+      start: parseKST("2026-12-31T05:00:00+09:00"), end: parseKST("2027-01-14T04:59:59+09:00"),
+      reward: { ko: "리액터 결정 · 『만물 연구』 확장편 · 재연의 도금 책갈피 · 온스", en: "Reactor Crystals · The Science of All Things: Expanded · Gilded Bookmark of Simulation · Ounces" },
+      desc: { ko: "공식 공지로 확정된 기간 한정 이벤트. 공지 원문 서버 시간(UTC+8) 12/31 04:00 ~ 1/14 03:59:59를 기존 대시보드 규칙에 따라 KST(UTC+9)로 +1시간 환산해 12/31 05:00 ~ 1/14 04:59:59로 표시한다. 이벤트 기간에는 페이지에서 지금 완료할 수 있는 모든 퀘스트를 확인하고, 완료하면 해당 페이지에서 보상을 받는다. 시작 후 첫 7일간 일부 퀘스트가 열리고, 이 퀘스트들은 이벤트 시작 8일 차인 1/7 05:00 KST(서버 04:00)에 종료되어 더는 완료하거나 보상을 받을 수 없다. 이벤트 시작 8일 차부터 이벤트 종료(1/14 04:59:59 KST = 서버 03:59:59)까지 나머지 퀘스트가 열린다.", en: "A limited-time event confirmed by the official notice. The notice gives server time (UTC+8) Dec 31 04:00 – Jan 14 03:59:59, converted here +1h to UTC+9 (KST) as 12/31 05:00 – 1/14 04:59:59 per this dashboard rule. During the event, check every quest you can currently complete on the event page and claim its reward there. Some quests open only for the first 7 days and end on day 8 of the event, Jan 7 05:00 UTC+9 (04:00 server time); once they end they can no longer be completed or claimed. From day 8 until the event ends (Jan 14 04:59:59 UTC+9 = 03:59:59 server time), the remaining quests open." },
+      tip: { ko: "공지 원문 서버 시간(UTC+8) 기준 · 기존 대시보드 규칙에 따라 KST(UTC+9) +1시간 환산 (지역별 정확 시간은 게임 내 표시 기준). 참가 조건은 「잿더미 신데렐라」 · 제1막 「옛 친구와 새 인연」 · 제3절 「조수」 완료와 [어젠다] 기능 해제. 공지의 보상 목록은 4종이며 개수는 표기되어 있지 않다.", en: "Notice times are server time (UTC+8), converted +1h to UTC+9 (KST) per this dashboard rule; exact times per region follow the in-game display. Eligibility: complete “Burned to Cinders”, Act I “Old Friends and New Acquaintances”, Scene III: “Assistant”, and unlock the Agenda feature. The notice lists four rewards without quantities." },
+      src: "official notice #414 (KR) / #412 (EN)"
     },
     {
       id: "procurement",
@@ -1277,7 +1279,8 @@
     { date: "2026-12-14T12:00:00+09:00", kind: "banner", hot: true, title: { ko: "1.0 「잿더미 신데렐라」 출시", en: "V1.0 “Burned to Cinders” launches" }, sub: { ko: "신데렐라 · 그녀의 마음, 용광로 · 별을 줍는 밤 시작", en: "Cinderella, Her Heart the Flames Within, and Starlight Gleaming open" } },
     { date: "2026-12-19T19:00:00+09:00", kind: "event", hot: true, title: { ko: "스튜디오 편지 보상 우편", en: "Studio letter rewards mailed" }, sub: { ko: "5★ 선택권 2종 · 탄환 30발 (지급 조건 ~1/25 06:59 KST)", en: "Two 5★ selectors and 30 Shots (eligibility to Jan 25 06:59 UTC+9)" } },
     { date: "2026-12-24T00:00:00+09:00", dateOnly: true, kind: "patch", title: { ko: "v1.0.1.21 수정 · 최적화", en: "v1.0.1.21 fixes & optimizations" }, sub: { ko: "리액터 결정 100 우편 보상", en: "100 Reactor Crystals by mail" } },
-    { date: "2026-12-31T00:00:00+09:00", dateOnly: true, end: "2027-01-17T23:59:59+09:00", kind: "event", title: { ko: "가벼운 여행 가이드", en: "Handbook to Short Jaunts" }, sub: { ko: "리액터 결정 120 · 1/17까지", en: "120 Reactor Crystals · to Jan 17" } },
+    { date: "2026-12-31T05:00:00+09:00", end: "2027-01-14T04:59:59+09:00", kind: "event", hot: true, title: { ko: "가벼운 여행 가이드", en: "Handbook to Short Jaunts" }, sub: { ko: "공식 4종 보상 · ~1/14 04:59 KST (서버 03:59:59) · 8일 차 1차 마감", en: "4 official rewards · to Jan 14 04:59 UTC+9 (server 03:59:59) · first quests end day 8" } },
+    { date: "2027-01-07T05:00:00+09:00", kind: "event", hot: true, title: { ko: "가벼운 여행 가이드 · 첫 7일 퀘스트 종료", en: "Handbook to Short Jaunts: first 7 days' quests end" }, sub: { ko: "이벤트 시작 8일 차 · 1/7 05:00 KST(서버 04:00) 마감, 이후 완료·보상 수령 불가", en: "Event day 8 · Jan 7 05:00 UTC+9 (04:00 server time); no longer completable or claimable" } },
     { date: "2027-01-04T12:59:59+09:00", kind: "banner", hot: true, title: { ko: "신데렐라 · 용광로 · Twitch Drops 종료", en: "Cinderella, her Monologue, and Twitch Drops end" }, sub: { ko: "1/4 12:59:59 KST (서버 11:59:59)", en: "Jan 4 12:59:59 UTC+9 (11:59:59 server time)" } },
     { date: "2027-01-04T13:00:00+09:00", est: true, kind: "banner", hot: true, title: { ko: "붉은 장미 · 장미 전쟁 · 「사랑과 낙화」", en: "Red Rose, Wars of the Roses, and “Where Love Withers”" }, sub: { ko: "전반 종료 직후 시작 [추정] · 종료 시각 미공지", en: "Starts right after Phase I [est.] · end hour unannounced" } },
     { date: "2027-01-11T05:00:00+09:00", est: true, kind: "endgame", hot: true, title: { ko: "브레인스토밍 2회차", en: "Brainstorm Rotation 2" }, sub: { ko: "1/11 ~ 1/25 [추정 시각]", en: "Jan 11 – Jan 25 [est. hour]" } },
@@ -1350,7 +1353,7 @@
     tab0: "Banners", tab1: "Codes", tab2: "Challenges", tab3: "Events·Check", tab4: "Schedule·Links",
     secActive: "Live Repertoires & Monologues", secUpcoming: "Next up & version preview", secUpcomingMeta: "Jan 4 → Jan 25",
     secRules: "Revelation rules at a glance", rulesMeta: "100 / 80 · soft pity 66", rulesBtn: "Pity & carry-over rules →",
-    secCodes: "Redeem codes available now", secEndgame: "Challenges & weekly content", secEndgameMeta: "As of Dec 30 10:00 UTC+9",
+    secCodes: "Redeem codes available now", secEndgame: "Challenges & weekly content", secEndgameMeta: "As of Dec 31 05:45 UTC+9",
     secEvents: "Rewards & events", secEventsMeta: "Timed and permanent",
     secCheck: "Daily & weekly routine", secCheckMeta: "Resets 05:00 UTC+9",
     secCalc: "Pull calculator", secCalcMeta: "Pity 100 · Motive 80",
@@ -1359,10 +1362,10 @@
     secLinks: "Official · community · wiki", secLinksMeta: "Opens in a new tab",
     ipNote: "Unofficial fan page, not affiliated with or endorsed by Elementa. © Elementa. All rights reserved. Silver Palace is a trademark of Elementa.",
     hubLink: "← Main Hub",
-    noticeKicker: "Silver Palace Dashboard · Basis", noticeTitle: "Detective Casebook v1.0.1", noticeSub: "As of Dec 30, 2026 10:00 UTC+9 · KR/GL scope",
+    noticeKicker: "Silver Palace Dashboard · Basis", noticeTitle: "Detective Casebook v1.0.2", noticeSub: "As of Dec 31, 2026 05:45 UTC+9 · KR/GL scope",
     noticeFoot: "Sources: official notices, official banners, and cross-checked trackers",
     closeBtn: "Close",
-    verLine: "v1.0.1 · As of Dec 30, 2026 10:00 UTC+9 · KR/GL",
+    verLine: "v1.0.2 · As of Dec 31, 2026 05:45 UTC+9 · KR/GL",
     lightboxAria: "View banner enlarged"
   };
   var I18N_KO = {
@@ -1377,7 +1380,7 @@
     tab0: "수사·픽업", tab1: "리딤코드", tab2: "도전·콘텐츠", tab3: "이벤트·체크", tab4: "일정·링크",
     secActive: "진행 중 공연 · 독백", secUpcoming: "다음 차례 · 버전 예고", secUpcomingMeta: "1/4 → 1/25",
     secRules: "개막 규칙 한눈에", rulesMeta: "100 / 80 · 66 소프트 피티", rulesBtn: "천장 · 이월 규칙 설명 →",
-    secCodes: "지금 쓸 수 있는 리딤코드", secEndgame: "도전 · 주간 콘텐츠", secEndgameMeta: "12/30 10:00 KST 기준",
+    secCodes: "지금 쓸 수 있는 리딤코드", secEndgame: "도전 · 주간 콘텐츠", secEndgameMeta: "12/31 05:45 KST 기준",
     secEvents: "보상 · 이벤트", secEventsMeta: "기간 한정과 상시",
     secCheck: "일일 · 주간 루틴", secCheckMeta: "05:00 KST 초기화",
     secCalc: "뽑기 계산기", secCalcMeta: "천장 100 · 모티브 80",
@@ -1386,10 +1389,10 @@
     secLinks: "공식 · 커뮤니티 · 위키", secLinksMeta: "새 창으로 열기",
     ipNote: "비공식 팬 페이지이며 Elementa와 제휴·후원 관계가 없습니다. © Elementa. All rights reserved. Silver Palace는 Elementa의 상표입니다.",
     hubLink: "← 종합 허브",
-    noticeKicker: "실버 팰리스 대시보드 · 기준 안내", noticeTitle: "탐정 사건 수첩 v1.0.1", noticeSub: "2026-12-30 10:00 KST 기준 · KR/GL(한섭·글로벌)",
+    noticeKicker: "실버 팰리스 대시보드 · 기준 안내", noticeTitle: "탐정 사건 수첩 v1.0.2", noticeSub: "2026-12-31 05:45 KST 기준 · KR/GL(한섭·글로벌)",
     noticeFoot: "출처: 공식 공지·공식 배너·추적 사이트 교차 확인",
     closeBtn: "닫기",
-    verLine: "v1.0.1 · 2026-12-30 10:00 KST 기준 · KR/GL",
+    verLine: "v1.0.2 · 2026-12-31 05:45 KST 기준 · KR/GL",
     lightboxAria: "배너 크게 보기"
   };
   function applyStaticI18n() {
@@ -1637,7 +1640,13 @@
     var st = statusInfo(e);
     var cls = e.end == null ? "permanent" : (e.start > NOW ? "upcoming" : "");
     var period = e.end ? dateRangeHTML(e.start, e.end, true, e.dateOnly) : singleDateHTML(e.start, true, e.dateOnly) + ' · ' + t("상시", "Always");
-    return '<article class="event-card ' + cls + '">' +
+    var banner = "";
+    if (e.img) {
+      var bimg = asset(e.img), bcap = L(e.title) + " · " + t("공식 배너", "official banner");
+      banner = '<button class="event-banner" type="button" data-zoom="' + esc(bimg) + '" data-cap="' + esc(bcap) + '">' +
+        '<img src="' + esc(bimg) + '" alt="' + esc(bcap) + '" loading="lazy" /></button>';
+    }
+    return '<article class="event-card ' + cls + '">' + banner +
       '<div class="event-head"><div class="event-head-main"><h4 class="event-title">' + esc(L(e.title)) + '</h4>' +
         '<div class="event-meta">' + period + '</div></div>' +
         '<span class="mini-bdg ' + (st.cls === "hot" ? "gold" : (st.cls === "ended" ? "muted" : "")) + '">' + esc(st.label) + '</span></div>' +
@@ -1785,6 +1794,8 @@
       '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("현재 버전 · 픽업", "Current version & banners")) + '</div>' +
         '<div class="ver-art" style="margin-top:0;margin-bottom:8px"><img src="' + esc(asset("version")) + '" alt="' + esc(t("잿더미 신데렐라 버전 아트", "Burned to Cinders key art")) + '" loading="lazy" /></div>' +
         '<p>' + sentHTML(t("1.0 「잿더미 신데렐라」 · 2026-12-14 12:00 ~ 2027-01-25 06:59 KST. 1/4 12:59:59 KST까지 신데렐라 · 그녀의 마음, 용광로 · Twitch Drops가 진행 중이고, 1/4 붉은 장미 · 장미 전쟁, 1/25 분젠 · 소망 없는 귀로가 이어짐. 현재 패치 v1.0.1.21(12/24).", "V1.0 “Burned to Cinders” · Dec 14, 2026 12:00 – Jan 25, 2027 06:59 UTC+9. Until Jan 4 12:59:59 UTC+9 Cinderella, Her Heart the Flames Within, and Twitch Drops are live; Red Rose and Wars of the Roses follow Jan 4, then Bunsen and Neither Longing nor Belonging on Jan 25. Current patch v1.0.1.21 (Dec 24).")) + '</p></div>' +
+      '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("최신 공지 반영", "Latest notice reflected")) + '</div>' +
+        '<div class="m-card"><h4>' + esc(t("「가벼운 여행 가이드」 공식 공지 반영", "“Handbook to Short Jaunts” official notice reflected")) + '</h4><p>' + sentHTML(t("공식 공지 414(KR) · 412(EN) 기준. 공지 원문 서버 시간(UTC+8)은 12/31 04:00 ~ 1/14 03:59:59이고, 기존 대시보드 규칙에 따라 KST(UTC+9) +1시간 환산해 12/31 05:00 ~ 1/14 04:59:59로 표시한다. 보상은 리액터 결정 · 『만물 연구』 확장편 · 재연의 도금 책갈피 · 온스 4종이며 공지에 수량 표기는 없다. 첫 7일간 열리는 퀘스트는 이벤트 시작 8일 차인 1/7 05:00 KST(서버 04:00)에 종료되어 이후 완료와 보상 수령이 불가하다.", "Official notices 414 (KR) and 412 (EN). The notice server time (UTC+8) is Dec 31 04:00 – Jan 14 03:59:59, converted +1h to UTC+9 (KST) per this dashboard rule as Dec 31 05:00 – Jan 14 04:59:59. Four rewards are listed without quantities: Reactor Crystals, The Science of All Things: Expanded, Gilded Bookmark of Simulation, and Ounces. Quests open in the first 7 days end on day 8, Jan 7 05:00 UTC+9 (04:00 server time), and can no longer be completed or claimed.")) + '</p></div></div>' +
       '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("이번 기준 핵심 숫자", "Key numbers at this snapshot")) + '</div>' +
         '<dl class="m-kv">' +
           '<dt>' + esc(t("활성 코드", "Active codes")) + '</dt><dd>' + esc(t("5종 (제보 기준) · 만료 3", "5 reported · 3 expired")) + '</dd>' +
@@ -1794,11 +1805,11 @@
           '<dt>' + esc(t("무료 보상", "Free rewards")) + '</dt><dd>' + esc(t("5★ 선택권 2종 · 탄환 30발 · 별을 줍는 밤", "Two 5★ selectors · 30 Shots · Starlight Gleaming")) + '</dd>' +
         '</dl></div>' +
       '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("기준 · 범위", "Scope & basis")) + '</div>' +
-        '<p>' + sentHTML(t("KR/GL(한섭·글로벌) 기준. 공식 공지는 서버 시간(UTC+8) 기준이므로 KST UTC+9로 +1시간 환산했고, 일일 초기화는 서버 04:00 = KST 05:00. 기준 시각은 2026-12-30 10:00 KST.", "KR/GL scope. Official notices use server time (UTC+8), converted here to UTC+9 (+1h). Daily reset is 04:00 server = 05:00 UTC+9. Snapshot time: Dec 30, 2026 10:00 UTC+9.")) + '</p></div>' +
+        '<p>' + sentHTML(t("KR/GL(한섭·글로벌) 기준. 공식 공지는 서버 시간(UTC+8) 기준이므로 KST UTC+9로 +1시간 환산했고, 일일 초기화는 서버 04:00 = KST 05:00. 「가벼운 여행 가이드」도 공지 원문 서버 시간(UTC+8) 기준 · 기존 대시보드 규칙에 따라 KST(UTC+9) +1시간 환산함 (지역별 정확 시간은 게임 내 표시 기준). 기준 시각은 2026-12-31 05:45 KST.", "KR/GL scope. Official notices use server time (UTC+8), converted here to UTC+9 (+1h). Daily reset is 04:00 server = 05:00 UTC+9. Handbook to Short Jaunts also follows this rule: notice server time (UTC+8) converted +1h to UTC+9 (KST); exact times per region follow the in-game display. Snapshot time: Dec 31, 2026 05:45 UTC+9.")) + '</p></div>' +
       '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("출처 · 이미지", "Sources & images")) + '</div>' +
-        '<p>' + sentHTML(t("공식: 실버 팰리스 공식 뉴스·개막 규칙 공지(172·174·176·178·180), 배너 공지(258·294), 스튜디오 편지(378), 패치 노트(390), 버전 일정표(210). 교차 확인: Tooltip.GG, SilverPalace.life, Game8, The Games Wiki, Prydwen, silvernia.dev.", "Official: Silver Palace news and Revelation rule notices (172/174/176/178/180), banner notices (258/294), studio letter (378), patch notes (390), version calendar (210). Cross-checked with Tooltip.GG, SilverPalace.life, Game8, The Games Wiki, Prydwen, silvernia.dev.")) + '</p>' +
-        '<p>' + sentHTML(t("배너: Elementa 공식 론칭 안내 이미지(공식 홈 KR/EN)에서 KR/EN 배너 카드를 추출해 960px·q82로 최적화. 분젠 초상은 공식 캐릭터 소개 이미지 기반 합성. 모든 이미지를 직접 눈으로 검수함.", "Banners: KR/EN banner cards cropped from Elementa's official launch overview images (official KR/EN site) and optimized to 960px q82. Bunsen uses a composite of the official character portrait. Every image was visually checked.")) + '</p>' +
-        '<div class="m-links"><a class="m-link primary" href="https://silverpalace.elementagames.com/ko-kr/news" target="_blank" rel="noopener">' + t("공식 뉴스 (KR) ↗", "Official News (KR) ↗") + '</a><a class="m-link" href="https://silverpalace.elementagames.com/en-us/news" target="_blank" rel="noopener">Official News (EN) ↗</a><a class="m-link" href="https://silverpalace.elementagames.com/ko-kr/newsDetail?id=210" target="_blank" rel="noopener">' + t("버전 일정표 ↗", "Version Calendar ↗") + '</a></div></div>' +
+        '<p>' + sentHTML(t("공식: 실버 팰리스 공식 뉴스·개막 규칙 공지(172·174·176·178·180), 배너 공지(258·294), 스튜디오 편지(378), 패치 노트(390), 가벼운 여행 가이드 공지(414·412), 버전 일정표(210). 교차 확인: Tooltip.GG, SilverPalace.life, Game8, The Games Wiki, Prydwen, silvernia.dev.", "Official: Silver Palace news and Revelation rule notices (172/174/176/178/180), banner notices (258/294), studio letter (378), patch notes (390), Handbook to Short Jaunts notice (414/412), version calendar (210). Cross-checked with Tooltip.GG, SilverPalace.life, Game8, The Games Wiki, Prydwen, silvernia.dev.")) + '</p>' +
+        '<p>' + sentHTML(t("배너: Elementa 공식 론칭 안내 이미지(공식 홈 KR/EN)에서 KR/EN 배너 카드를 추출해 960px·q82로 최적화. 가벼운 여행 가이드 공식 배너(414·412)는 800px·q85. 분젠 초상은 공식 캐릭터 소개 이미지 기반 합성. 모든 이미지를 직접 눈으로 검수함.", "Banners: KR/EN banner cards cropped from Elementa's official launch overview images (official KR/EN site) and optimized to 960px q82. The Handbook to Short Jaunts banners (notice 414/412) are 800px q85. Bunsen uses a composite of the official character portrait. Every image was visually checked.")) + '</p>' +
+        '<div class="m-links"><a class="m-link primary" href="https://silverpalace.elementagames.com/ko-kr/news" target="_blank" rel="noopener">' + t("공식 뉴스 (KR) ↗", "Official News (KR) ↗") + '</a><a class="m-link" href="https://silverpalace.elementagames.com/en-us/news" target="_blank" rel="noopener">Official News (EN) ↗</a><a class="m-link" href="https://silverpalace.elementagames.com/ko-kr/newsDetail?id=210" target="_blank" rel="noopener">' + t("버전 일정표 ↗", "Version Calendar ↗") + '</a><a class="m-link" href="' + (lang === "en" ? "https://silverpalace.elementagames.com/en-us/newsDetail?id=412" : "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=414") + '" target="_blank" rel="noopener">' + t("가벼운 여행 가이드 공지 ↗", "Short Jaunts Notice ↗") + '</a></div></div>' +
       '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("앱 안내", "About this app")) + '</div>' +
         '<p>' + sentHTML(t("오프라인에서도 열리는 페이지예요. 체크·입력 값은 이 브라우저의 저장 공간(localStorage)에만 남고 게임 계정과 연동되지 않아요.", "This page also works offline. Checks and inputs stay only in this browser's localStorage and are not linked to the game.")) + '</p></div>';
     decorate(body);
@@ -1950,7 +1961,8 @@
       kicker.textContent = t("이벤트 · 보상 상세", "Event & reward details");
       title.textContent = L(ev.title);
       sub.textContent = L(ev.reward);
-      body.innerHTML = '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("설명", "Overview")) + '</div><p>' + sentHTML(L(ev.desc)) + '</p></div>' +
+      var evImg = ev.img ? '<div class="ver-art" style="margin-top:0;margin-bottom:10px"><img src="' + esc(asset(ev.img)) + '" alt="' + esc(L(ev.title) + " " + t("공식 배너", "official banner")) + '" loading="lazy" /></div>' : '';
+      body.innerHTML = evImg + '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("설명", "Overview")) + '</div><p>' + sentHTML(L(ev.desc)) + '</p></div>' +
         '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("팁", "Tip")) + '</div><p>' + sentHTML(L(ev.tip)) + '</p></div>' +
         '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("기간", "Period")) + '</div><div class="m-card"><p>' + (ev.end ? dateRangeHTML(ev.start, ev.end, true, ev.dateOnly) : singleDateHTML(ev.start, true, ev.dateOnly) + ' · ' + esc(t("상시", "Always"))) + '</p><p><b>' + esc(t("상태", "Status")) + '</b> ' + esc(st2.label) + '</p></div></div>';
       src.textContent = t("출처: ", "Source: ") + ev.src;
