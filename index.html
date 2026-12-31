@@ -5,10 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>서브컬처 업데이트 허브</title>
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("hub_theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+  } catch (_) {}
+})();
+</script>
 <style>
 :root{
   --ground:#F5F6F8; --ground-rgb:245,246,248; --card:#FFFFFF; --border:#E5E7EB; --fill:#F3F4F6;
-  --text:#111827; --quiet:#4B5563; --faint:#9CA3AF;
+  --text:#111827; --quiet:#4B5563; --faint:#6B7280;
   --red-ink:#B42318; --red-bg:#FEF0EF;
   --amber-ink:#93370D; --amber-bg:#FEF6E7;
   --blue-ink:#175CD3; --blue-bg:#EFF8FF;
@@ -17,15 +25,24 @@
   --radius:18px;
 }
 @media (prefers-color-scheme: dark){
-  :root{
+  :root:not([data-theme="light"]){
     --ground:#101114; --ground-rgb:16,17,20; --card:#1B1D22; --border:#2A2D35; --fill:#23262D;
-    --text:#F4F5F7; --quiet:#B6BAC4; --faint:#7E8490;
+    --text:#F4F5F7; --quiet:#B6BAC4; --faint:#8F96A3;
     --red-ink:#FCA5A5; --red-bg:rgba(240,68,56,.18);
     --amber-ink:#FCD34D; --amber-bg:rgba(217,119,6,.20);
     --blue-ink:#93C5FD; --blue-bg:rgba(37,99,235,.22);
     --green-ink:#86EFAC; --green-bg:rgba(22,163,74,.20);
     --shadow:0 8px 28px rgba(0,0,0,.5);
   }
+}
+:root[data-theme="dark"]{
+    --ground:#101114; --ground-rgb:16,17,20; --card:#1B1D22; --border:#2A2D35; --fill:#23262D;
+    --text:#F4F5F7; --quiet:#B6BAC4; --faint:#8F96A3;
+    --red-ink:#FCA5A5; --red-bg:rgba(240,68,56,.18);
+    --amber-ink:#FCD34D; --amber-bg:rgba(217,119,6,.20);
+    --blue-ink:#93C5FD; --blue-bg:rgba(37,99,235,.22);
+    --green-ink:#86EFAC; --green-bg:rgba(22,163,74,.20);
+    --shadow:0 8px 28px rgba(0,0,0,.5);
 }
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
@@ -58,7 +75,8 @@ body.no-scroll{overflow:hidden}
 a{color:inherit}
 button{color:inherit}
 [data-game]{ --ink:var(--gc-ink); }
-@media (prefers-color-scheme: dark){ [data-game]{ --ink:var(--gc-ink-d); } }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) [data-game]{ --ink:var(--gc-ink-d); } }
+:root[data-theme="dark"] [data-game]{ --ink:var(--gc-ink-d); }
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
 @media (min-width:720px){ .wrap{padding:0 24px} }
 
@@ -72,15 +90,26 @@ h1{font-size:19px;line-height:1.15;margin:0;letter-spacing:-.02em;font-weight:80
 .support-pill{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 12px;border-radius:999px;background:#FDF1DC;border:1px solid #E6CDA0;color:#2D231C;font-size:12px;font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap;text-decoration:none;flex-shrink:0;transition:transform .12s ease-out,background .15s ease-out}
 .support-pill:active{transform:scale(.97)}
 @media (hover:hover){ .support-pill:hover{background:#FBEACB} }
-@media (prefers-color-scheme: dark){ .support-pill{background:rgba(245,176,80,.16);border-color:rgba(245,176,80,.42);color:#FFD9A0} }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .support-pill{background:rgba(245,176,80,.16);border-color:rgba(245,176,80,.42);color:#FFD9A0} }
+:root[data-theme="dark"] .support-pill{background:rgba(245,176,80,.16);border-color:rgba(245,176,80,.42);color:#FFD9A0}
+.theme-toggle{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:3px;height:38px;padding:0 10px;border-radius:999px;background:var(--card);border:1px solid var(--border);color:var(--text);font:inherit;font-size:12px;font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap;flex-shrink:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s ease-out,background .15s ease-out}
+.theme-toggle:active{transform:scale(.97)}
+@media (hover:hover){ .theme-toggle:hover{background:var(--fill)} }
+.theme-toggle .tt-ico{font-size:13px;line-height:1;color:var(--gc,#9CA3AF)}
+.theme-toggle .tt-lbl{display:inline}
 .lang-switch{display:inline-flex;gap:2px;background:var(--fill);border-radius:999px;padding:3px;flex-shrink:0}
 .lang-switch button{appearance:none;border:0;background:transparent;color:var(--quiet);font:inherit;font-size:12px;font-weight:700;letter-spacing:.02em;padding:0 11px;height:38px;min-width:44px;border-radius:999px;cursor:pointer;transition:background .15s ease-out,color .15s ease-out}
 .lang-switch button[aria-pressed="true"]{background:var(--card);color:var(--text);box-shadow:0 1px 2px rgba(15,23,42,.10)}
 @media (max-width:419px){
-  .brand-row{gap:8px}
-  h1{font-size:17px}
-  .lang-switch button{min-width:40px;padding:0 9px}
-  .support-pill{padding:0 9px}
+  .brand-row{gap:6px}
+  .brand-left{gap:7px}
+  .brand-mark{width:24px;height:24px}
+  h1{font-size:15px}
+  .head-actions{gap:3px}
+  .lang-switch button{min-width:36px;padding:0 7px}
+  .support-pill{padding:0 8px;font-size:11.5px}
+  .theme-toggle{padding:0 8px}
+  .theme-toggle .tt-lbl{display:none}
 }
 @media (max-width:379px){
   .wrap{padding:0 14px}
@@ -91,6 +120,7 @@ h1{font-size:19px;line-height:1.15;margin:0;letter-spacing:-.02em;font-weight:80
   .head-actions{gap:5px}
   .lang-switch button{min-width:38px;padding:0 8px}
   .support-pill{padding:0 8px;font-size:11.5px}
+  .theme-toggle{padding:0 8px;height:36px}
 }
 .summary{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .schip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--quiet);background:var(--card);border:1px solid var(--border);border-radius:999px;padding:4px 10px;white-space:nowrap}
@@ -326,7 +356,8 @@ footer{margin-top:26px;padding:18px 0 calc(30px + env(safe-area-inset-bottom));b
 /* ---------- toast ---------- */
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,10px);background:#111827;color:#F9FAFB;font-size:12.5px;font-weight:600;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .18s ease-out, transform .18s ease-out;z-index:80;max-width:calc(100vw - 32px);text-align:center;box-shadow:var(--shadow)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-@media (prefers-color-scheme: dark){ .toast{background:#F4F5F7;color:#111214} }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .toast{background:#F4F5F7;color:#111214} }
+:root[data-theme="dark"] .toast{background:#F4F5F7;color:#111214}
 </style>
 </head>
 <body>
@@ -339,6 +370,7 @@ footer{margin-top:26px;padding:18px 0 calc(30px + env(safe-area-inset-bottom));b
       </div>
       <div class="head-actions">
         <a class="support-pill" id="supportPill" href="./support/">☕ 후원</a>
+        <button type="button" class="theme-toggle" id="themeBtn" aria-label="다크 테마로 전환" title="다크 테마로 전환"><span class="tt-ico" aria-hidden="true">☾</span><span class="tt-lbl">다크</span></button>
         <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" data-lang-btn="ko" aria-pressed="true">KR</button>
           <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
@@ -372,15 +404,16 @@ footer{margin-top:26px;padding:18px 0 calc(30px + env(safe-area-inset-bottom));b
 
 <script>
 /* ============================================================
-   DATA (2026-12-30 10:00 KST 조사 스냅샷)
+   DATA (2026-12-30 10:00 KST 조사 스냅샷 · 2026-12-31 대시보드 10종 버전 동기화)
    ============================================================ */
 const GAMES = [
 /* ------------------------------------------------------------ 1. NIKKE */
 {
   id:'nikke',
   name:{ko:'니케', en:'NIKKE'},
-  version:{ko:'v1.2.28', en:'v1.2.28'},
-  pubLine:{ko:'승리의 여신: 니케 · SHIFT UP · 콘텐츠 v35 · 에셋 44장', en:'GODDESS OF VICTORY: NIKKE · SHIFT UP · content v35 · 44 assets'},
+  version:{ko:'v1.3.1', en:'v1.3.1'},
+  updated:'2026-12-31',
+  pubLine:{ko:'승리의 여신: 니케 · SHIFT UP · 콘텐츠 v36 · 에셋 44장 · 전술 다크 · PC 사이드바 · 테마 토글 · 도로시:갓데스 Lv.10', en:'GODDESS OF VICTORY: NIKKE · SHIFT UP · content v36 · 44 assets · Tactical Dark · PC sidebar · theme toggle · Dorothy: Goddess Lv.10'},
   gc:'#FF4D6D', grgb:'255,77,109', ink:'#BE123C', inkD:'#FF8FA3',
   dna:{ko:'버스트 · 속성 · 레이드 10% 컷', en:'Burst · Element · Raid 10% cut'},
   pickups:[
@@ -438,7 +471,8 @@ const GAMES = [
 {
   id:'ak',
   name:{ko:'명일방주', en:'Arknights'},
-  version:{ko:'EP17', en:'EP17'},
+  version:{ko:'v1.4.0', en:'v1.4.0'},
+  updated:'2026-12-31',
   pubLine:{ko:'Hypergryph / Yostar · EP17 · KR/GL', en:'Hypergryph / Yostar · EP17 · KR/GL'},
   gc:'#FFC857', grgb:'255,200,87', ink:'#8A5A00', inkD:'#FFD166',
   dna:{ko:'병과 · 모듈 · 통합전략 · 파밍 효율', en:'Class · Module · Integrated Strategies · Farming'},
@@ -518,7 +552,8 @@ const GAMES = [
 {
   id:'zzz',
   name:{ko:'젠레스 존 제로', en:'Zenless Zone Zero'},
-  version:{ko:'3.4', en:'3.4'},
+  version:{ko:'v1.3.0', en:'v1.3.0'},
+  updated:'2026-12-31',
   pubLine:{ko:'HoYoverse · 3.4 「긴 나날의 끝자락」', en:'HoYoverse · 3.4 “The Finality of the Day”'},
   gc:'#D4FF00', grgb:'212,255,0', ink:'#4A5C00', inkD:'#D4FF00',
   dna:{ko:'시유 방어전 · 강습전 · W-엔진', en:'Shiyu Defense · Deadly Assault · W-Engine'},
@@ -612,7 +647,8 @@ const GAMES = [
 {
   id:'ba',
   name:{ko:'블루 아카이브', en:'Blue Archive'},
-  version:{ko:'12/22 업데이트', en:'Dec 22 update'},
+  version:{ko:'v1.3.0', en:'v1.3.0'},
+  updated:'2026-12-31',
   pubLine:{ko:'NEXON · KR/GL 12/22 · JP 12/23 업데이트', en:'NEXON · KR/GL Dec 22 · JP Dec 23 update'},
   gc:'#4CA6F2', grgb:'76,166,242', ink:'#0B63B0', inkD:'#7CC4FA',
   dna:{ko:'총력전 · 대결전 · 방어타입', en:'Total Assault · Grand Assault · Defense type'},
@@ -723,7 +759,8 @@ const GAMES = [
 {
   id:'genshin',
   name:{ko:'원신', en:'Genshin Impact'},
-  version:{ko:'7.3', en:'7.3'},
+  version:{ko:'v1.1.0', en:'v1.1.0'},
+  updated:'2026-12-31',
   pubLine:{ko:'HoYoverse · 7.3 「그녀가 사랑한 세상」', en:'HoYoverse · 7.3 “The World She Loves”'},
   gc:'#C9A45C', grgb:'201,164,92', ink:'#7A5A16', inkD:'#D3BC8E',
   dna:{ko:'나선 · 환상극 · 원소 반응', en:'Spiral Abyss · Imaginarium · Reactions'},
@@ -824,7 +861,8 @@ const GAMES = [
 {
   id:'hsr',
   name:{ko:'붕괴: 스타레일', en:'Honkai: Star Rail'},
-  version:{ko:'4.8', en:'4.8'},
+  version:{ko:'v1.1.0', en:'v1.1.0'},
+  updated:'2026-12-31',
   pubLine:{ko:'HoYoverse · 4.8 「필름에서 온 여행객」 · KR/GL', en:'HoYoverse · 4.8 “Traveler from the Film Reel” · KR/GL'},
   gc:'#7B6CF6', grgb:'123,108,246', ink:'#4B3FB8', inkD:'#B4ABFF',
   dna:{ko:'혼돈의 기억 · 허구 이야기 · 종말의 환영', en:'Memory of Chaos · Pure Fiction · Apocalyptic Shadow'},
@@ -921,7 +959,8 @@ const GAMES = [
 {
   id:'wuwa',
   name:{ko:'명조', en:'Wuthering Waves'},
-  version:{ko:'4.0', en:'4.0'},
+  version:{ko:'v1.1.0', en:'v1.1.0'},
+  updated:'2026-12-31',
   pubLine:{ko:'KURO GAMES · 4.0 · KR/GL · Asia', en:'KURO GAMES · 4.0 · KR/GL · Asia'},
   gc:'#2AA6A6', grgb:'42,166,166', ink:'#0E5D60', inkD:'#52D1C6',
   dna:{ko:'튜닝 · 역경의 탑 · 죽음의 노래 · 에코', en:'Convene · Tower of Adversity · Whimpering Wastes · Echoes'},
@@ -1019,7 +1058,8 @@ const GAMES = [
 {
   id:'limbus',
   name:{ko:'림버스 컴퍼니', en:'Limbus Company'},
-  version:{ko:'v1.0.1', en:'v1.0.1'},
+  version:{ko:'v1.1.0', en:'v1.1.0'},
+  updated:'2026-12-31',
   pubLine:{ko:'Project Moon · 시즌 8 PUNCTUM · KR/GL', en:'Project Moon · Season 8 PUNCTUM · KR/GL'},
   gc:'#8E1B1B', grgb:'142,27,27', ink:'#6E1111', inkD:'#E8C168',
   dna:{ko:'추출 · 거울 던전 · 굴절 철도 · 도상구축', en:'Extraction · Mirror Dungeon · Refraction Railway · Schemacraft'},
@@ -1084,7 +1124,8 @@ const GAMES = [
 {
   id:'silver-palace',
   name:{ko:'실버 팰리스', en:'Silver Palace'},
-  version:{ko:'v1.0.2', en:'v1.0.2'},
+  version:{ko:'v1.1.0', en:'v1.1.0'},
+  updated:'2026-12-31',
   pubLine:{ko:'Elementa · 1.0 「잿더미 신데렐라」 · 패치 v1.0.1.21', en:'Elementa · V1.0 “Burned to Cinders” · KR/GL'},
   gc:'#C39A52', grgb:'195,154,82', ink:'#6A4A10', inkD:'#E7C889',
   dna:{ko:'수사 · 가상 실험 · 호텔 · 사건 회고', en:'Investigation · Thought Experiment · Hotel · Case Review'},
@@ -1186,7 +1227,8 @@ const GAMES = [
 {
   id:'umamusume',
   name:{ko:'우마무스메', en:'Umamusume'},
-  version:{ko:'v1.0.0', en:'v1.0.0'},
+  version:{ko:'v1.1.0', en:'v1.1.0'},
+  updated:'2026-12-31',
   pubLine:{ko:'Cygames / Kakao Games · 4.5th Anniversary 캠페인 제3탄 · 에셋 22장', en:'Cygames / Kakao Games · 4.5th Anniversary Campaign Part 3 · 22 assets'},
   gc:'#0E6B4A', grgb:'14,107,74', ink:'#0B4B34', inkD:'#7FD4A8',
   dna:{ko:'픽업 · 챔피언스 미팅 · 육성 · 인자', en:'Scouts · Champions Meeting · Careers · Factors'},
@@ -1671,7 +1713,7 @@ function showView(id){
    RENDER · OVERVIEW
    ============================================================ */
 const BANNERS = [
-  { id:'nikke', href:'https://nikke-dashboard.kimhoma.workers.dev/', ext:true,
+  { id:'nikke', href:'https://nikke-dashboard.kimhoma.workers.dev/', ext:true, ext:false,
     accent:'#FF4D6D', accentInk:'#210910',
     img:{ ko:'./assets/banner_nikke.jpg', en:'./assets/banner_nikke_en.jpg' },
     alt:{ ko:'니케 신년 픽업 배너 — 도로시: 갓데스', en:'NIKKE New Year pickup banner — Dorothy: Goddess' },
@@ -1743,16 +1785,16 @@ const BANNERS = [
     dday:{ iso:'2027-01-08T11:59:59+09:00', label:{ ko:'~1/8 11:59', en:'To Jan 8 11:59' } } }
 ];
 const DASH = {
-  nikke:   { href:'https://nikke-dashboard.kimhoma.workers.dev/', ext:true, label:{ ko:'니케 전용 대시보드', en:'NIKKE dashboard' } },
-  ak:      { href:'./arknights/', label:{ ko:'명일방주 전용 대시보드', en:'Arknights dashboard' } },
-  zzz:     { href:'./zzz/', label:{ ko:'젠존제 전용 대시보드', en:'Zenless Zone Zero dashboard' } },
-  ba:      { href:'./blue-archive/', label:{ ko:'블루 아카이브 전용 대시보드', en:'Blue Archive dashboard' } },
-  genshin: { href:'./genshin/', label:{ ko:'원신 전용 대시보드', en:'Genshin Impact dashboard' } },
-  hsr:     { href:'./hsr/', label:{ ko:'붕괴: 스타레일 전용 대시보드', en:'Honkai: Star Rail dashboard' } },
-  wuwa:    { href:'./wuwa/', label:{ ko:'명조 전용 대시보드', en:'Wuthering Waves dashboard' } },
-  limbus:  { href:'./limbus/', label:{ ko:'림버스 컴퍼니 전용 대시보드', en:'Limbus Company dashboard' } },
-  'silver-palace': { href:'./silver-palace/', label:{ ko:'실버 팰리스 전용 대시보드', en:'Silver Palace dashboard' } },
-  umamusume: { href:'./umamusume/', label:{ ko:'우마무스메 전용 대시보드', en:'Umamusume dashboard' } }
+  nikke:   { href:'https://nikke-dashboard.kimhoma.workers.dev/', ext:true, ext:false, label:{ ko:'니케 전용 대시보드', en:'NIKKE dashboard' } },
+  ak:   { href:'./arknights/', label:{ ko:'명일방주 전용 대시보드', en:'Arknights dashboard' } },
+  zzz:   { href:'./zzz/', label:{ ko:'젠존제 전용 대시보드', en:'Zenless Zone Zero dashboard' } },
+  ba:   { href:'./blue-archive/', label:{ ko:'블루 아카이브 전용 대시보드', en:'Blue Archive dashboard' } },
+  genshin:   { href:'./genshin/', label:{ ko:'원신 전용 대시보드', en:'Genshin Impact dashboard' } },
+  hsr:   { href:'./hsr/', label:{ ko:'붕괴: 스타레일 전용 대시보드', en:'Honkai: Star Rail dashboard' } },
+  wuwa:   { href:'./wuwa/', label:{ ko:'명조 전용 대시보드', en:'Wuthering Waves dashboard' } },
+  limbus:   { href:'./limbus/', label:{ ko:'림버스 컴퍼니 전용 대시보드', en:'Limbus Company dashboard' } },
+  'silver-palace':   { href:'./silver-palace/', label:{ ko:'실버 팰리스 전용 대시보드', en:'Silver Palace dashboard' } },
+  umamusume:   { href:'./umamusume/', label:{ ko:'우마무스메 전용 대시보드', en:'Umamusume dashboard' } }
 };
 function activeCodeCount(g){ return g.codes.filter(function(c){ return c.status !== 'unconfirmed' && !isExpired(c); }).length; }
 function ddayPill(d){
@@ -2025,7 +2067,7 @@ function renderFooter(){
     '<p class="foot-strong">' + t('비공식 팬 프로젝트입니다. 각 게임의 로고·이미지·공지 원문의 저작권은 원 권리자에게 있습니다.',
       'Unofficial fan project. All game logos, images, and notices belong to their respective rights holders.') + '</p>' +
     '<p class="foot-copy">' + notices.map(function(x){ return '<span>' + x + '</span>'; }).join(' ') + '</p>' +
-    '<div class="foot-meta"><span><b>' + t('최종 확인', 'Last verified') + ': 2026-12-30</b> ' + escRich('(' + t('기준 시각 2026-12-30 10:00 KST', 'snapshot 2026-12-30 10:00 KST') + ')') + '</span>' +
+    '<div class="foot-meta"><span><b>' + t('최종 확인', 'Last verified') + ': 2026-12-31</b> ' + escRich('(' + t('기준 시각 2026-12-30 10:00 KST', 'snapshot 2026-12-30 10:00 KST') + ')') + '</span>' +
     '<span>' + t('리딤코드는 기준 시각에 활성으로 보도된 값이며, 실제 교환·만료 여부는 게임 내에서 확인하세요.',
       'Codes were reported active at the snapshot time; actual validity can change in-game.') + '</span></div>';
 }
@@ -2130,6 +2172,49 @@ function setLang(next){
   try { localStorage.setItem('gacha_hub_lang', next); } catch(e){}
   renderAll();
 }
+/* ---------- theme (manual toggle; unset follows the OS) ---------- */
+const THEME_KEY = 'hub_theme';
+function storedTheme(){
+  try { const v = localStorage.getItem(THEME_KEY); if (v === 'dark' || v === 'light') return v; } catch(e){}
+  return null;
+}
+function effectiveTheme(){
+  const a = document.documentElement.getAttribute('data-theme');
+  if (a === 'dark' || a === 'light') return a;
+  return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+}
+function updateThemeBtn(){
+  const btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  const cur = effectiveTheme();
+  const target = cur === 'dark' ? 'light' : 'dark';
+  const aria = lang === 'en'
+    ? (target === 'dark' ? 'Switch to Dark theme' : 'Switch to Light theme')
+    : (target === 'dark' ? '다크 테마로 전환' : '라이트 테마로 전환');
+  btn.setAttribute('aria-label', aria);
+  btn.setAttribute('title', aria);
+  btn.setAttribute('data-theme-state', cur);
+  const ico = btn.querySelector('.tt-ico');
+  if (ico) ico.textContent = target === 'dark' ? '☾' : '☀';
+  const lbl = btn.querySelector('.tt-lbl');
+  if (lbl) lbl.textContent = lang === 'en' ? (target === 'dark' ? 'Dark' : 'Light') : (target === 'dark' ? '다크' : '라이트');
+}
+function applyTheme(next, persist){
+  if (next === 'dark' || next === 'light') document.documentElement.setAttribute('data-theme', next);
+  else document.documentElement.removeAttribute('data-theme');
+  if (persist){ try { if (next === 'dark' || next === 'light') localStorage.setItem(THEME_KEY, next); else localStorage.removeItem(THEME_KEY); } catch(e){} }
+  updateThemeBtn();
+}
+function toggleTheme(){
+  const cur = effectiveTheme();
+  applyTheme(cur === 'dark' ? 'light' : 'dark', true);
+}
+if (window.matchMedia){
+  const mq = window.matchMedia('(prefers-color-scheme: dark)');
+  const onOs = function(){ if (!storedTheme()) updateThemeBtn(); };
+  if (mq.addEventListener) mq.addEventListener('change', onOs);
+  else if (mq.addListener) mq.addListener(onOs);
+}
 function renderAll(){
   document.documentElement.lang = lang === 'en' ? 'en' : 'ko';
   document.getElementById('appTitle').textContent = t('서브컬처 업데이트 허브', 'Gacha Update Hub');
@@ -2137,6 +2222,7 @@ function renderAll(){
   document.querySelectorAll('[data-lang-btn]').forEach(function(b){
     b.setAttribute('aria-pressed', String(b.getAttribute('data-lang-btn') === lang));
   });
+  updateThemeBtn();
   renderSummary();
   renderTabs();
   renderOverview();
@@ -2150,6 +2236,9 @@ function renderAll(){
 document.addEventListener('click', function(e){
   const tgt = e.target;
   if (!(tgt instanceof Element)) return;
+
+  const themeBtn = tgt.closest('#themeBtn');
+  if (themeBtn){ toggleTheme(); return; }
 
   const langBtn = tgt.closest('[data-lang-btn]');
   if (langBtn){ setLang(langBtn.getAttribute('data-lang-btn')); return; }
