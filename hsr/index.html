@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  붕괴: 스타레일 업데이트 대시보드 v1.0.3 (gacha-hub/hsr/)
+  붕괴: 스타레일 업데이트 대시보드 v1.0.4 (gacha-hub/hsr/)
   - 세계관 제목: 개척 운행 일지 / Trailblaze Log
   - 테마: 은하열차(아스트랄 익스프레스) — 스타라이트 크림 · 코스믹 미드나잇 · 익스프레스 골드 · 네뷸라 인디고 · 7속성 컬러 칩
   - 심플 모드(기본): 1줄 히어로 · 다음 마감 D 배지 카드 · 컴팩트 배너 + 설명 → · 하단 요약 행 3개 (전체 모드·요약 행·모달에 100% 정보 보존)
@@ -216,7 +216,7 @@
     .ph-n { position: relative; font-size: 17px; font-weight: 800; letter-spacing: -.01em; margin-top: 2px; line-height: 1.25; text-shadow: 0 1px 8px rgba(0, 0, 0, .4); }
 
     .bdgs { position: absolute; left: 8px; top: 8px; display: flex; gap: 5px; flex-wrap: wrap; z-index: 2; max-width: calc(100% - 16px); }
-    /* HSR warp banners carry title art, so card badges sit bottom-left on images (Robin card: top-left) */
+    /* HSR warp banners carry title art, so card badges sit bottom-left on images */
     .bcard-media .bdgs { top: auto; bottom: 8px; }
     .bcard-media .bdgs.bdgs-top { top: 8px; bottom: auto; }
     .bcard-ph .bdgs { top: 8px; bottom: auto; }
@@ -785,7 +785,7 @@
       </div>
       <div class="footer-row">
         <span class="footer-src" data-i18n="footerSrc">출처: 공식 4.8 업데이트 안내 · 공식 이벤트 워프 공지 · 공식 캐릭터 프리뷰 · HoYoLAB · gacha.gg · Tooltip.gg · pickupcal · Prydwen</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.0.3 · 공지·출처 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.0.4 · 공지·출처 ↗</button>
       </div>
       <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2026-12-30 10:00 · 서버 시간(UTC+8) 공지 → UTC+9 환산</div>
       <div class="footer-ip" data-i18n="footerIp">비공식 팬 페이지 · © COGNOSPHERE. All rights reserved. Honkai: Star Rail is a trademark of HoYoverse. (제휴 · 후원 관계 없음)</div>
@@ -805,7 +805,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmTitle">공지 · 출처 안내</h3>
-          <p class="cmodal-sub" data-i18n="nmSub">v1.0.3 · 확인 2026-12-30 10:00 KST</p>
+          <p class="cmodal-sub" data-i18n="nmSub">v1.0.4 · 확인 2026-12-30 10:00 KST</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
       </div>
@@ -836,9 +836,9 @@
         <div>
           <div class="nmodal-sec-title" data-i18n="nmSecSrc">출처 · 이미지</div>
           <div class="nmodal-list">
-            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmSrcK1">공식</span><span class="nmodal-v" data-i18n="nmSrcV1">4.8 업데이트 안내(168353) · 4.8 이벤트 워프 (1) · 공식 캐릭터 프리뷰(엘렌·아스트라 야오) · 공식 4.8 한눈에 보기 · HoYoLAB 공지 API</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmSrcK1">공식</span><span class="nmodal-v" data-i18n="nmSrcV1">4.8 업데이트 안내(168353) · 4.8 이벤트 워프 (1) · 공식 캐릭터 프리뷰(엘렌·아스트라 야오·로빈•서머레토) · 공식 4.8 한눈에 보기 · HoYoLAB 공지 API</span></div>
             <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmSrcK2">추적 · 위키</span><span class="nmodal-v" data-i18n="nmSrcV2">gacha.gg · Tooltip.gg · pickupcal · GachaFans · Prydwen · Game8 · namu wiki · BitTopup · CHCH Wiki</span></div>
-            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmSrcK3">이미지</span><span class="nmodal-v" data-i18n="nmSrcV3">공식 캐릭터 프리뷰 키아트(한국어·영문 1920px → 960px) · 4.8 이벤트 워프 포스터의 로빈·서머레토 카드(한국어·영문) — 실물·이름 일치 확인</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmSrcK3">이미지</span><span class="nmodal-v" data-i18n="nmSrcV3">공식 캐릭터 프리뷰 키아트 3종(엘렌·아스트라 야오·로빈•서머레토, 한국어·영문 1920px → 960px) — 실물·이름 일치 확인 · 「서머 앙상블」은 공식 4.8 공지에 단독 배너 이미지가 없어(전반 통합 포스터·본문에만 수록) 같은 시리즈 공식 키아트 사용</span></div>
           </div>
           <div class="cmodal-note" data-i18n="nmIp">비공식 팬 페이지 · © COGNOSPHERE. All rights reserved. Honkai: Star Rail is a trademark of HoYoverse. (제휴 · 후원 관계 없음) 로고 · 캐릭터 이미지 · 공지 원문의 저작권은 원 권리자에게 있습니다.</div>
           <div class="cmodal-links">
@@ -1351,13 +1351,13 @@
         linksRowSub: "18 sites (official · trackers · wiki)",
         hubLink: "← Hub",
         footerSrc: "Sources: official 4.8 update details · official Event Warp notice · official Character Previews · HoYoLAB · gacha.gg · Tooltip.gg · pickupcal · Prydwen",
-        footerVerBtn: "v1.0.3 · Notice & sources ↗",
+        footerVerBtn: "v1.0.4 · Notice & sources ↗",
         footerMeta: "Last updated: 2026-12-30 10:00 · server-time (UTC+8) notices converted to UTC+9",
         footerIp: "Unofficial fan page · © COGNOSPHERE. All rights reserved. Honkai: Star Rail is a trademark of HoYoverse. (no affiliation or endorsement)",
         closeBtn: "Close",
         lbAria: "View image larger",
         nmTitle: "Notice · sources",
-        nmSub: "v1.0.3 · checked 2026-12-30 10:00 KST",
+        nmSub: "v1.0.4 · checked 2026-12-30 10:00 KST",
         nmSecNotice: "Latest notice summary",
         nmRow1K: "NEW",
         nmRow1V: "STARRAILZZZERO likely ends today Dec 30 23:59 KST · 9 active redeem codes",
@@ -1377,11 +1377,11 @@
         nmScopeV3: "Official / tracker / estimated / unconfirmed badges · in-game redemption not verified",
         nmSecSrc: "Sources · images",
         nmSrcK1: "Official",
-        nmSrcV1: "4.8 update details (168353) · 4.8 Event Warp (1) · official Character Previews (Ellen, Astra Yao) · official 4.8 overview · HoYoLAB announcement API",
+        nmSrcV1: "4.8 update details (168353) · 4.8 Event Warp (1) · official Character Previews (Ellen, Astra Yao, Robin • Summeretto) · official 4.8 overview · HoYoLAB announcement API",
         nmSrcK2: "Trackers · wiki",
         nmSrcV2: "gacha.gg · Tooltip.gg · pickupcal · GachaFans · Prydwen · Game8 · namu wiki · BitTopup · CHCH Wiki",
         nmSrcK3: "Images",
-        nmSrcV3: "Official Character Preview key art (KR and EN, 1920px → 960px) · Robin • Summeretto card from the 4.8 Event Warp poster (KR and EN) — names and art checked",
+        nmSrcV3: "Official Character Preview key art for all three warps (Ellen · Astra Yao · Robin • Summeretto, KR and EN 1920px → 960px) — names and art checked · no standalone official banner image exists for Summer Chorus (only the combined Phase 1 poster and notice text), so its Character Preview key art is used",
         nmIp: "Unofficial fan page · © COGNOSPHERE. All rights reserved. Honkai: Star Rail is a trademark of HoYoverse. (no affiliation or endorsement) Logos, character images and notice text belong to their respective rights holders.",
         nmLink4: "HoYoLAB ↗",
         nmLink5: "Official X @honkaistarrail ↗",
@@ -1590,7 +1590,7 @@
           link: OFFICIAL_KR
         },
         {
-          id: "robin", img: "assets/en_robin.jpg", imgKo: "assets/kr_robin.jpg", ratio: "836 / 484", badgePos: "top", src: "official",
+          id: "robin", img: "assets/en_robin.jpg", imgKo: "assets/kr_robin.jpg", ratio: "16 / 9", src: "official",
           name: { ko: "「서머 앙상블」", en: "“Summer Chorus”" },
           agent: { ko: "로빈·서머레토", en: "Robin • Summeretto" },
           agentChips: [ { ko: "5★", en: "5★" }, { ko: "기억 · 바람", en: "Remembrance · Wind" }, { ko: "복각", en: "RERUN" } ],
@@ -1598,7 +1598,7 @@
           wengine: { ko: "전용 광추 「그대는 나아가 노래하리니」 (기억) · 광추 워프 「거슬러 올라가는 기억·그대는 나아가 노래하리니」", en: "Signature LC “Rise and Sing” (Remembrance) · Light Cone warp “Bygone Reminiscence: Rise and Sing”" },
           start: "2026-12-23T12:00:00+09:00", end: "2027-01-13T12:59:00+09:00",
           cond: { ko: "캐릭터 이벤트 워프(복각) · 1/13 12:59 종료(서버 11:59) — 다음 워프와 천장 공유 · 4.5 최초 픽업 이후 첫 복각", en: "Character Event Warp (rerun) · ends Jan 13 12:59 KST (11:59 server) · shares pity with the next warp · first rerun since 4.5" },
-          srcNote: { ko: "4.8 이벤트 워프 (1) · 4.8 한눈에 보기 · 12-29 확인", en: "4.8 Event Warp (1) · 4.8 overview · checked Dec 29" },
+          srcNote: { ko: "4.8 이벤트 워프 (1) · 4.8 한눈에 보기 · 공식 캐릭터 프리뷰 · 12-31 확인", en: "4.8 Event Warp (1) · 4.8 overview · official Character Preview · checked Dec 31" },
           link: OFFICIAL_KR
         },
         {
