@@ -1,6 +1,7 @@
 <!doctype html>
 <!--
-  림버스 컴퍼니 업데이트 대시보드 v1.1.0 (웹 배포본)
+  림버스 컴퍼니 업데이트 대시보드 v1.1.1 (웹 배포본)
+  - v1.1.1 (2027-01-01): Steam 공지 「2027年 新年記念報酬配布のご案内」 반영 — 2027 신년 기념 보상 광기 × 2,027(게임 내 우편 · 1/1 00:00 ~ 1/21 10:00 KST · 보관 7일 · 계정당 1회, 코드 입력 없음)을 코드 없이 받는 보상 최상단(6건) · 이벤트 · 타임라인(1/21 10:00 마감) · NEXT_CANDIDATES · 체크리스트 우편 항목 · 상단 공지 띠·공지 모달(공식 Steam 공지 링크)에 추가, 기준 시각 2027-01-01 00:45 KST로 갱신, 리딤코드 0종 유지
   - v1.1.0: PC 와이드 리워크 — 1080px 이상 우측 고정 사이드바 3위젯(일정·마감 D-day · 거울·철도·도상구축과 코드 없이 받는 보상 · 관리자 체크리스트) · 우측 상단 테마 전환(라이트 클래식 | 다크 「림버스 다크 아카이브」, localStorage limbus_theme, FOUC 0) · PC는 Full 기본 + 심플/전체 전환 숨김(모바일은 유지) · sticky 탭바 배경 변수화 · 하드코딩 흰색 전수 변수 치환 · Hahmlet 세리프 유지(사이드바 제목 포함) · PC에서 사이드바와 겹치는 체크 블록 숨김 · nextHero 후보를 NEXT_CANDIDATES 배열로 분리해 사이드바와 공유
 -->
 <html lang="ko" data-wide data-view="simple" data-theme="classic">
@@ -667,7 +668,7 @@
 
   <button class="compact-banner" id="noticeBanner" type="button" data-open-notice>
     <span class="cb-dot" aria-hidden="true"></span>
-    <span class="cb-txt" data-i18n="nbText">시즌 8 · 이스마엘·돈키호테 픽업 D-9 · 12/31 06:00 도상구축 점검 · 크리스마스 출석 진행 중</span>
+    <span class="cb-txt" data-i18n="nbText">2027 신년 기념 광기 × 2,027 우편 배포 (~1/21 10:00 KST) · 이스마엘·돈키호테 픽업 ~1/7 10:00</span>
     <span class="cb-btn" data-i18n="nbBtn">설명 →</span>
   </button>
 
@@ -703,13 +704,13 @@
     </section>
 
     <section class="panel-view" id="panel-2" data-panel="2">
-      <div class="s-head"><h3 data-i18n="secEndgame">주기 엔드컨텐츠</h3><span class="s-head-meta" data-i18n="secEndgameMeta">12/30 10:00 KST 기준</span></div>
+      <div class="s-head"><h3 data-i18n="secEndgame">주기 엔드컨텐츠</h3><span class="s-head-meta" data-i18n="secEndgameMeta">1/1 00:45 KST 기준</span></div>
       <div id="endgameWrap"></div>
       <div class="info-card" id="endgameNote"></div>
     </section>
 
     <section class="panel-view" id="panel-3" data-panel="3">
-      <div class="s-head"><h3 data-i18n="secEvents">진행 중 이벤트 · 우편</h3><span class="s-head-meta" data-i18n="secEventsMeta">12/30 10:00 KST 기준</span></div>
+      <div class="s-head"><h3 data-i18n="secEvents">진행 중 이벤트 · 우편</h3><span class="s-head-meta" data-i18n="secEventsMeta">1/1 00:45 KST 기준</span></div>
       <div id="eventsWrap"></div>
 
       <div id="chkMainBlock">
@@ -777,7 +778,7 @@
     <div class="foot-actions">
       <a class="hub-link" id="hubLink" href="../" data-i18n="hubLink">← 종합 허브</a>
     </div>
-    <div class="ver" id="verLine" data-i18n="verLine">v1.1.0 · 2026-12-30 10:00 KST 기준 · KR/GL UTC+9</div>
+    <div class="ver" id="verLine" data-i18n="verLine">v1.1.1 · 2027-01-01 00:45 KST 기준 · KR/GL UTC+9</div>
   </footer>
 </div>
 
@@ -786,8 +787,8 @@
     <div class="modal-head">
       <div class="mh-main">
         <span class="modal-kicker" data-i18n="noticeKicker">림버스 대시보드 · 기준 안내</span>
-        <h3 class="modal-title" id="noticeTitle" data-i18n="noticeTitle">관리자 업무 일지 v1.1.0</h3>
-        <p class="modal-sub" data-i18n="noticeSub">2026-12-30 10:00 KST 기준 · KR/GL 범위</p>
+        <h3 class="modal-title" id="noticeTitle" data-i18n="noticeTitle">관리자 업무 일지 v1.1.1</h3>
+        <p class="modal-sub" data-i18n="noticeSub">2027-01-01 00:45 KST 기준 · KR/GL 범위</p>
       </div>
       <button class="modal-x" type="button" id="closeNoticeX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
     </div>
@@ -1244,6 +1245,19 @@
 
   var EVENTS = [
     {
+      id: "ny2027", start: parseKST("2027-01-01T00:00:00+09:00"), end: parseKST("2027-01-21T10:00:00+09:00"),
+      title: { ko: "2027 신년 기념 보상 — 광기 × 2,027", en: "2027 New Year Reward — Lunacy × 2,027" },
+      reward: { ko: "광기 × 2,027 · 게임 내 우편 지급 (코드 입력 없음)", en: "Lunacy × 2,027 · in-game mail (no code needed)" },
+      desc: {
+        ko: "2027년 새해를 맞아 모든 관리자에게 광기 2,027개를 게임 내 우편으로 지급한다. 2027-01-01 00:00 KST 이후 우편함으로 오며, 2027-01-21 10:00 KST까지 받을 수 있다. 2027-01-21 10:00 KST 이전에 계정을 만든 모든 관리자가 계정당 1회 받는다.",
+        en: "To mark the new year, every Manager receives 2,027 Lunacy by in-game mail. It arrives in the mailbox from Jan 1 00:00 UTC+9 and can be claimed until Jan 21 10:00 UTC+9. Every account created before Jan 21 10:00 UTC+9 gets it once."
+      },
+      tip: {
+        ko: "우편 보관 기한은 7일이다. 리딤코드 입력 없이 우편함에서 바로 받으면 된다.",
+        en: "Each mail lasts seven days. No coupon code is involved — claim it straight from the mailbox."
+      }
+    },
+    {
       id: "xmas", start: parseKST("2026-12-24T12:00:00+09:00"), end: parseKST("2027-01-21T06:00:00+09:00"),
       title: { ko: "크리스마스 출석 이벤트", en: "Christmas Attendance Check Event" },
       reward: { ko: "10연차 추출 티켓 1 · 추출 티켓 5 · 인격 학습 티켓 IV 75 · UI 스킨 · 오티스 외형 투영", en: "1 Decaextraction Ticket, 5 Extraction Tickets, 75 Identity Training Ticket IV, UI skin, Outis Façade" },
@@ -1373,7 +1387,7 @@
 
   var CHECKS = [
     { id: "daily_attend", group: "daily", ko: "크리스마스 출석 보상 받기", en: "Claim the Christmas attendance reward", sub: { ko: "매일 06:00 열림 · 1/21 06:00 종료", en: "Opens daily 06:00 · ends Jan 21 06:00" } },
-    { id: "daily_mail", group: "daily", ko: "우편함 확인", en: "Check in-game mail", sub: { ko: "성냥불·12/24 점검 보상 12/31 10:00 마감", en: "Match Flame and Dec 24 mail end Dec 31 10:00" } },
+    { id: "daily_mail", group: "daily", ko: "우편함 확인", en: "Check in-game mail", sub: { ko: "신년 광기 × 2,027 (~1/21 10:00) · 12/31 점검 보상 (~1/7 10:00)", en: "New Year Lunacy × 2,027 (to Jan 21 10:00) · Dec 31 reward (to Jan 7 10:00)" } },
     { id: "daily_paid", group: "daily", ko: "유료 광기 13 단차 1회", en: "Daily 13 Paid Lunacy single pull", sub: { ko: "유료 광기 보유 시 · 05:00 초기화 [위키]", en: "With Paid Lunacy · resets 05:00 [wiki]" } },
     { id: "daily_schema", group: "daily", ko: "도상구축 패스 경험치 챙기기", en: "Earn Schemacraft Pass XP", sub: { ko: "주간 한도 1,000 · 목요일 06:00 초기화", en: "Weekly cap 1,000 · resets Thu 06:00" } },
     { id: "weekly_md", group: "weekly", ko: "거울 던전 하드 주간 보너스 3회", en: "Spend 3 Mirror Dungeon Hard weekly bonuses", sub: { ko: "광기 750 · 목요일 06:00 초기화", en: "750 Lunacy · resets Thu 06:00" } },
@@ -1387,12 +1401,14 @@
     { date: "2026-12-31T06:00:00+09:00", title: { ko: "거울 던전 주간 보너스 · 도상구축 주간 경험치 초기화", en: "Mirror Dungeon bonuses and Schemacraft weekly XP reset" }, sub: { ko: "매주 목요일 06:00 KST", en: "Every Thursday 06:00 UTC+9" } },
     { date: "2026-12-31T10:00:00+09:00", hot: true, title: { ko: "성냥불 E.G.O 우편 · 12/24 점검 보상 마감 · 정기 점검 시작", en: "Match Flame and Dec 24 mail end; maintenance begins" }, sub: { ko: "점검 10:00~12:00 KST · 우편 10:00 마감", en: "Maintenance 10:00–12:00 UTC+9 · mail ends 10:00" } },
     { date: "2026-12-31T12:00:00+09:00", hot: true, title: { ko: "12/31 정기 업데이트 적용 · 점검 보상 광기 300 지급", en: "Dec 31 update goes live · 300 Lunacy mailed" }, sub: { ko: "도상구축 개선 · 상영관 도감 · 점검 보상 1/7 10:00까지", en: "Schemacraft changes, Theater archive bestiary, mail to Jan 7 10:00" } },
+    { date: "2027-01-01T00:00:00+09:00", hot: true, title: { ko: "2027 신년 기념 보상 지급 시작 — 광기 × 2,027 우편", en: "2027 New Year reward begins — 2,027 Lunacy in mail" }, sub: { ko: "게임 내 우편 · 코드 입력 없음 · 계정당 1회", en: "In-game mail · no code needed · once per account" } },
     { date: "2027-01-06T06:00:00+09:00", title: { ko: "크리스마스 출석 14일차까지 전부 해금", en: "All 14 Christmas attendance days unlock" }, sub: { ko: "1/6 06:00 KST", en: "Jan 6 06:00 UTC+9" } },
     { date: "2027-01-07T10:00:00+09:00", hot: true, title: { ko: "이스마엘·돈키호테 · 오티스 · 검지 픽업 종료 · 절차탁춘 복각 종료", en: "Ishmael/Don Quixote, Outis and Index banners end; Spring Cultivation ends" }, sub: { ko: "12/31 점검 보상 우편도 10:00 마감", en: "Dec 31 reward mail also ends at 10:00" } },
     { date: "2027-01-07T10:00:00+09:00", title: { ko: "도상구축 패스 최대 100레벨 확장 [공지 목표]", en: "Schemacraft Pass cap rises to 100 [target]" }, sub: { ko: "1/7 정기 업데이트 목표", en: "Jan 7 maintenance target" } },
     { date: "2027-01-07T12:00:00+09:00", hot: true, title: { ko: "Chapter 10.5 「Raindrops Keep Falling on My Head」 개방", en: "Chapter 10.5 “Raindrops Keep Falling on My Head” opens" }, sub: { ko: "~2027-02-04 10:00 KST · 인터벌로 12", en: "To Feb 4 10:00 UTC+9 · Intervallo 12" } },
     { date: "2027-01-14T10:00:00+09:00", title: { ko: "절차탁춘 복각 보상 교환 종료 · 도상구축 정보 표시 개선 [공지 목표]", en: "Spring Cultivation exchange ends; Schemacraft info display update [target]" }, sub: { ko: "1/14 정기 업데이트 목표", en: "Jan 14 maintenance target" } },
     { date: "2027-01-21T06:00:00+09:00", title: { ko: "크리스마스 출석 이벤트 종료", en: "Christmas attendance event ends" }, sub: { ko: "미수령 보상 소멸", en: "Unclaimed rewards expire" } },
+    { date: "2027-01-21T10:00:00+09:00", hot: true, title: { ko: "신년 기념 광기 × 2,027 우편 수령 마감", en: "New Year Lunacy × 2,027 mail claim ends" }, sub: { ko: "1/21 10:00 KST · 우편 보관 7일", en: "Jan 21 10:00 UTC+9 · 7-day mail expiry" } },
     { date: "2027-02-04T10:00:00+09:00", title: { ko: "Chapter 10.5 종료", en: "Chapter 10.5 ends" }, sub: { ko: "10:00 KST", en: "10:00 UTC+9" } }
   ];
 
@@ -1418,7 +1434,7 @@
     seasonPill: "Season 8 PUNCTUM · Canto X “The Gaze Bearing” · KR/GL UTC+9",
     heroTitle: "Manager Log",
     heroSub: "Extraction · redeem codes · Mirror Dungeon and Refraction Railway · events and Lunacy calculator in one place.",
-    nbText: "Season 8 · Ishmael & Don Quixote banners D-9 · Dec 31 06:00 Schemacraft lock · Christmas attendance live",
+    nbText: "2027 New Year Lunacy × 2,027 in-game mail (to Jan 21 10:00 KST) · Ishmael & Don Quixote banners to Jan 7 10:00",
     nbBtn: "Details →",
     navAria: "Limbus Company dashboard tabs",
     tab0: "Extraction", tab1: "Codes", tab2: "Dungeon·Rail", tab3: "Events·Check", tab4: "Schedule·Links",
@@ -1426,8 +1442,8 @@
     secRules: "Extraction rules at a glance", rulesBtn: "Pity & Dispenser rules →", rulesMeta: "130 / 200 · Dispenser",
     secExtra: "Other live target extractions", secExtraMeta: "2 banners · end Jan 7 10:00",
     secCodes: "Redeem codes available now",
-    secEndgame: "Rotating endgame", secEndgameMeta: "As of Dec 30 10:00 UTC+9",
-    secEvents: "Live events & mail", secEventsMeta: "As of Dec 30 10:00 UTC+9",
+    secEndgame: "Rotating endgame", secEndgameMeta: "As of Jan 1 00:45 UTC+9",
+    secEvents: "Live events & mail", secEventsMeta: "As of Jan 1 00:45 UTC+9",
     secCheck: "Daily & weekly to-do", secCheckMeta: "Saved locally",
     secCalc: "Lunacy & pull calculator", secCalcMeta: "Ideality 200 · 130 per pull",
     secTimeline: "Unified schedule", secTimelineMeta: "Dec 30 → Feb 4",
@@ -1439,10 +1455,10 @@
     sideEgTitle: "Mirror · Rail · Schemacraft", sideEgAll: "View all",
     sideRwTitle: "Rewards without codes", sideRwOpen: "View",
     sideChkTitle: "Manager Checklist", sideChkFoot: "Daily rewards 06:00 · weekly reset Thu 06:00 UTC+9",
-    noticeKicker: "Limbus Dashboard · Basis", noticeTitle: "Manager Log v1.1.0", noticeSub: "As of Dec 30, 2026 10:00 UTC+9 · KR/GL scope",
+    noticeKicker: "Limbus Dashboard · Basis", noticeTitle: "Manager Log v1.1.1", noticeSub: "As of Jan 1, 2027 00:45 UTC+9 · KR/GL scope",
     noticeFoot: "Sources: official Steam notices, official banners, and cross-checked wikis",
     closeBtn: "Close",
-    verLine: "v1.1.0 · As of Dec 30, 2026 10:00 UTC+9 · KR/GL UTC+9",
+    verLine: "v1.1.1 · As of Jan 1, 2027 00:45 UTC+9 · KR/GL UTC+9",
     lightboxAria: "View banner enlarged"
   };
   var I18N_KO = {
@@ -1451,7 +1467,7 @@
     seasonPill: "시즌 8 푼크툼(PUNCTUM) · 10장 「바라보아지는」 · KR/GL UTC+9",
     heroTitle: "관리자 업무 일지",
     heroSub: "추출 · 리딤코드 · 거울 던전과 굴절 철도 · 이벤트와 광기 계산기를 한 장에.",
-    nbText: "시즌 8 · 이스마엘·돈키호테 픽업 D-9 · 12/31 06:00 도상구축 점검 · 크리스마스 출석 진행 중",
+    nbText: "2027 신년 기념 광기 × 2,027 우편 배포 (~1/21 10:00 KST) · 이스마엘·돈키호테 픽업 ~1/7 10:00",
     nbBtn: "설명 →",
     navAria: "림버스 컴퍼니 대시보드 탭",
     tab0: "추출", tab1: "코드", tab2: "던전·철도", tab3: "이벤트·체크", tab4: "일정·링크",
@@ -1459,8 +1475,8 @@
     secRules: "추출 규칙 한눈에", rulesBtn: "천장 · 자판기 규칙 설명 →", rulesMeta: "130 / 200 · 자판기",
     secExtra: "함께 진행 중인 특정 추출", secExtraMeta: "2종 · 1/7 10:00 종료",
     secCodes: "지금 쓸 수 있는 리딤코드",
-    secEndgame: "주기 엔드컨텐츠", secEndgameMeta: "12/30 10:00 KST 기준",
-    secEvents: "진행 중 이벤트 · 우편", secEventsMeta: "12/30 10:00 KST 기준",
+    secEndgame: "주기 엔드컨텐츠", secEndgameMeta: "1/1 00:45 KST 기준",
+    secEvents: "진행 중 이벤트 · 우편", secEventsMeta: "1/1 00:45 KST 기준",
     secCheck: "일일 · 주간 할 일", secCheckMeta: "체크 저장됨",
     secCalc: "광기 · 추출 계산기", secCalcMeta: "이상 200 · 1회 130 광기",
     secTimeline: "통합 일정", secTimelineMeta: "12/30 → 2/4",
@@ -1472,10 +1488,10 @@
     sideEgTitle: "거울 · 철도 · 도상구축", sideEgAll: "전체보기",
     sideRwTitle: "코드 없이 받는 보상", sideRwOpen: "보기",
     sideChkTitle: "관리자 체크리스트", sideChkFoot: "일일 보상 06:00 · 주간 목요일 06:00 KST 초기화",
-    noticeKicker: "림버스 대시보드 · 기준 안내", noticeTitle: "관리자 업무 일지 v1.1.0", noticeSub: "2026-12-30 10:00 KST 기준 · KR/GL 범위",
+    noticeKicker: "림버스 대시보드 · 기준 안내", noticeTitle: "관리자 업무 일지 v1.1.1", noticeSub: "2027-01-01 00:45 KST 기준 · KR/GL 범위",
     noticeFoot: "출처: Steam 공식 공지 · 공식 배너 · 위키 교차 확인",
     closeBtn: "닫기",
-    verLine: "v1.1.0 · 2026-12-30 10:00 KST 기준 · KR/GL UTC+9",
+    verLine: "v1.1.1 · 2027-01-01 00:45 KST 기준 · KR/GL UTC+9",
     lightboxAria: "배너 크게 보기"
   };
   function applyStaticI18n() {
@@ -1506,6 +1522,7 @@
     { at: "2027-01-07T10:00:00+09:00", title: { ko: "이스마엘·돈키호테 · 오티스 · 검지 픽업 종료", en: "Ishmael/Don Quixote, Outis and Index banners end" }, sub: { ko: "절차탁춘 복각 종료 · 12/31 점검 보상 마감 · 10:00 KST", en: "Spring Cultivation ends · Dec 31 reward mail ends · 10:00 UTC+9" }, tab: 0 },
     { at: "2027-01-07T12:00:00+09:00", title: { ko: "Chapter 10.5 개방", en: "Chapter 10.5 opens" }, sub: { ko: "~2027-02-04 10:00 KST · 인터벌로 12", en: "To Feb 4 10:00 UTC+9 · Intervallo 12" }, tab: 4 },
     { at: "2027-01-21T06:00:00+09:00", title: { ko: "크리스마스 출석 이벤트 종료", en: "Christmas attendance event ends" }, sub: { ko: "14일 출석 · 미수령 보상 소멸", en: "14-day login · unclaimed rewards expire" }, tab: 3 },
+    { at: "2027-01-21T10:00:00+09:00", title: { ko: "신년 기념 광기 × 2,027 우편 마감", en: "New Year Lunacy × 2,027 mail ends" }, sub: { ko: "1/21 10:00 KST · 보관 7일 · 게임 내 우편", en: "Jan 21 10:00 UTC+9 · 7-day mail expiry · in-game mail" }, tab: 1 },
     { at: "2027-02-04T10:00:00+09:00", title: { ko: "Chapter 10.5 종료", en: "Chapter 10.5 ends" }, sub: { ko: "10:00 KST", en: "10:00 UTC+9" }, tab: 4 }
   ];
   function renderNextHero() {
@@ -1605,6 +1622,13 @@
   // ============================================================
   var REWARDS_NO_CODE = [
     {
+      title: { ko: "2027 신년 기념 보상 — 광기 × 2,027", en: "2027 New Year Reward — Lunacy × 2,027" },
+      val: { ko: "광기 × 2,027", en: "Lunacy × 2,027" },
+      meta: { ko: "1/1 00:00 ~ 1/21 10:00 KST · 우편 지급", en: "Jan 1 00:00 – Jan 21 10:00 UTC+9 · in-game mail" },
+      side: { ko: "우편 지급 · ~1/21 10:00 KST · 보관 7일", en: "in-game mail · until Jan 21 10:00 KST · 7-day mail expiry" },
+      note: { ko: "코드 입력 없이 게임 내 우편으로 지급된다. 계정당 1회, 우편 보관 7일이며 1/21 10:00 KST 이전에 만든 계정이 대상이다.", en: "Delivered by in-game mail with no code needed. Once per account, mail lasts seven days, for accounts created before Jan 21 10:00 UTC+9." }
+    },
+    {
       title: { ko: "성냥불 E.G.O 환상 해석 재화 · 시즌 1 BP E.G.O 선택권", en: "4th Match Flame E.G.O Threadspin materials & Season 1 Pass E.G.O tickets" },
       val: { ko: "우편 3통 · 선택권 3장", en: "3 mails · 3 tickets" },
       meta: { ko: "12/10 12:00 ~ 12/31 10:00 KST", en: "Dec 10 12:00 – Dec 31 10:00 UTC+9" },
@@ -1632,7 +1656,7 @@
       title: { ko: "12/31 정기 점검 보상", en: "Dec 31 maintenance reward" },
       val: { ko: "광기 300", en: "300 Lunacy" },
       meta: { ko: "12/31 12:00 ~ 1/7 10:00 KST", en: "Dec 31 12:00 – Jan 7 10:00 UTC+9" },
-      note: { ko: "점검이 끝난 뒤 우편으로 지급된다. 아직 지급 전이다.", en: "Mailed after maintenance ends. Not yet delivered." }
+      note: { ko: "게임 내 우편으로 지급됐다. 1/7 10:00 전에 받아야 한다.", en: "Mailed once maintenance ended. Claim it before Jan 7 10:00." }
     }
   ];
 
@@ -1640,7 +1664,7 @@
     var wrap = document.getElementById("codesWrap");
     if (!wrap) return;
     var html =
-      '<div class="code-zero-card"><div class="cz-num">0<span>' + esc(t("종", "")) + '</span></div><div class="cz-txt"><b>' + esc(t("입력할 수 있는 공개 리딤코드 0종", "0 public redeem codes are live")) + '</b><p>' + sentHTML(t("2026-12-30 기준 공개적으로 입력할 수 있는 림버스 컴퍼니 리딤코드는 없다. 프로젝트문은 공용 코드를 정기적으로 배포하지 않으며, 과거 코드는 라이브러리 오브 루이나 패키지 예약 특전 같은 개인 전용 코드뿐이었다.", "As of Dec 30, 2026 there are no public Limbus Company redeem codes. Project Moon does not hand out shared codes regularly; past codes were private perks such as the Library of Ruina package pre-order.")) + '</p></div></div>' +
+      '<div class="code-zero-card"><div class="cz-num">0<span>' + esc(t("종", "")) + '</span></div><div class="cz-txt"><b>' + esc(t("입력할 수 있는 공개 리딤코드 0종", "0 public redeem codes are live")) + '</b><p>' + sentHTML(t("2027-01-01 기준 공개적으로 입력할 수 있는 림버스 컴퍼니 리딤코드는 없다. 프로젝트문은 공용 코드를 정기적으로 배포하지 않으며, 과거 코드는 라이브러리 오브 루이나 패키지 예약 특전 같은 개인 전용 코드뿐이었다.", "As of Jan 1, 2027 there are no public Limbus Company redeem codes. Project Moon does not hand out shared codes regularly; past codes were private perks such as the Library of Ruina package pre-order.")) + '</p></div></div>' +
       '<div class="s-head" style="margin-top:12px"><h3>' + esc(t("코드 없이 받는 보상", "Rewards without codes")) + '</h3><span class="s-head-meta">' + esc(t("우편 · 출석", "Mail · attendance")) + '</span></div>' +
       REWARDS_NO_CODE.map(function (r) {
         return '<article class="reward-card"><div class="reward-head"><div><h4 class="reward-title">' + esc(L(r.title)) + '</h4><div class="reward-val">' + esc(L(r.val)) + '</div></div></div>' +
@@ -1863,21 +1887,25 @@
     var body = document.getElementById("noticeBody");
     if (!body) return;
     body.innerHTML =
+      '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("2027 신년 기념 보상", "2027 New Year Reward")) + '</div>' +
+        '<p>' + sentHTML(t("2027년 새해를 맞아 광기 × 2,027을 게임 내 우편으로 지급한다. 리딤코드 입력 없이 2027-01-01 00:00 ~ 2027-01-21 10:00 KST에 우편함에서 받을 수 있고, 우편 보관 기한은 7일이다. 2027-01-21 10:00 KST 이전에 계정을 만든 모든 관리자가 계정당 1회 받는다.", "To mark the new year, 2,027 Lunacy is delivered by in-game mail. No coupon code is needed: claim it from the mailbox between Jan 1 00:00 and Jan 21 10:00 UTC+9, and each mail lasts seven days. Every account created before Jan 21 10:00 UTC+9 gets it once.")) + '</p>' +
+        '<div class="m-links"><a class="m-link primary" href="https://steamcommunity.com/games/1973530/announcements/detail/370021728263343829" target="_blank" rel="noopener">' + t("2027 신년 보상 공지 (Steam) ↗", "2027 New Year reward notice (Steam) ↗") + '</a></div></div>' +
       '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("현재 버전 · 픽업", "Current version & banners")) + '</div>' +
         '<p>' + sentHTML(t("시즌 8 푼크툼(PUNCTUM) · 10장 「바라보아지는」. 진행 중 픽업은 12/24 12:00 ~ 1/7 10:00 KST의 신규 인격·E.G.O 특정 추출(이스마엘 · 돈키호테)과 특정 추출 [오티스], 특정 추출 [검지] 3종이다. 신규 인격은 오트쿠튀르:: 르누아르 B2F 염색실 이스마엘, 신규 E.G.O는 특별 편성 : 크리스마스의 노동 돈키호테다. 12/31 정기 점검은 도상구축 Beta 개선과 상영관 도감이 중심이며 신규 추출 공지는 없다. Chapter 10.5는 1/7 12:00 KST에 열린다.", "Season 8 PUNCTUM · Canto X “The Gaze Bearing”. The live banners are the Dec 24 12:00 – Jan 7 10:00 UTC+9 New Identity & E.G.O Target Extraction (Ishmael · Don Quixote) plus Target Extraction: Outis and Target Extraction: The Index. The new items are Haute Couture::Le Noir B2F Dyehouse Ishmael and TV Special: Christmas Shift Don Quixote. The Dec 31 maintenance centers on Schemacraft Beta changes and the Theater bestiary, with no new banner announced. Chapter 10.5 opens Jan 7 12:00 UTC+9.")) + '</p></div>' +
       '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("이번 기준 핵심 숫자", "Key numbers at this snapshot")) + '</div>' +
         '<dl class="m-kv">' +
           '<dt>' + esc(t("공개 리딤코드", "Public codes")) + '</dt><dd>' + esc(t("0종 · 차기 일정 미발표", "0 · no schedule announced")) + '</dd>' +
-          '<dt>' + esc(t("다음 마감", "Next deadline")) + '</dt><dd>' + esc(t("12/31 06:00 도상구축 제한 · 10:00 우편 마감", "Dec 31 06:00 Schemacraft lock · 10:00 mail ends")) + '</dd>' +
+          '<dt>' + esc(t("신년 보상", "New Year reward")) + '</dt><dd>' + esc(t("광기 × 2,027 · 게임 내 우편 · 1/1 00:00 ~ 1/21 10:00 KST (보관 7일)", "2,027 Lunacy · in-game mail · Jan 1 00:00 – Jan 21 10:00 UTC+9 (7-day mail expiry)")) + '</dd>' +
+          '<dt>' + esc(t("다음 마감", "Next deadline")) + '</dt><dd>' + esc(t("1/7 10:00 픽업·점검 보상 마감 · 1/21 06:00 크리스마스 출석 종료", "Jan 7 10:00 banners and Dec 31 reward mail end · Jan 21 06:00 Christmas attendance ends")) + '</dd>' +
           '<dt>' + esc(t("이상(천장)", "Ideality")) + '</dt><dd>' + esc(t("200회 교환 · 승계 없음 · 1회 130 광기", "200 exchange · no carry-over · 130 Lunacy per pull")) + '</dd>' +
           '<dt>' + esc(t("거울 던전", "Mirror Dungeon")) + '</dt><dd>' + esc(t("거울 던전 8 · 시지프의 거울 · 주간 750 광기", "Mirror Dungeon 8 · Mirror of Sisyphe · 750 Lunacy weekly")) + '</dd>' +
           '<dt>' + esc(t("도상구축 패스", "Schemacraft Pass")) + '</dt><dd>' + esc(t("최대 80 → 1/7 100 · 주간 경험치 1,000", "Cap 80 → 100 on Jan 7 · 1,000 weekly XP")) + '</dd>' +
           '<dt>' + esc(t("다음 이야기", "Next story")) + '</dt><dd>' + esc(t("Chapter 10.5 · 1/7 12:00 ~ 2/4 10:00 KST", "Chapter 10.5 · Jan 7 12:00 – Feb 4 10:00 UTC+9")) + '</dd>' +
         '</dl></div>' +
       '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("기준 · 범위", "Scope & basis")) + '</div>' +
-        '<p>' + sentHTML(t("KR/GL(한섭·글로벌) 기준이며 모든 시각은 KR 서버 시간대인 UTC+9(KST)다. 기준 시각은 2026-12-30 10:00 KST이고, 공식 공지에 없는 날짜와 수치는 [추정] 또는 [미확인]으로 표시했다.", "KR/GL scope and all times in UTC+9 (KST), the KR server timezone. Snapshot time is Dec 30, 2026 10:00 UTC+9. Dates and numbers absent from official notices are marked [Est.] or [unconfirmed].")) + '</p></div>' +
+        '<p>' + sentHTML(t("KR/GL(한섭·글로벌) 기준이며 모든 시각은 KR 서버 시간대인 UTC+9(KST)다. 기준 시각은 2027-01-01 00:45 KST이고, 공식 공지에 없는 날짜와 수치는 [추정] 또는 [미확인]으로 표시했다.", "KR/GL scope and all times in UTC+9 (KST), the KR server timezone. Snapshot time is Jan 1, 2027 00:45 UTC+9. Dates and numbers absent from official notices are marked [Est.] or [unconfirmed].")) + '</p></div>' +
       '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("출처 · 이미지", "Sources & images")) + '</div>' +
-        '<p>' + sentHTML(t("공식: Steam 12/31 정기 업데이트 안내(12/28), Chapter 10.5 티저(12/25), 12/24 정기 업데이트·신규 인격/E.G.O 안내(12/21·12/18), 도상구축 Beta 개선 방향 안내(12/21), 12/17 정기 업데이트·사영전투 안내(12/14), 4번째 성냥불 E.G.O 공지(12/7). 교차 확인: limbuscompany.wiki.gg, 코지토피디아, limbuscompany.tools, limbus.haneuk.com, 픽업캘린더, 하레타·카제나 정리.", "Official: Steam Dec 31 update notice (Dec 28), Chapter 10.5 teaser (Dec 25), Dec 24 update and Identity/E.G.O notices (Dec 21/18), Schemacraft Beta improvement plan (Dec 21), Dec 17 update and Reflectrial notice (Dec 14), 4th Match Flame E.G.O notice (Dec 7). Cross-checked: limbuscompany.wiki.gg, Cogitopedia, limbuscompany.tools, limbus.haneuk.com, pickup calendars, and community summaries.")) + '</p>' +
+        '<p>' + sentHTML(t("공식: Steam 2027 신년 기념 보상 안내(1/1), 12/31 정기 업데이트 안내(12/28), Chapter 10.5 티저(12/25), 12/24 정기 업데이트·신규 인격/E.G.O 안내(12/21·12/18), 도상구축 Beta 개선 방향 안내(12/21), 12/17 정기 업데이트·사영전투 안내(12/14), 4번째 성냥불 E.G.O 공지(12/7). 교차 확인: limbuscompany.wiki.gg, 코지토피디아, limbuscompany.tools, limbus.haneuk.com, 픽업캘린더, 하레타·카제나 정리.", "Official: Steam 2027 New Year reward notice (Jan 1), Dec 31 update notice (Dec 28), Chapter 10.5 teaser (Dec 25), Dec 24 update and Identity/E.G.O notices (Dec 21/18), Schemacraft Beta improvement plan (Dec 21), Dec 17 update and Reflectrial notice (Dec 14), 4th Match Flame E.G.O notice (Dec 7). Cross-checked: limbuscompany.wiki.gg, Cogitopedia, limbuscompany.tools, limbus.haneuk.com, pickup calendars, and community summaries.")) + '</p>' +
         '<p>' + sentHTML(t("배너: KR는 공식 인격·E.G.O 일러스트, EN은 Steam 공식 정보 이미지의 상단을 16:9로 잘라 1280px 이하로 최적화했다. 네 장 모두 직접 눈으로 대조했다.", "Banners: KR uses official Identity and E.G.O art; EN uses the top of the official Steam info images cropped to 16:9 and optimized under 1280px. All four were visually checked.")) + '</p>' +
         '<div class="m-links"><a class="m-link primary" href="https://steamcommunity.com/app/1973530/announcements/?l=koreana" target="_blank" rel="noopener">' + t("Steam 공식 뉴스 (KR) ↗", "Steam Official News (KR) ↗") + '</a><a class="m-link" href="https://steamcommunity.com/app/1973530/announcements/?l=english" target="_blank" rel="noopener">Steam News (EN) ↗</a><a class="m-link" href="https://limbuscompany.wiki.gg/wiki/Extraction" target="_blank" rel="noopener">' + t("추출 확률 위키 ↗", "Extraction wiki ↗") + '</a></div></div>' +
       '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("앱 안내", "About this app")) + '</div>' +
@@ -1891,7 +1919,9 @@
   function renderSummary() {
     var box = document.getElementById("summaryRows");
     if (!box) return;
-    var mdDd = ddayShort(parseKST("2026-12-31T06:00:00+09:00"), false);
+    var mdAt = parseKST("2026-12-31T06:00:00+09:00");
+    while (mdAt <= NOW) mdAt += 7 * DAY;
+    var mdDd = ddayShort(mdAt, false);
     var xmasDd = ddayShort(parseKST("2027-01-21T06:00:00+09:00"), false);
     box.innerHTML =
       '<button class="s-row" type="button" data-goto-tab="1"><span class="sr-main"><span class="sr-title">' + esc(t("리딤코드", "Redeem codes")) + '</span><span class="sr-sub">' + esc(t("공개 코드 없음 · 우편 보상 확인", "No public codes · check mail rewards")) + '</span></span><span class="sr-val">0</span><span class="sr-arrow">›</span></button>' +
@@ -2130,7 +2160,7 @@
       rwList.innerHTML = REWARDS_NO_CODE.map(function (r) {
         return '<button class="sb-rw-row" type="button" data-goto-tab="1">' +
           '<span class="sb-rw-t">' + esc(L(r.title)) + '</span>' +
-          '<span class="sb-rw-s">' + esc(L(r.val) + " · " + L(r.meta)) + '</span>' +
+          '<span class="sb-rw-s">' + esc(r.side ? L(r.side) : (L(r.val) + " · " + L(r.meta))) + '</span>' +
         '</button>';
       }).join("");
     }
