@@ -1,6 +1,7 @@
 <!doctype html>
 <!--
-  명일방주 업데이트 대시보드 v1.4.0 (웹 배포본)
+  명일방주 업데이트 대시보드 v1.4.1 (웹 배포본)
+  - v1.4.1: 일반 헤드헌팅 로테이션 182(2027-01-01 04:00 ~ 01-15 03:59 KST) 반영 — ★6 티티 · 리드 더 플레임 섀도우 / ★5 시멘트 · 미틈 · 노웰 · 공식 인게임 공지(Global 1675 · KR 1455) · KR/EN 공식 배너 교체 · 예정 추정에서 확정 승격 · 만료된 무에나 · 나란투야 정리
   - v1.4.0: PC 와이드 리워크 — 1080px 이상 우측 고정 사이드바 3위젯(일정·마감 D-day · 주요 파밍·공개모집 · 로도스 체크리스트) · 우측 상단 테마 전환(라이트 클래식 | 다크 「로도스 터미널」, localStorage ak_theme, FOUC 0) · PC는 Full 기본 + 심플/전체 전환 숨김(모바일은 유지) · sticky 탭바 배경 변수화 · 하드코딩 흰색 전수 변수 치환 · PC에서 사이드바와 겹치는 체크 블록 숨김
   - v1.3.3: 마침표 뒤 문장 새 줄 시작(.sent) — 다중 문장 텍스트에서 다음 문장이 줄 끝에 걸쳐 잘리지 않도록 문장 단위 inline-block 정렬
   - 외부 요청 0 (CSS/JS/폰트/이미지 모두 내장 · assets/ 상대경로)
@@ -804,7 +805,7 @@
     <button class="notice-banner" type="button" id="noticeBanner" aria-label="공지·출처 안내 열기">
       <span class="notice-dot" aria-hidden="true"></span>
       <span class="notice-badge" data-i18n="nbBadge">오늘</span>
-      <span class="notice-txt" data-i18n="nbText">04:00 커널 헤드헌팅 교체 — 헬라그 · 머드락</span>
+      <span class="notice-txt" data-i18n="nbText">04:00 일반 헤드헌팅 교체 — 티티 · 리드 더 플레임 섀도우</span>
       <span class="notice-chev" data-i18n="nbChev">공지 ↗</span>
     </button>
 
@@ -834,13 +835,13 @@
       <div class="banners" id="bannersActive"></div>
 
       <button class="s-row s-only" type="button" id="moreBannersRow" aria-expanded="false">
-        <span class="sr-main"><span class="sr-title" data-i18n="rowMoreTitle">진행 중 배너 나머지 2종</span><span class="sr-sub" data-i18n="rowMoreSub">트라고디아 · 무에나 · 나란투야</span></span>
-        <span class="sr-val" id="rowMoreVal">D-11 · D-3</span><span class="sr-arrow" aria-hidden="true">→</span>
+        <span class="sr-main"><span class="sr-title" data-i18n="rowMoreTitle">진행 중 배너 나머지 2종</span><span class="sr-sub" data-i18n="rowMoreSub">트라고디아 · 티티 · 리드 더 플레임 섀도우</span></span>
+        <span class="sr-val" id="rowMoreVal">D-8 · D-14</span><span class="sr-arrow" aria-hidden="true">→</span>
       </button>
 
       <button class="s-row s-only" type="button" id="upcomingRow" aria-expanded="false">
-        <span class="sr-main"><span class="sr-title" data-i18n="rowUpTitle">예정 · 추정 배너 2종</span><span class="sr-sub" data-i18n="rowUpSub">1/1 티티·리드 복각 · 1/5 커널 안젤리나·미즈키 (추정)</span></span>
-        <span class="sr-val" id="rowUpVal" data-i18n="rowUpVal">미확인 2</span><span class="sr-arrow" aria-hidden="true">→</span>
+        <span class="sr-main"><span class="sr-title" data-i18n="rowUpTitle">예정 · 추정 배너 1종</span><span class="sr-sub" data-i18n="rowUpSub">1/5 커널 안젤리나 · 미즈키 (추정)</span></span>
+        <span class="sr-val" id="rowUpVal" data-i18n="rowUpVal">미확인 1</span><span class="sr-arrow" aria-hidden="true">→</span>
       </button>
 
       <div class="s-only" id="upWrap">
@@ -918,7 +919,7 @@
       <div class="card card-pad" id="chkMainCard">
         <div class="chk-progress-head">
           <h3 class="chk-title" data-i18n="chkTitle">닥터 체크리스트</h3>
-          <span class="chk-num" id="chkNum">0 / 11</span>
+          <span class="chk-num" id="chkNum">0 / 10</span>
         </div>
         <div class="p-track"><div class="p-fill" id="chkBar"></div></div>
         <div class="cmodal-note" data-i18n="chkHint">탭해서 완료 표시 — 이 브라우저의 저장 공간(localStorage)에 자동으로 저장돼요.</div>
@@ -932,7 +933,7 @@
           <span class="code-zero" data-i18n="codeZero">활성 코드 0종</span>
           <span class="code-pill" data-i18n="codePill">정상</span>
         </div>
-        <p class="cmodal-note" data-i18n="codeNote">2026-12-30 기준 Global·KR 공식 채널에서 확인된 활성 리딤 코드는 없어요(0종). 추적 사이트의 MARTHE · SIDESTORY는 오탐 가능성이 높아 제외했고, KR 서버 전용 코드도 확인되지 않았어요(미확인).</p>
+        <p class="cmodal-note" data-i18n="codeNote">2027-01-01 기준 Global·KR 공식 채널에서 확인된 활성 리딤 코드는 없어요(0종). 추적 사이트의 MARTHE · SIDESTORY는 오탐 가능성이 높아 제외했고, KR 서버 전용 코드도 확인되지 않았어요(미확인).</p>
         <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
           <a class="btn-link" href="https://www.arknights.global/gift" target="_blank" rel="noopener"><span data-i18n="codeBtn">Global 기프트 페이지에서 입력</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
         </div>
@@ -982,7 +983,7 @@
         <div class="sb-head">
           <h2 class="sb-title" id="sideChkTitle" data-i18n="sideChkTitle">로도스 체크리스트</h2>
           <span class="sb-head-right">
-            <span class="sb-prog" id="sideChkProg">0 / 11</span>
+            <span class="sb-prog" id="sideChkProg">0 / 10</span>
             <button class="sb-mini-btn" type="button" id="sideChkResetBtn" data-i18n="sideChkReset">일일 초기화</button>
           </span>
         </div>
@@ -997,9 +998,9 @@
       </div>
       <div class="footer-row">
         <span class="footer-src" data-i18n="footerSrc">출처: 공식 카페 · 공식 X · Global 공식 뉴스 · Terra Wiki 외</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.4.0 · 공지·출처 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.4.1 · 공지·출처 ↗</button>
       </div>
-      <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2026-12-30 · 한섭 · 글로벌(KR/GL) 기준</div>
+      <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2027-01-01 · 한섭 · 글로벌(KR/GL) 기준</div>
       <div class="footer-ip" data-i18n="footerIp">비공식 팬 페이지 · 원작: © HYPERGRYPH © Yostar (제휴 · 후원 관계 없음)</div>
     </footer>
   </div>
@@ -1017,7 +1018,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmTitle">공지 · 출처 안내</h3>
-          <p class="cmodal-sub" data-i18n="nmSub">v1.4.0 · 확인 2026-12-30</p>
+          <p class="cmodal-sub" data-i18n="nmSub">v1.4.1 · 확인 2027-01-01</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
       </div>
@@ -1025,12 +1026,14 @@
         <div>
           <div class="nmodal-sec-title" data-i18n="nmSecNotice">최신 공지 요약</div>
           <div class="nmodal-list">
-            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow1K">최근</span><span class="nmodal-v" data-i18n="nmRow1V">12/29 04:00 커널 헤드헌팅 교체 — 헬라그 · 머드락</span></div>
-            <div class="nmodal-row"><span class="nmodal-k">D-1</span><span class="nmodal-v" data-i18n="nmRow2V">12/31 03:59 「확정적 혼돈」 아프리사 배너 종료</span></div>
-            <div class="nmodal-row"><span class="nmodal-k">D-3</span><span class="nmodal-v" data-i18n="nmRow3V">1/2 03:59 「영롱한 소원」 로그인 보상 종료</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow1K">최근</span><span class="nmodal-v" data-i18n="nmRow1V">1/1 04:00 일반 헤드헌팅 교체 — 티티 · 리드 더 플레임 섀도우</span></div>
+            <div class="nmodal-row"><span class="nmodal-k">D-1</span><span class="nmodal-v" data-i18n="nmRow2V">1/2 03:59 「영롱한 소원」 로그인 보상 종료</span></div>
+            <div class="nmodal-row"><span class="nmodal-k">D-4</span><span class="nmodal-v" data-i18n="nmRow3V">1/5 03:59 「붉게 물든 벨벳」 스테이지 · 임무 종료</span></div>
+            <div class="nmodal-row"><span class="nmodal-k">D-14</span><span class="nmodal-v" data-i18n="nmRow4V">1/15 03:59 일반 헤드헌팅(티티 · 리드 더 플레임 섀도우) 종료</span></div>
           </div>
           <div class="cmodal-links">
-            <a class="cmodal-link primary" href="https://www.arknights.global/news/5435" target="_blank" rel="noopener" data-i18n="nmLink1">Global 공지 5435 (벨벳 재개방) ↗</a>
+            <a class="cmodal-link primary" href="https://ark-us-static-online.yo-star.com/announce/Android/announcement/1675.html" target="_blank" rel="noopener" data-i18n="nmLinkAk">공식 인게임 공지 1675 (일반 헤드헌팅) ↗</a>
+            <a class="cmodal-link" href="https://www.arknights.global/news/5435" target="_blank" rel="noopener" data-i18n="nmLink1">Global 공지 5435 (벨벳 재개방) ↗</a>
             <a class="cmodal-link" href="https://x.com/ArknightsKorea" target="_blank" rel="noopener" data-i18n="nmLink2">공식 X @ArknightsKorea ↗</a>
             <a class="cmodal-link" href="https://cafe.naver.com/arknightskor" target="_blank" rel="noopener" data-i18n="nmLink3">공식 카페 ↗</a>
           </div>
@@ -1039,16 +1042,16 @@
           <div class="nmodal-sec-title" data-i18n="nmSecScope">기준 · 범위</div>
           <div class="nmodal-list">
             <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmScopeK1">서버</span><span class="nmodal-v" data-i18n="nmScopeV1">한섭 · 글로벌(KR/GL) 기준만 반영</span></div>
-            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmScopeK2">기준 시각</span><span class="nmodal-v" data-i18n="nmScopeV2">2026-12-30 10:00 KST · 일정은 KST(UTC+9) 기준</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmScopeK2">기준 시각</span><span class="nmodal-v" data-i18n="nmScopeV2">2027-01-01 20:50 KST · 일정은 KST(UTC+9) 기준</span></div>
             <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmScopeK3">표기</span><span class="nmodal-v" data-i18n="nmScopeV3">추정 · 미확인 항목은 배지로 구분</span></div>
           </div>
         </div>
         <div>
           <div class="nmodal-sec-title" data-i18n="nmSecSrc">출처 · 이미지</div>
           <div class="nmodal-list">
-            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmSrcK1">공식</span><span class="nmodal-v" data-i18n="nmSrcV1">Global 공식 뉴스(arknights.global) · 공식 X @ArknightsKorea · 공식 카페</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmSrcK1">공식</span><span class="nmodal-v" data-i18n="nmSrcV1">Global 공식 뉴스(arknights.global) · 공식 인게임 공지(Global 1675 · KR 1455) · 공식 X @ArknightsKorea · 공식 카페</span></div>
             <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmSrcK2">추적 · 위키</span><span class="nmodal-v" data-i18n="nmSrcV2">Terra Wiki · arknights.gg · arknightsguide · gagether · 달위키 · 인벤 · gachafeed</span></div>
-            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmSrcK3">이미지</span><span class="nmodal-v" data-i18n="nmSrcV3">Global 공식 뉴스 배너 · arknights.gg 오퍼레이터 아트 (16:9 편집)</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmSrcK3">이미지</span><span class="nmodal-v" data-i18n="nmSrcV3">공식 인게임 공지 배너(Global · KR) · Global 공식 뉴스 배너 · arknights.gg 오퍼레이터 아트 (16:9 편집)</span></div>
           </div>
           <div class="cmodal-note" data-i18n="nmIp">비공식 팬 페이지 · 원작: © HYPERGRYPH © Yostar (제휴 · 후원 관계 없음). 로고 · 캐릭터 이미지 · 공지 원문의 저작권은 원 권리자에게 있습니다.</div>
           <div class="cmodal-links">
@@ -1248,7 +1251,7 @@
         viewSimple: "Simple",
         viewFull: "Full",
         nbBadge: "TODAY",
-        nbText: "04:00 Kernel Headhunting rotation — Hellagur · Mudrock",
+        nbText: "04:00 Standard headhunting rotation — Titi · Reed the Flame Shadow",
         nbChev: "Notice ↗",
         seasonPill: "EP17 Critical Phase Transition · KR / Global",
         heroTitle: "Rhodes Roster",
@@ -1262,11 +1265,11 @@
         secActive: "Live now",
         secActiveMeta: "4 banners",
         rowMoreTitle: "2 more live banners",
-        rowMoreSub: "Tragodia · Młynar · Narantuya",
+        rowMoreSub: "Tragodia · Titi · Reed the Flame Shadow",
         opTabsAria: "Choose an Operator on this banner",
-        rowUpTitle: "2 upcoming / estimated banners",
-        rowUpSub: "Jan 1 Tippi · Reed rerun · Jan 5 Kernel Angelina · Mizuki (est.)",
-        rowUpVal: "2 unconfirmed",
+        rowUpTitle: "1 upcoming / estimated banner",
+        rowUpSub: "Jan 5 Kernel Angelina · Mizuki (est.)",
+        rowUpVal: "1 unconfirmed",
         rowEventsTitle: "Events & farming bonuses",
         rowEventsSub: "Act or Die AD-6–8 farming · A Wish of Delicate Grace",
         rowRecTitle: "Recruitment guarantee calculator",
@@ -1297,7 +1300,7 @@
         secCodesMeta: "Official channels only",
         codeZero: "0 active codes",
         codePill: "Normal",
-        codeNote: "As of Dec 30, 2026, no active redeem codes were confirmed on official Global or KR channels (0 active). MARTHE and SIDESTORY from trackers were excluded as likely false positives, and no KR-only code was confirmed (unconfirmed).",
+        codeNote: "As of Jan 1, 2027, no active redeem codes were confirmed on official Global or KR channels (0 active). MARTHE and SIDESTORY from trackers were excluded as likely false positives, and no KR-only code was confirmed (unconfirmed).",
         codeBtn: "Enter on the Global gift page",
         codeWarnT: "Watch for other games' codes",
         codeWarnB: "Codes for other, separate games can show up mixed in. Use only codes confirmed on Arknights official channels (official X, official cafe, Global news). Enter codes on the Global gift page (UID).",
@@ -1315,18 +1318,20 @@
         sideChkTitle: "Rhodes Checklist",
         sideChkReset: "Reset daily",
         footerSrc: "Sources: official cafe · official X · Global news · Terra Wiki, etc.",
-        footerVerBtn: "v1.4.0 · Notice & sources ↗",
-        footerMeta: "Last updated: 2026-12-30 · KR / Global basis",
+        footerVerBtn: "v1.4.1 · Notice & sources ↗",
+        footerMeta: "Last updated: 2027-01-01 · KR / Global basis",
         footerIp: "Unofficial fan page · Original work: © HYPERGRYPH © Yostar (no affiliation or endorsement)",
         closeBtn: "Close",
         lbAria: "View image in HD",
         nmTitle: "Notice · sources",
-        nmSub: "v1.4.0 · checked 2026-12-30",
+        nmSub: "v1.4.1 · checked 2027-01-01",
         nmSecNotice: "Latest notice summary",
         nmRow1K: "Recent",
-        nmRow1V: "12/29 04:00 Kernel Headhunting rotation — Hellagur · Mudrock",
-        nmRow2V: "12/31 03:59 “Deterministic Chaos” Aphrissa banner ends",
-        nmRow3V: "1/2 03:59 “A Wish of Delicate Grace” login rewards end",
+        nmRow1V: "1/1 04:00 Standard headhunting rotation — Titi · Reed the Flame Shadow",
+        nmRow2V: "1/2 03:59 “A Wish of Delicate Grace” login rewards end",
+        nmRow3V: "1/5 03:59 “Act or Die” stages & missions end",
+        nmRow4V: "1/15 03:59 Standard headhunting (Titi · Reed the Flame Shadow) ends",
+        nmLinkAk: "Official in-game notice 1675 (Standard headhunting) ↗",
         nmLink1: "Global notice 5435 (Act or Die rerun) ↗",
         nmLink2: "Official X @ArknightsKorea ↗",
         nmLink3: "Official cafe ↗",
@@ -1334,16 +1339,16 @@
         nmScopeK1: "Server",
         nmScopeV1: "KR · Global (KR/GL) only",
         nmScopeK2: "Reference time",
-        nmScopeV2: "2026-12-30 10:00 KST · schedules in KST (UTC+9)",
+        nmScopeV2: "2027-01-01 20:50 KST · schedules in KST (UTC+9)",
         nmScopeK3: "Labels",
         nmScopeV3: "Estimated / unconfirmed items carry a badge",
         nmSecSrc: "Sources · images",
         nmSrcK1: "Official",
-        nmSrcV1: "Global official news (arknights.global) · official X @ArknightsKorea · official cafe",
+        nmSrcV1: "Global official news (arknights.global) · official in-game notices (Global 1675 · KR 1455) · official X @ArknightsKorea · official cafe",
         nmSrcK2: "Trackers · wiki",
         nmSrcV2: "Terra Wiki · arknights.gg · arknightsguide · gagether · dal.wiki · Inven · gachafeed",
         nmSrcK3: "Images",
-        nmSrcV3: "Global official news banners · arknights.gg operator art (16:9 edits)",
+        nmSrcV3: "Official in-game notice banners (Global · KR) · Global news banners · arknights.gg operator art (16:9 edits)",
         nmIp: "Unofficial fan page · Original work: © HYPERGRYPH © Yostar (no affiliation or endorsement). Logos, character images and notice text belong to their respective rights holders.",
         nmLink4: "Global gift page ↗",
         nmLink5: "Global official news ↗",
@@ -1527,6 +1532,7 @@
         srcNoteKernel: { ko: "인벤 정리(12-29) · 공식 카페 공지 인용", en: "Inven roundup (Dec 29) · cites official cafe notice" },
         officialGlobal5338: { ko: "공식 Global 뉴스 5338 · 공식 X", en: "Global news 5338 · official X" },
         officialGlobal5435: { ko: "공식 Global 뉴스 5435 · 공식 X", en: "Global news 5435 · official X" },
+        official1675: { ko: "공식 인게임 공지 Global 1675 · KR 1455", en: "Official in-game notices · Global 1675 · KR 1455" },
         trackers1229: { ko: "배너 추적 정리 (12-29)", en: "Banner trackers (Dec 29)" },
         gacha1225: { ko: "gacha.gg 배너 추적(12-25) · 공식 공지 미확인", en: "gacha.gg banner tracker (Dec 25) · official notice unconfirmed" },
         dalJan5: { ko: "달위키 1/5 · 공식 공지 미확인", en: "dal.wiki Jan 5 · official notice unconfirmed" }
@@ -1697,24 +1703,13 @@
           id: "standard", imgKo: "assets/kr_standard.jpg", imgEn: "assets/en_standard.jpg", extra: true, src: "official",
           name: { ko: "일반 픽업", en: "Standard banner" },
           spec: { ko: "일반 픽업 · ★6 2종 확률 UP", en: "Standard banner · two ★6 rate-ups" },
-          endLabel: { ko: "일반 헤드헌팅 무에나 · 나란투야", en: "Standard headhunting Młynar · Narantuya" },
-          six: { ko: "무에나 · 나란투야", en: "Młynar · Narantuya" },
+          endLabel: { ko: "일반 헤드헌팅 티티 · 리드 더 플레임 섀도우", en: "Standard headhunting Titi · Reed the Flame Shadow" },
+          six: { ko: "티티 · 리드 더 플레임 섀도우", en: "Titi · Reed the Flame Shadow" },
           sixRole: { ko: "★6 2종", en: "★6 ×2" },
-          five: { ko: "벤델라 · 베이스라인 · 워미", en: "Vendela · Bassline · Warmy" },
-          start: "2026-12-18", end: "2027-01-01T03:59:00+09:00",
+          five: { ko: "시멘트 · 미틈 · 노웰", en: "Cement · Mitm · Nowell" },
+          start: "2027-01-01T04:00:00+09:00", end: "2027-01-15T03:59:00+09:00",
           cond: { ko: "일반 헤드헌팅 · ★6 2종 확률 UP", en: "Standard headhunting · two ★6 rate-ups" },
-          srcNote: SRC_TXT.trackers1229,
-          ops: ["mlynar", "narantuya"]
-        },
-        {
-          id: "tippi", upcoming: true, unconf: true, src: "tracked",
-          name: { ko: "(추정) 티티 · 리드", en: "(Est.) Tippi · Reed" },
-          spec: { ko: "복각 (추정) · 1/1~1/15", en: "Rerun (est.) · Jan 1–15" },
-          six: { ko: "티티 · 리드 더 플레임 섀도우", en: "Tippi · Reed the Flame Shadow" },
-          sixRole: { ko: "복각 (추적)", en: "Rerun (tracked)" },
-          start: "2027-01-01", end: "2027-01-15",
-          cond: { ko: "공식 공지 미확인 · 추적 사이트 기준", en: "Official notice unconfirmed · tracker only" },
-          srcNote: SRC_TXT.gacha1225
+          srcNote: SRC_TXT.official1675, link: "https://ark-us-static-online.yo-star.com/announce/Android/announcement/1675.html"
         },
         {
           id: "angelina", upcoming: true, unconf: true, src: "est",
@@ -1733,7 +1728,7 @@
         { label: { ko: "커널", en: "Kernel" }, end: "2027-01-12T03:59:00+09:00" },
         { label: { ko: "아프리사", en: "Aphrissa" }, end: "2026-12-31T03:59:00+09:00" },
         { label: { ko: "트라고디아", en: "Tragodia" }, end: "2027-01-09T03:59:00+09:00" },
-        { label: { ko: "무에나", en: "Młynar" }, end: "2027-01-01T03:59:00+09:00" },
+        { label: { ko: "티티 · 리드", en: "Titi · Reed" }, end: "2027-01-15T03:59:00+09:00" },
         { label: { ko: "영롱한 소원", en: "A Wish" }, end: "2027-01-02T03:59:00+09:00" },
         { label: { ko: "벨벳 상점", en: "Act or Die shop" }, end: "2027-01-09T03:59:00+09:00" }
       ];
@@ -1842,7 +1837,7 @@
         { tag: { ko: "정보", en: "CERT" }, text: { ko: "정보 증명서 상점은 이벤트 시작과 함께 기존 아이템 재고가 보충되고 신규 아이템이 추가돼요.", en: "The Intelligence Certificate shop restocks existing items and adds new ones when the event starts." } },
         { tag: { ko: "통합", en: "IS" }, text: { ko: "통합전략 「침몰자의 블랙 플로우」는 상시 개방 — 12월 레어 보상 ★6 메커니스트를 확인하세요.", en: "Integrated Strategies “Black Flow” is permanent — check the December rare reward, ★6 Mechanist." } },
         { tag: { ko: "무료", en: "FREE" }, text: { ko: "「영롱한 소원」은 로그인만으로 보상이 들어와요 (1/2 03:59까지). 메일 보관 기간도 확인하세요.", en: "“A Wish of Delicate Grace” rewards arrive just by logging in (until Jan 2 03:59). Check mail expiry too." } },
-        { tag: { ko: "주의", en: "NOTE" }, text: { ko: "「확정적 혼돈」(아프리사)은 12/31 03:59, 일반 헤드헌팅(무에나 · 나란투야)은 1/1 03:59 마감 — 배너 교체 시각을 확인하세요.", en: "“Deterministic Chaos” (Aphrissa) ends Dec 31 03:59 and the standard banner (Młynar · Narantuya) Jan 1 03:59 — mind the rotation times." } },
+        { tag: { ko: "주의", en: "NOTE" }, text: { ko: "일반 헤드헌팅이 1/1 04:00 티티 · 리드 더 플레임 섀도우로 교체됐어요(1/15 03:59까지). 커널 헤드헌팅(헬라그 · 머드락)은 1/12 03:59까지예요.", en: "The standard banner switched to Titi · Reed the Flame Shadow on Jan 1 04:00 (until Jan 15 03:59). Kernel Headhunting (Hellagur · Mudrock) runs until Jan 12 03:59." } },
         { tag: { ko: "파밍", en: "FARM" }, text: { ko: "「붉게 물든 벨벳」 AD-6 · AD-7 · AD-8 — 남는 이성이 있다면 리뉴얼 장치(보통 ~62%) · 폴리에스테르 번들(높은 ~97%) · 열합금(높은 ~82%) 파밍. 모두 21 이성.", en: "Act or Die AD-6 · AD-7 · AD-8 — with spare Sanity, farm Integrated Device (medium ~62%), Polyester Pack (high ~97%) and Incandescent Alloy (high ~82%). All cost 21 Sanity." } }
       ];
 
@@ -1866,9 +1861,8 @@
           items: [
             { id: "l_velvet_stage", t: { ko: "「붉게 물든 벨벳」 스테이지 · 미스 크리스틴 확보", en: "“Act or Die” stages · secure Miss Christine" }, sub: { ko: "~1/5 03:59", en: "Until Jan 5 03:59" } },
             { id: "l_velvet_shop", t: { ko: "「붉게 물든 벨벳」 상점 교환", en: "“Act or Die” shop exchange" }, sub: { ko: "~1/9 03:59", en: "Until Jan 9 03:59" } },
-            { id: "l_aphrissa", t: { ko: "「확정적 혼돈」 마감 전 픽업 확인", en: "Check “Deterministic Chaos” before it ends" }, sub: { ko: "~12/31 03:59", en: "Until Dec 31 03:59" } },
             { id: "l_kernel", t: { ko: "커널 헤드헌팅 — 헬라그 · 머드락 확인", en: "Kernel Headhunting — Hellagur · Mudrock" }, sub: { ko: "~1/12 03:59", en: "Until Jan 12 03:59" } },
-            { id: "l_standard", t: { ko: "일반 헤드헌팅 — 무에나 · 나란투야 마감 확인", en: "Standard — Młynar · Narantuya deadline" }, sub: { ko: "~1/1 03:59", en: "Until Jan 1 03:59" } },
+            { id: "l_standard", t: { ko: "일반 헤드헌팅 — 티티 · 리드 더 플레임 섀도우 확인", en: "Standard — Titi · Reed the Flame Shadow" }, sub: { ko: "~1/15 03:59", en: "Until Jan 15 03:59" } },
             { id: "l_tragodia", t: { ko: "「내려지지 않는 막」 — 트라고디아 확인", en: "“Dithyramb Unending” — Tragodia" }, sub: { ko: "~1/9 03:59", en: "Until Jan 9 03:59" } },
             { id: "l_is", t: { ko: "통합전략 「침몰자의 블랙 플로우」 레어 보상 확인", en: "Integrated Strategies — Black Flow rare reward" }, sub: { ko: "상시", en: "Permanent" } }
           ]
@@ -1879,13 +1873,14 @@
         { at: "2026-12-30", kind: "start", unc: true, title: { ko: "임시 리소스 업데이트 + 콜라보 재개방 SideStory", en: "Temporary resource update + collab rerun SideStory" }, note: { ko: "달위키 예고 · 공식 공지 미확인", en: "dal.wiki preview · official notice unconfirmed" } },
         { at: "2026-12-31T03:59:00+09:00", kind: "end", title: { ko: "「확정적 혼돈」 아프리사 배너 종료", en: "“Deterministic Chaos” Aphrissa banner ends" }, note: { ko: "150회 내 미획득 시 다음 6★ 확정", en: "Next 6★ guaranteed within 150 pulls" } },
         { at: "2027-01-01T03:59:00+09:00", kind: "end", title: { ko: "일반 헤드헌팅(무에나 · 나란투야) 종료", en: "Standard headhunting (Młynar · Narantuya) ends" }, note: { ko: "1/1 03:59 마감", en: "Ends Jan 1 03:59" } },
-        { at: "2027-01-01", kind: "start", unc: true, title: { ko: "(추정) 일반 헤드헌팅 복각 — 티티 · 리드", en: "(Est.) Standard rerun — Tippi · Reed" }, note: { ko: "추적 사이트 기준 · 공식 공지 미확인 (1/1~1/15)", en: "Tracker-based · official notice unconfirmed (Jan 1–15)" } },
+        { at: "2027-01-01T04:00:00+09:00", kind: "start", title: { ko: "일반 헤드헌팅 교체 — 티티 · 리드 더 플레임 섀도우", en: "Standard headhunting rotation — Titi · Reed the Flame Shadow" }, note: { ko: "★6 티티 · 리드 더 플레임 섀도우 / ★5 시멘트 · 미틈 · 노웰 · 공식 Global 1675 · KR 1455", en: "★6 Titi · Reed the Flame Shadow / ★5 Cement · Mitm · Nowell · official GL 1675 · KR 1455" } },
         { at: "2027-01-02T03:59:00+09:00", kind: "end", title: { ko: "「영롱한 소원」 로그인 보상 종료", en: "“A Wish of Delicate Grace” login rewards end" }, note: { ko: "아미야 감사 편지 · 전용 가구 등", en: "Amiya letter · furniture and more" } },
         { at: "2027-01-05T03:59:00+09:00", kind: "end", title: { ko: "「붉게 물든 벨벳」 스테이지 · 임무 종료", en: "“Act or Die” stages & missions end" }, note: { ko: "상점은 1/9 03:59까지", en: "Shop stays open until Jan 9 03:59" } },
         { at: "2027-01-05T04:00:00+09:00", kind: "start", unc: true, title: { ko: "(추정) 커널 헤드헌팅 교체 — 안젤리나 · 미즈키", en: "(Est.) Kernel rotation — Angelina · Mizuki" }, note: { ko: "달위키 1/5 · 공식 공지 미확인", en: "dal.wiki Jan 5 · official notice unconfirmed" } },
         { at: "2027-01-09T03:59:00+09:00", kind: "end", title: { ko: "트라고디아 배너 · 벨벳 상점 종료", en: "Tragodia banner & Act or Die shop end" }, note: { ko: "「내려지지 않는 막」 · 「스튜디오 셀프바」", en: "“Dithyramb Unending” · “Studio Self-Service Bar”" } },
         { at: "2027-01-11", kind: "start", unc: true, title: { ko: "Global 7주년 「대지가 오렌지 한 알이 될 때까지」", en: "Global 7th Anniversary “Till the Lands Become an Orange”" }, note: { ko: "Global 기준 1/11~2/2 · KR 적용일 미확인", en: "Global basis Jan 11 – Feb 2 · KR date unconfirmed" } },
-        { at: "2027-01-12T03:59:00+09:00", kind: "end", title: { ko: "커널 헤드헌팅(헬라그 · 머드락) 종료", en: "Kernel Headhunting (Hellagur · Mudrock) ends" }, note: { ko: "12/29 04:00 교체 후 첫 배너", en: "First banner after the Dec 29 04:00 rotation" } }
+        { at: "2027-01-12T03:59:00+09:00", kind: "end", title: { ko: "커널 헤드헌팅(헬라그 · 머드락) 종료", en: "Kernel Headhunting (Hellagur · Mudrock) ends" }, note: { ko: "12/29 04:00 교체 후 첫 배너", en: "First banner after the Dec 29 04:00 rotation" } },
+        { at: "2027-01-15T03:59:00+09:00", kind: "end", title: { ko: "일반 헤드헌팅(티티 · 리드 더 플레임 섀도우) 종료", en: "Standard headhunting (Titi · Reed the Flame Shadow) ends" }, note: { ko: "1/15 03:59 마감", en: "Ends Jan 15 03:59" } }
       ];
 
       var LINKS = [
