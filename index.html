@@ -284,6 +284,8 @@ html[lang="en"] .bwrap[data-game="umamusume"] .bn-img{object-position:50% 8%}
 .code-pill{font-family:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:13px;font-weight:700;letter-spacing:.01em;background:var(--fill);color:var(--text);border-radius:8px;padding:5px 9px;line-height:1.3;user-select:all;-webkit-user-select:all;cursor:text;max-width:100%;overflow-wrap:anywhere}
 .code-reward{font-size:12.5px;color:var(--text);margin:0;line-height:1.45}
 .code-note{font-size:11.5px;color:var(--quiet);margin:0;line-height:1.45}
+.code-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}
+.code-links .code-src{min-height:44px;padding:0 12px}
 .code-row.done .code-pill{text-decoration:line-through;color:var(--faint);background:transparent;box-shadow:inset 0 0 0 1px var(--border)}
 .code-row.done .code-reward{color:var(--quiet)}
 .chk{flex:0 0 44px;width:44px;height:44px;margin:-6px 0 -6px -10px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;padding:0;appearance:none}
@@ -411,9 +413,9 @@ const GAMES = [
 {
   id:'nikke',
   name:{ko:'니케', en:'NIKKE'},
-  version:{ko:'v1.3.1', en:'v1.3.1'},
-  updated:'2026-12-31',
-  pubLine:{ko:'승리의 여신: 니케 · SHIFT UP · 콘텐츠 v36 · 에셋 44장 · 전술 다크 · PC 사이드바 · 테마 토글 · 도로시:갓데스 Lv.10', en:'GODDESS OF VICTORY: NIKKE · SHIFT UP · content v36 · 44 assets · Tactical Dark · PC sidebar · theme toggle · Dorothy: Goddess Lv.10'},
+  version:{ko:'v1.3.2', en:'v1.3.2'},
+  updated:'2027-01-01',
+  pubLine:{ko:'승리의 여신: 니케 · SHIFT UP · 콘텐츠 v37 · 에셋 44장 · 전술 다크 · PC 사이드바 · 테마 토글 · 새해 코드 RebornintoLight', en:'GODDESS OF VICTORY: NIKKE · SHIFT UP · content v37 · 44 assets · Tactical Dark · PC sidebar · theme toggle · New Year code RebornintoLight'},
   gc:'#FF4D6D', grgb:'255,77,109', ink:'#BE123C', inkD:'#FF8FA3',
   dna:{ko:'버스트 · 속성 · 레이드 10% 컷', en:'Burst · Element · Raid 10% cut'},
   pickups:[
@@ -439,6 +441,12 @@ const GAMES = [
       start:'2026-12-31T18:00:00+09:00', end:'2027-01-28T04:59:00+09:00', src:'official'}
   ],
   codes:[
+    {code:'RebornintoLight', reward:{ko:'모집 티켓 ×1', en:'Recruit Voucher ×1'}, exp:'2027-01-21T23:59:00+09:00',
+      note:{ko:'새해 스테인드글라스 AR 이벤트 <부서진 끝에 빛이 되다> · 코드 만료는 이벤트 기간 기준 (~2027-01-21 23:59 KST) · 공식 X @NIKKE_kr·@NIKKE_en · 확인 2027-01-01', en:'New Year Stained Glass AR event · code expiry follows the event period (~Jan 21, 2027 23:59 UTC+9) · official X @NIKKE_kr · @NIKKE_en · checked Jan 1'},
+      links:[
+        {label:{ko:'공식 X @NIKKE_kr ↗', en:'Official X @NIKKE_kr ↗'}, url:'https://x.com/NIKKE_kr/status/2138802445870620955'},
+        {label:{ko:'공식 X @NIKKE_en ↗', en:'Official X @NIKKE_en ↗'}, url:'https://x.com/NIKKE_en/status/2138802398860857419'}
+      ]},
     {code:'DOROTHY2027GIFT', reward:{ko:'고급 티켓×2 · 그로우 세트 24H×1', en:'Adv. Recruit Voucher×2 · Grow Set 24H×1'}, exp:'2027-01-27T23:59:00+09:00',
       note:{ko:'2027 신년 방송 코드 · 확인 2026-12-30', en:'2027 New Year stream code · checked Dec 30'}},
     {code:'MATIS2027GIFT', reward:{ko:'고급 티켓×2 · 스킬 매뉴얼 상자×2', en:'Adv. Recruit Voucher×2 · Skill Manual Box×2'}, exp:'2027-01-27T23:59:00+09:00',
@@ -451,8 +459,8 @@ const GAMES = [
       note:{ko:'2027 신년 방송 코드 · 확인 2026-12-30', en:'2027 New Year stream code · checked Dec 30'}}
   ],
   codePage:{label:{ko:'니케 전용 대시보드', en:'NIKKE dashboard'}, url:'https://nikke-dashboard.kimhoma.workers.dev/'},
-  codeNote:{ko:'신년 쿠폰 5종이 2027-01-27 23:59까지 활성입니다(확인 2026-12-30). 상시성·만료일 미확인 구 코드 2종(NIKKEGIFT · NIKKE1104)은 국내 커뮤니티(아카라이브·디시 등)는 상시 7종으로 유지하지만 해외 자동 추적기(gacha.gg·game.guide·kodegg 등)는 9월·12월 만료 처리해 활성 합계에 넣지 않았습니다 — 인게임 확인이 필요합니다. 보상 상세·입력은 니케 전용 대시보드에서 확인하세요.',
-            en:'5 New Year coupons are active until Jan 27, 2027 23:59 KST (checked Dec 30). Two legacy always-on codes with unconfirmed expiry (NIKKEGIFT · NIKKE1104) are kept as always-on by Korean communities (Arca Live, DC Inside, etc.) while global auto-trackers (gacha.gg · game.guide · kodegg and more) marked them expired in Sep–Dec, so they are not counted in the active total — check in game. See the dedicated NIKKE dashboard for rewards and entry.'},
+  codeNote:{ko:'활성 6종(확인 2027-01-01) — 새해 AR 이벤트 코드 RebornintoLight(모집 티켓 ×1 · ~1/21 23:59 KST · 이벤트 기간 기준) + 신년 쿠폰 5종(~1/27 23:59 KST). 상시성·만료일 미확인 구 코드 2종(NIKKEGIFT · NIKKE1104)은 국내 커뮤니티(아카라이브·디시 등)는 상시 7종으로 유지하지만 해외 자동 추적기(gacha.gg·game.guide·kodegg 등)는 9월·12월 만료 처리해 활성 합계에 넣지 않았습니다 — 인게임 확인이 필요합니다. 보상 상세·입력은 니케 전용 대시보드에서 확인하세요.',
+            en:'6 active codes (checked Jan 1, 2027) — the New Year AR event code RebornintoLight (Recruit Voucher ×1 · until Jan 21 23:59 KST · event period) plus 5 New Year coupons (until Jan 27 23:59 KST). Two legacy always-on codes with unconfirmed expiry (NIKKEGIFT · NIKKE1104) are kept as always-on by Korean communities (Arca Live, DC Inside, etc.) while global auto-trackers (gacha.gg · game.guide · kodegg and more) marked them expired in Sep–Dec, so they are not counted in the active total — check in game. See the dedicated NIKKE dashboard for rewards and entry.'},
   guide:{
     points:[
       {ko:'버스트 타입과 속성 상성으로 편성', en:'Build around burst types and elemental matchups'},
@@ -1936,6 +1944,7 @@ function codeRowHTML(g, c){
       '<div class="code-line"><code class="code-pill" data-pill>' + esc(c.code) + '</code>' + badges + '</div>' +
       '<p class="code-reward">' + escRich(L(c.reward)) + '</p>' +
       (c.note ? '<p class="code-note">' + escRich(L(c.note)) + '</p>' : '') +
+      (c.links && c.links.length ? '<div class="code-links">' + c.links.map(function(l){ return '<a class="link-chip code-src" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + escRich(L(l.label)) + SVG_EXT + '</a>'; }).join('') + '</div>' : '') +
     '</div>' +
   '</div>';
 }
