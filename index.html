@@ -655,8 +655,8 @@ const GAMES = [
 {
   id:'ba',
   name:{ko:'블루 아카이브', en:'Blue Archive'},
-  version:{ko:'v1.3.0', en:'v1.3.0'},
-  updated:'2026-12-31',
+  version:{ko:'v1.3.1', en:'v1.3.1'},
+  updated:'2027-01-01',
   pubLine:{ko:'NEXON · KR/GL 12/22 · JP 12/23 업데이트', en:'NEXON · KR/GL Dec 22 · JP Dec 23 update'},
   gc:'#4CA6F2', grgb:'76,166,242', ink:'#0B63B0', inkD:'#7CC4FA',
   dna:{ko:'총력전 · 대결전 · 방어타입', en:'Total Assault · Grand Assault · Defense type'},
@@ -679,13 +679,22 @@ const GAMES = [
       detail:{ko:'11:00~15:00 KST · 점검 보상 청휘석 480 (우편 12-29 23:59까지)', en:'11:00–15:00 KST · 480 Pyroxene compensation (mail until Dec 29 23:59)'},
       kind:'maintenance', start:'2026-12-22T11:00:00+09:00', end:'2026-12-22T15:00:00+09:00', src:'official'},
     {name:{ko:"1/5 정기점검 · 신규 이벤트 「It's our Engine! ~183호를 탈출하라!~」", en:"Jan 5 maintenance · new event “It's our Engine! ~Escape from No. 183!~”"},
-      detail:{ko:'2027-01-05 11:00 KST 점검 예정 · 신규 픽업 안나·에리나 · 점검 상세 시간·보상 미확인', en:'Maintenance expected Jan 5 11:00 KST · new Anna · Erina · exact hours & compensation unconfirmed'},
-      kind:'maintenance', start:'2027-01-05T11:00:00+09:00', src:'tracked'}
+      detail:{ko:'1/5(화) 11:00~14:00 KST (02:00~05:00 UTC) · 점검 보상 청휘석 ×360 · 상세 내용은 추후 공지 · 신규 픽업 안나·에리나 [추적]', en:'Jan 5 (Tue) 11:00–14:00 KST (02:00–05:00 UTC) · 360 Pyroxene compensation · details in a later notice · new Anna · Erina pickup [tracker]'},
+      kind:'maintenance', start:'2027-01-05T11:00:00+09:00', end:'2027-01-05T14:00:00+09:00', src:'official'}
   ],
   events:[
     {name:{ko:'복각 이벤트 「여름 하늘의 프로미스」', en:'Rerun event “Summer Sky Promise”'},
       detail:{ko:'배포 학생 이치카 (수영복) · 이벤트 상점은 재개방 후 1주 더 운영 (교환 1/12 10:59까지)', en:'Welfare student Ichika (Swimsuit) · shop open for 1 extra week (exchange to Jan 12 10:59)'},
       start:'2026-12-22T15:00:00+09:00', end:'2027-01-05T10:59:00+09:00', src:'official'},
+    {name:{ko:'1/5 점검 보상 — 청휘석 ×360', en:'Jan 5 maintenance reward — 360 Pyroxene'},
+      detail:{ko:'점검 종료 후 우편 지급 · 수령 기한은 추후 공지', en:'Mailed after maintenance · claim deadline in a later notice'},
+      start:'2027-01-05T14:00:00+09:00', src:'official'},
+    {name:{ko:'업무 지원 캠페인 · DIVE into OCEAN 패키지 종료 (1/5 점검)', en:'Work Support Campaign · DIVE into OCEAN packs end (Jan 5 maintenance)'},
+      detail:{ko:'스페셜 패스 10회 모집 티켓은 기간 내 미수령 시 만료(우편 미발송) · DIVE into OCEAN 한정 10회 티켓은 1/12 10:59까지 사용 · Weekly AP Pack VI·코코로/코토네/카스미(수영복) 성장 지원 패키지 종료', en:'Special Pass 10-pull ticket expires if unclaimed (not mailed) · DIVE into OCEAN limited 10-pull ticket usable until Jan 12 10:59 · Weekly AP Pack VI and Kokoro/Kotone/Kasumi (Swimsuit) growth packs end'},
+      end:'2027-01-05T11:00:00+09:00', src:'official'},
+    {name:{ko:'여름 하늘의 프로미스 교환 · 미니 스토리 미션 · 업무 지원 캠페인 우편 · 총력전 페로로지라 보상 마감', en:'Summer Sky Promise exchange · mini story missions · Work Support mail · Perorodzilla rewards end'},
+      detail:{ko:'1/12(화) 11:00 KST (02:00 UTC) · 랭킹·누적 포인트 보상 수령 마감 · DIVE into OCEAN 한정 10회 티켓 사용 기한', en:'Jan 12 (Tue) 11:00 KST (02:00 UTC) · ranking & cumulative point rewards · DIVE into OCEAN limited 10-pull ticket expiry'},
+      end:'2027-01-12T10:59:00+09:00', src:'official'},
     {name:{ko:'크리스마스 특별 쿠폰 + 접속 선물', en:'Christmas coupon + login gift'},
       detail:{ko:'청휘석 300 (쿠폰 12-25 10:00~) + 300 (접속 선물 12-24 10:00~) = 합 600', en:'300 (coupon from Dec 25 10:00) + 300 (login gift from Dec 24 10:00) = 600 Pyroxene'},
       start:'2026-12-24T10:00:00+09:00', end:'2026-12-31T23:59:00+09:00', src:'official'},
@@ -710,8 +719,8 @@ const GAMES = [
               en:'300 Pyroxene · JP use not confirmed by official JP notice (trackers list it as valid) [est.] · old serial code site ends after Jan 20, 2027 maintenance'}}
   ],
   codePage:{label:{ko:'넥슨 쿠폰 페이지', en:'Nexon coupon page'}, url:'https://mcoupon.nexon.com/bluearchive'},
-  codeNote:{ko:'서버 Korea 선택 후 회원코드(게임 내 메뉴 → 계정 → 고객센터)와 쿠폰번호 입력 · KTOWN4U는 비활성/미확인으로 제외 · SNOWYTEAPARTY26은 12/31 23:59 KST 마감(D-1) · 별도 접속 선물 청휘석 300(12/24 10:00~12/31 23:59, 우편) [추적] · 확인 2026-12-30',
-            en:'Select server Korea, then enter member code (in-game Menu → Account → Customer Service) + coupon · KTOWN4U excluded (inactive/unconfirmed) · SNOWYTEAPARTY26 ends Dec 31 23:59 KST (D-1) · separate login gift 300 Pyroxene (Dec 24 10:00 – Dec 31 23:59, mail) [tracker] · checked Dec 30'},
+  codeNote:{ko:'서버 Korea 선택 후 회원코드(게임 내 메뉴 → 계정 → 고객센터)와 쿠폰번호 입력 · KTOWN4U는 비활성/미확인으로 제외 · SNOWYTEAPARTY26은 12/31 23:59 KST 만료 · 현재 활성 코드 없음 · 별도 접속 선물 청휘석 300(12/24 10:00~12/31 23:59)도 종료 · 확인 2027-01-01',
+            en:'Select server Korea, then enter member code (in-game Menu → Account → Customer Service) + coupon · KTOWN4U excluded (inactive/unconfirmed) · SNOWYTEAPARTY26 expired Dec 31 23:59 KST · no active codes · separate login gift 300 Pyroxene (Dec 24 10:00 – Dec 31 23:59) also ended · checked Jan 1, 2027'},
   jp:{
     pickups:[
       {name:{ko:'이쿠미 · 마미 (신규) ★3', en:'Ikumi · Mami (new) ★3'}, detail:{ko:'JP 12/23 업데이트 후 · 12/23 21:00 ~ 1/6 10:59 JST', en:'After the JP Dec 23 update · Dec 23 21:00 – Jan 6 10:59 JST'},

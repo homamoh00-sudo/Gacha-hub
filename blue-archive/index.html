@@ -1,6 +1,7 @@
 <!doctype html>
 <!--
-  블루 아카이브 업데이트 대시보드 v1.3.0 (웹 배포본)
+  블루 아카이브 업데이트 대시보드 v1.3.1 (웹 배포본)
+  v1.3.1: 1/5(화) 11:00~14:00 KST 공식 점검 공지(글로벌 3615187) 반영 — 보상 청휘석 ×360 · 1/5 종료 항목(수영복 픽업 5종·여름 하늘의 프로미스·업무 지원 캠페인·DIVE into OCEAN 패키지)과 1/12 10:59 마감 정리 · SNOWYTEAPARTY26 만료 반영 · KR 타임라인 한자 오타 정리(임무 2배 종료 문구)
   v1.3.0: PC 와이드 리워크 — 1080px 이상 우측 고정 사이드바 3위젯(총력전·캠페인·마감 D-day · 리딤코드 · 선생님 출석·체크, 서버 토글 한섭·GL | 일섭 연동) · 우측 상단 테마 전환(라이트 클래식 | 다크 「키보토스 나이트」, localStorage ba_theme, FOUC 0) · PC는 Full 기본 + 심플/전체 전환 숨김(모바일은 유지) · sticky 탭바 배경 변수화 · 하드코딩 흰색 전수 변수 치환 · PC에서 사이드바와 겹치는 체크 블록 숨김
   v1.2.4: QA 수정 — 키릴 문자 lookalike(Druka) 교정 · 학생 명칭 「호시노(무장)」으로 용어 통일 · #codeZero EN i18n(활성 1종 → 1 active)
   v1.2.3: 마침표 뒤 문장 새 줄 시작(.sent) — 다중 문장 텍스트에서 다음 문장이 줄 끝에 걸쳐 잘리지 않도록 문장 단위 inline-block 정렬
@@ -751,6 +752,7 @@
 
     /* Redeem code widget (two-line rows: code + badge + actions / reward) */
     .sb-code-hint { margin: -2px 0 7px; font-size: 10.5px; font-weight: 600; color: var(--muted); line-height: 1.35; }
+    .sb-code-empty { font-size: 11px; font-weight: 600; color: var(--muted); line-height: 1.45; }
     .sb-code-list { display: flex; flex-direction: column; gap: 5px; }
     .sb-code-item { display: flex; flex-direction: column; gap: 2px; padding: 5px 6px 6px 8px; background: var(--card-2); border: 1px solid var(--line); border-radius: 9px; min-width: 0; }
     .sb-code-item.used { border-color: var(--ok); }
@@ -872,7 +874,7 @@
     <button class="notice-banner" type="button" id="noticeBanner" aria-label="공지·출처 안내 열기" data-i18n-aria="nbAria">
       <span class="notice-dot" aria-hidden="true"></span>
       <span class="notice-badge" data-i18n="nbBadge">NEW</span>
-      <span class="notice-txt" data-i18n="nbText">12/30 쿠폰 SNOWYTEAPARTY26 · 12/31 23:59 마감 D-1 · 12/29 대결전 시로&쿠로 · 1/5 안나·에리나</span>
+      <span class="notice-txt" data-i18n="nbText">1/5(화) 11:00~14:00 점검 · 보상 청휘석 ×360 · 12/31 쿠폰 만료 · 1/5 수영복 픽업 종료</span>
       <span class="notice-chev" data-i18n="nbChev">공지 ↗</span>
     </button>
 
@@ -928,12 +930,12 @@
 
       <!-- 심플 모드 컴팩트 요약 행 -->
       <button class="s-row s-only kr-only" type="button" id="sumUpRow" data-scroll-to="upSec">
-        <span class="sr-main"><span class="sr-title" data-i18n="sumUpTitle">1/5 안나 · 에리나 예정</span><span class="sr-sub" data-i18n="sumUpSub">공식 배너 확인 · 추적 중</span></span>
+        <span class="sr-main"><span class="sr-title" data-i18n="sumUpTitle">1/5 안나 · 에리나 예정</span><span class="sr-sub" data-i18n="sumUpSub">1/5 11:00 점검 후 · 명단은 추적 기준</span></span>
         <span class="sr-val" id="sumUpVal">D-7 →</span>
       </button>
       <button class="s-row s-only kr-only" type="button" id="sumCouponRow" data-goto-tab="1">
-        <span class="sr-main"><span class="sr-title" data-i18n="sumCouponTitle">사용 가능한 쿠폰</span><span class="sr-sub" id="sumCouponSub" data-i18n="sumCouponSub">SNOWYTEAPARTY26 · 청휘석 300개</span></span>
-        <span class="sr-val" id="sumCouponVal">1 →</span>
+        <span class="sr-main"><span class="sr-title" data-i18n="sumCouponTitle">쿠폰</span><span class="sr-sub" id="sumCouponSub" data-i18n="sumCouponSub">활성 코드 없음 · SNOWYTEAPARTY26 만료 (12/31 23:59)</span></span>
+        <span class="sr-val" id="sumCouponVal">0 →</span>
       </button>
       <button class="s-row s-only kr-only" type="button" id="sumRaidRow" data-goto-tab="2">
         <span class="sr-main"><span class="sr-title" data-i18n="sumRaidTitle">대결전 시로&amp;쿠로</span><span class="sr-sub" data-i18n="sumRaidSub">12/29 ~ 1/5</span></span>
@@ -961,12 +963,12 @@
 
     <!-- ===== TAB 02 : 쿠폰·이벤트 ===== -->
     <section class="panel-view" id="tab-1" role="tabpanel">
-      <div class="s-head"><h3 data-i18n="secCodes">쿠폰</h3><span class="s-head-meta" data-i18n="secCodesMeta">2026-12-30 기준 · 활성 1종</span></div>
+      <div class="s-head"><h3 data-i18n="secCodes">쿠폰</h3><span class="s-head-meta" data-i18n="secCodesMeta">2027-01-01 기준 · 활성 0종</span></div>
       <div class="card card-pad">
         <div class="code-status">
-          <span class="code-zero" id="codeZero" data-i18n="codeZero">활성 1종</span>
+          <span class="code-zero" id="codeZero" data-i18n="codeZero">활성 0종</span>
           <span class="code-pill hot" id="codeDday"></span>
-          <span class="code-pill" id="codeDonePill">입력 완료 0 / 1</span>
+          <span class="code-pill" id="codeDonePill">입력 완료 0 / 0</span>
         </div>
         <p class="cmodal-note" id="codeNote"></p>
         <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
@@ -1061,7 +1063,7 @@
       <div class="timeline" id="timeline"></div>
 
       <button class="s-row s-only" type="button" id="linksRow" aria-expanded="false">
-        <span class="sr-main"><span class="sr-title" data-i18n="linksRowTitle">공식 · 위키 · 추적 링크</span><span class="sr-sub" data-i18n="linksRowSub">15개 사이트 (공식 · 추적 · 위키)</span></span>
+        <span class="sr-main"><span class="sr-title" data-i18n="linksRowTitle">공식 · 위키 · 추적 링크</span><span class="sr-sub" data-i18n="linksRowSub">16개 사이트 (공식 · 추적 · 위키)</span></span>
         <span class="sr-arrow" aria-hidden="true">▾</span>
       </button>
       <div class="links-panel" id="linksPanel"></div>
@@ -1082,7 +1084,7 @@
         <div class="sb-head">
           <h2 class="sb-title" id="sideCodesTitle" data-i18n="sideCodesTitle">리딤코드</h2>
           <span class="sb-head-right" id="sideCodesHeadRight">
-            <span class="sb-prog" id="sideCodesProg">0 / 1</span>
+            <span class="sb-prog" id="sideCodesProg">0 / 0</span>
             <span class="sb-copy-slot-all" id="sideCodesCopyAllSlot"></span>
             <button class="sb-mini-btn" type="button" id="sideCodesOpenBtn" data-i18n="sideCodesAll">전체보기</button>
           </span>
@@ -1109,10 +1111,10 @@
         <a class="hub-link" id="hubLink" href="../" data-i18n="hubLink">← 종합 허브</a>
       </div>
       <div class="footer-row">
-        <span class="footer-src" data-i18n="footerSrc">출처: 공식 12/22 업데이트·픽업 공지 · 공식 JP 뉴스 · bluearchive.wiki · 몰루로그 · SchaleDB · Prydwen · gachafeed</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.3.0 · 공지·출처 ↗</button>
+        <span class="footer-src" data-i18n="footerSrc">출처: 공식 12/22 업데이트·픽업 공지 · 1/5 글로벌 점검 공지 · 공식 JP 뉴스 · bluearchive.wiki · 몰루로그 · SchaleDB · Prydwen · gachafeed</span>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.3.1 · 공지·출처 ↗</button>
       </div>
-      <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2026-12-30 · 한섭·GL + 일섭 · UTC+9(KST/JST) 기준</div>
+      <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2027-01-01 · 한섭·GL + 일섭 · UTC+9(KST/JST) 기준</div>
       <div class="footer-ip" data-i18n="footerIp">비공식 팬 페이지 · © 2021 NEXON Korea Corp. & NEXON Games Co., Ltd. / © Yostar (제휴 · 후원 관계 없음)</div>
     </footer>
   </div>
@@ -1148,7 +1150,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmTitle">공지 · 출처 안내</h3>
-          <p class="cmodal-sub" data-i18n="nmSub">v1.3.0 · 확인 2026-12-30</p>
+          <p class="cmodal-sub" data-i18n="nmSub">v1.3.1 · 확인 2027-01-01</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기" data-i18n-aria="closeBtn">×</button>
       </div>
@@ -1156,13 +1158,15 @@
         <div>
           <div class="nmodal-sec-title" data-i18n="nmSecNotice">최신 공지 요약</div>
           <div class="nmodal-list">
-            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow1K">쿠폰</span><span class="nmodal-v" data-i18n="nmRow1V">12/25~12/31 SNOWYTEAPARTY26 — 청휘석 300 (계정당 1회 · 12/31 23:59 마감 D-1)</span></div>
-            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow2K">진행 중</span><span class="nmodal-v" data-i18n="nmRow2V">대결전 시즌 37 시로&쿠로(시가지) 12/29 11:00 ~ 1/5 03:59</span></div>
-            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow3K">예정</span><span class="nmodal-v" data-i18n="nmRow3V">1/5 11:00 안나·에리나 픽업 + It's our Engine! (~1/19)</span></div>
-            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow4K">일섭</span><span class="nmodal-v" data-i18n="nmRow4V">12/30 11:00 리콜렉트 모집 · 총력전 히에로니무스 (~1/6)</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow1K">점검</span><span class="nmodal-v" data-i18n="nmRow1V">1/5(화) 11:00~14:00 KST (02:00~05:00 UTC) · 보상 청휘석 ×360 · 상세 내용은 추후 공지</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow2K">1/5 종료</span><span class="nmodal-v" data-i18n="nmRow2V">수영복 픽업 5종 · 여름 하늘의 프로미스 · 업무 지원 캠페인(스페셜 패스 10회 티켓은 기간 내 미수령 시 만료) · DIVE into OCEAN 패키지 4종</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow3K">1/12 마감</span><span class="nmodal-v" data-i18n="nmRow3V">여름 하늘의 프로미스 교환 · 미니 스토리 한정 미션 · 업무 지원 캠페인 우편 · 총력전 페로로지라 보상 (11:00 KST)</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow4K">쿠폰</span><span class="nmodal-v" data-i18n="nmRow4V">SNOWYTEAPARTY26은 12/31 23:59 만료 · 현재 활성 코드 없음</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow5K">일섭</span><span class="nmodal-v" data-i18n="nmRow5V">12/30 11:00 리콜렉트 모집 · 총력전 히에로니무스 (~1/6)</span></div>
           </div>
           <div class="cmodal-links">
-            <a class="cmodal-link primary" href="https://forum.nexon.com/bluearchive" target="_blank" rel="noopener" data-i18n="nmLink1">공식 포럼 (KR) ↗</a>
+            <a class="cmodal-link primary" href="https://forum.nexon.com/bluearchive-en/board_view?board=3217&thread=3615187" target="_blank" rel="noopener" data-i18n="nmLink6">1/5 점검 공지 (GL) ↗</a>
+            <a class="cmodal-link" href="https://forum.nexon.com/bluearchive" target="_blank" rel="noopener" data-i18n="nmLink1">공식 포럼 (KR) ↗</a>
             <a class="cmodal-link" href="https://mcoupon.nexon.com/bluearchive" target="_blank" rel="noopener" data-i18n="nmLink2">넥슨 웹쿠폰 페이지 ↗</a>
             <a class="cmodal-link" href="https://bluearchive.jp/news" target="_blank" rel="noopener" data-i18n="nmLink3">공식 JP 뉴스 ↗</a>
           </div>
@@ -1171,14 +1175,14 @@
           <div class="nmodal-sec-title" data-i18n="nmSecScope">기준 · 범위</div>
           <div class="nmodal-list">
             <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmScopeK1">서버</span><span class="nmodal-v" data-i18n="nmScopeV1">한섭·글로벌(KR/GL) 메인 + 일섭(JP) 미래시 병기</span></div>
-            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmScopeK2">기준 시각</span><span class="nmodal-v" data-i18n="nmScopeV2">2026-12-30 조사 기준 · 일정은 UTC+9(KST/JST)</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmScopeK2">기준 시각</span><span class="nmodal-v" data-i18n="nmScopeV2">2027-01-01 조사 기준 · 일정은 UTC+9(KST/JST)</span></div>
             <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmScopeK3">표기</span><span class="nmodal-v" data-i18n="nmScopeV3">추정 · 미확인 · 공지 미게시 항목은 배지로 구분</span></div>
           </div>
         </div>
         <div>
           <div class="nmodal-sec-title" data-i18n="nmSecSrc">출처 · 이미지</div>
           <div class="nmodal-list">
-            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmSrcK1">공식</span><span class="nmodal-v" data-i18n="nmSrcV1">12/22 KR 업데이트·픽업·쿠폰 공지 · 공식 JP 뉴스(12/22·12/23) · 공식 X @KR_BlueArchive · @Blue_ArchiveJP</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmSrcK1">공식</span><span class="nmodal-v" data-i18n="nmSrcV1">1/5 글로벌 점검 공지(3615187) · 12/22 KR 업데이트·픽업·쿠폰 공지 · 공식 JP 뉴스(12/22·12/23) · 공식 X @KR_BlueArchive · @Blue_ArchiveJP</span></div>
             <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmSrcK2">추적 · 위키</span><span class="nmodal-v" data-i18n="nmSrcV2">bluearchive.wiki · 몰루로그 · SchaleDB · Prydwen · 게임에이트 · 신게이 · gachafeed</span></div>
             <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmSrcK3">이미지</span><span class="nmodal-v" data-i18n="nmSrcV3">한섭 공식 픽업 배너(Nexon 공지) · 영문 공식 로비 배너(bluearchive.wiki 미러) · 일섭 공식 픽업 배너(bluearchive.jp) — 1280×720 JPEG 편집</span></div>
           </div>
@@ -1389,7 +1393,7 @@
         srvKr: "KR/GL",
         srvJp: "JP",
         nbBadge: "NEW",
-        nbText: "Dec 30 coupon SNOWYTEAPARTY26 · ends Dec 31 23:59, D-1 · Dec 29 Grand Assault · Jan 5 Anna & Erina",
+        nbText: "Jan 5 (Tue) 11:00–14:00 KST maintenance · 360 Pyroxene · Dec 31 coupon expired · Jan 5 swimsuit banners end",
         nbChev: "Notice ↗",
         nbAria: "Open notice and sources",
         navAria: "Blue Archive dashboard tabs",
@@ -1402,9 +1406,9 @@
         moreTitle: "3 reruns",
         moreVal: "View →",
         sumUpTitle: "Jan 5 Anna · Erina",
-        sumUpSub: "Official banner check · tracking",
-        sumCouponTitle: "Available coupons",
-        sumCouponSub: "SNOWYTEAPARTY26 · 300 Pyroxene",
+        sumUpSub: "After Jan 5 11:00 maintenance · lineup tracked",
+        sumCouponTitle: "Coupons",
+        sumCouponSub: "No active codes · SNOWYTEAPARTY26 expired (Dec 31 23:59)",
         sumRaidTitle: "Grand Assault Shiro & Kuro",
         sumRaidSub: "Dec 29 – Jan 5",
         sumRecTitle: "Recollect Recruitment (1 of 7)",
@@ -1416,8 +1420,8 @@
         secRules: "Recruitment rules",
         secRulesMeta: "Pity · stack",
         secCodes: "Coupons",
-        secCodesMeta: "As of Dec 30, 2026 · 1 active",
-        codeZero: "1 active",
+        secCodesMeta: "As of Jan 1, 2027 · 0 active",
+        codeZero: "0 active",
         codeBtn: "Open Nexon coupon page",
         codeWarnT: "How to enter · notes",
         expiredTitle: "Show expired codes",
@@ -1443,7 +1447,7 @@
         calcNote: "120 per pull · 1,200 per 10-pull · Recruitment Mileage 200pt (200 pulls = 24,000 Pyroxene) guarantees the featured student. Mileage does not carry over after the period ends. Pure local calculation; the value stays only in this browser's localStorage.",
         secTimeline: "Schedule (UTC+9)",
         linksRowTitle: "Official · wiki · tracker links",
-        linksRowSub: "15 sites (official · trackers · wiki)",
+        linksRowSub: "16 sites (official · trackers · wiki)",
         hubLink: "← Hub",
         sideAria: "Quick info",
         sideDdayTitle: "Raid · campaign · deadlines",
@@ -1452,23 +1456,26 @@
         sideCodesAll: "View all",
         sideChkTitle: "Sensei check-in",
         sideChkReset: "Reset daily",
-        footerSrc: "Sources: official Dec 22 update & pickup notices · official JP news · bluearchive.wiki · mollulog · SchaleDB · Prydwen · gachafeed",
-        footerVerBtn: "v1.3.0 · Notice & sources ↗",
-        footerMeta: "Last updated: 2026-12-30 · KR/GL + JP · UTC+9 (KST/JST) basis",
+        footerSrc: "Sources: official Dec 22 update & pickup notices · Jan 5 global maintenance notice · official JP news · bluearchive.wiki · mollulog · SchaleDB · Prydwen · gachafeed",
+        footerVerBtn: "v1.3.1 · Notice & sources ↗",
+        footerMeta: "Last updated: 2027-01-01 · KR/GL + JP · UTC+9 (KST/JST) basis",
         footerIp: "Unofficial fan page · © 2021 NEXON Korea Corp. & NEXON Games Co., Ltd. / © Yostar (no affiliation or endorsement)",
         closeBtn: "Close",
         lbAria: "View image larger",
         nmTitle: "Notice · sources",
-        nmSub: "v1.3.0 · checked 2026-12-30",
+        nmSub: "v1.3.1 · checked 2027-01-01",
         nmSecNotice: "Latest notice summary",
-        nmRow1K: "Coupon",
-        nmRow1V: "Dec 25–31 SNOWYTEAPARTY26 — 300 Pyroxene (once per account · ends Dec 31 23:59, D-1)",
-        nmRow2K: "Live",
-        nmRow2V: "Grand Assault Season 37 Shiro & Kuro (Urban) Dec 29 11:00 – Jan 5 03:59",
-        nmRow3K: "Next",
-        nmRow3V: "Jan 5 11:00 Anna & Erina pickup + It's our Engine! (to Jan 19)",
-        nmRow4K: "JP",
-        nmRow4V: "Dec 30 11:00 Recollect Recruitment · Total Assault Hieronymus (to Jan 6)",
+        nmRow1K: "Maintenance",
+        nmRow1V: "Jan 5 (Tue) 11:00–14:00 KST (02:00–05:00 UTC) · 360 Pyroxene compensation · details in a later notice",
+        nmRow2K: "Ends Jan 5",
+        nmRow2V: "5 swimsuit banners · Summer Sky's Promise · Work Support Campaign (Special Pass 10-pull ticket expires if unclaimed) · 4 DIVE into OCEAN packs",
+        nmRow3K: "Due Jan 12",
+        nmRow3V: "Summer Sky's Promise exchange · mini story limited missions · Work Support Campaign mail · Total Assault Perorodzilla rewards (11:00 KST)",
+        nmRow4K: "Coupon",
+        nmRow4V: "SNOWYTEAPARTY26 expired Dec 31 23:59 · no active codes",
+        nmRow5K: "JP",
+        nmRow5V: "Dec 30 11:00 Recollect Recruitment · Total Assault Hieronymus (to Jan 6)",
+        nmLink6: "Jan 5 maintenance notice (GL) ↗",
         nmLink1: "Official forum (KR) ↗",
         nmLink2: "Nexon coupon page ↗",
         nmLink3: "Official JP news ↗",
@@ -1476,12 +1483,12 @@
         nmScopeK1: "Servers",
         nmScopeV1: "KR/Global main + JP future",
         nmScopeK2: "Reference time",
-        nmScopeV2: "Researched 2026-12-30 · times in UTC+9 (KST/JST)",
+        nmScopeV2: "Researched 2027-01-01 · times in UTC+9 (KST/JST)",
         nmScopeK3: "Labels",
         nmScopeV3: "Estimated / unconfirmed / notice not posted items carry a badge",
         nmSecSrc: "Sources · images",
         nmSrcK1: "Official",
-        nmSrcV1: "Dec 22 KR update, pickup and coupon notices · official JP news (Dec 22–23) · official X @KR_BlueArchive · @Blue_ArchiveJP",
+        nmSrcV1: "Jan 5 global maintenance notice (3615187) · Dec 22 KR update, pickup and coupon notices · official JP news (Dec 22–23) · official X @KR_BlueArchive · @Blue_ArchiveJP",
         nmSrcK2: "Trackers · wiki",
         nmSrcV2: "bluearchive.wiki · mollulog · SchaleDB · Prydwen · Game8 · Kamigame · gachafeed",
         nmSrcK3: "Images",
@@ -1820,8 +1827,8 @@
                      en: "A Piercing, Light Armor striker dealer whose EX becomes a guaranteed CRIT once 4 Medals are stacked. Permanent new student." },
           raid: { ko: "다음 픽업(1/5~1/19 예정) — 국내 총력전 활용 정보는 공식 공지·위키 확인 필요.",
                   en: "Next pickup (Jan 5–19, scheduled) — KR raid usage to be confirmed with official notices and wikis." },
-          pull: { ko: "통상 신규 · 1/5 11:00 픽업 예정 (KR 공식 점검 공지는 미게시 · bluearchive.wiki·몰루로그 기준).",
-                  en: "Permanent new · pickup scheduled Jan 5 11:00 (KR maintenance notice not posted; per bluearchive.wiki and mollulog)." },
+          pull: { ko: "통상 신규 · 1/5 11:00 픽업 예정 (공식 점검 11:00~14:00 KST·보상 청휘석 ×360 확정 · 픽업 명단은 bluearchive.wiki·몰루로그 기준).",
+                  en: "Permanent new · pickup scheduled Jan 5 11:00 (official maintenance 11:00–14:00 KST, 360 Pyroxene; lineup per bluearchive.wiki and mollulog)." },
           src: { ko: "SchaleDB · 게임위즈 JP · 몰루로그 (12-29 확인)", en: "SchaleDB · GameWith JP · mollulog (checked Dec 29)" }
         },
         erina: {
@@ -1842,8 +1849,8 @@
                      en: "A shielder and “Special Pudding” ATK buffer; basic and sub skills add further ATK buffs for allies. Permanent new student." },
           raid: { ko: "다음 픽업(1/5~1/19 예정) — 국내 총력전 활용 정보는 공식 공지·위키 확인 필요.",
                   en: "Next pickup (Jan 5–19, scheduled) — KR raid usage to be confirmed with official notices and wikis." },
-          pull: { ko: "통상 신규 · 1/5 11:00 픽업 예정 (KR 공식 점검 공지는 미게시 · bluearchive.wiki·몰루로그 기준).",
-                  en: "Permanent new · pickup scheduled Jan 5 11:00 (KR maintenance notice not posted; per bluearchive.wiki and mollulog)." },
+          pull: { ko: "통상 신규 · 1/5 11:00 픽업 예정 (공식 점검 11:00~14:00 KST·보상 청휘석 ×360 확정 · 픽업 명단은 bluearchive.wiki·몰루로그 기준).",
+                  en: "Permanent new · pickup scheduled Jan 5 11:00 (official maintenance 11:00–14:00 KST, 360 Pyroxene; lineup per bluearchive.wiki and mollulog)." },
           src: { ko: "SchaleDB · 게임위즈 JP · 몰루로그 (12-29 확인)", en: "SchaleDB · GameWith JP · mollulog (checked Dec 29)" }
         },
         ikumi: {
@@ -2081,17 +2088,17 @@
             { id: "anna", student: "anna", imgKr: "assets/jp_anna.jpg", imgEn: "assets/jp_anna.jpg", upcoming: true, ph: { big: "NEW", k: "PICK-UP · JAN 5", n: { ko: "안나", en: "Anna" } }, src: "tracked",
               title: { ko: "픽업 모집 (예정)", en: "Pick-Up (upcoming)" },
               type: { ko: "1/5 11:00 예정", en: "Jan 5 11:00 (scheduled)" },
-              badges: [{ k: "new", t: { ko: "신규", en: "NEW" } }, { k: "soon", t: { ko: "예정", en: "UPCOMING" } }, { k: "unc", t: { ko: "공지 미게시", en: "NOTICE N/A" } }],
+              badges: [{ k: "new", t: { ko: "신규", en: "NEW" } }, { k: "soon", t: { ko: "예정", en: "UPCOMING" } }, { k: "unc", t: { ko: "명단 추적", en: "LINEUP TRACKED" } }],
               start: "2027-01-05T11:00:00+09:00", end: "2027-01-19T10:59:00+09:00",
-              cond: { ko: "1/5 11:00 시작 예정 · KR 공식 점검 공지 미게시 (bluearchive.wiki · 몰루로그 기준) · 이미지는 일섭 공식 픽업 배너", en: "Scheduled Jan 5 11:00 · KR maintenance notice not posted (bluearchive.wiki · mollulog) · image is the JP official pickup banner" },
+              cond: { ko: "1/5 11:00 시작 예정 · 공식 점검 11:00~14:00 KST 확정 (보상 청휘석 ×360) · 픽업 명단 안나·에리나는 공식 점검 공지 미기재 (bluearchive.wiki · 몰루로그 기준) · 이미지는 일섭 공식 픽업 배너", en: "Scheduled Jan 5 11:00 · official maintenance 11:00–14:00 KST (360 Pyroxene) · Anna & Erina lineup not in the official notice (bluearchive.wiki · mollulog) · image is the JP official pickup banner" },
               srcNote: { ko: "bluearchive.wiki · 몰루로그 · gacha.gg (12-29) · 이미지: JP 공식 뉴스 693", en: "bluearchive.wiki · mollulog · gacha.gg (Dec 29) · image: JP official news 693" },
               link: "https://bluearchive.wiki/wiki/Banner_List_(Global)/Banners_of_2027" },
             { id: "erina", student: "erina", imgKr: "assets/jp_erina.jpg", imgEn: "assets/jp_erina.jpg", upcoming: true, ph: { big: "NEW", k: "PICK-UP · JAN 5", n: { ko: "에리나", en: "Erina" } }, src: "tracked",
               title: { ko: "픽업 모집 (예정)", en: "Pick-Up (upcoming)" },
               type: { ko: "1/5 11:00 예정", en: "Jan 5 11:00 (scheduled)" },
-              badges: [{ k: "new", t: { ko: "신규", en: "NEW" } }, { k: "soon", t: { ko: "예정", en: "UPCOMING" } }, { k: "unc", t: { ko: "공지 미게시", en: "NOTICE N/A" } }],
+              badges: [{ k: "new", t: { ko: "신규", en: "NEW" } }, { k: "soon", t: { ko: "예정", en: "UPCOMING" } }, { k: "unc", t: { ko: "명단 추적", en: "LINEUP TRACKED" } }],
               start: "2027-01-05T11:00:00+09:00", end: "2027-01-19T10:59:00+09:00",
-              cond: { ko: "1/5 11:00 시작 예정 · KR 공식 점검 공지 미게시 (bluearchive.wiki · 몰루로그 기준) · 이미지는 일섭 공식 픽업 배너", en: "Scheduled Jan 5 11:00 · KR maintenance notice not posted (bluearchive.wiki · mollulog) · image is the JP official pickup banner" },
+              cond: { ko: "1/5 11:00 시작 예정 · 공식 점검 11:00~14:00 KST 확정 (보상 청휘석 ×360) · 픽업 명단 안나·에리나는 공식 점검 공지 미기재 (bluearchive.wiki · 몰루로그 기준) · 이미지는 일섭 공식 픽업 배너", en: "Scheduled Jan 5 11:00 · official maintenance 11:00–14:00 KST (360 Pyroxene) · Anna & Erina lineup not in the official notice (bluearchive.wiki · mollulog) · image is the JP official pickup banner" },
               srcNote: { ko: "bluearchive.wiki · 몰루로그 · gacha.gg (12-29) · 이미지: JP 공식 뉴스 693", en: "bluearchive.wiki · mollulog · gacha.gg (Dec 29) · image: JP official news 693" },
               link: "https://bluearchive.wiki/wiki/Banner_List_(Global)/Banners_of_2027" }
           ]
@@ -2148,11 +2155,11 @@
 
       var STRIP = {
         kr: [
-          { label: { ko: "크리스마스 쿠폰", en: "Xmas coupon" }, end: "2026-12-31T23:59:00+09:00" },
+          { label: { ko: "1/5 점검", en: "Jan 5 maintenance" }, start: "2027-01-05T11:00:00+09:00" },
           { label: { ko: "대결전 종료", en: "Grand Assault ends" }, end: "2027-01-05T03:59:00+09:00" },
           { label: { ko: "수영복 픽업 종료", en: "Swimsuit banners end" }, end: "2027-01-05T10:59:00+09:00" },
           { label: { ko: "안나·에리나", en: "Anna · Erina" }, start: "2027-01-05T11:00:00+09:00" },
-          { label: { ko: "안나·에리나 종료", en: "Anna · Erina end" }, end: "2027-01-19T10:59:00+09:00" }
+          { label: { ko: "프로미스 교환 마감", en: "Promise exchange ends" }, end: "2027-01-12T10:59:00+09:00" }
         ],
         jp: [
           { label: { ko: "리콜렉트 시작", en: "Recollect opens" }, start: "2026-12-30T11:00:00+09:00" },
@@ -2166,12 +2173,12 @@
       // Simple-mode hero card (v1.2.0) — one next key schedule item + D-day pill
       var SIMPLE_HERO = {
         kr: {
-          kicker: { ko: "크리스마스 쿠폰 마감", en: "Xmas coupon ends" },
-          at: "2026-12-31T23:59:00+09:00",
-          mode: "end",
-          tag: { ko: "쿠폰", en: "COUPON" },
-          sub: { ko: "탭해서 쿠폰·일정·공지 보기", en: "Tap for coupons, schedule & notices" },
-          go: "coupon"
+          kicker: { ko: "1/5 점검 · 청휘석 ×360", en: "Jan 5 maintenance · 360 Pyroxene" },
+          at: "2027-01-05T11:00:00+09:00",
+          mode: "start",
+          tag: { ko: "점검", en: "MAINTENANCE" },
+          sub: { ko: "11:00~14:00 KST · 탭해서 일정·공지 보기", en: "11:00–14:00 KST · tap for schedule & notices" },
+          go: "notice"
         },
         jp: {
           kicker: { ko: "리콜렉트 모집 시작", en: "Recollect recruitment opens" },
@@ -2192,12 +2199,8 @@
       ];
 
       var CODES = {
-        active: [
-          { code: "SNOWYTEAPARTY26", hot: true, time: "2026-12-25T10:00:00+09:00", end: "2026-12-31T23:59:00+09:00",
-            reward: { ko: "청휘석 300개", en: "300 Pyroxene" },
-            note: { ko: "크리스마스 기념 특별 쿠폰 · 계정당 1회 · 우편 보관 7일 · 12/25 10:00 ~ 12/31 23:59 KST (GL: UTC 12/25 01:00 ~ 12/31 14:59)", en: "Christmas special coupon · once per account · mailbox 7 days · Dec 25 10:00 – Dec 31 23:59 KST (GL: UTC Dec 25 01:00 – Dec 31 14:59)" } }
-        ],
-        expired: ["5YEARSWITHSENSEI", "HANAWOTADOTTE", "MAGICALPUMPKIN"]
+        active: [],
+        expired: ["SNOWYTEAPARTY26", "5YEARSWITHSENSEI", "HANAWOTADOTTE", "MAGICALPUMPKIN"]
       };
 
       var EVENTS = {
@@ -2223,13 +2226,27 @@
             rewards: { ko: ["스토리 01 클리어 시 이치카(★1, 수영복) 획득", "이벤트 상점·미니게임 「정의실현부의 끝나지 않는 여름방학」 · 상점 교환은 1/12 10:59까지"], en: ["Clear Story 01 to get Ichika (1★, Swimsuit)", "Event shop and mini-game “Justice Task Force's Endless Summer Vacation” · shop exchange until Jan 12 10:59"] },
             notes: { ko: ["이벤트 참여 기간: 12/22 점검 후 ~ 1/5 10:59 · 보상 교환 기간: ~ 1/12 10:59", "참여 조건: 임무 Normal 2-3 클리어"], en: ["Event period: Dec 22 after maintenance – Jan 5 10:59 · reward exchange until Jan 12 10:59", "Requirement: clear Normal 2-3"] },
             srcNote: { ko: "12/22 KR 업데이트 상세 (12-21)", en: "Dec 22 KR update details (Dec 21)" }, link: "https://forum.nexon.com/bluearchive/board_view?board=1076&thread=3598952&stickyBoard=1" },
-          { id: "engine", main: true, upcoming: true, ph: "warn", phBig: "183", phK: "IT'S OUR ENGINE!", phT: { ko: "It's our Engine! ~183호를 탈출하라!~", en: "It's our Engine! ~Escape from No. 183!~" }, src: "tracked",
+          { id: "engine", main: true, ph: "warn", phBig: "183", phK: "IT'S OUR ENGINE!", phT: { ko: "It's our Engine! ~183호를 탈출하라!~", en: "It's our Engine! ~Escape from No. 183!~" }, src: "tracked",
             title: { ko: "It's our Engine! ~183호를 탈출하라!~", en: "It's our Engine! ~Escape from No. 183!~" },
             sub: { ko: "신규 안나 · 에리나 픽업 · 붉은겨울 183호 특별반", en: "New Anna & Erina pickup · Red Winter Special Class No. 183" },
             start: "2027-01-05T11:00:00+09:00", end: "2027-01-19T10:59:00+09:00",
             rewards: { ko: ["신규 픽업: 안나(관통·경장갑 스트라이커) · 에리나(진동·경장갑 스페셜)", "이벤트 재화(이벤트 Pt·구리/티타늄/유리 조각)와 한정 가구·보상 · 교환은 1/26 10:59까지"], en: ["New pickups: Anna (Piercing, Light Armor Striker) · Erina (Sonic, Light Armor Special)", "Event currency (Event Pt, copper/titanium/glass shards) and limited furniture/rewards · exchange until Jan 26 10:59"] },
-            notes: { ko: ["1/5 11:00 시작 예정 — KR 공식 점검 공지 미게시 (bluearchive.wiki·몰루로그·나무위키 기준)", "참여 조건: 임무 Area 2-3 클리어 (JP 원문 기준)"], en: ["Scheduled Jan 5 11:00 — KR maintenance notice not posted (bluearchive.wiki, mollulog, Namu Wiki)", "Requirement: clear Area 2-3 (per JP notice)"] },
-            srcNote: { ko: "bluearchive.wiki (12-22) · 몰루로그 · 나무위키 (12-29)", en: "bluearchive.wiki (Dec 22) · mollulog · Namu Wiki (Dec 29)" }, link: "https://bluearchive.wiki/wiki/It%27s_our_Engine!_%EF%BD%9EEscape_from_No._183!%EF%BD%9E" },
+            notes: { ko: ["1/5 11:00 업데이트 예정 — 공식 점검 공지(1/5 11:00~14:00 KST · 보상 청휘석 ×360) 확인 · 픽업 명단 안나·에리나와 이벤트 상세는 공식 점검 공지 미기재 (bluearchive.wiki·몰루로그·나무위키 기준)", "참여 조건: 임무 Area 2-3 클리어 (JP 원문 기준)"], en: ["Scheduled for the Jan 5 11:00 update — official maintenance notice confirmed (Jan 5 11:00–14:00 KST · 360 Pyroxene) · Anna & Erina lineup and event details not in the official maintenance notice (bluearchive.wiki, mollulog, Namu Wiki)", "Requirement: clear Area 2-3 (per JP notice)"] },
+            srcNote: { ko: "공식 글로벌 점검 공지 3615187 (1/5) · bluearchive.wiki (12-22) · 몰루로그 · 나무위키 (12-29)", en: "Official global maintenance notice 3615187 (Jan 5) · bluearchive.wiki (Dec 22) · mollulog · Namu Wiki (Dec 29)" }, link: "https://bluearchive.wiki/wiki/It%27s_our_Engine!_%EF%BD%9EEscape_from_No._183!%EF%BD%9E" },
+          { id: "comp360", main: true, ph: "steel", phBig: "360", phK: "MAINTENANCE REWARD", phT: { ko: "1/5 점검 보상", en: "Jan 5 maintenance reward" }, src: "official",
+            title: { ko: "1/5 점검 보상 — 청휘석 ×360", en: "Jan 5 maintenance reward — 360 Pyroxene" },
+            sub: { ko: "점검 종료 후 우편 지급 · 수령 기한은 추후 공지", en: "Mailed after maintenance · claim deadline in a later notice" },
+            start: "2027-01-05T14:00:00+09:00", end: null, noEnd: true,
+            rewards: { ko: ["청휘석 ×360 (점검 종료 후 우편 지급)"], en: ["360 Pyroxene (mailed after maintenance)"] },
+            notes: { ko: ["점검 일시: 1/5(화) 11:00~14:00 KST (02:00~05:00 UTC) · 점검 중 게임 접속 불가", "점검 상세 내용은 추후 공지 예정"], en: ["Maintenance: Jan 5 (Tue) 11:00–14:00 KST (02:00–05:00 UTC) · game inaccessible during maintenance", "Maintenance details will be provided in a later notice"] },
+            srcNote: { ko: "글로벌 공식 점검 공지 3615187 (1/5)", en: "Global official maintenance notice 3615187 (Jan 5)" }, link: "https://forum.nexon.com/bluearchive-en/board_view?board=3217&thread=3615187" },
+          { id: "maint_end", main: true, ph: "dark", phBig: "1/5", phK: "ENDING WITH MAINTENANCE", phT: { ko: "1/5 점검으로 종료·변경", en: "Ending with Jan 5 maintenance" }, src: "official",
+            title: { ko: "1/5 점검으로 종료 — 업무 지원 캠페인 · DIVE into OCEAN 패키지", en: "Ends with Jan 5 maintenance — Work Support Campaign · DIVE into OCEAN packs" },
+            sub: { ko: "1/5(화) 11:00 KST · 수영복 픽업 5종 · 여름 하늘의 프로미스 · 상점 종료", en: "Jan 5 (Tue) 11:00 KST · 5 swimsuit banners · Summer Sky's Promise · shop packs" },
+            start: null, end: "2027-01-05T11:00:00+09:00",
+            rewards: { ko: ["업무 지원 캠페인 스페셜 패스 10회 모집 티켓 — 기간 내 미수령 시 만료 (우편 미발송)", "DIVE into OCEAN 한정 10회 모집 티켓 — 1/12(화) 10:59 KST까지 사용", "수영복 픽업 5종 종료 · 모집 포인트(마일리지) 초기화 (모집 Charge는 유지)"], en: ["Work Support Campaign Special Pass 10-pull ticket — expires if unclaimed (not sent to mailbox)", "DIVE into OCEAN limited 10-pull ticket — usable until Jan 12 (Tue) 10:59 KST", "5 swimsuit banners end · Recruitment Mileage resets (Recruitment Charges kept)"] },
+            notes: { ko: ["Weekly AP Pack VI · 코코로/코토네/카스미(수영복) 성장 지원 패키지 판매 종료", "업무 지원 캠페인 「스페셜 보상 해금」 우편 수령 기간 종료 — 남은 우편은 즉시 만료", "여름 하늘의 프로미스 이벤트 기간 종료 (상점 교환은 1/12 10:59까지)"], en: ["Weekly AP Pack VI · Kokoro/Kotone/Kasumi (Swimsuit) growth support packs end", "Work Support Campaign “Unlock Special Rewards” mailbox claim period ends — remaining mail expires immediately", "Summer Sky's Promise event period ends (shop exchange until Jan 12 10:59)"] },
+            srcNote: { ko: "글로벌 공식 점검 공지 3615187 (1/5)", en: "Global official maintenance notice 3615187 (Jan 5)" }, link: "https://forum.nexon.com/bluearchive-en/board_view?board=3217&thread=3615187" },
           { id: "comp480", main: false, ph: "steel", phBig: "480", phK: "MAINTENANCE REWARD", phT: { ko: "12/22 점검 보상", en: "Dec 22 maintenance reward" }, src: "official",
             title: { ko: "12/22 점검 보상 — 청휘석 480", en: "Dec 22 maintenance reward — 480 Pyroxene" },
             sub: { ko: "오늘 23:59 마감 · 우편 수령", en: "Ends today 23:59 · claim by mail" },
@@ -2434,12 +2451,13 @@
       ];
       var CHECK_LIMITED = {
         kr: [
-          { id: "l_coupon", t: { ko: "크리스마스 쿠폰 입력 — SNOWYTEAPARTY26", en: "Enter Christmas coupon SNOWYTEAPARTY26" }, sub: { ko: "~12/31 23:59 (D-1) · 청휘석 300", en: "Until Dec 31 23:59 (D-1) · 300 Pyroxene" } },
-          { id: "l_xmas", t: { ko: "크리스마스 접속 선물 청휘석 300 수령", en: "Claim Christmas login gift 300 Pyroxene" }, sub: { ko: "~12/31 23:59 · 우편 확인", en: "Until Dec 31 23:59 · mailbox" } },
-          { id: "l_comp", t: { ko: "12/22 점검 보상 청휘석 480 수령", en: "Claim Dec 22 compensation 480 Pyroxene" }, sub: { ko: "~12/29 23:59 · 오늘 마감", en: "Until Dec 29 23:59 · ends today" } },
+          { id: "l_pass", t: { ko: "업무 지원 캠페인 스페셜 패스 10회 모집 티켓 수령", en: "Claim Work Support Campaign Special Pass 10-pull ticket" }, sub: { ko: "~1/5 10:59 · 기간 내 미수령 시 만료 (우편 미발송)", en: "Until Jan 5 10:59 · expires if unclaimed (not mailed)" } },
+          { id: "l_dive", t: { ko: "DIVE into OCEAN 한정 10회 모집 티켓 사용", en: "Use DIVE into OCEAN limited 10-pull ticket" }, sub: { ko: "~1/12 10:59 · 패키지 판매는 1/5 11:00 종료", en: "Until Jan 12 10:59 · packs end Jan 5 11:00" } },
           { id: "l_da", t: { ko: "대결전 시즌 37 시로&쿠로 클리어", en: "Clear Grand Assault S37 Shiro & Kuro" }, sub: { ko: "~1/5 03:59 · 보상 수령 ~1/26 10:59", en: "Until Jan 5 03:59 · claim until Jan 26 10:59" } },
           { id: "l_promise", t: { ko: "여름 하늘의 프로미스 복각 — 상점 교환", en: "Summer Sky Promise rerun — shop exchange" }, sub: { ko: "이벤트 ~1/5 10:59 · 상점 ~1/12 10:59", en: "Event to Jan 5 10:59 · shop to Jan 12 10:59" } },
-          { id: "l_mini", t: { ko: "미니 스토리 「용궁으로 가는 길」 클리어", en: "Clear mini story “Road to the Dragon Palace”" }, sub: { ko: "한정 미션 ~1/12 10:59", en: "Limited missions until Jan 12 10:59" } }
+          { id: "l_mini", t: { ko: "미니 스토리 「용궁으로 가는 길」 클리어", en: "Clear mini story “Road to the Dragon Palace”" }, sub: { ko: "한정 미션 ~1/12 10:59", en: "Limited missions until Jan 12 10:59" } },
+          { id: "l_comp360", t: { ko: "1/5 점검 보상 청휘석 ×360 수령", en: "Claim Jan 5 maintenance reward: 360 Pyroxene" }, sub: { ko: "점검 종료 후 우편 지급 · 수령 기한 추후 공지", en: "Mailed after maintenance · deadline in a later notice" } },
+          { id: "l_pero", t: { ko: "총력전 페로로지라(실내전) 보상 수령", en: "Claim Total Assault Perorodzilla (Indoor) rewards" }, sub: { ko: "~1/12 11:00 · 랭킹·누적 포인트 보상", en: "Until Jan 12 11:00 · ranking & cumulative point rewards" } }
         ],
         jp: [
           { id: "l_code_jp", t: { ko: "시리얼코드 확인 — 1/20 전에 교환", en: "Check serial codes — redeem before Jan 20" }, sub: { ko: "bluearchive.jp/serial_code · 퍼블리셔 변경 후 폐쇄", en: "bluearchive.jp/serial_code · closes after publisher change" } },
@@ -2465,18 +2483,21 @@
           { at: "2027-01-01T04:00:00+09:00", kind: "start", title: { ko: "상점 구성품 변경 · 구매 횟수 초기화", en: "Shop lineups change · purchase limits reset" }, note: { ko: "엘리그마II · 숙련 증서 · 총력전/대결전 · 현상수배 · 종합전술시험 상점", en: "Eligma II · Expert Permits · raid shops · Bounty · Tactical Exam shop" } },
           { at: "2027-01-05T03:59:00+09:00", kind: "end", title: { ko: "대결전 시즌 37 종료 · 특별의뢰 2배 종료", en: "Grand Assault S37 ends · Commissions ×2 ends" }, note: { ko: "대결전 보상 수령은 1/26 10:59까지", en: "Grand Assault rewards claimable until Jan 26 10:59" } },
           { at: "2027-01-05T04:00:00+09:00", kind: "start", title: { ko: "현상수배 2배 캠페인 시작", en: "Bounty ×2 campaign starts" }, note: { ko: "~2027-01-12 03:59", en: "Until 2027-01-12 03:59" } },
-          { at: "2027-01-05T10:59:00+09:00", kind: "end", title: { ko: "수영복 픽업 5종 · 여름 하늘의 프로미스 이벤트 종료", en: "5 swimsuit banners & Summer Sky Promise event end" }, note: { ko: "카스미(수영복)·세이아(수영복)·하스미(수영복)·모에(수영복)·후부키(수영복) · 11:00 모집 마일리지 초기화(소멸)", en: "Kasumi/Seia/Hasumi/Moe/Fubuki (Swimsuit) · mileage resets/expires at 11:00" } },
-          { at: "2027-01-05T11:00:00+09:00", kind: "start", title: { ko: "업데이트 · It's our Engine! ~183호를 탈출하라!~ · 안나·에리나 픽업", en: "Update · It's our Engine! · Anna & Erina pickup" }, note: { ko: "~1/19 10:59 · 교환 ~1/26 10:59 · KR 점검 상세 공지 미게시(추적 기준)", en: "To Jan 19 10:59 · exchange to Jan 26 10:59 · KR maintenance details not posted (tracker basis)" }, unc: true },
+          { at: "2027-01-05T10:59:00+09:00", kind: "end", title: { ko: "수영복 픽업 5종 · 여름 하늘의 프로미스 이벤트 종료", en: "5 swimsuit banners & Summer Sky Promise event end" }, note: { ko: "카스미(수영복)·세이아(수영복)·하스미(수영복)·모에(수영복)·후부키(수영복) · 11:00 모집 포인트(마일리지) 초기화 · 모집 Charge는 유지", en: "Kasumi/Seia/Hasumi/Moe/Fubuki (Swimsuit) · mileage resets at 11:00 · Recruitment Charges kept" } },
+          { at: "2027-01-05T11:00:00+09:00", kind: "start", title: { ko: "정기점검 (1/5) 11:00~14:00 · 보상 청휘석 ×360", en: "Maintenance (Jan 5) 11:00–14:00 · 360 Pyroxene" }, note: { ko: "02:00~05:00 UTC · 점검 중 게임 접속 불가 · 상세 내용은 추후 공지 · 시작 시각 1~2분 차이 가능(5분 여유 권장)", en: "02:00–05:00 UTC · game inaccessible · details in a later notice · start may vary by 1–2 min (allow ~5 min)" } },
+          { at: "2027-01-05T11:00:00+09:00", kind: "end", title: { ko: "업무 지원 캠페인 종료 · DIVE into OCEAN 패키지 4종 종료", en: "Work Support Campaign ends · 4 DIVE into OCEAN packs end" }, note: { ko: "스페셜 패스 10회 모집 티켓은 기간 내 미수령 시 만료(우편 미발송) · DIVE into OCEAN 한정 10회 티켓은 1/12 10:59까지 사용 · Weekly AP Pack VI · 코코로/코토네/카스미(수영복) 성장 지원 패키지 종료", en: "Special Pass 10-pull ticket expires if unclaimed (not mailed) · DIVE into OCEAN limited 10-pull ticket usable until Jan 12 10:59 · Weekly AP Pack VI and Kokoro/Kotone/Kasumi (Swimsuit) growth packs end" } },
+          { at: "2027-01-05T11:00:00+09:00", kind: "start", title: { ko: "업데이트 · It's our Engine! ~183호를 탈출하라!~ · 안나·에리나 픽업", en: "Update · It's our Engine! · Anna & Erina pickup" }, note: { ko: "~1/19 10:59 · 교환 ~1/26 10:59 · 픽업 명단은 추적 기준 (공식 점검 공지에 미기재)", en: "To Jan 19 10:59 · exchange to Jan 26 10:59 · lineup from trackers (not in the official maintenance notice)" }, unc: true },
           { at: "2027-01-09T04:00:00+09:00", kind: "start", title: { ko: "계정 경험치 2배 캠페인", en: "Account EXP ×2 campaign" }, note: { ko: "~1/11 03:59 · 2차 1/16 04:00~1/18 03:59", en: "To Jan 11 03:59 · 2nd run Jan 16 04:00 – Jan 18 03:59" } },
-          { at: "2027-01-12T03:59:00+09:00", kind: "end", title: { ko: "현상수배 2배 종료 · 여름 하늘의 프로미스 상점 마감", en: "Bounty ×2 ends · Summer Sky Promise shop closes" }, note: { ko: "이벤트 상점·교환 기간 종료", en: "Event shop and exchange close" } },
+          { at: "2027-01-12T03:59:00+09:00", kind: "end", title: { ko: "현상수배 2배 종료", en: "Bounty ×2 ends" }, note: { ko: "~1/12 03:59 · 여름 하늘의 프로미스 교환은 10:59까지", en: "To Jan 12 03:59 · Summer Sky Promise exchange runs until 10:59" } },
           { at: "2027-01-12T04:00:00+09:00", kind: "start", title: { ko: "특별의뢰 2배 캠페인 (2차)", en: "Commissions ×2 campaign (2nd)" }, note: { ko: "~2027-01-19 03:59", en: "Until 2027-01-19 03:59" } },
+          { at: "2027-01-12T10:59:00+09:00", kind: "end", title: { ko: "여름 하늘의 프로미스 보상 수령·교환 마감 · 업무 지원 캠페인 우편 마감", en: "Summer Sky Promise rewards/exchange close · Work Support mail ends" }, note: { ko: "02:00 UTC · 미니 스토리 「용궁으로 가는 길」 1~2화 한정 미션 · 총력전 페로로지라(실내전) 랭킹·누적 포인트 보상 수령 마감 · DIVE into OCEAN 한정 10회 티켓 사용 기한", en: "02:00 UTC · Mini Story Road to the Dragon Palace ep. 1–2 missions · Total Assault Perorodzilla (Indoor) ranking & cumulative point rewards · DIVE into OCEAN limited 10-pull ticket expiry" } },
           { at: "2027-01-12T11:00:00+09:00", kind: "start", title: { ko: "총력전 드럼통 게 (시가지) 시작 예정", en: "Total Assault Drum Can Crab (Urban) expected" }, note: { ko: "1/12~1/19 예정 — 공식 공지 미확인 (커뮤니티 미래시)", en: "Jan 12–19 expected — not official (community foresight)" }, unc: true },
           { at: "2027-01-19T03:59:00+09:00", kind: "end", title: { ko: "특별의뢰 2배 종료", en: "Commissions ×2 ends" }, note: { ko: "2차 캠페인 마감", en: "2nd campaign ends" } },
           { at: "2027-01-19T04:00:00+09:00", kind: "start", title: { ko: "스케줄 · 학원교류회 2배 캠페인", en: "Schedule · Scrimmage ×2 campaign" }, note: { ko: "~2027-01-26 03:59", en: "Until 2027-01-26 03:59" } },
           { at: "2027-01-19T10:59:00+09:00", kind: "end", title: { ko: "안나·에리나 픽업 · It's our Engine! 종료", en: "Anna & Erina pickup · It's our Engine! end" }, note: { ko: "상점 교환은 1/26 10:59까지", en: "Shop exchange until Jan 26 10:59" } },
           { at: "2027-01-26T03:59:00+09:00", kind: "end", title: { ko: "스케줄 · 학원교류회 2배 종료 · It's our Engine! 교환 마감", en: "Schedule · Scrimmage ×2 ends · It's our Engine! exchange closes" }, note: { ko: "1/26 10:59 이벤트 상점 마감", en: "Event shop closes Jan 26 10:59" } },
           { at: "2027-01-26T04:00:00+09:00", kind: "start", title: { ko: "임무(Normal) 2배 캠페인", en: "Normal Missions ×2 campaign" }, note: { ko: "~2027-02-02 03:59", en: "Until 2027-02-02 03:59" } },
-          { at: "2027-02-02T03:59:00+09:00", kind: "end", title: { ko: "임무(Normal) 2배 종료", en: "Normal Missions ×2 ends" }, note: { ko: "1월 보상 2배 캠페인 일정结束", en: "End of the January double reward schedule" } }
+          { at: "2027-02-02T03:59:00+09:00", kind: "end", title: { ko: "임무(Normal) 2배 종료", en: "Normal Missions ×2 ends" }, note: { ko: "1월 보상 2배 캠페인 일정 종료", en: "End of the January double reward schedule" } }
         ],
         jp: [
           { at: "2026-12-23T21:00:00+09:00", kind: "start", title: { ko: "12/23 업데이트 · 이쿠미·마미 픽업 · 이벤트 ENGAGE!", en: "Dec 23 update · Ikumi & Mami pickup · ENGAGE! event" }, note: { ko: "점검 11:00~21:00 예정 · 픽업·이벤트 ~1/6 10:59 (교환 ~1/13 10:59)", en: "Maintenance 11:00–21:00 planned · pickup & event to Jan 6 10:59 (exchange to Jan 13 10:59)" } },
@@ -2501,6 +2522,7 @@
       };
 
       var LINKS = [
+        { cat: "official", label: { ko: "1/5 점검 공지 (GL)", en: "Jan 5 maintenance notice (GL)" }, url: "https://forum.nexon.com/bluearchive-en/board_view?board=3217&thread=3615187", desc: { ko: "1/5(화) 11:00~14:00 KST · 청휘석 ×360", en: "Jan 5 (Tue) 11:00–14:00 KST · 360 Pyroxene" } },
         { cat: "official", label: { ko: "공식 포럼 (한국)", en: "Official forum (KR)" }, url: "https://forum.nexon.com/bluearchive", desc: { ko: "공지 · 업데이트 · 쿠폰", en: "Notices · updates · coupons" } },
         { cat: "official", label: { ko: "넥슨 웹쿠폰 페이지", en: "Nexon coupon page" }, url: "https://mcoupon.nexon.com/bluearchive", desc: { ko: "쿠폰 코드 입력", en: "Enter coupon codes" } },
         { cat: "official", label: { ko: "공식 X @KR_BlueArchive", en: "Official X @KR_BlueArchive" }, url: "https://x.com/KR_BlueArchive", desc: { ko: "한국 공식 트위터 · 쿠폰 공지", en: "KR official X · coupon notices" } },
@@ -2575,8 +2597,8 @@
         } else {
           pill.textContent = t("12/22 업데이트 · 한섭·GL · UTC+9", "Dec 22 update · KR/GL · UTC+9");
           title.textContent = t("샬레 출석부", "Schale Check-in");
-          sub.textContent = t("수영복 픽업 5종과 1/5 안나·에리나, 크리스마스 쿠폰, 대결전 시로&쿠로까지 (이미지를 누르면 크게 열려요)",
-            "Five swimsuit banners plus Anna & Erina on Jan 5, the Christmas coupon, and the Shiro & Kuro Grand Assault (tap an image to enlarge)");
+          sub.textContent = t("1/5(화) 11:00~14:00 점검·청휘석 ×360, 수영복 픽업 5종, 1/5 안나·에리나, 대결전 시로&쿠로까지 (이미지를 누르면 크게 열려요)",
+            "The Jan 5 (Tue) 11:00–14:00 KST maintenance and 360 Pyroxene, five swimsuit banners, Anna & Erina on Jan 5, and the Shiro & Kuro Grand Assault (tap an image to enlarge)");
         }
         applyTzNote();
       }
@@ -2875,17 +2897,23 @@
         if (el) el.innerHTML = CODES.active.map(codeCardHTML).join("");
         var ex = document.getElementById("expiredList");
         if (ex) ex.innerHTML = CODES.expired.map(function (c) { return '<span class="expired-code">' + esc(c) + "</span>"; }).join("");
-        var dd = ddOf(CODES.active[0].time, CODES.active[0].end, false);
+        var dd = CODES.active.length ? ddOf(CODES.active[0].time, CODES.active[0].end, false) : null;
         var ddEl = document.getElementById("codeDday");
-        if (ddEl) { ddEl.textContent = dd.kind === "active" ? t("만료 임박 · " + dd.label, "Expires soon · " + dd.label) : dd.label; ddEl.className = "code-pill" + (dd.kind === "active" && dd.days !== null && dd.days <= 3 ? " hot" : ""); }
+        if (ddEl) {
+          if (!dd) { ddEl.textContent = t("활성 코드 없음", "No active codes"); ddEl.className = "code-pill"; }
+          else {
+            ddEl.textContent = dd.kind === "active" ? t("만료 임박 · " + dd.label, "Expires soon · " + dd.label) : dd.label;
+            ddEl.className = "code-pill" + (dd.kind === "active" && dd.days !== null && dd.days <= 3 ? " hot" : "");
+          }
+        }
         var note = document.getElementById("codeNote");
         if (note) {
           if (server === "jp") {
-            note.textContent = t("2026-12-30 기준 gachafeed가 활성으로 보도한 코드 1종. JP 공식 공지 원문은 확인되지 않았어요(서버별 쿠폰 분리 발행 · 별도 JP 코드 없음). 추적 사이트는 12/31 23:59 KST(일섭 JST) 마감(D-1)으로 표기해요. 실제 게임 내 교환은 검증하지 않았어요.",
-              "One code reported active by gachafeed as of Dec 30, 2026. No official JP notice was found (coupons are issued per server; no separate JP code). Trackers list it as valid until Dec 31 23:59 KST/JST (D-1). Actual in-game redemption was not verified.");
+            note.textContent = t("2027-01-01 기준 활성 코드 없음. SNOWYTEAPARTY26(청휘석 300)은 12/31 23:59 KST(JST)에 만료됐어요. 새 코드는 공식 공지·공식 X에서 확인되는 대로 반영해요. 실제 게임 내 교환은 검증하지 않았어요.",
+              "No active codes as of Jan 1, 2027. SNOWYTEAPARTY26 (300 Pyroxene) expired Dec 31 23:59 KST/JST. New codes are added as official notices and X posts confirm them. Actual in-game redemption was not verified.");
           } else {
-            note.textContent = t("2026-12-30 기준 활성 코드 1종 — SNOWYTEAPARTY26(청휘석 300). 공식 KR·GL 공지(12-25)에서 확인했고 12/31 23:59 KST 마감(D-1)이라 하루 안에 입력해야 해요. 실제 게임 내 교환은 검증하지 않았어요(이미 사용한 계정·지역에 따라 실패할 수 있어요).",
-              "One active code as of Dec 30, 2026 — SNOWYTEAPARTY26 (300 Pyroxene). Confirmed by the official KR/GL notice (Dec 25); it ends Dec 31 23:59 KST (D-1), so enter it within a day. Actual in-game redemption was not verified (may fail on accounts or regions that already used it).");
+            note.textContent = t("2027-01-01 기준 활성 코드 없음. SNOWYTEAPARTY26(청휘석 300)은 12/31 23:59 KST에 만료됐어요. 새 코드는 공식 KR·GL 공지와 공식 X에서 확인되는 대로 반영해요. 실제 게임 내 교환은 검증하지 않았어요.",
+              "No active codes as of Jan 1, 2027. SNOWYTEAPARTY26 (300 Pyroxene) expired Dec 31 23:59 KST. New codes are added as official KR/GL notices and X posts confirm them. Actual in-game redemption was not verified.");
           }
         }
         var warn = document.getElementById("codeWarnB");
@@ -3324,7 +3352,7 @@
         });
         rows = rows.filter(function (r) { return r.dd.kind !== "ended"; })
           .sort(function (a, b) { return a.at - b.at; })
-          .slice(0, 4);
+          .slice(0, 5);
         el.innerHTML = rows.map(function (r) {
           var hot = r.dd.days !== null && r.dd.days <= 3;
           var cls = "sb-dday-row" + (hot ? " hot" : "");
@@ -3340,9 +3368,18 @@
         var list = document.getElementById("sideCouponList");
         if (!list) return;
         var hint = document.getElementById("sideCodesHint");
-        if (hint) hint.textContent = server === "jp"
-          ? t("일섭: bluearchive.jp 시리얼코드 사이트에서 입력 · 탭해서 사용 체크", "JP: enter at the bluearchive.jp serial-code site · tap to mark used")
-          : t("넥슨 웹쿠폰 페이지에서 입력 · 탭해서 사용 체크", "Enter on the Nexon coupon page · tap to mark used");
+        var noCodes = !CODES.active.length;
+        if (hint) hint.textContent = noCodes
+          ? t("현재 활성 코드 없음 · 새 코드는 공식 공지에서 확인", "No active codes — new codes appear in official notices")
+          : (server === "jp"
+            ? t("일섭: bluearchive.jp 시리얼코드 사이트에서 입력 · 탭해서 사용 체크", "JP: enter at the bluearchive.jp serial-code site · tap to mark used")
+            : t("넥슨 웹쿠폰 페이지에서 입력 · 탭해서 사용 체크", "Enter on the Nexon coupon page · tap to mark used"));
+        if (noCodes) {
+          list.innerHTML = '<div class="sb-code-empty">' + esc(t("SNOWYTEAPARTY26은 12/31 23:59 만료됐어요", "SNOWYTEAPARTY26 expired Dec 31 23:59")) + '</div>';
+          var prog0 = document.getElementById("sideCodesProg");
+          if (prog0) prog0.textContent = "0 / 0";
+          return;
+        }
         var usedCount = 0;
         var html = CODES.active.map(function (c) {
           var isUsed = getFlag("ba_code_" + c.code);
