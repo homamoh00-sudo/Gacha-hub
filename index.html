@@ -418,9 +418,9 @@ const GAMES = [
 {
   id:'nikke',
   name:{ko:'니케', en:'NIKKE'},
-  version:{ko:'v1.3.3', en:'v1.3.3'},
+  version:{ko:'v1.3.4', en:'v1.3.4'},
   updated:'2027-01-02',
-  pubLine:{ko:'승리의 여신: 니케 · SHIFT UP · 콘텐츠 v37 · 에셋 44장 · 전술 다크 · PC 사이드바 · 테마 토글 · 새해 코드 RebornintoLight', en:'GODDESS OF VICTORY: NIKKE · SHIFT UP · content v37 · 44 assets · Tactical Dark · PC sidebar · theme toggle · New Year code RebornintoLight'},
+  pubLine:{ko:'승리의 여신: 니케 · SHIFT UP · 콘텐츠 v39 · 에셋 44장 · 전술 다크 · PC 사이드바 · 테마 토글 · 새해 코드 RebornintoLight · 플레이 1위 보상', en:'GODDESS OF VICTORY: NIKKE · SHIFT UP · content v39 · 44 assets · Tactical Dark · PC sidebar · theme toggle · New Year code RebornintoLight · Google Play No.1 reward'},
   gc:'#FF4D6D', grgb:'255,77,109', ink:'#BE123C', inkD:'#FF8FA3',
   dna:{ko:'버스트 · 속성 · 레이드 10% 컷', en:'Burst · Element · Raid 10% cut'},
   pickups:[
@@ -435,9 +435,12 @@ const GAMES = [
       kind:'maintenance', start:'2026-12-31T11:00:00+09:00', end:'2026-12-31T18:00:00+09:00', src:'official'}
   ],
   events:[
-    {name:{ko:'신년 무료 모집 116회+', en:'New Year free pulls 116+'},
-      detail:{ko:'12/28~1/3 메일 35회+ · 12/31~ 이벤트 55회+ · 1/1 고급 티켓 10장 · 추가 25회+는 추후 공지', en:'Dec 28–Jan 3 mail 35+ · from Dec 31 event 55+ · Jan 1 Advanced Recruit Vouchers ×10 · another 25+ to be announced'},
+    {name:{ko:'신년 무료 모집 126회+', en:'New Year free pulls 126+'},
+      detail:{ko:'12/28~1/3 메일 35회+ · 12/31~ 이벤트 55회+ · 1/1 고급 티켓 10장 · 1/2·1/3 새해맞이 고급 티켓 10장씩 · 구글 플레이 1위 10장(1/2) · 추가 25회+는 추후 공지', en:'Dec 28–Jan 3 mail 35+ · from Dec 31 event 55+ · Jan 1 Advanced Recruit Vouchers ×10 · Jan 2–3 New Year gift 10 each · Google Play No.1 10 (Jan 2) · another 25+ to be announced'},
       start:'2026-12-28', end:'2027-01-03', src:'official'},
+    {name:{ko:'새해맞이 특별 보상 (1/1~1/3 11:00 메일)', en:"New Year's Gift (Jan 1–3, 11:00 mail)"},
+      detail:{ko:'1/1 쥬얼 2,027개 등 / 1/2·1/3 고급 모집 티켓 10장씩 · 매일 11:00 발송 · 수령 기한 7일', en:'Jan 1: 2,027 Gems and more / Jan 2–3: 10 Advanced Recruit Vouchers each · daily 11:00 UTC+9 · 7-day claim window'},
+      start:'2027-01-01T11:00:00+09:00', end:'2027-01-03T23:59:00+09:00', src:'official'},
     {name:{ko:'협동작전 · 토커티브 (Chatterbox)', en:'Co-op Operation · Chatterbox'},
       detail:{ko:'타일런트 · 약점 수냉 · 도로시 : 갓데스 1/1 신규 합류', en:'Tyrant · Water Cooling weakness · Dorothy: Goddess joins Jan 1'},
       start:'2027-01-01T12:00:00+09:00', end:'2027-01-03T23:59:00+09:00', src:'official'},
@@ -464,8 +467,8 @@ const GAMES = [
       note:{ko:'2027 신년 방송 코드 · 확인 2026-12-30', en:'2027 New Year stream code · checked Dec 30'}}
   ],
   codePage:{label:{ko:'니케 전용 대시보드', en:'NIKKE dashboard'}, url:'https://nikke-dashboard.kimhoma.workers.dev/'},
-  codeNote:{ko:'활성 6종(확인 2027-01-01) — 새해 AR 이벤트 코드 RebornintoLight(모집 티켓 ×1 · ~1/21 23:59 KST · 이벤트 기간 기준) + 신년 쿠폰 5종(~1/27 23:59 KST). 상시성·만료일 미확인 구 코드 2종(NIKKEGIFT · NIKKE1104)은 국내 커뮤니티(아카라이브·디시 등)는 상시 7종으로 유지하지만 해외 자동 추적기(gacha.gg·game.guide·kodegg 등)는 9월·12월 만료 처리해 활성 합계에 넣지 않았습니다 — 인게임 확인이 필요합니다. 보상 상세·입력은 니케 전용 대시보드에서 확인하세요.',
-            en:'6 active codes (checked Jan 1, 2027) — the New Year AR event code RebornintoLight (Recruit Voucher ×1 · until Jan 21 23:59 KST · event period) plus 5 New Year coupons (until Jan 27 23:59 KST). Two legacy always-on codes with unconfirmed expiry (NIKKEGIFT · NIKKE1104) are kept as always-on by Korean communities (Arca Live, DC Inside, etc.) while global auto-trackers (gacha.gg · game.guide · kodegg and more) marked them expired in Sep–Dec, so they are not counted in the active total — check in game. See the dedicated NIKKE dashboard for rewards and entry.'},
+  codeNote:{ko:'활성 6종(확인 2027-01-02) — 새해 AR 이벤트 코드 RebornintoLight(모집 티켓 ×1 · ~1/21 23:59 KST · 이벤트 기간 기준) + 신년 쿠폰 5종(~1/27 23:59 KST). 상시성·만료일 미확인 구 코드 2종(NIKKEGIFT · NIKKE1104)은 국내 커뮤니티(아카라이브·디시 등)는 상시 7종으로 유지하지만 해외 자동 추적기(gacha.gg·game.guide·kodegg 등)는 9월·12월 만료 처리해 활성 합계에 넣지 않았습니다 — 인게임 확인이 필요합니다. 보상 상세·입력은 니케 전용 대시보드에서 확인하세요.',
+            en:'6 active codes (checked Jan 2, 2027) — the New Year AR event code RebornintoLight (Recruit Voucher ×1 · until Jan 21 23:59 KST · event period) plus 5 New Year coupons (until Jan 27 23:59 KST). Two legacy always-on codes with unconfirmed expiry (NIKKEGIFT · NIKKE1104) are kept as always-on by Korean communities (Arca Live, DC Inside, etc.) while global auto-trackers (gacha.gg · game.guide · kodegg and more) marked them expired in Sep–Dec, so they are not counted in the active total — check in game. See the dedicated NIKKE dashboard for rewards and entry.'},
   guide:{
     points:[
       {ko:'버스트 타입과 속성 상성으로 편성', en:'Build around burst types and elemental matchups'},
