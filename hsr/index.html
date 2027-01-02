@@ -24,8 +24,15 @@
         }
       } catch (_) {}
       try {
-        document.documentElement.setAttribute("data-theme", localStorage.getItem("hsr_theme") === "sig" ? "sig" : "classic");
+        var __ghq = (location.search.match(/[?&]theme=(dark|classic)/) || [])[1];
+        if (!__ghq) { try { __ghq = localStorage.getItem("gh_theme"); } catch (e) {} }
+        document.documentElement.setAttribute("data-theme", (__ghq || (localStorage.getItem("hsr_theme") === "sig" ? "dark" : "classic")) === "dark" ? "sig" : "classic");
       } catch (_) { document.documentElement.setAttribute("data-theme", "classic"); }
+      try {
+        var __ghl = (location.search.match(/[?&]lang=(en|ko)/) || [])[1];
+        if (!__ghl) { try { __ghl = localStorage.getItem("gh_lang"); } catch (e) {} }
+        if (__ghl === "en") document.documentElement.lang = "en";
+      } catch (_) {}
     })();
   </script>
   <style>
@@ -150,7 +157,8 @@
     .dd-chip b { font-family: var(--font-cond); font-size: 13.5px; color: var(--ink); letter-spacing: .03em; }
     .dd-chip.hot { background: var(--solid); border-color: var(--ink-border); color: #F7F6F2; }
     .dd-chip.hot b { color: var(--gold); }
-    .dd-chip.ended { opacity: .5; }
+    .dd-chip.ended { opacity: 1; border-style: dashed; }
+    .dd-chip.ended b { color: var(--muted); }
 
     /* ---------- Tabs ---------- */
     .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 2px solid var(--tabbar-line); margin: 11px 0 12px; position: sticky; top: 0; z-index: 40; background: var(--tabbar-bg); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: var(--tabbar-shadow); }
@@ -467,7 +475,7 @@
     .timeline { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 2px 12px; box-shadow: var(--shadow); }
     .tl-row { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); align-items: start; }
     .tl-row:first-child { border-top: 0; }
-    .tl-row.past { opacity: .5; }
+    .tl-row.past { opacity: .82; }
     .tl-date { font-family: var(--font-cond); font-weight: 800; font-size: 16px; color: var(--ink); line-height: 1.1; letter-spacing: .01em; white-space: nowrap; }
     .tl-time { display: block; font-family: var(--font-cond); font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: .02em; margin-top: 2px; }
     .tl-title { font-size: 13px; font-weight: 700; line-height: 1.35; color: var(--ink); }
@@ -660,6 +668,8 @@
       justify-content: center;
       gap: 3px;
       height: 44px;
+      min-width: 44px;
+      flex: 0 0 auto;
       padding: 0 10px;
       border-radius: 999px;
       border: 1px solid var(--ink-border);
@@ -732,7 +742,7 @@
     .sb-dday-row.hot .sb-dd-badge { background: var(--danger); }
     .sb-dday-row.hot .sb-dd-badge b { color: var(--danger-ink); }
     .sb-dday-row.hot .sb-dd-badge small { color: var(--danger-ink); }
-    .sb-dday-row.ended { opacity: .6; }
+    .sb-dday-row.ended { opacity: .8; }
     .sb-foot-note { margin: 6px 1px 0; font-size: 10.5px; color: var(--muted); line-height: 1.4; font-weight: 600; }
 
     /* Redeem code widget (two-line rows: code + badge + actions / reward) */
@@ -861,7 +871,7 @@
     <button class="notice-banner" type="button" id="noticeBanner" aria-label="공지·출처 안내 열기">
       <span class="notice-dot" aria-hidden="true"></span>
       <span class="notice-badge" data-i18n="nbBadge">NEW</span>
-      <span class="notice-txt" data-i18n="nbText">12/30 활성 리딤코드 9종 정비 · STARRAILZZZERO 오늘 23:59 만료 유력 · 1/13 후반 어벤츄린·웨이브</span>
+      <span class="notice-txt" data-i18n="nbText">활성 리딤코드 9종 · STARRAILZZZERO 1/1 추적 사이트에서도 활성 확인 · 1/13 후반 어벤츄린·웨이브</span>
       <span class="notice-chev" data-i18n="nbChev">공지 ↗</span>
     </button>
 
@@ -899,7 +909,7 @@
       </div>
 
       <button class="s-row s-only" type="button" id="sumCodesRow" data-goto-tab="1">
-        <span class="sr-main"><span class="sr-title" data-i18n="sumCodesTitle">사용 가능한 리딤코드</span><span class="sr-sub" data-i18n="sumCodesSub">활성 9종 · 오늘 23:59 만료 유력 1종 · 미확인 1종 분리</span></span>
+        <span class="sr-main"><span class="sr-title" data-i18n="sumCodesTitle">사용 가능한 리딤코드</span><span class="sr-sub" data-i18n="sumCodesSub">활성 9종 · STARRAILZZZERO 만료 여부 재확인 · 미확인 1종 분리</span></span>
         <span class="sr-val"><span id="sumCodesVal" data-i18n="sumCodesVal">9</span> <span class="sr-arrow" aria-hidden="true">→</span></span>
       </button>
 
@@ -925,14 +935,14 @@
 
     <!-- ===== TAB 02 : 리딤코드 ===== -->
     <section class="panel-view" id="tab-1" role="tabpanel">
-      <div class="s-head"><h3 data-i18n="secCodes">리딤코드</h3><span class="s-head-meta" data-i18n="secCodesMeta">2026-12-30 재검증 · 활성 9종</span></div>
+      <div class="s-head"><h3 data-i18n="secCodes">리딤코드</h3><span class="s-head-meta" data-i18n="secCodesMeta">2027-01-01 재확인 · 활성 9종</span></div>
       <div class="card card-pad">
         <div class="code-status">
           <span class="code-zero" id="codeZero" data-i18n="codeZero">활성 9종</span>
-          <span class="code-pill hot" data-i18n="codePillHot">오늘 23:59 만료 유력 1종</span>
+          <span class="code-pill hot" data-i18n="codePillHot">STARRAILZZZERO 만료 여부 재확인 중</span>
           <span class="code-pill" id="codeDonePill">입력 완료 0 / 9</span>
         </div>
-        <p class="cmodal-note" data-i18n="codeNote">2026-12-30 10:00 KST 기준으로 추적 사이트(gachafeed 09:09 · METAMMO 09:47 · gacha.gg·game.guide 12-29 · gachage 12-30)를 다시 대조했어요. 활성 9종은 그대로이며, STARRAILZZZERO는 연계 이벤트(「내가 추천하는 은하 관광 코스」)가 오늘(12/30) 23:59 KST에 끝나 만료가 유력하니 오늘 안에 입력하는 것이 좋아요. 4.8 방송 코드 3종과 7B4VU9SSYEVT·AEONAHA·NS4DU8AAGXBP은 만료로 분류했어요. 실제 게임 내 교환은 검증하지 않았어요(이미 사용했거나 우편 임무 미완료면 실패).</p>
+        <p class="cmodal-note" data-i18n="codeNote">2027-01-01 23:17 UTC(1/2 08:17 KST) 추적 사이트(gachafeed · gacha.gg · Tooltip.gg) 대조 기준이에요. 활성 9종은 그대로이며, STARRAILZZZERO는 연계 이벤트(「내가 추천하는 은하 관광 코스」)가 2026-12-30 23:59 KST에 끝나 만료가 유력하다고 봤지만 1/1 시점 추적 사이트에서도 여전히 활성(만료일 미공지)으로 표시돼요 — 실제 만료 여부는 인게임에서 확인하세요. 4.8 방송 코드 3종과 7B4VU9SSYEVT·AEONAHA·NS4DU8AAGXBP은 만료로 분류했어요. 실제 게임 내 교환은 검증하지 않았어요(이미 사용했거나 우편 임무 미완료면 실패).</p>
         <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
           <a class="btn-link" id="redeemLink" href="https://hsr.hoyoverse.com/gift" target="_blank" rel="noopener"><span data-i18n="codeBtn">공식 리딤 페이지 열기</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
         </div>
@@ -1086,7 +1096,7 @@
         <span class="footer-src" data-i18n="footerSrc">출처: 공식 4.8 업데이트 안내 · 공식 이벤트 워프 공지 · 공식 캐릭터 프리뷰 · HoYoLAB · gacha.gg · Tooltip.gg · pickupcal · Prydwen</span>
         <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.1.0 · 공지·출처 ↗</button>
       </div>
-      <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2026-12-30 10:00 · 서버 시간(UTC+8) 공지 → UTC+9 환산</div>
+      <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2027-01-02 · 서버 시간(UTC+8) 공지 → UTC+9 환산</div>
       <div class="footer-ip" data-i18n="footerIp">비공식 팬 페이지 · © COGNOSPHERE. All rights reserved. Honkai: Star Rail is a trademark of HoYoverse. (제휴 · 후원 관계 없음)</div>
     </footer>
   </div>
@@ -1112,11 +1122,11 @@
         <div>
           <div class="nmodal-sec-title" data-i18n="nmSecNotice">최신 공지 요약</div>
           <div class="nmodal-list">
-            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow1K">NEW</span><span class="nmodal-v" data-i18n="nmRow1V">12/30 STARRAILZZZERO 오늘 23:59 KST 만료 유력 · 활성 리딤코드 9종</span></div>
-            <div class="nmodal-row"><span class="nmodal-k">D-12</span><span class="nmodal-v" data-i18n="nmRow2V">1/11 04:59 허구 이야기 「허구의 이치화」 종료 → 05:00 「붓끝의 풍경」 시작</span></div>
-            <div class="nmodal-row"><span class="nmodal-k">D-14</span><span class="nmodal-v" data-i18n="nmRow3V">1/13 12:59 로빈·서머레토 복각 종료 → 13:00 어벤츄린·웨이브 「넘실대는 금빛 파도」 시작</span></div>
-            <div class="nmodal-row"><span class="nmodal-k">D-26</span><span class="nmodal-v" data-i18n="nmRow4V">1/25 04:59 혼돈의 기억 「칠흑의 잔음」 종료 → 05:00 「전생의 연화」 시작</span></div>
-            <div class="nmodal-row"><span class="nmodal-k">D-33</span><span class="nmodal-v" data-i18n="nmRow5V">2/1 04:59 4.8 이벤트 워프·주요 이벤트 종료 · 07:00 4.8 버전 종료 (5.0 정보 미발표)</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow1K">NEW</span><span class="nmodal-v" data-i18n="nmRow1V">STARRAILZZZERO 12/30 23:59 연계 이벤트 종료 · 1/1 추적 사이트 활성 확인 · 활성 리딤코드 9종</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-dd="2027-01-11T04:59:00+09:00">D-12</span><span class="nmodal-v" data-i18n="nmRow2V">1/11 04:59 허구 이야기 「허구의 이치화」 종료 → 05:00 「붓끝의 풍경」 시작</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-dd="2027-01-13T12:59:00+09:00">D-14</span><span class="nmodal-v" data-i18n="nmRow3V">1/13 12:59 로빈·서머레토 복각 종료 → 13:00 어벤츄린·웨이브 「넘실대는 금빛 파도」 시작</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-dd="2027-01-25T04:59:00+09:00">D-26</span><span class="nmodal-v" data-i18n="nmRow4V">1/25 04:59 혼돈의 기억 「칠흑의 잔음」 종료 → 05:00 「전생의 연화」 시작</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-dd="2027-02-01T04:59:00+09:00">D-33</span><span class="nmodal-v" data-i18n="nmRow5V">2/1 04:59 4.8 이벤트 워프·주요 이벤트 종료 · 07:00 4.8 버전 종료 (5.0 정보 미발표)</span></div>
           </div>
           <div class="cmodal-links">
             <a class="cmodal-link primary" href="https://hsr.hoyoverse.com/ko-kr/news/168353" target="_blank" rel="noopener" data-i18n="nmLink1">4.8 업데이트 안내 ↗</a>
@@ -1185,6 +1195,8 @@
       var VIEW_KEY = "hsr_view";
 
       function readLang() {
+        try { var q = (location.search.match(/[?&]lang=(en|ko)/) || [])[1]; if (q) return q; } catch (e) {}
+        try { var sh = localStorage.getItem("gh_lang"); if (sh === "en" || sh === "ko") return sh; } catch (e) {}
         try { var s = localStorage.getItem(LANG_KEY); if (s === "en" || s === "ko") return s; } catch (e) {}
         try { if (String(navigator.language || "").toLowerCase().indexOf("en") === 0) return "en"; } catch (e) {}
         return "ko";
@@ -1579,7 +1591,7 @@
         viewSimple: "Simple",
         viewFull: "Full",
         nbBadge: "NEW",
-        nbText: "Dec 30 redeem codes settled at 9 active · STARRAILZZZERO likely ends today 23:59 · Aventurine • Waveflair Jan 13",
+        nbText: "9 active redeem codes · STARRAILZZZERO still listed active on trackers Jan 1 · Aventurine • Waveflair Jan 13",
         nbChev: "Notice ↗",
         seasonPill: "4.8 “Traveler from the Film Reel” · server time (UTC+8) shown in UTC+9",
         heroTitle: "Trailblaze Log",
@@ -1597,7 +1609,7 @@
         secUpcoming: "Opening Jan 13 13:00",
         secUpcomingMeta: "D-day auto",
         sumCodesTitle: "Redeem codes available",
-        sumCodesSub: "9 active · 1 likely ends today 23:59 · 1 unconfirmed kept apart",
+        sumCodesSub: "9 active · STARRAILZZZERO expiry being re-checked · 1 unconfirmed kept apart",
         sumCodesVal: "9",
         sumEndgameTitle: "Memory of Chaos · Pure Fiction · Apocalyptic Shadow",
         sumEndgameSub: "Current rotation · next reset",
@@ -1607,10 +1619,10 @@
         secRulesMeta: "Pity · 50/50 · LC 75/25 · shared pity",
         ruleNote: "Based on the official Event Warp notices. Rates and pity follow the 4.8 notices; results vary by your own warp history.",
         secCodes: "Redeem codes",
-        secCodesMeta: "Re-checked Dec 30 · 9 active",
+        secCodesMeta: "Re-checked Jan 1 · 9 active",
         codeZero: "9 active",
-        codePillHot: "1 likely ends today 23:59",
-        codeNote: "Matched against trackers at 10:00 KST on Dec 30, 2026 (gachafeed 09:09 · METAMMO 09:47 · gacha.gg and game.guide Dec 29 · gachage Dec 30). The 9 active codes are unchanged; STARRAILZZZERO is likely to end today (Dec 30) 23:59 KST when its linked event (the galaxy tour web event) closes, so enter it today. The three 4.8 stream codes plus 7B4VU9SSYEVT, AEONAHA and NS4DU8AAGXBP are classed as expired. In-game redemption was not verified (it fails if already used or if the mail quest is not cleared).",
+        codePillHot: "STARRAILZZZERO expiry being re-checked",
+        codeNote: "Matched against trackers at 23:17 UTC on Jan 1, 2027 (Jan 2 08:17 KST): gachafeed · gacha.gg · Tooltip.gg. The 9 active codes are unchanged. STARRAILZZZERO was expected to end when its linked event (the galaxy tour web event) closed at Dec 30 23:59 KST, but trackers still list it as active with no end date on Jan 1 — check in game. The three 4.8 stream codes plus 7B4VU9SSYEVT, AEONAHA and NS4DU8AAGXBP are classed as expired. In-game redemption was not verified (it fails if already used or if the mail quest is not cleared).",
         codeBtn: "Open official redemption page",
         codeWarnT: "How to enter · notes",
         codeWarnB: "In game: Phone Menu → ··· beside the profile → Redeem Code (on iOS use the official redemption page, pick server and character). Tap a code to select it — long-press to copy, then enter it. Codes are case-sensitive, once per account, and require clearing the Trailblaze Mission “A Moment of Peace” to unlock in-game mail.",
@@ -1659,7 +1671,7 @@
         sideChkReset: "Reset daily",
         footerSrc: "Sources: official 4.8 update details · official Event Warp notice · official Character Previews · HoYoLAB · gacha.gg · Tooltip.gg · pickupcal · Prydwen",
         footerVerBtn: "v1.1.0 · Notice & sources ↗",
-        footerMeta: "Last updated: 2026-12-30 10:00 · server-time (UTC+8) notices converted to UTC+9",
+        footerMeta: "Last updated: 2027-01-02 · server-time (UTC+8) notices converted to UTC+9",
         footerIp: "Unofficial fan page · © COGNOSPHERE. All rights reserved. Honkai: Star Rail is a trademark of HoYoverse. (no affiliation or endorsement)",
         closeBtn: "Close",
         lbAria: "View image larger",
@@ -1667,7 +1679,7 @@
         nmSub: "v1.1.0 · checked 2026-12-30 10:00 KST",
         nmSecNotice: "Latest notice summary",
         nmRow1K: "NEW",
-        nmRow1V: "STARRAILZZZERO likely ends today Dec 30 23:59 KST · 9 active redeem codes",
+        nmRow1V: "STARRAILZZZERO linked event ended Dec 30 23:59 KST · still listed active on Jan 1 · 9 active redeem codes",
         nmRow2V: "Jan 11 04:59 Pure Fiction “Fiction Made Truth” ends → 05:00 “Painted Mortal Realm” starts",
         nmRow3V: "Jan 13 12:59 Robin • Summeretto rerun ends → 13:00 Aventurine • Waveflair “Over the Gilded Tides” starts",
         nmRow4V: "Jan 25 04:59 Memory of Chaos “Echo of Darkness” ends → 05:00 “Lotus of Afterlife” starts",
@@ -1710,6 +1722,14 @@
           var key = el.dataset.i18nAria;
           var val = (lang === "en" && Object.prototype.hasOwnProperty.call(I18N_EN, key)) ? I18N_EN[key] : el.dataset.i18nKoAria;
           el.setAttribute("aria-label", val);
+        });
+        applyNmodalDd();
+      }
+      // 공지·출처 모달 D-xx 칩 동적 계산 (지난 항목은 "지남")
+      function applyNmodalDd() {
+        document.querySelectorAll(".nmodal-k[data-dd]").forEach(function (el) {
+          var dd = ddOf(null, el.getAttribute("data-dd"), false);
+          el.textContent = dd.kind === "ended" ? t("지남", "Passed") : dd.label;
         });
       }
 
@@ -2119,7 +2139,7 @@
 
       var CODE_ACTIVE = [
         { code: "5A5VAMGNBAV3", reward: { ko: "성옥×50 · 신용 포인트×10,000", en: "50 Stellar Jade · 10,000 Credits" }, note: { ko: "신규 (12/24) · 공식 리딤코드 · 만료일 미공지 — 조기 종료될 수 있음", en: "New (Dec 24) · official redeem code · no end date announced — may end early" }, isNew: true, newLabel: { ko: "신규 12/24", en: "NEW Dec 24" } },
-        { code: "STARRAILZZZERO", reward: { ko: "여행 가이드×3 · ≪복슬복슬호≫ 다기능 응원봉×2", en: "3 Traveler's Guide · 2 The Fluffy Multi-Functional Fan Glowstick" }, note: { ko: "신규 (12/23) · ZZZ 콜라보 코드 · 연계 이벤트가 오늘(12/30) 23:59 KST 마감이라 만료 유력 — 오늘 안에 입력 권장 · 공식 만료일 미공지", en: "New (Dec 23) · ZZZ collab code · its linked event closes today (Dec 30) 23:59 KST, so it likely ends then — enter it today · no official end date" }, isNew: true, newLabel: { ko: "신규 12/23", en: "NEW Dec 23" }, hotBadge: { ko: "오늘 23:59 만료 유력 · 오늘 입력 권장", en: "Likely ends today 23:59 · enter today" } },
+        { code: "STARRAILZZZERO", reward: { ko: "여행 가이드×3 · ≪복슬복슬호≫ 다기능 응원봉×2", en: "3 Traveler's Guide · 2 The Fluffy Multi-Functional Fan Glowstick" }, note: { ko: "신규 (12/23) · ZZZ 콜라보 코드 · 연계 이벤트는 12/30 23:59 KST 종료, 1/1 추적 사이트에서도 활성 확인 · 공식 만료일 미공지 — 실제 만료 여부는 인게임 확인", en: "New (Dec 23) · ZZZ collab code · linked event ended Dec 30 23:59 KST, yet trackers still list it active on Jan 1 · no official end date — check in game" }, isNew: true, newLabel: { ko: "신규 12/23", en: "NEW Dec 23" }, hotBadge: { ko: "12/30 23:59 기준 · 실제 만료 여부 재확인", en: "As of Dec 30 23:59 · re-check expiry" } },
         { code: "4TKSX77Y58QK", reward: { ko: "성옥×30 · 여행 가이드×3 · 응축한 에테르×5 · 유실된 황금 파편×4 · 신용 포인트×20,000", en: "30 Stellar Jade · 3 Traveler's Guide · 5 Condensed Aether · 4 Lost Gold Fragment · 20,000 Credits" }, note: { ko: "추적 사이트 활성 목록 · 만료일 미공지", en: "Tracker-listed active · no end date announced" } },
         { code: "5S6ZHRWTDNJB", reward: { ko: "성옥×60", en: "60 Stellar Jade" }, note: { ko: "추적 사이트 활성 목록 (12/23 재작동 확인) · 만료일 미공지", en: "Tracker-listed active (working again Dec 23) · no end date announced" } },
         { code: "CREATIONNYMPH", reward: { ko: "성옥×60 · 연료×1 · 영웅 변수×1", en: "60 Stellar Jade · 1 Fuel · 1 Heroic Variable" }, note: { ko: "상시 코드 (오케마 숨은 코드) · 만료일 미공지", en: "Permanent code (hidden in Okhema) · no end date" }, always: true },
@@ -2381,7 +2401,7 @@
             { id: "l_astra", t: { ko: "아스트라 야오 무료 수령", en: "Claim free Astra Yao" }, sub: { ko: "「교차하는 선율」 로그인 · 5.0 종료 전까지", en: "“Intersecting Melodies” login · until 5.0 ends" } },
             { id: "l_gift", t: { ko: "「별의 선물」 7일 출석", en: "“Gift of Odyssey” 7-day check-in" }, sub: { ko: "~ 2027-01-31 04:59 KST · 전용티켓×10 + 이아스", en: "Until Jan 31 04:59 KST · 10 passes + Eous" } },
             { id: "l_ennah", t: { ko: "「웅나」 낙원 교향곡! 진행", en: "Progress “En-nah” Arcadia Symphony!" }, sub: { ko: "~ 2/1 04:59 KST · 성옥 1,360 + 자가 변형성 레진", en: "Until Feb 1 04:59 KST · 1,360 jade + Self-Modeling Resin" } },
-            { id: "l_codes", t: { ko: "활성 리딤코드 입력 (9종)", en: "Enter active redeem codes (9)" }, sub: { ko: "02 리딤코드 탭 · STARRAILZZZERO 오늘 23:59 만료 유력", en: "02 Codes tab · STARRAILZZZERO likely ends today 23:59" } }
+            { id: "l_codes", t: { ko: "활성 리딤코드 입력 (9종)", en: "Enter active redeem codes (9)" }, sub: { ko: "02 리딤코드 탭 · STARRAILZZZERO 만료 여부 재확인", en: "02 Codes tab · STARRAILZZZERO expiry being re-checked" } }
           ]
         }
       ];
@@ -2437,7 +2457,7 @@
         { cat: "wiki", label: { ko: "Fandom 스타레일 위키", en: "HSR Fandom Wiki" }, url: "https://honkai-star-rail.fandom.com/wiki/Honkai:_Star_Rail_Wiki", desc: { ko: "Forgotten Hall · Pure Fiction · 적 데이터", en: "Forgotten Hall · Pure Fiction · enemy data" } },
         { cat: "wiki", label: { ko: "namu wiki 붕괴: 스타레일", en: "namu wiki (KR)" }, url: "https://namu.wiki/w/%EB%B6%95%EA%B4%B4%3A%20%EC%8A%A4%ED%83%80%EB%A0%88%EC%9D%BC", desc: { ko: "한국어 엔드컨텐츠·캐릭터 정리", en: "Korean endgame and character reference" } },
         { cat: "wiki", label: { ko: "CHCH Wiki 엔드컨텐츠", en: "CHCH Wiki endgame" }, url: "https://chchwiki.com/starrail/endgame/", desc: { ko: "한국어 로테이션·사용률", en: "KR rotation and usage stats" } },
-        { cat: "wiki", label: { ko: "hakush.in 데이터", en: "hakush.in data" }, url: "https://hsr.hakush.in/", desc: { ko: "캐릭터·광추 데이터베이스", en: "Character and Light Cone database" } }
+        { cat: "wiki", label: { ko: "amphoreus.info 데이터", en: "amphoreus.info data" }, url: "https://amphoreus.info/en/", desc: { ko: "캐릭터·광추 데이터베이스", en: "Character and Light Cone database" } }
       ];
       var LINK_CATS = [
         { key: "official", label: { ko: "공식", en: "OFFICIAL" } },
@@ -3104,6 +3124,8 @@
       // ---------------- Theme (Classic light | Astral Express dark) ----------------
       var THEME_KEY = "hsr_theme";
       function readTheme() {
+        try { var q = (location.search.match(/[?&]theme=(dark|classic)/) || [])[1]; if (q) return q === "dark" ? "sig" : "classic"; } catch (e) {}
+        try { var sh = localStorage.getItem("gh_theme"); if (sh === "dark") return "sig"; if (sh === "classic") return "classic"; } catch (e) {}
         try { return localStorage.getItem(THEME_KEY) === "sig" ? "sig" : "classic"; } catch (e) { return "classic"; }
       }
       var theme = readTheme();
@@ -3125,7 +3147,7 @@
           var lbl = btn.querySelector(".th-lbl");
           if (lbl) lbl.textContent = lang === "en" ? (target === "sig" ? "Dark" : "Light") : (target === "sig" ? "다크" : "라이트");
         }
-        if (persist) setVal(THEME_KEY, theme);
+        if (persist) { setVal(THEME_KEY, theme); setVal("gh_theme", theme === "sig" ? "dark" : "classic"); }
       }
 
       // ---------------- v1.1.0 PC sidebar widgets ----------------
@@ -3169,7 +3191,7 @@
           if (isUsed) usedCount++;
           var badge;
           if (c.always) badge = '<span class="sb-code-dday ended">' + esc(t("상시", "PERMANENT")) + '</span>';
-          else if (c.hotBadge) badge = '<span class="sb-code-dday hot">' + esc(t("만료 유력", "Likely ended")) + '</span>';
+          else if (c.hotBadge) badge = '<span class="sb-code-dday hot">' + esc(t("만료 재확인", "Re-check expiry")) + '</span>';
           else badge = '<span class="sb-code-dday">' + esc(t("활성", "ACTIVE")) + '</span>';
           return '<div class="sb-code-item' + (isUsed ? " used" : "") + '" data-sb-code-row="' + esc(c.code) + '">' +
             '<div class="sb-code-top">' +
@@ -3262,7 +3284,7 @@
         if (infoModal) decorateQuotes(infoModal);
         var lbBox = document.getElementById("lightbox");
         if (lbBox) decorateQuotes(lbBox);
-        if (persist) setVal(LANG_KEY, lang);
+        if (persist) { setVal(LANG_KEY, lang); setVal("gh_lang", lang); }
       }
 
       // ---- lightbox ----
@@ -3390,23 +3412,35 @@
     })();
 
   </script>
-<!-- Web-only: one-click Copy / Copy All for sidebar redeem codes -->
+<!-- Web-only: one-click Copy / Copy All for redeem codes (PC sidebar + mobile code tab) -->
 <script>
 (function () {
   "use strict";
   var listEl = document.getElementById("sideCouponList");
   var allSlot = document.getElementById("sideCodesCopyAllSlot");
+  var codeListEl = document.getElementById("codeList") || document.getElementById("codesWrap");
+
   function isEn() { try { return document.documentElement.lang === "en"; } catch (e) { return false; } }
+  function lbl(ko, en) { return isEn() ? en : ko; }
+
+  function resetText(btn) {
+    if (!btn) return;
+    var kind = btn.getAttribute("data-mc-kind") || "row";
+    btn.textContent = (kind === "all") ? lbl("전체 복사", "Copy All") : lbl("복사", "Copy");
+    var code = btn.getAttribute("data-mc-code") || "";
+    if (kind === "row" && code) btn.setAttribute("aria-label", lbl("코드 복사: ", "Copy code: ") + code);
+    btn.removeAttribute("data-old-txt");
+  }
   function flash(btn, txt) {
     if (!btn) return;
-    if (!btn.getAttribute("data-old-txt")) btn.setAttribute("data-old-txt", btn.textContent);
     btn.textContent = txt;
     clearTimeout(btn.__copyT);
-    btn.__copyT = setTimeout(function () { btn.textContent = btn.getAttribute("data-old-txt") || btn.textContent; }, 1400);
+    btn.__copyT = setTimeout(function () { btn.__copyT = null; resetText(btn); }, 1400);
   }
   function writeClip(text, btn) {
-    var okTxt = isEn() ? "Copied" : "복사됨";
-    var failTxt = isEn() ? "Failed" : "복사 실패";
+    var okTxt = lbl("복사됨", "Copied");
+    var failTxt = lbl("복사 실패", "Failed");
+    if (!text) return;
     function done(ok) { flash(btn, ok ? okTxt : failTxt); }
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -3414,45 +3448,120 @@
       } else { done(false); }
     } catch (e) { done(false); }
   }
+  function makeBtn(kind, code, extraCls) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "sb-copy-btn " + extraCls;
+    b.setAttribute("data-mc-kind", kind);
+    if (code) b.setAttribute("data-mc-code", code);
+    resetText(b);
+    b.addEventListener("click", function (ev) { ev.stopPropagation(); writeClip(code || "", b); });
+    return b;
+  }
+
+  /* ---------- PC sidebar: per-code Copy + Copy All ---------- */
+  function sideCodes() {
+    var out = [];
+    if (!listEl) return out;
+    listEl.querySelectorAll(".sb-code-item").forEach(function (row) {
+      if (row.classList.contains("used")) return;
+      var c = row.querySelector(".sb-code-code");
+      if (c) out.push(c.textContent.trim());
+    });
+    return out;
+  }
   function fillSlots() {
     if (!listEl) return;
     listEl.querySelectorAll(".sb-copy-slot[data-sb-copy]").forEach(function (slot) {
       if (slot.querySelector(".sb-copy-btn")) return;
       var code = slot.getAttribute("data-sb-copy") || "";
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "sb-copy-btn";
-      b.textContent = isEn() ? "Copy" : "복사";
-      b.setAttribute("aria-label", (isEn() ? "Copy code: " : "코드 복사: ") + code);
-      b.addEventListener("click", function (ev) { ev.stopPropagation(); writeClip(code, b); });
-      slot.appendChild(b);
+      slot.appendChild(makeBtn("row", code, "sb-row-copy"));
     });
   }
   function fillAll() {
-    if (!allSlot || !listEl || allSlot.querySelector(".sb-copy-btn")) return;
-    var b = document.createElement("button");
-    b.type = "button";
+    if (!allSlot || !listEl) return;
+    var has = sideCodes().length > 0;
+    var cur = allSlot.querySelector("#sideCopyAll");
+    if (!has) { if (cur) cur.parentNode.removeChild(cur); return; }
+    if (cur) return;
+    var b = makeBtn("all", "", "sb-copy-all");
     b.id = "sideCopyAll";
-    b.className = "sb-copy-btn sb-copy-all";
-    b.textContent = isEn() ? "Copy All" : "전체 복사";
-    b.addEventListener("click", function () {
-      var codes = [];
-      listEl.querySelectorAll(".sb-code-item").forEach(function (row) {
-        if (row.classList.contains("used")) return;
-        var c = row.querySelector(".sb-code-code");
-        if (c) codes.push(c.textContent.trim());
-      });
-      writeClip(codes.join("\n"), b);
-    });
+    b.addEventListener("click", function () { var codes = sideCodes(); lastSideCodes = codes; writeClip(codes.join("\n"), b); });
     allSlot.appendChild(b);
   }
+
+  /* ---------- Mobile code tab: per-row Copy + Copy All ---------- */
+  var lastSideCodes = [];
+  function cardCodes() {
+    var out = [];
+    if (!codeListEl) return out;
+    codeListEl.querySelectorAll(".code-card[data-code-card]").forEach(function (card) {
+      if (card.classList.contains("used") || card.classList.contains("done")) return;
+      var el = card.querySelector(".code-btn, .code-text");
+      var v = el ? (el.textContent || "").trim() : "";
+      if (v) out.push(v);
+    });
+    return out;
+  }
+  function fillMobileRows() {
+    if (!codeListEl) return;
+    codeListEl.querySelectorAll(".code-card").forEach(function (card) {
+      var code = card.getAttribute("data-code-card") || "";
+      if (!code) return;
+      if (card.querySelector(".mc-copy-btn")) return;
+      var codeEl = card.querySelector(".code-btn, .code-text");
+      if (!codeEl || !codeEl.parentNode) return;
+      var b = makeBtn("row", code, "mc-copy-btn mc-btn");
+      codeEl.parentNode.insertBefore(b, codeEl.nextSibling);
+    });
+  }
+  function fillMobileAll() {
+    if (!codeListEl || !codeListEl.parentNode) return;
+    var bar = document.getElementById("mcAllBar");
+    var has = cardCodes().length > 0;
+    if (!has) { if (bar) bar.parentNode.removeChild(bar); return; }
+    if (bar) return;
+    bar = document.createElement("div");
+    bar.id = "mcAllBar";
+    bar.className = "mc-bar";
+    var b = makeBtn("all", "", "mc-copy-all mc-btn");
+    b.id = "mcCopyAll";
+    b.addEventListener("click", function () { writeClip(cardCodes().join("\n"), b); });
+    bar.appendChild(b);
+    codeListEl.parentNode.insertBefore(bar, codeListEl);
+  }
+  /* sidebar Copy All handler must rebuild codes at click time */
+  function bindSideAll() {
+    var b = document.getElementById("sideCopyAll");
+    if (!b || b.__mcBound) return;
+    b.__mcBound = true;
+    b.addEventListener("click", function () { writeClip(sideCodes().join("\n"), b); });
+  }
+
+  function syncLabels() {
+    document.querySelectorAll(".sb-copy-btn").forEach(function (b) {
+      if (b.__copyT) { clearTimeout(b.__copyT); b.__copyT = null; }
+      resetText(b);
+    });
+  }
+
   function boot() {
-    fillSlots(); fillAll();
+    fillSlots(); fillAll(); bindSideAll();
+    fillMobileRows(); fillMobileAll();
     if (listEl && window.MutationObserver) {
       var t = null;
-      new MutationObserver(function () { if (t) return; t = setTimeout(function () { t = null; fillSlots(); fillAll(); }, 30); })
+      new MutationObserver(function () { if (t) return; t = setTimeout(function () { t = null; fillSlots(); fillAll(); bindSideAll(); }, 30); })
         .observe(listEl, { childList: true, subtree: false });
-      new MutationObserver(function () { fillAll(); }).observe(allSlot, { childList: true });
+      new MutationObserver(function () { fillAll(); bindSideAll(); }).observe(allSlot, { childList: true });
+    }
+    if (codeListEl && window.MutationObserver) {
+      var t2 = null;
+      new MutationObserver(function () { if (t2) return; t2 = setTimeout(function () { t2 = null; fillMobileRows(); fillMobileAll(); }, 30); })
+        .observe(codeListEl, { childList: true, subtree: false });
+    }
+    if (window.MutationObserver) {
+      new MutationObserver(function () { syncLabels(); })
+        .observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
@@ -3466,6 +3575,13 @@
 }
 .sb-copy-btn:active { filter: brightness(.95); }
 .sb-copy-all { min-height: 28px; padding: 0 7px; }
+.mc-btn {
+  min-height: 44px; padding: 0 13px; border-radius: 10px;
+  font-size: 12px; font-weight: 800; flex: 0 0 auto; letter-spacing: -.01em;
+}
+.mc-copy-btn { margin-right: auto; }
+.mc-bar { display: flex; justify-content: flex-end; margin: 10px 0 8px; }
+.mc-copy-all { min-height: 44px; padding: 0 16px; }
 </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "93d4cddc1cda403ebe2d572773c865da"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

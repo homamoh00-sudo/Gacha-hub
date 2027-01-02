@@ -18,8 +18,15 @@
         }
       } catch (_) {}
       try {
-        document.documentElement.setAttribute("data-theme", localStorage.getItem("limbus_theme") === "sig" ? "sig" : "classic");
+        var __ghq = (location.search.match(/[?&]theme=(dark|classic)/) || [])[1];
+        if (!__ghq) { try { __ghq = localStorage.getItem("gh_theme"); } catch (e) {} }
+        document.documentElement.setAttribute("data-theme", (__ghq || (localStorage.getItem("limbus_theme") === "sig" ? "dark" : "classic")) === "dark" ? "sig" : "classic");
       } catch (_) { document.documentElement.setAttribute("data-theme", "classic"); }
+      try {
+        var __ghl = (location.search.match(/[?&]lang=(en|ko)/) || [])[1];
+        if (!__ghl) { try { __ghl = localStorage.getItem("gh_lang"); } catch (e) {} }
+        if (__ghl === "en") document.documentElement.lang = "en";
+      } catch (_) {}
     })();
   </script>
   <style>
@@ -364,8 +371,12 @@
     .ip-note { font-size: 10.5px; color: var(--muted); line-height: 1.55; margin: 0 0 10px; text-wrap: pretty; }
     .foot-actions { display: flex; gap: 8px; width: 100%; }
     .hub-link { flex: 1 1 auto; width: 100%; display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 8px 10px; border-radius: 12px; text-decoration: none; font-size: 12px; font-weight: 800; text-align: center; line-height: 1.3; }
-    .hub-link { background: var(--solid); color: var(--solid-ink); border: 1px solid var(--ink-border); }
+    .hub-link { flex: 1 1 auto; width: 100%; background: var(--solid); color: var(--solid-ink); border: 1px solid var(--ink-border); }
     .ver { margin-top: 8px; text-align: center; font-family: var(--font-cond); font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .05em; }
+    .ver-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; margin-top: 8px; }
+    .ver-row .ver { margin-top: 0; }
+    .ver-notice-btn { appearance: none; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink-2); font: inherit; font-size: 12px; font-weight: 800; letter-spacing: -.01em; cursor: pointer; white-space: nowrap; }
+    .ver-notice-btn:active { filter: brightness(.96); }
 
     /* ---------- Modals ---------- */
     .modal-backdrop { position: fixed; inset: 0; z-index: 80; display: none; align-items: flex-end; justify-content: center; background: rgba(20, 14, 11, .62); padding: 0; }
@@ -481,6 +492,7 @@
       justify-content: center;
       gap: 3px;
       height: 44px;
+      min-width: 44px;
       padding: 0 10px;
       border-radius: 999px;
       border: 1px solid var(--ink-border);
@@ -556,7 +568,7 @@
     .sb-dday-row.hot .sb-dd-badge, .sb-eg-row.hot .sb-eg-badge { background: var(--danger-soft); border: 1px solid var(--danger-line); }
     .sb-dday-row.hot .sb-dd-badge b, .sb-eg-row.hot .sb-eg-badge b { color: var(--danger); }
     .sb-dday-row.hot .sb-dd-badge small, .sb-eg-row.hot .sb-eg-badge small { color: var(--danger); }
-    .sb-dday-row.ended { opacity: .6; }
+    .sb-dday-row.ended { opacity: .8; }
     .sb-foot-note { margin: 6px 1px 0; font-size: 10.5px; color: var(--muted); line-height: 1.4; font-weight: 600; }
 
     /* Endgame + rewards widget */
@@ -778,7 +790,10 @@
     <div class="foot-actions">
       <a class="hub-link" id="hubLink" href="../" data-i18n="hubLink">← 종합 허브</a>
     </div>
-    <div class="ver" id="verLine" data-i18n="verLine">v1.1.1 · 2027-01-01 00:45 KST 기준 · KR/GL UTC+9</div>
+    <div class="ver-row">
+      <span class="ver" id="verLine" data-i18n="verLine">v1.1.1 · 2027-01-02 KST 기준 · KR/GL UTC+9</span>
+      <button type="button" class="ver-notice-btn" id="footerNoticeBtn" data-open-notice data-i18n="verNoticeBtn">공지·출처 ↗</button>
+    </div>
   </footer>
 </div>
 
@@ -838,6 +853,8 @@
   var DAY = 86400000;
 
   function readLang() {
+    try { var q = (location.search.match(/[?&]lang=(en|ko)/) || [])[1]; if (q) return q; } catch (e) {}
+    try { var sh = localStorage.getItem("gh_lang"); if (sh === "en" || sh === "ko") return sh; } catch (e) {}
     try { var s = localStorage.getItem(LANG_KEY); if (s === "en" || s === "ko") return s; } catch (e) {}
     return "ko";
   }
@@ -1083,15 +1100,21 @@
     }
     return '<span class="date">' + esc(kstDate(ms)) + '</span>';
   }
+  function kstDayDiff(ms) {
+    return Math.floor((ms + 9 * 3600000) / DAY) - Math.floor((NOW + 9 * 3600000) / DAY);
+  }
   function ddayInfo(ms, startMode) {
     var diff = ms - NOW;
-    if (diff <= 0) return { label: t("종료", "ENDED"), cls: "ended", num: 0 };
-    var d = Math.ceil(diff / DAY);
-    return { label: "D-" + d + (startMode ? t(" 시작", " OPEN") : ""), cls: d <= 3 ? "hot" : "", num: d };
+    if (diff <= 0) return { label: t("종료", "ENDED"), cls: "ended", num: 0, ended: true };
+    var n = kstDayDiff(ms);
+    if (n < 0) n = 0;
+    var lab = n > 0 ? ("D-" + n) : "D-DAY";
+    return { label: lab + (startMode ? t(" 시작", " OPEN") : ""), cls: n <= 3 ? "hot" : "", num: n, ended: false };
   }
   function ddayShort(ms, startMode) {
-    var x = ddayInfo(ms, startMode);
-    return x.num ? "D-" + x.num : t("종료", "END");
+    if (ms - NOW <= 0) return t("종료", "END");
+    var n = kstDayDiff(ms);
+    return n > 0 ? "D-" + n : "D-DAY";
   }
   function statusInfo(item) {
     if (item.start && NOW < item.start) {
@@ -1100,9 +1123,18 @@
     }
     if (item.end) {
       var ed = ddayInfo(item.end, false);
-      return { label: ed.label, cls: ed.num <= 3 ? "hot" : (ed.num ? "" : "ended") };
+      return { label: ed.label, cls: ed.ended ? "ended" : (ed.num <= 3 ? "hot" : "") };
     }
     return { label: t("상시", "ALWAYS"), cls: "permanent" };
+  }
+  // 다음 목요일 06:00 KST (주간 리셋) — 매주 반복되는 일정의 기준 시각
+  function nextWeeklyResetMs() {
+    var k = NOW + 9 * 3600000;
+    var wd = new Date(k).getUTCDay();
+    var dayStart = Math.floor(k / DAY) * DAY - 9 * 3600000;
+    var at = dayStart + ((4 - wd + 7) % 7) * DAY + 6 * 3600000;
+    if (at <= NOW) at += 7 * DAY;
+    return at;
   }
 
   // ============================================================
@@ -1227,17 +1259,17 @@
 
   var UPCOMING = [
     {
-      id: "up-dec31", tag: "next", ord: "01",
+      id: "up-dec31", tag: "next", ord: "01", at: "2026-12-31T12:00:00+09:00",
       name: { ko: "12/31 정기 업데이트 — 도상구축 개선", en: "Dec 31 update — Schemacraft changes" },
       sub: { ko: "점검 10:00~12:00 · 도상구축 06:00부터 입장 제한 · 점검 보상 광기 300", en: "Maintenance 10:00–12:00 · Schemacraft locked from 06:00 · 300 Lunacy" }
     },
     {
-      id: "up-105", tag: "next", ord: "02",
+      id: "up-105", tag: "next", ord: "02", at: "2027-01-07T12:00:00+09:00",
       name: { ko: "Chapter 10.5 — Raindrops Keep Falling on My Head", en: "Chapter 10.5 — Raindrops Keep Falling on My Head" },
       sub: { ko: "2027-01-07 12:00 ~ 02-04 10:00 KST · 인터벌로 12", en: "Jan 7 12:00 – Feb 4 10:00 UTC+9 · Intervallo 12" }
     },
     {
-      id: "up-jan", tag: "next", ord: "03",
+      id: "up-jan", tag: "next", ord: "03", at: "2027-01-07T10:00:00+09:00",
       name: { ko: "1/7 도상구축 패스 100레벨 · 1/14 정보 표시 개선", en: "Jan 7 Schemacraft Pass cap 100 · Jan 14 info display" },
       sub: { ko: "1/14 목표: 탐험·덱 구성 정보 표시 개선 · 날짜는 공지 목표", en: "Jan 14 target: exploration and deck-building info display · dates are targets" }
     }
@@ -1330,7 +1362,7 @@
       { k: { ko: "모드", en: "Modes" }, v: { ko: "Normal·Hard와 함께 평행 중첩(6~10층), EXTREME(11~15층)이 있다. 평행 중첩과 EXTREME은 도전·투영도·업적을 위한 고난도 모드다.", en: "Alongside Normal and Hard are Parallel Superposition (floors 6–10) and Extreme (floors 11–15), hard modes aimed at challenges, Projection and achievements." } },
       { k: { ko: "보상", en: "Rewards" }, v: { ko: "Hard 5층 클리어 기준 주간 보너스 3회 = 광기 750 · 패스 경험치 225(1+1+1이면 250) · 관리자 경험치 360. 4층 이하로 끝내면 클리어 층에 비례해 줄어든다.", en: "Hard floor 5 with three bonuses pays 750 Lunacy, 225 Pass XP (250 when split 1+1+1) and 360 Manager XP. Finishing at floor 4 or lower scales the reward down by floors cleared." } }
     ],
-    tip: { ko: "목요일 06:00 초기화 직전에 하드 5층을 깨 두고 보상만 남겨 초기화 뒤 받는 주차가 통한다. 이번 주 분량은 12/31 06:00 KST 전에 써야 한다.", en: "Clearing Hard floor 5 before the Thursday 06:00 reset and claiming after it is the standard weekly hold. This week's charges must be spent before Dec 31 06:00 UTC+9." },
+    tip: { ko: "목요일 06:00 초기화 직전에 하드 5층을 깨 두고 보상만 남겨 초기화 뒤 받는 주차가 통한다. 이번 주 분량은 {RESET} 전에 써야 한다.", en: "Clearing Hard floor 5 before the Thursday 06:00 reset and claiming after it is the standard weekly hold. This week's charges must be spent before {RESET}." },
     src: { ko: "Steam 신규 콘텐츠 - 시지프의 거울(10/12) · wiki.gg Mirror of Sisyphe · 나무위키 거울 던전", en: "Steam new content – Mirror of Sisyphe (Oct 12) · wiki.gg Mirror of Sisyphe · Namuwiki Mirror Dungeon" }
   };
 
@@ -1384,6 +1416,14 @@
   };
 
   var EG_LIST = [EG_MD, EG_RR, EG_SCHEMA, EG_REFLECT];
+  function tipText(item) {
+    var s = L(item.tip);
+    if (s.indexOf("{RESET}") >= 0) {
+      var at = nextWeeklyResetMs();
+      s = s.replace("{RESET}", lang === "en" ? (kstDate(at) + " UTC+9") : (kstDate(at) + " KST"));
+    }
+    return s;
+  }
 
   var CHECKS = [
     { id: "daily_attend", group: "daily", ko: "크리스마스 출석 보상 받기", en: "Claim the Christmas attendance reward", sub: { ko: "매일 06:00 열림 · 1/21 06:00 종료", en: "Opens daily 06:00 · ends Jan 21 06:00" } },
@@ -1398,7 +1438,7 @@
 
   var TIMELINE = [
     { date: "2026-12-31T06:00:00+09:00", hot: true, title: { ko: "도상구축 입장 제한 · 진행 중 판 초기화", en: "Schemacraft locks; runs in progress reset" }, sub: { ko: "06:00~12:00 KST 입장 제한 · 점검 전에 마무리", en: "Entry locked 06:00–12:00 UTC+9 · finish before it" } },
-    { date: "2026-12-31T06:00:00+09:00", title: { ko: "거울 던전 주간 보너스 · 도상구축 주간 경험치 초기화", en: "Mirror Dungeon bonuses and Schemacraft weekly XP reset" }, sub: { ko: "매주 목요일 06:00 KST", en: "Every Thursday 06:00 UTC+9" } },
+    { date: "2026-12-31T06:00:00+09:00", weekly: true, title: { ko: "거울 던전 주간 보너스 · 도상구축 주간 경험치 초기화", en: "Mirror Dungeon bonuses and Schemacraft weekly XP reset" }, sub: { ko: "매주 목요일 06:00 KST", en: "Every Thursday 06:00 UTC+9" } },
     { date: "2026-12-31T10:00:00+09:00", hot: true, title: { ko: "성냥불 E.G.O 우편 · 12/24 점검 보상 마감 · 정기 점검 시작", en: "Match Flame and Dec 24 mail end; maintenance begins" }, sub: { ko: "점검 10:00~12:00 KST · 우편 10:00 마감", en: "Maintenance 10:00–12:00 UTC+9 · mail ends 10:00" } },
     { date: "2026-12-31T12:00:00+09:00", hot: true, title: { ko: "12/31 정기 업데이트 적용 · 점검 보상 광기 300 지급", en: "Dec 31 update goes live · 300 Lunacy mailed" }, sub: { ko: "도상구축 개선 · 상영관 도감 · 점검 보상 1/7 10:00까지", en: "Schemacraft changes, Theater archive bestiary, mail to Jan 7 10:00" } },
     { date: "2027-01-01T00:00:00+09:00", hot: true, title: { ko: "2027 신년 기념 보상 지급 시작 — 광기 × 2,027 우편", en: "2027 New Year reward begins — 2,027 Lunacy in mail" }, sub: { ko: "게임 내 우편 · 코드 입력 없음 · 계정당 1회", en: "In-game mail · no code needed · once per account" } },
@@ -1458,7 +1498,8 @@
     noticeKicker: "Limbus Dashboard · Basis", noticeTitle: "Manager Log v1.1.1", noticeSub: "As of Jan 1, 2027 00:45 UTC+9 · KR/GL scope",
     noticeFoot: "Sources: official Steam notices, official banners, and cross-checked wikis",
     closeBtn: "Close",
-    verLine: "v1.1.1 · As of Jan 1, 2027 00:45 UTC+9 · KR/GL UTC+9",
+    verLine: "v1.1.1 · As of Jan 2, 2027 UTC+9 · KR/GL UTC+9",
+    verNoticeBtn: "Notice · Sources ↗",
     lightboxAria: "View banner enlarged"
   };
   var I18N_KO = {
@@ -1491,7 +1532,8 @@
     noticeKicker: "림버스 대시보드 · 기준 안내", noticeTitle: "관리자 업무 일지 v1.1.1", noticeSub: "2027-01-01 00:45 KST 기준 · KR/GL 범위",
     noticeFoot: "출처: Steam 공식 공지 · 공식 배너 · 위키 교차 확인",
     closeBtn: "닫기",
-    verLine: "v1.1.1 · 2027-01-01 00:45 KST 기준 · KR/GL UTC+9",
+    verLine: "v1.1.1 · 2027-01-02 KST 기준 · KR/GL UTC+9",
+    verNoticeBtn: "공지·출처 ↗",
     lightboxAria: "배너 크게 보기"
   };
   function applyStaticI18n() {
@@ -1595,15 +1637,18 @@
 
   function upcomingCard(u, i) {
     return '<button class="up-card" type="button" data-info="' + u.id + '">' +
-      '<span class="up-ord">' + esc(u.ord) + '</span>' +
+      '<span class="up-ord">' + esc("0" + (i + 1)) + '</span>' +
       '<span class="up-main"><span class="up-name">' + esc(L(u.name)) + '</span><span class="up-sub">' + esc(L(u.sub)) + '</span></span>' +
       '<span class="up-arrow">→</span></button>';
   }
   function renderUpcoming() {
     var box = document.getElementById("upcomingList");
     if (!box) return;
-    box.innerHTML = UPCOMING.map(upcomingCard).join("");
+    var items = UPCOMING.filter(function (u) { return !(u.at && parseKST(u.at) <= NOW); });
+    box.innerHTML = items.map(upcomingCard).join("");
     decorate(box);
+    var meta = document.querySelector('[data-i18n="secUpcomingMeta"]');
+    if (meta) meta.textContent = lang === "en" ? "Jan 7 Ch. 10.5 · Jan 7 Pass cap 100" : "1/7 10.5 · 1/7 패스 100레벨";
   }
 
   function renderRulesBox() {
@@ -1693,17 +1738,18 @@
   // ============================================================
   function egCard(item) {
     var dd;
-    if (item.ddAt) { dd = ddayInfo(item.ddAt, false); }
+    var rolledAt = null;
+    if (item.ddAt) { rolledAt = item.ddAt; while (rolledAt <= NOW) rolledAt += 7 * DAY; dd = ddayInfo(rolledAt, false); }
     else { dd = { label: L(item.ddLabel), cls: "" }; }
     var small = L(item.ddSmall);
     var body = item.lines.map(function (x) { return '<p class="eg-line"><b>' + esc(L(x.k)) + '</b> ' + sentHTML(L(x.v)) + '</p>'; }).join("");
-    var meta = item.meta ? L(item.meta) : (item.ddAt ? (t("매주 목요일 06:00 KST ", "Every Thursday 06:00 UTC+9 ") + ddayShort(item.ddAt)) : "");
+    var meta = item.meta ? L(item.meta) : (item.ddAt ? (t("매주 목요일 06:00 KST ", "Every Thursday 06:00 UTC+9 ") + ddayShort(rolledAt)) : "");
     return '<article class="eg-card" data-eg="' + item.id + '">' +
       '<div class="eg-head"><div class="eg-head-main"><h4 class="eg-title">' + esc(L(item.title)) + '</h4>' +
         '<div class="eg-meta">' + esc(meta) + '</div></div>' +
         '<span class="eg-dday' + (dd.cls === "hot" ? " hot" : "") + '"><b>' + esc(dd.label) + '</b><small>' + esc(small) + '</small></span></div>' +
       '<p class="eg-lead">' + sentHTML(L(item.lead)) + '</p>' +
-      '<div class="eg-detail f-only">' + body + '<p class="eg-tip">' + sentHTML(L(item.tip)) + '</p></div>' +
+      '<div class="eg-detail f-only">' + body + '<p class="eg-tip">' + sentHTML(tipText(item)) + '</p></div>' +
       '<button class="text-btn s-only" type="button" data-info="eg-' + item.id + '">' + esc(t("상세 보기", "View details")) + ' →</button>' +
       '</article>';
   }
@@ -1851,9 +1897,9 @@
   function renderTimeline() {
     var wrap = document.getElementById("timelineWrap");
     if (!wrap) return;
-    var items = TIMELINE.slice().sort(function (a, b) { return parseKST(a.date) - parseKST(b.date); });
+    var items = TIMELINE.slice().sort(function (a, b) { return (a.weekly ? nextWeeklyResetMs() : parseKST(a.date)) - (b.weekly ? nextWeeklyResetMs() : parseKST(b.date)); });
     wrap.innerHTML = items.map(function (it) {
-      var start = parseKST(it.date);
+      var start = it.weekly ? nextWeeklyResetMs() : parseKST(it.date);
       var dd = ddayInfo(start, false);
       var lbl = start <= NOW ? t("진행 중", "LIVE") : dd.label;
       var dateTxt = lang === "en" ? kstDate(start) + " UTC+9" : kstDate(start);
@@ -1909,7 +1955,7 @@
         '<p>' + sentHTML(t("배너: KR는 공식 인격·E.G.O 일러스트, EN은 Steam 공식 정보 이미지의 상단을 16:9로 잘라 1280px 이하로 최적화했다. 네 장 모두 직접 눈으로 대조했다.", "Banners: KR uses official Identity and E.G.O art; EN uses the top of the official Steam info images cropped to 16:9 and optimized under 1280px. All four were visually checked.")) + '</p>' +
         '<div class="m-links"><a class="m-link primary" href="https://steamcommunity.com/app/1973530/announcements/?l=koreana" target="_blank" rel="noopener">' + t("Steam 공식 뉴스 (KR) ↗", "Steam Official News (KR) ↗") + '</a><a class="m-link" href="https://steamcommunity.com/app/1973530/announcements/?l=english" target="_blank" rel="noopener">Steam News (EN) ↗</a><a class="m-link" href="https://limbuscompany.wiki.gg/wiki/Extraction" target="_blank" rel="noopener">' + t("추출 확률 위키 ↗", "Extraction wiki ↗") + '</a></div></div>' +
       '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("앱 안내", "About this app")) + '</div>' +
-        '<p>' + sentHTML(t("오프라인에서도 열리는 페이지예요. 체크·입력 값은 이 브라우저의 저장 공간(localStorage)에만 남고 게임 계정과 연동되지 않아요.", "This page also works offline. Checks and inputs stay only in this browser's localStorage and are not linked to the game.")) + '</p></div>';
+        '<p>' + sentHTML(t("오프라인에서도 열리는 페이지예요. 체크·입력 값은 이 브라우저의 저장 공간(localStorage)에만 남고 게임 계정과 연동되지 않음.", "This page also works offline. Checks and inputs stay only in this browser's localStorage and do not sync with the game.")) + '</p>' + '</p></div>';
     decorate(body);
   }
 
@@ -1994,7 +2040,7 @@
         src: t("출처: ", "Source: ") + L(eg.src),
         body: function () {
           return eg.lines.map(function (x) { return '<div class="m-card"><h4>' + esc(L(x.k)) + '</h4><p>' + sentHTML(L(x.v)) + '</p></div>'; }).join("") +
-            '<div class="m-card"><h4>' + esc(t("팁", "Tip")) + '</h4><p>' + sentHTML(L(eg.tip)) + '</p></div>';
+            '<div class="m-card"><h4>' + esc(t("팁", "Tip")) + '</h4><p>' + sentHTML(tipText(eg)) + '</p></div>';
         }
       };
     });
@@ -2097,6 +2143,8 @@
   // ---------------- Theme (Classic light | Limbus Dark Archive dark) ----------------
   var THEME_KEY = "limbus_theme";
   function readTheme() {
+    try { var q = (location.search.match(/[?&]theme=(dark|classic)/) || [])[1]; if (q) return q === "dark" ? "sig" : "classic"; } catch (e) {}
+    try { var sh = localStorage.getItem("gh_theme"); if (sh === "dark") return "sig"; if (sh === "classic") return "classic"; } catch (e) {}
     try { return localStorage.getItem(THEME_KEY) === "sig" ? "sig" : "classic"; } catch (e) { return "classic"; }
   }
   var theme = readTheme();
@@ -2118,7 +2166,7 @@
       var lbl = btn.querySelector(".th-lbl");
       if (lbl) lbl.textContent = lang === "en" ? (target === "sig" ? "Dark" : "Light") : (target === "sig" ? "다크" : "라이트");
     }
-    if (persist) setVal(THEME_KEY, theme);
+    if (persist) { setVal(THEME_KEY, theme); setVal("gh_theme", theme === "sig" ? "dark" : "classic"); }
   }
 
   // ---------------- v1.1.0 PC sidebar widgets ----------------
@@ -2131,10 +2179,10 @@
       .slice(0, 4);
     el.innerHTML = rows.map(function (r) {
       var dd = ddayInfo(r.at, false);
-      var cls = "sb-dday-row" + (dd.num ? (dd.num <= 3 ? " hot" : "") : " ended");
+      var cls = "sb-dday-row" + (dd.ended ? " ended" : (dd.num <= 3 ? " hot" : ""));
       return '<button class="' + cls + '" type="button" data-goto-tab="' + r.tab + '">' +
         '<span class="sb-dd-main"><span class="sb-dd-t">' + esc(r.title) + '</span><span class="sb-dd-s">' + esc(kstDate(r.at) + (lang === "en" ? " UTC+9" : "")) + '</span></span>' +
-        '<span class="sb-dd-badge"><b>' + esc(dd.num ? ("D-" + dd.num) : t("종료", "END")) + '</b><small>' + esc(dd.num ? t("남음", "LEFT") : t("끝", "DONE")) + '</small></span>' +
+        '<span class="sb-dd-badge"><b>' + esc(dd.ended ? t("종료", "END") : (dd.num ? ("D-" + dd.num) : "D-DAY")) + '</b><small>' + esc(dd.ended ? t("끝", "DONE") : t("남음", "LEFT")) + '</small></span>' +
         '</button>';
     }).join("") + '<p class="sb-foot-note">' + esc(t("탭하면 해당 탭으로 이동", "Tap to open the matching tab")) + '</p>';
   }
@@ -2239,7 +2287,7 @@
     decorate(document.querySelector(".app"));
     decorate(document.getElementById("noticeModal"));
     decorate(document.getElementById("infoModal"));
-    if (persist) setVal(LANG_KEY, lang);
+    if (persist) { setVal(LANG_KEY, lang); setVal("gh_lang", lang); }
     requestAnimationFrame(function () { decorate(document.querySelector(".app")); });
   }
 

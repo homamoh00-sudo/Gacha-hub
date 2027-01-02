@@ -17,8 +17,15 @@
         }
       } catch (_) {}
       try {
-        document.documentElement.setAttribute("data-theme", localStorage.getItem("um_theme") === "sig" ? "sig" : "classic");
+        var __ghq = (location.search.match(/[?&]theme=(dark|classic)/) || [])[1];
+        if (!__ghq) { try { __ghq = localStorage.getItem("gh_theme"); } catch (e) {} }
+        document.documentElement.setAttribute("data-theme", (__ghq || (localStorage.getItem("um_theme") === "sig" ? "dark" : "classic")) === "dark" ? "sig" : "classic");
       } catch (_) { document.documentElement.setAttribute("data-theme", "classic"); }
+      try {
+        var __ghl = (location.search.match(/[?&]lang=(en|ko)/) || [])[1];
+        if (!__ghl) { try { __ghl = localStorage.getItem("gh_lang"); } catch (e) {} }
+        if (__ghl === "en") document.documentElement.lang = "en";
+      } catch (_) {}
     })();
   </script>
   <style>
@@ -402,8 +409,12 @@
     .ip-note { font-size: 10.5px; color: var(--muted); line-height: 1.55; margin: 0 0 10px; text-wrap: pretty; }
     .foot-actions { display: flex; gap: 8px; width: 100%; }
     .hub-link { flex: 1 1 auto; width: 100%; display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 8px 10px; border-radius: 12px; text-decoration: none; font-size: 12px; font-weight: 800; text-align: center; line-height: 1.3; }
-    .hub-link { background: var(--emerald-dark); color: #fff; border: 1px solid var(--emerald-dark); }
+    .hub-link { flex: 1 1 auto; width: 100%; background: var(--emerald-dark); color: #fff; border: 1px solid var(--emerald-dark); }
     .ver { margin-top: 8px; text-align: center; font-family: var(--font-cond); font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .05em; }
+    .ver-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; margin-top: 8px; }
+    .ver-row .ver { margin-top: 0; }
+    .ver-notice-btn { appearance: none; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink-2); font: inherit; font-size: 12px; font-weight: 800; letter-spacing: -.01em; cursor: pointer; white-space: nowrap; }
+    .ver-notice-btn:active { filter: brightness(.96); }
 
     /* ---------- Modals ---------- */
     .modal-backdrop { position: fixed; inset: 0; z-index: 80; display: none; align-items: flex-end; justify-content: center; background: rgba(10, 22, 16, .62); padding: 0; }
@@ -521,6 +532,7 @@
       justify-content: center;
       gap: 3px;
       height: 44px;
+      min-width: 44px;
       padding: 0 10px;
       border-radius: 999px;
       border: 1px solid var(--ink-border);
@@ -595,7 +607,7 @@
     .sb-dday-row.hot .sb-dd-badge { background: var(--danger-soft); border: 1px solid var(--danger-line); }
     .sb-dday-row.hot .sb-dd-badge b { color: var(--danger); }
     .sb-dday-row.hot .sb-dd-badge small { color: var(--danger); }
-    .sb-dday-row.ended { opacity: .6; }
+    .sb-dday-row.ended { opacity: .8; }
     .sb-foot-note { margin: 6px 1px 0; font-size: 10.5px; color: var(--muted); line-height: 1.4; font-weight: 600; }
 
     /* Scout & perk summary widget */
@@ -829,7 +841,10 @@
     <div class="foot-actions">
       <a class="hub-link" id="hubLink" href="../" data-i18n="hubLink">← 종합 허브</a>
     </div>
-    <div class="ver" id="verLine"></div>
+    <div class="ver-row">
+      <span class="ver" id="verLine"></span>
+      <button type="button" class="ver-notice-btn" id="footerNoticeBtn" data-open-notice data-i18n="verNoticeBtn">공지·출처 ↗</button>
+    </div>
   </footer>
 </div>
 
@@ -890,6 +905,8 @@
 
   function bi(ko, en) { return { ko: ko, en: en }; }
   function readLang() {
+    try { var q = (location.search.match(/[?&]lang=(en|ko)/) || [])[1]; if (q) return q; } catch (e) {}
+    try { var sh = localStorage.getItem("gh_lang"); if (sh === "en" || sh === "ko") return sh; } catch (e) {}
     try { var s = localStorage.getItem(LANG_KEY); if (s === "en" || s === "ko") return s; } catch (e) {}
     return "ko";
   }
@@ -1221,11 +1238,16 @@
     }
     return '<span class="date">' + esc(kstDate(ms, false, dateOnly)) + '</span>';
   }
+  function kstDayDiff(ms) {
+    return Math.floor((ms + 9 * 3600000) / DAY) - Math.floor((NOW + 9 * 3600000) / DAY);
+  }
   function ddayInfo(ms, startMode) {
     var diff = ms - NOW;
-    if (diff <= 0) return { label: t("종료", "ENDED"), cls: "ended", num: 0 };
-    var d = Math.ceil(diff / DAY);
-    return { label: "D-" + d + (startMode ? t(" 시작", " OPEN") : ""), cls: d <= 3 ? "hot" : "", num: d };
+    if (diff <= 0) return { label: t("종료", "ENDED"), cls: "ended", num: 0, ended: true };
+    var n = kstDayDiff(ms);
+    if (n < 0) n = 0;
+    var lab = n > 0 ? ("D-" + n) : "D-DAY";
+    return { label: lab + (startMode ? t(" 시작", " OPEN") : ""), cls: n <= 3 ? "hot" : "", num: n, ended: false };
   }
   function statusInfo(item) {
     if (item.start && NOW < item.start) {
@@ -1234,7 +1256,7 @@
     }
     if (item.end) {
       var ed = ddayInfo(item.end, false);
-      return { label: ed.label, cls: ed.num <= 3 ? "hot" : (ed.num ? "" : "ended") };
+      return { label: ed.label, cls: ed.ended ? "ended" : (ed.num <= 3 ? "hot" : "") };
     }
     return { label: t("상시", "ALWAYS"), cls: "permanent" };
   }
@@ -1372,13 +1394,13 @@
       }
     ],
     upcoming: [
-      { id: "u_next", soon: true, tagText: bi("1/8 12:00 [추정]", "Jan 8 12:00 [est.]"), chip: bi("[미공개]", "TBA"), name: bi("다음 픽업 · 신년 업데이트", "Next scouts & New Year update"), spec: bi("4개 픽업 종료 직후 · 1월 스케줄 공지 전", "Right after all four scouts end · before the January schedule"), note: bi("1월 스케줄·신년 캠페인 미게시 [미확인]", "January schedule and New Year campaigns not posted yet [unverified]"),
+      { id: "u_next", soon: true, start: kst("2027-01-08T12:00:00+09:00"), tagText: bi("1/8 12:00 [추정]", "Jan 8 12:00 [est.]"), chip: bi("[미공개]", "TBA"), name: bi("다음 픽업 · 신년 업데이트", "Next scouts & New Year update"), spec: bi("4개 픽업 종료 직후 · 1월 스케줄 공지 전", "Right after all four scouts end · before the January schedule"), note: bi("1월 스케줄·신년 캠페인 미게시 [미확인]", "January schedule and New Year campaigns not posted yet [unverified]"),
         paras: [ bi("모든 현재 픽업(프리미엄·4.5th 서포트·에스푸아르 시티·픽업 서포트)이 1/8 11:59에 동시에 종료. 다음 업데이트는 보통 금요일 12:00에 열리므로 1/8 12:00이 유력 [추정].", "Every current scout (Premium, 4.5th support, Espoir City, pickup support) ends Jan 8 11:59 together. Updates usually open Fridays at 12:00, so Jan 8 12:00 is likely [est.]."), bi("1월 스케줄 공지가 12/30 기준 아직 게시되지 않아 다음 픽업 대상과 신년 캠페인은 확인할 수 없음 [미확인].", "The January schedule notice was not posted as of Dec 30, so the next lineup and New Year campaigns are unconfirmed [unverified].") ] },
-      { id: "u_stepup", tagText: bi("~1/29 11:59", "to Jan 29 11:59"), chip: bi("스텝 업", "Step-up"), name: bi("SSR 셀렉트 스텝 업 뽑기", "SSR Select Step-Up Scout"), spec: bi("계정당 2회 한정 · 4.5th Anniversary", "Up to twice per account · 4.5th Anniversary"), note: bi("12/13 점검 후 시작", "Opened Dec 13 after maintenance"),
+      { id: "u_stepup", start: kst("2026-12-13T00:00:00+09:00"), end: kst("2027-01-29T11:59:00+09:00"), tagText: bi("~1/29 11:59", "to Jan 29 11:59"), chip: bi("스텝 업", "Step-up"), name: bi("SSR 셀렉트 스텝 업 뽑기", "SSR Select Step-Up Scout"), spec: bi("계정당 2회 한정 · 4.5th Anniversary", "Up to twice per account · 4.5th Anniversary"), note: bi("12/13 점검 후 시작", "Opened Dec 13 after maintenance"),
         paras: [ bi("4.5th Anniversary 기간 한정 SSR 셀렉트 스텝 업 뽑기. 계정당 2회까지 구매할 수 있고 1/29 11:59까지 진행.", "A 4.5th Anniversary SSR Select Step-Up Scout, up to two per account through Jan 29 11:59.") ] },
-      { id: "u_factor", tagText: bi("1/8 12:00 시작", "Opens Jan 8 12:00"), chip: bi("인자", "Factor"), name: bi("인자 연구 보상 수령 · 인자 강화", "Factor Research rewards & enhancement"), spec: bi("아그네스 타키온의 인자 연구 · 1/8 12:00 ~ 1/11 11:59", "Agnes Tachyon's Factor Research · Jan 8 12:00 – Jan 11 11:59"), note: bi("인자 연구 리포트로 전당 입성·계승 우마무스메 인자 ★ 강화", "Raise factor stars of Hall of Fame and legacy trainees with Factor Research Reports"),
+      { id: "u_factor", start: kst("2027-01-08T12:00:00+09:00"), end: kst("2027-01-11T11:59:00+09:00"), tagText: bi("1/8 12:00 시작", "Opens Jan 8 12:00"), chip: bi("인자", "Factor"), name: bi("인자 연구 보상 수령 · 인자 강화", "Factor Research rewards & enhancement"), spec: bi("아그네스 타키온의 인자 연구 · 1/8 12:00 ~ 1/11 11:59", "Agnes Tachyon's Factor Research · Jan 8 12:00 – Jan 11 11:59"), note: bi("인자 연구 리포트로 전당 입성·계승 우마무스메 인자 ★ 강화", "Raise factor stars of Hall of Fame and legacy trainees with Factor Research Reports"),
         paras: [ bi("이벤트 본편은 1/8 11:59에 끝나고 1/8 12:00 ~ 1/11 11:59에 보상 수령과 인자 강화가 열립니다.", "The event itself ends Jan 8 11:59; reward collection and factor enhancement open Jan 8 12:00 – Jan 11 11:59."), bi("인자 연구 리포트는 인자 강화 기간이 종료되기 전까지 사용해야 함.", "Use Factor Research Reports before the enhancement period ends.") ] },
-      { id: "u_cm", tagText: bi("1/8 12:00 리그 선택", "League pick Jan 8 12:00"), chip: bi("교토 2000m", "Kyoto 2000m"), name: bi("챔피언스 미팅 CLASSIC", "Champions Meeting CLASSIC"), spec: bi("1/11 12:00 ~ 1/17 11:59 · 교토 잔디 2000m (중거리) · 시계(우) 내", "Jan 11 12:00 – Jan 17 11:59 · Kyoto turf 2000m (medium) · right, inner"), note: bi("상세 일정은 03 레이스 탭", "Full schedule in the Races tab"),
+      { id: "u_cm", start: kst("2027-01-11T12:00:00+09:00"), end: kst("2027-01-17T11:59:59+09:00"), tagText: bi("1/8 12:00 리그 선택", "League pick Jan 8 12:00"), chip: bi("교토 2000m", "Kyoto 2000m"), name: bi("챔피언스 미팅 CLASSIC", "Champions Meeting CLASSIC"), spec: bi("1/11 12:00 ~ 1/17 11:59 · 교토 잔디 2000m (중거리) · 시계(우) 내", "Jan 11 12:00 – Jan 17 11:59 · Kyoto turf 2000m (medium) · right, inner"), note: bi("상세 일정은 03 레이스 탭", "Full schedule in the Races tab"),
         paras: [ bi("1월 챔피언스 미팅. 교토 잔디 2000m(중거리, 가을, 맑음, 양호, 낮)에서 열리며 라운드1은 1/11 12:00에 시작합니다.", "January's Champions Meeting on Kyoto turf 2000m (medium, autumn, sunny, firm, day); Round 1 starts Jan 11 12:00."), bi("리그 선택은 1/8 12:00 ~ 1/15 11:59, 상세 일정은 03 레이스 탭의 카드와 모달 참고.", "League selection runs Jan 8 12:00 – Jan 15 11:59; see the card and modal in the Races tab.") ] }
     ],
     events: [
@@ -1823,15 +1845,15 @@
       }
     ],
     upcoming: [
-      { id: "ju_1", tagText: bi("1/1 12:00", "Jan 1 12:00"), chip: bi("신년 가챠", "New Year"), name: bi("2027 신년 ★3/SSR 확정 가챠 · 미년 가챠", "2027 New Year ★3/SSR guaranteed gachas"), spec: bi("출시 시기별 4종 · 유료 쥬얼 1,500 각 1회 · 미년 가챠 ★3/SSR", "Four release-period sets at 1,500 paid jewels · Year of the Goat ★3/SSR sets"), note: bi("2/28 11:59까지 · 미년 가챠는 1/29 11:59까지", "To Feb 28 11:59 · goat gachas to Jan 29 11:59"),
+      { id: "ju_1", start: kst("2027-01-01T12:00:00+09:00"), end: kst("2027-02-28T11:59:59+09:00"), tagText: bi("1/1 12:00", "Jan 1 12:00"), chip: bi("신년 가챠", "New Year"), name: bi("2027 신년 ★3/SSR 확정 가챠 · 미년 가챠", "2027 New Year ★3/SSR guaranteed gachas"), spec: bi("출시 시기별 4종 · 유료 쥬얼 1,500 각 1회 · 미년 가챠 ★3/SSR", "Four release-period sets at 1,500 paid jewels · Year of the Goat ★3/SSR sets"), note: bi("2/28 11:59까지 · 미년 가챠는 1/29 11:59까지", "To Feb 28 11:59 · goat gachas to Jan 29 11:59"),
         paras: [ bi("2027 신년 ★3/SSR 확정 가챠는 출시 시기별 4종(2026년 상반기·하반기)이며 각 유료 쥬얼 1,500개·인당 1회. ★3/SSR 확정 미년(양띠) 가챠는 ★3용·SSR용 각 1회.", "Four release-period 2027 New Year gachas (first and second half of 2026), 1,500 paid jewels each and once per person. The Year of the Goat gachas are one ★3 set and one SSR set."), bi("신년 가챠 판매 기간은 1/1 12:00 ~ 2/28 11:59, 미년 가챠는 1/1 12:00 ~ 1/29 11:59.", "New Year gachas run Jan 1 12:00 – Feb 28 11:59; the goat gachas run Jan 1 12:00 – Jan 29 11:59.") ] },
-      { id: "ju_2", tagText: bi("1/1 12:00", "Jan 1 12:00"), chip: bi("리바이벌", "Revival"), name: bi("리바이벌 가챠: 스틸 인 러브 · 아몬드 아이", "Revival Gacha: Still in Love · Almond Eye"), spec: bi("★3 육성 우마무스메 2명 리바이벌", "Two ★3 trainee revivals"), note: bi("종료 시각 미공지 [미확인]", "End time unannounced [unverified]"),
+      { id: "ju_2", start: kst("2027-01-01T12:00:00+09:00"), tagText: bi("1/1 12:00", "Jan 1 12:00"), chip: bi("리바이벌", "Revival"), name: bi("리바이벌 가챠: 스틸 인 러브 · 아몬드 아이", "Revival Gacha: Still in Love · Almond Eye"), spec: bi("★3 육성 우마무스메 2명 리바이벌", "Two ★3 trainee revivals"), note: bi("종료 시각 미공지 [미확인]", "End time unannounced [unverified]"),
         paras: [ bi("스틸 인 러브와 아몬드 아이가 다시 등장하는 리바이벌 가챠. 1/1 12:00 시작, 종료 시각은 공식 공지 전 [미확인].", "Still in Love and Almond Eye return in a revival gacha from Jan 1 12:00; the end time is unannounced [unverified].") ] },
-      { id: "ju_3", tagText: bi("1/4 12:00", "Jan 4 12:00"), chip: bi("트윙클", "Twinkle"), name: bi("트윙클 컬렉션 라인업 업데이트", "Twinkle Collection lineup update"), spec: bi("매달 테마 8명 ★3 육성 우마무스메 · 타입별 SSR 확정 가챠", "Eight themed ★3 trainees monthly · type SSR guaranteed gacha"), note: bi("정기 라인업 갱신", "Regular lineup refresh"),
+      { id: "ju_3", start: kst("2027-01-04T12:00:00+09:00"), tagText: bi("1/4 12:00", "Jan 4 12:00"), chip: bi("트윙클", "Twinkle"), name: bi("트윙클 컬렉션 라인업 업데이트", "Twinkle Collection lineup update"), spec: bi("매달 테마 8명 ★3 육성 우마무스메 · 타입별 SSR 확정 가챠", "Eight themed ★3 trainees monthly · type SSR guaranteed gacha"), note: bi("정기 라인업 갱신", "Regular lineup refresh"),
         paras: [ bi("트윙클 컬렉션 프리티 더비 가챠 라인업이 1/4 12:00에 갱신된다. 일부 우마무스메에 진화 스킬이 추가되고 타입별 SSR 확정 가챠도 업데이트.", "The Twinkle Collection Pretty Derby Gacha lineup updates Jan 4 12:00, with evolution skills for some trainees and a type SSR guaranteed gacha update.") ] },
-      { id: "ju_4", tagText: bi("1/7 12:00 ~ 1/12 11:59", "Jan 7 12:00 – Jan 12 11:59"), chip: bi("무료 1회", "Free 1-pull"), name: bi("매일 가챠 1회 무료 캠페인", "Daily free single scout"), spec: bi("대상 픽업 프리티 더비 가챠의 [1번 뽑기!]를 매일 1회 무료", "One free [Draw Once!] on the featured Pretty Derby Gacha each day"), note: bi("하루 1회 · 기간 한정", "Once a day · limited period"),
+      { id: "ju_4", start: kst("2027-01-07T12:00:00+09:00"), end: kst("2027-01-12T11:59:59+09:00"), tagText: bi("1/7 12:00 ~ 1/12 11:59", "Jan 7 12:00 – Jan 12 11:59"), chip: bi("무료 1회", "Free 1-pull"), name: bi("매일 가챠 1회 무료 캠페인", "Daily free single scout"), spec: bi("대상 픽업 프리티 더비 가챠의 [1번 뽑기!]를 매일 1회 무료", "One free [Draw Once!] on the featured Pretty Derby Gacha each day"), note: bi("하루 1회 · 기간 한정", "Once a day · limited period"),
         paras: [ bi("캠페인 기간 동안 대상 픽업 프리티 더비 가챠의 [1번 뽑기!]를 매일 1회 무료로 뽑을 수 있다.", "Draw the featured Pickup Pretty Derby Gacha once a day for free during the campaign.") ] },
-      { id: "ju_5", tagText: bi("1/12 12:00", "Jan 12 12:00"), chip: bi("제2탄", "Part 2"), name: bi("연말연시 캠페인 제2탄", "Year-End & New Year Campaign Part 2"), spec: bi("친애도 획득량 UP 등", "Bond gain up and more"), note: bi("상세 추후 공지 [미확인]", "Details to be announced [unverified]"),
+      { id: "ju_5", start: kst("2027-01-12T12:00:00+09:00"), tagText: bi("1/12 12:00", "Jan 12 12:00"), chip: bi("제2탄", "Part 2"), name: bi("연말연시 캠페인 제2탄", "Year-End & New Year Campaign Part 2"), spec: bi("친애도 획득량 UP 등", "Bond gain up and more"), note: bi("상세 추후 공지 [미확인]", "Details to be announced [unverified]"),
         paras: [ bi("연말연시 캠페인 제2탄이 1/12 12:00 시작. 친애도 획득량 UP 캠페인 등이 포함되며 상세는 추후 공지.", "Part 2 starts Jan 12 12:00 and includes an increased bond gain campaign; details to follow.") ] }
     ],
     events: [
@@ -1995,6 +2017,7 @@
     secLinks: "Official · community · wiki", secLinksMeta: "Opens in a new tab",
     srvAria: "Server selection", srvKr: "KR", srvGl: "Global", srvJp: "JP",
     noticeBtn: "Basis & sources →",
+    verNoticeBtn: "Notice · Sources ↗",
     ipNote: "Unofficial fan page, not affiliated with or endorsed by Cygames, Inc. or Kakao Games Corp. © Cygames, Inc. / Kakao Games Corp. All rights reserved. Umamusume: Pretty Derby is a trademark of Cygames, Inc.",
     hubLink: "← Main Hub",
     sideAria: "Quick info", sideDdayTitle: "Upcoming deadlines", sideDdayAll: "View all",
@@ -2025,6 +2048,7 @@
     secLinks: "공식 · 커뮤니티 · 위키", secLinksMeta: "새 창으로 열기",
     srvAria: "서버 선택", srvKr: "한섭", srvGl: "글로벌", srvJp: "일섭",
     noticeBtn: "기준 · 출처 안내 →",
+    verNoticeBtn: "공지·출처 ↗",
     ipNote: "비공식 팬 페이지이며 Cygames, Inc. 및 Kakao Games Corp.와 제휴·후원 관계가 없습니다. © Cygames, Inc. / Kakao Games Corp. All rights reserved. Umamusume: Pretty Derby는 Cygames, Inc.의 상표입니다.",
     hubLink: "← 종합 허브",
     sideAria: "빠른 정보", sideDdayTitle: "다가오는 마감", sideDdayAll: "전체보기",
@@ -2059,8 +2083,9 @@
     return tag;
   }
   function ddayShort(ms, startMode) {
-    var x = ddayInfo(ms, startMode);
-    return x.num ? "D-" + x.num : t("종료", "END");
+    if (ms - NOW <= 0) return t("종료", "END");
+    var n = kstDayDiff(ms);
+    return n > 0 ? "D-" + n : "D-DAY";
   }
   function imgForBanner(c) {
     if (server === "kr") {
@@ -2085,7 +2110,7 @@
     var hs = document.getElementById("heroSub"); if (hs) hs.textContent = L(d.sub);
     var nb = document.getElementById("nbText"); if (nb) nb.textContent = L(d.nbText);
     var vl = document.getElementById("verLine");
-    if (vl) vl.textContent = t("v1.1.0 · 2026-12-30 10:00 KST 기준 · 한섭·글로벌·일섭", "v1.1.0 · As of Dec 30, 2026 10:00 UTC+9 · KR · Global · JP");
+    if (vl) vl.textContent = t("v1.1.0 · 2027-01-02 KST 기준 · 한섭·글로벌·일섭", "v1.1.0 · As of Jan 2, 2027 UTC+9 · KR · Global · JP");
   }
   function renderNextHero() {
     var box = document.getElementById("nextHero");
@@ -2151,10 +2176,19 @@
     var rl = document.getElementById("rateupLine");
     if (rl) { rl.innerHTML = '<b>' + esc(t("픽업 확률", "Featured rates")) + '</b> · ' + sentHTML(L(d.rateupLine)); decorate(rl); }
   }
+  function upcomingLive(c) { return !!(c.start && NOW >= c.start && (!c.end || NOW < c.end)); }
+  function upcomingMetaText(d) {
+    var list = (d.upcoming || []).filter(function (c) { return c.start && (!c.end || c.end > NOW); });
+    var ends = (d.upcoming || []).filter(function (c) { return c.end; }).map(function (c) { return c.end; });
+    if (!list.length || !ends.length) return L(d.upcomingMeta);
+    var minS = Math.min.apply(null, list.map(function (c) { return c.start; }));
+    var maxE = Math.max.apply(null, ends);
+    return kstDate(minS, false, true) + " → " + kstDate(maxE, false, true);
+  }
   function upcomingCard(c, i) {
     return '<button class="up-card' + (c.soon ? " soon" : "") + '" type="button" data-info="up-' + c.id + '">' +
       '<span class="up-ord">0' + (i + 1) + '</span>' +
-      '<span class="up-main"><span class="up-name">' + esc(L(c.name)) + (c.chip ? '<span class="chip gold">' + esc(L(c.chip)) + '</span>' : '') + '</span>' +
+      '<span class="up-main"><span class="up-name">' + esc(L(c.name)) + (upcomingLive(c) ? '<span class="chip green">' + esc(t("진행 중", "LIVE")) + '</span>' : '') + (c.chip ? '<span class="chip gold">' + esc(L(c.chip)) + '</span>' : '') + '</span>' +
       '<span class="up-sub">' + esc(L(c.spec) + " · " + L(c.tagText) + " · " + L(c.note)) + '</span></span>' +
       '<span class="up-arrow">→</span></button>';
   }
@@ -2162,6 +2196,8 @@
     var d = D();
     var box = document.getElementById("upcomingList");
     if (box) { box.innerHTML = d.upcoming.map(upcomingCard).join(""); decorate(box); }
+    var meta = document.querySelector('[data-i18n="secUpcomingMeta"]');
+    if (meta) meta.textContent = upcomingMetaText(d);
   }
   function renderRulesBox() {
     var d = D();
@@ -2488,7 +2524,7 @@
         '<p>' + sentHTML(L(NOTICE_SRC[server] || NOTICE_SRC.kr)) + '</p>' +
         '<div class="m-links"><a class="m-link primary" href="https://cafe.daum.net/umamusume-kor/Z4os" target="_blank" rel="noopener">' + t("공식 카페 공지 ↗", "Official cafe notices ↗") + '</a><a class="m-link" href="https://umamusume.com/news/" target="_blank" rel="noopener">Global news ↗</a><a class="m-link" href="https://umamusume.jp/news/" target="_blank" rel="noopener">JP news ↗</a></div></div>' +
       '<div class="modal-sec"><div class="modal-sec-title">' + esc(t("앱 안내", "About this app")) + '</div>' +
-        '<p>' + sentHTML(t("오프라인에서도 열리는 페이지예요. 체크·입력 값은 이 브라우저의 저장 공간(localStorage)에만 남고 게임 계정과 연동되지 않아요.", "This page also works offline. Checks and inputs stay only in this browser's localStorage and are not linked to the game.")) + '</p>' +
+        '<p>' + sentHTML(t("오프라인에서도 열리는 페이지예요. 체크·입력 값은 이 브라우저의 저장 공간(localStorage)에만 남고 게임 계정과 연동되지 않음.", "This page also works offline. Checks and inputs stay only in this browser's localStorage and do not sync with the game.")) + '</p>' +
         '<p>' + sentHTML(t("상단 서버 토글로 한섭·글로벌·일섭을 바꿔 볼 수 있음.", "Use the server toggle above to switch KR, Global and JP.")) + '</p></div>';
     decorate(body);
     var ns = document.getElementById("noticeSub");
@@ -2629,6 +2665,8 @@
   // ---------------- Theme (Classic light | Tracen Night Turf dark) ----------------
   var THEME_KEY = "um_theme";
   function readTheme() {
+    try { var q = (location.search.match(/[?&]theme=(dark|classic)/) || [])[1]; if (q) return q === "dark" ? "sig" : "classic"; } catch (e) {}
+    try { var sh = localStorage.getItem("gh_theme"); if (sh === "dark") return "sig"; if (sh === "classic") return "classic"; } catch (e) {}
     try { return localStorage.getItem(THEME_KEY) === "sig" ? "sig" : "classic"; } catch (e) { return "classic"; }
   }
   var theme = readTheme();
@@ -2650,7 +2688,7 @@
       var lbl = btn.querySelector(".th-lbl");
       if (lbl) lbl.textContent = lang === "en" ? (target === "sig" ? "Dark" : "Light") : (target === "sig" ? "다크" : "라이트");
     }
-    if (persist) setVal(THEME_KEY, theme);
+    if (persist) { setVal(THEME_KEY, theme); setVal("gh_theme", theme === "sig" ? "dark" : "classic"); }
   }
 
   // ---------------- v1.1.0 PC sidebar widgets (server-aware) ----------------
@@ -2664,10 +2702,10 @@
       .slice(0, 4);
     el.innerHTML = rows.map(function (r) {
       var dd = ddayInfo(r.at, false);
-      var cls = "sb-dday-row" + (dd.num ? (dd.num <= 3 ? " hot" : "") : " ended");
+      var cls = "sb-dday-row" + (dd.ended ? " ended" : (dd.num <= 3 ? " hot" : ""));
       return '<button class="' + cls + '" type="button" data-goto-tab="' + r.tab + '">' +
         '<span class="sb-dd-main"><span class="sb-dd-t">' + esc(r.title) + '</span><span class="sb-dd-s">' + esc(kstDate(r.at, false, true) + (lang === "en" ? " UTC+9" : "")) + '</span></span>' +
-        '<span class="sb-dd-badge"><b>' + esc(dd.num ? ("D-" + dd.num) : t("종료", "END")) + '</b><small>' + esc(dd.num ? t("남음", "LEFT") : t("끝", "DONE")) + '</small></span>' +
+        '<span class="sb-dd-badge"><b>' + esc(dd.ended ? t("종료", "END") : (dd.num ? ("D-" + dd.num) : "D-DAY")) + '</b><small>' + esc(dd.ended ? t("끝", "DONE") : t("남음", "LEFT")) + '</small></span>' +
         '</button>';
     }).join("") + '<p class="sb-foot-note">' + esc(t("탭하면 해당 탭으로 이동", "Tap to open the matching tab")) + '</p>';
   }
@@ -2785,7 +2823,7 @@
     applyTzNote();
     applyTheme(theme, false);
     renderAll();
-    if (persist) setVal(LANG_KEY, lang);
+    if (persist) { setVal(LANG_KEY, lang); setVal("gh_lang", lang); }
     requestAnimationFrame(function () { decorate(document.querySelector(".app")); });
   }
 

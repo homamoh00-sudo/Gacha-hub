@@ -26,8 +26,15 @@
         }
       } catch (_) {}
       try {
-        document.documentElement.setAttribute("data-theme", localStorage.getItem("zzz_theme") === "sig" ? "sig" : "classic");
+        var __ghq = (location.search.match(/[?&]theme=(dark|classic)/) || [])[1];
+        if (!__ghq) { try { __ghq = localStorage.getItem("gh_theme"); } catch (e) {} }
+        document.documentElement.setAttribute("data-theme", (__ghq || (localStorage.getItem("zzz_theme") === "sig" ? "dark" : "classic")) === "dark" ? "sig" : "classic");
       } catch (_) { document.documentElement.setAttribute("data-theme", "classic"); }
+      try {
+        var __ghl = (location.search.match(/[?&]lang=(en|ko)/) || [])[1];
+        if (!__ghl) { try { __ghl = localStorage.getItem("gh_lang"); } catch (e) {} }
+        if (__ghl === "en") document.documentElement.lang = "en";
+      } catch (_) {}
     })();
   </script>
   <style>
@@ -145,7 +152,8 @@
     .dd-chip b { font-family: var(--font-cond); font-size: 13.5px; color: var(--ink); letter-spacing: .03em; }
     .dd-chip.hot { background: var(--solid); border-color: var(--ink-border); color: var(--solid-ink); }
     .dd-chip.hot b { color: var(--lime); }
-    .dd-chip.ended { opacity: .5; }
+    .dd-chip.ended { opacity: 1; border-style: dashed; }
+    .dd-chip.ended b { color: var(--muted); }
 
     /* ---------- Tabs ---------- */
     .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 2px solid var(--tabbar-line); margin: 11px 0 12px; position: sticky; top: 0; z-index: 40; background: var(--tabbar-bg); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: var(--tabbar-shadow); }
@@ -481,7 +489,7 @@
     .timeline { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 2px 12px; box-shadow: var(--shadow); }
     .tl-row { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); align-items: start; }
     .tl-row:first-child { border-top: 0; }
-    .tl-row.past { opacity: .5; }
+    .tl-row.past { opacity: .82; }
     .tl-date { font-family: var(--font-cond); font-weight: 800; font-size: 16px; color: var(--ink); line-height: 1.1; letter-spacing: .01em; }
     .tl-time { display: block; font-family: var(--font-cond); font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: .02em; margin-top: 2px; }
     .tl-title { font-size: 13px; font-weight: 700; line-height: 1.35; color: var(--ink); }
@@ -655,6 +663,8 @@
       justify-content: center;
       gap: 3px;
       height: 44px;
+      min-width: 44px;
+      flex: 0 0 auto;
       padding: 0 10px;
       border-radius: 999px;
       border: 1px solid var(--ink-border);
@@ -727,7 +737,7 @@
     .sb-dday-row.hot .sb-dd-badge { background: var(--danger); }
     .sb-dday-row.hot .sb-dd-badge b { color: var(--danger-ink); }
     .sb-dday-row.hot .sb-dd-badge small { color: var(--danger-ink); }
-    .sb-dday-row.ended { opacity: .6; }
+    .sb-dday-row.ended { opacity: .8; }
     .sb-foot-note { margin: 6px 1px 0; font-size: 10.5px; color: var(--muted); line-height: 1.4; font-weight: 600; }
 
     /* Codes widget */
@@ -957,7 +967,7 @@
       <div class="s-head"><h3 data-i18n="secShiyuNext">시유 방어전 3기</h3><span class="s-head-meta" data-i18n="secShiyuNextMeta">1/8 05:00부터 · 버프만 공식</span></div>
       <div class="plain-card" id="shiyuPhase3"></div>
 
-      <div class="s-head"><h3 data-i18n="secDeadly">위험한 강습전</h3><span class="s-head-meta" data-i18n="secDeadlyMeta">Deadly Assault · 2기</span></div>
+      <div class="s-head"><h3 data-i18n="secDeadly">위험한 강습전</h3><span class="s-head-meta" data-i18n="secDeadlyMeta">Deadly Assault · 2기(종료) · 3기 진행 중</span></div>
       <div class="cycle-head" id="deadlyCycle"></div>
       <div class="da-buffs" id="deadlyBuffs"></div>
       <div class="room-grid" id="deadlyRooms"></div>
@@ -1072,7 +1082,7 @@
         <span class="footer-src" data-i18n="footerSrc">출처: 공식 3.4 업데이트 공지 · 12/30 공식 공지 · 공식 뉴스 · HoYoLAB · zenlesscodes · gacha.gg · gachafeed</span>
         <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.3.0 · 공지·출처 ↗</button>
       </div>
-      <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2026-12-30 · 글로벌(Asia) · UTC+9 기준</div>
+      <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2027-01-02 · 글로벌(Asia) · UTC+9 기준</div>
       <div class="footer-ip" data-i18n="footerIp">비공식 팬 페이지 · Zenless Zone Zero © HOYOVERSE / COGNOSPHERE (제휴 · 후원 관계 없음)</div>
     </footer>
   </div>
@@ -1099,9 +1109,9 @@
           <div class="nmodal-sec-title" data-i18n="nmSecNotice">최신 공지 요약</div>
           <div class="nmodal-list">
             <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow1K">신규</span><span class="nmodal-v" data-i18n="nmRow1V">12/30 공식 공지 3건 — 3.4 버전 기간 한정 채널(하반기) · 「찰칵! 핫이슈를 찾아서!」 · 「서프라이즈 배송 중」 반영</span></div>
-            <div class="nmodal-row"><span class="nmodal-k">D-2</span><span class="nmodal-v" data-i18n="nmRow2V">1/1 13:00 카프카 · 앨리스 변조 · 공개 오디션 체험 스테이지 오픈</span></div>
-            <div class="nmodal-row"><span class="nmodal-k">D-13</span><span class="nmodal-v" data-i18n="nmRow3V">1/12 15:59 로빈 · 태양을 가져온 자 · 앨리스 변조 종료</span></div>
-            <div class="nmodal-row"><span class="nmodal-k">D-14</span><span class="nmodal-v" data-i18n="nmRow4V">1/13 07:00 3.4 종료 · 3.5 「우리들의 시대에」 전환 (3.4 공식 종료 기준 · 3.5 상세 공지 미게시 · 해외 방송 요약 기준 세실리아·비비안 / 휴기·레미엘 [미확인])</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-dd="2027-01-01T13:00:00+09:00">D-2</span><span class="nmodal-v" data-i18n="nmRow2V">1/1 13:00 카프카 · 앨리스 변조 · 공개 오디션 체험 스테이지 오픈</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-dd="2027-01-12T15:59:00+09:00">D-13</span><span class="nmodal-v" data-i18n="nmRow3V">1/12 15:59 로빈 · 태양을 가져온 자 · 앨리스 변조 종료</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-dd="2027-01-13T07:00:00+09:00">D-14</span><span class="nmodal-v" data-i18n="nmRow4V">1/13 07:00 3.4 종료 · 3.5 「우리들의 시대에」 전환 (3.4 공식 종료 기준 · 3.5 상세 공지 미게시 · 해외 방송 요약 기준 세실리아·비비안 / 휴기·레미엘 [미확인])</span></div>
             <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow5K">코드</span><span class="nmodal-v" data-i18n="nmRow5V">3.5 방송 리딤코드 WITHCECILIA 공개 — 폴리크롬×300 등 · ~1/2 00:59 KST 마감 (선착순 한정 수량)</span></div>
           </div>
           <div class="cmodal-links">
@@ -1174,6 +1184,8 @@
       var VIEW_KEY = "zzz_view";
 
       function readLang() {
+        try { var q = (location.search.match(/[?&]lang=(en|ko)/) || [])[1]; if (q) return q; } catch (e) {}
+        try { var sh = localStorage.getItem("gh_lang"); if (sh === "en" || sh === "ko") return sh; } catch (e) {}
         try { var s = localStorage.getItem(LANG_KEY); if (s === "en" || s === "ko") return s; } catch (e) {}
         try { if (String(navigator.language || "").toLowerCase().indexOf("en") === 0) return "en"; } catch (e) {}
         return "ko";
@@ -1490,7 +1502,7 @@
         secShiyuNext: "Shiyu Defense Phase 3",
         secShiyuNextMeta: "From Jan 8 05:00 · buffs official only",
         secDeadly: "Deadly Assault",
-        secDeadlyMeta: "Deadly Assault · Phase 2",
+        secDeadlyMeta: "Deadly Assault · Phase 2 (ended) · Phase 3 live",
         secHollow: "Hollow Zero · Enigma of the Labyrinth",
         secHollowMeta: "3.4 season",
         secFilter: "Attribute & specialty quick guide",
@@ -1527,7 +1539,7 @@
         sideChkAria: "Toggle checklist: ",
         footerSrc: "Sources: official 3.4 update notice · Dec 30 official notices · official news · HoYoLAB · zenlesscodes · gacha.gg · gachafeed",
         footerVerBtn: "v1.3.0 · Notice & sources ↗",
-        footerMeta: "Last updated: 2026-12-30 · Global (Asia) · UTC+9 basis",
+        footerMeta: "Last updated: 2027-01-02 · Global (Asia) · UTC+9 basis",
         footerIp: "Unofficial fan page · Zenless Zone Zero © HOYOVERSE / COGNOSPHERE (no affiliation or endorsement)",
         closeBtn: "Close",
         lbAria: "View image larger",
@@ -1582,6 +1594,81 @@
           var val = (lang === "en" && Object.prototype.hasOwnProperty.call(I18N_EN, key)) ? I18N_EN[key] : el.dataset.i18nKoAria;
           el.setAttribute("aria-label", val);
         });
+        applyNmodalDd();
+        renderDynamicCodeTexts();
+      }
+      // 공지·출처 모달 D-xx 칩 동적 계산 (지난 항목은 "지남")
+      function applyNmodalDd() {
+        document.querySelectorAll(".nmodal-k[data-dd]").forEach(function (el) {
+          var dd = ddOf(null, el.getAttribute("data-dd"), false);
+          el.textContent = dd.kind === "ended" ? t("지남", "Passed") : dd.label;
+        });
+      }
+      // ---- dynamic redeem code texts: expired codes drop out of every count automatically ----
+      function codeAlive(c) { return !(c.end && ddOf(null, c.end, false).kind === "ended"); }
+      function activeCodesNow() { return CODE_ACTIVE.filter(codeAlive); }
+      function hotBcast() { for (var i = 0; i < CODE_ACTIVE.length; i++) { if (CODE_ACTIVE[i].isHot && CODE_ACTIVE[i].end) return CODE_ACTIVE[i]; } return null; }
+      function hotWhen(c) {
+        if (lang === "en") return browserIsUtc9() ? (enPointShort(c.end) + " UTC+9") : (locSeg(c.end, false) + (localTzAbbr() ? " " + localTzAbbr() : ""));
+        return koPointShort(c.end);
+      }
+      function bcastLabel(c) {
+        var ended = !codeAlive(c);
+        if (lang === "en") return ended ? ("3.5 stream code " + c.code + " ended (" + hotWhen(c) + ")") : ("3.5 stream code " + c.code + " live · ends " + hotWhen(c));
+        return "3.5 방송 코드 " + c.code + (ended ? " 만료 (" + hotWhen(c) + " KST)" : " 공개 (~" + hotWhen(c) + " KST)");
+      }
+      function renderDynamicCodeTexts() {
+        var n = activeCodesNow().length;
+        var hot = hotBcast();
+        var hotAlive = !!(hot && codeAlive(hot));
+        var bn = document.querySelector("#noticeBanner .notice-txt");
+        if (bn) {
+          bn.textContent = hot
+            ? (lang === "en" ? (bcastLabel(hot) + " · " + n + " active codes") : (bcastLabel(hot) + " · 활성 리딤코드 " + n + "종"))
+            : (lang === "en" ? (n + " active codes") : ("활성 리딤코드 " + n + "종"));
+        }
+        var secMeta = document.querySelector('[data-i18n="secCodesMeta"]');
+        if (secMeta) secMeta.textContent = lang === "en" ? (n + " active now") : ("활성 " + n + "종");
+        var cz = document.getElementById("codeZero");
+        if (cz) cz.textContent = lang === "en" ? (n + " active") : ("활성 " + n + "종");
+        var pill = document.querySelector('[data-i18n="codePillBcast"]');
+        if (pill && hot) {
+          pill.textContent = bcastLabel(hot);
+          pill.classList.toggle("hot", hotAlive);
+        }
+        var sub = document.querySelector('[data-i18n="sumCodesSub"]');
+        if (sub) sub.textContent = lang === "en" ? (n + " active · tap to view codes") : ("활성 " + n + "종 · 탭해서 코드 보기");
+        var note = document.querySelector('[data-i18n="codeNote"]');
+        if (note) {
+          var others = n - (hotAlive ? 1 : 0);
+          if (lang === "en") {
+            note.textContent = hotAlive
+              ? (n + " redeem codes are active. 3.5 stream code WITHCECILIA ends Jan 2 00:59 KST (Jan 1 23:59 UTC+8) with a limited redemption count. The other " + others + " are reported active by trackers (gachafeed · zenlesscodes · GuildMeta · game.guide) with no expiry listed. AGENTVRELEASE34 moved to the expired list after reaching its usage limit. The actual in-game redemption was not verified (it may fail on accounts or regions that already used them).")
+              : (n + " redeem codes are active. WITHCECILIA, revealed on the Dec 30, 2026 3.5 Special Program, ended at Jan 2 00:59 KST (Jan 1 23:59 UTC+8; limited redemption count). The " + others + " codes with no expiry listed are reported active by trackers (gachafeed · zenlesscodes · GuildMeta · game.guide). AGENTVRELEASE34 moved to the expired list after reaching its usage limit. The actual in-game redemption was not verified (it may fail on accounts or regions that already used them).");
+          } else {
+            note.textContent = hotAlive
+              ? (n + "종의 리딤코드가 활성 상태예요. 2026-12-30 3.5 「우리들의 시대에」 특별 방송에서 공개된 WITHCECILIA는 2027-01-02 00:59 KST(2027-01-01 23:59 UTC+8)까지이며 선착순 한정 수량이라 조기에 소진될 수 있어요. 나머지 " + others + "종은 추적 사이트(gachafeed · zenlesscodes · GuildMeta · game.guide)에서 활성으로 보도된 코드로 만료일이 표기되지 않았어요. AGENTVRELEASE34는 최대 사용 한도 도달·만료로 만료 목록으로 옮겼어요. 실제 게임 내 교환은 검증하지 않았어요(이미 사용한 계정·지역에 따라 실패할 수 있어요).")
+              : (n + "종의 리딤코드가 활성 상태예요. 2026-12-30 3.5 「우리들의 시대에」 특별 방송에서 공개된 WITHCECILIA는 2027-01-02 00:59 KST(2027-01-01 23:59 UTC+8)에 만료됐어요(선착순 한정 수량). 만료일이 표기되지 않은 " + others + "종은 추적 사이트(gachafeed · zenlesscodes · GuildMeta · game.guide)에서 활성으로 보도된 코드예요. AGENTVRELEASE34는 최대 사용 한도 도달·만료로 만료 목록으로 옮겼어요. 실제 게임 내 교환은 검증하지 않았어요(이미 사용한 계정·지역에 따라 실패할 수 있어요).");
+          }
+        }
+        var nm5 = document.querySelector('[data-i18n="nmRow5V"]');
+        if (nm5 && hot) {
+          nm5.textContent = lang === "en"
+            ? (hotAlive ? ("3.5 stream redeem code WITHCECILIA live — 300 Polychrome and more · ends " + hotWhen(hot) + " (limited redemption count)") : ("3.5 stream redeem code WITHCECILIA — ended " + hotWhen(hot) + " · 300 Polychrome and more"))
+            : (hotAlive ? ("3.5 방송 리딤코드 WITHCECILIA 공개 — 폴리크롬×300 등 · ~" + hotWhen(hot) + " 마감 (선착순 한정 수량)") : ("3.5 방송 리딤코드 WITHCECILIA — " + hotWhen(hot) + " 만료 · 폴리크롬×300 등"));
+        }
+      }
+      function chkTitle(it) {
+        if (it.id === "l_codes") { var n = activeCodesNow().length; return lang === "en" ? ("Enter active redeem codes (" + n + ")") : ("활성 리딤코드 입력 (" + n + "종)"); }
+        return L(it.t);
+      }
+      function chkSubText(it) {
+        if (it.id === "l_codes") {
+          var hot = hotBcast(); var alive = !!(hot && codeAlive(hot)); var n = activeCodesNow().length;
+          if (lang === "en") return alive ? "02 Codes tab · 3.5 stream code WITHCECILIA (ends Jan 2 00:59)" : ("02 Codes tab · " + n + " active (WITHCECILIA ended Jan 2 00:59)");
+          return alive ? "02 리딤코드 탭 · 3.5 방송 코드 WITHCECILIA (~1/2 00:59 마감)" : ("02 리딤코드 탭 · " + n + "종 (WITHCECILIA는 1/2 00:59 만료)");
+        }
+        return L(it.sub);
       }
 
       // ============================================================
@@ -2359,7 +2446,7 @@
         {
           key: "limited", label: { ko: "기간 한정", en: "Limited time" },
           items: [
-            { id: "l_da", t: { ko: "위험한 강습전 2기 클리어", en: "Clear Deadly Assault Phase 2" }, sub: { ko: "~1/1 05:00 · 6별까지 폴리크롬", en: "Until Jan 1 05:00 · Polychrome per star (6)" } },
+            { id: "l_da", end: "2027-01-01T05:00:00+09:00", t: { ko: "위험한 강습전 2기 클리어", en: "Clear Deadly Assault Phase 2" }, sub: { ko: "~1/1 05:00 · 6별까지 폴리크롬", en: "Until Jan 1 05:00 · Polychrome per star (6)" } },
             { id: "l_shiyu", t: { ko: "시유 방어전 2기 클리어", en: "Clear Shiyu Defense Phase 2" }, sub: { ko: "~1/8 05:00", en: "Until Jan 8 05:00" } },
             { id: "l_codes", t: { ko: "활성 리딤코드 입력 (9종)", en: "Enter active redeem codes (9)" }, sub: { ko: "02 리딤코드 탭 · 3.5 방송 코드 WITHCECILIA (~1/2 00:59 마감)", en: "02 Codes tab · 3.5 stream code WITHCECILIA (ends Jan 2 00:59)" } },
             { id: "l_robin", t: { ko: "「특별한 손님」 로빈 무료 수령", en: "Claim free Robin (“Special Visitor”)" }, sub: { ko: "~2027-02-24 06:59", en: "Until Feb 24 06:59" } },
@@ -2368,6 +2455,10 @@
           ]
         }
       ];
+      // 기한이 지난 체크 항목은 자동으로 내림 (예: 위험한 강습전 2기 ~1/1 05:00)
+      CHECK_GROUPS.forEach(function (g) {
+        g.items = g.items.filter(function (it) { return !(it.end && new Date(it.end).getTime() < Date.now()); });
+      });
 
       var TIMELINE = [
         { at: "2026-12-23T11:00:00+09:00", kind: "start", title: { ko: "「별빛 여정의 약속」 시작", en: "“Starbound Rendezvous” starts" }, note: { ko: "7일 로그인 폴리크롬 240 (~1/12 04:59)", en: "7-day login: 240 Polychrome (to Jan 12 04:59)" } },
@@ -2638,7 +2729,7 @@
       function renderCodes() {
         var el = document.getElementById("codeList");
         var uel = document.getElementById("codeUnconfList");
-        if (el) el.innerHTML = CODE_ACTIVE.map(function (c) { return codeCardHTML(c, false); }).join("");
+        if (el) el.innerHTML = activeCodesNow().map(function (c) { return codeCardHTML(c, false); }).join("");
         if (uel) uel.innerHTML = CODE_UNCONF.map(function (c) { return codeCardHTML(c, true); }).join("");
         var ex = document.getElementById("expiredList");
         if (ex) ex.innerHTML = CODE_EXPIRED.map(function (c) {
@@ -2651,11 +2742,12 @@
       }
 
       function updateCodeSummary() {
-        var done = CODE_ACTIVE.filter(function (c) { return getFlag("zzz_code_" + c.code); }).length;
+        var alive = activeCodesNow();
+        var done = alive.filter(function (c) { return getFlag("zzz_code_" + c.code); }).length;
         var pill = document.getElementById("codeDonePill");
-        if (pill) pill.textContent = t("입력 완료 ", "Used ") + done + " / " + CODE_ACTIVE.length;
+        if (pill) pill.textContent = t("입력 완료 ", "Used ") + done + " / " + alive.length;
         var sv = document.getElementById("sumCodesVal");
-        if (sv) sv.textContent = String(CODE_ACTIVE.length);
+        if (sv) sv.textContent = String(alive.length);
       }
 
       function toggleCode(code) {
@@ -2742,7 +2834,7 @@
         var dsc = document.getElementById("deadlyScoring");
         if (dsc) dsc.textContent = L(DEADLY.scoring);
         var dn = document.getElementById("deadlyNext");
-        if (dn) dn.innerHTML = "<b>" + esc(t("다음 주기 · 1/1 05:00 시작 (서버 04:00 리셋)", "Next cycle · starts Jan 1 05:00 KST (04:00 server reset)")) + "</b> — " +
+        if (dn) dn.innerHTML = "<b>" + esc(new Date(DEADLY.next.at).getTime() <= Date.now() ? t("3기 진행 중 · 1/1 05:00 시작 (서버 04:00 리셋)", "Phase 3 live · started Jan 1 05:00 KST (04:00 server reset)") : t("다음 주기 · 1/1 05:00 시작 (서버 04:00 리셋)", "Next cycle · starts Jan 1 05:00 KST (04:00 server reset)")) + "</b> — " +
           DEADLY.next.bosses.map(function (b) {
             return esc(L(b.name)) + " (" + b.weak.map(function (a) { return esc(L(ATTR_INDEX[a])); }).join(" · ") + " " + esc(t("약점", "weak")) + ")";
           }).join(" · ") + ". " + esc(L(DEADLY.next.adv));
@@ -2912,7 +3004,7 @@
             var on = getFlag("zzz_chk_" + it.id);
             html += '<button class="chk-item" type="button" data-chk="' + it.id + '" aria-pressed="' + (on ? "true" : "false") + '">' +
               '<span class="chk-box2">' + ICON_CHECK + "</span>" +
-              '<span class="chk-txt"><span class="chk-label">' + esc(L(it.t)) + '</span><span class="chk-sub">' + esc(L(it.sub)) + "</span></span></button>";
+              '<span class="chk-txt"><span class="chk-label">' + esc(chkTitle(it)) + '</span><span class="chk-sub">' + esc(chkSubText(it)) + "</span></span></button>";
           });
           html += "</div></div>";
         });
@@ -3046,6 +3138,8 @@
       // ---------------- Theme (Classic light | New Eridu Neon dark) ----------------
       var THEME_KEY = "zzz_theme";
       function readTheme() {
+        try { var q = (location.search.match(/[?&]theme=(dark|classic)/) || [])[1]; if (q) return q === "dark" ? "sig" : "classic"; } catch (e) {}
+        try { var sh = localStorage.getItem("gh_theme"); if (sh === "dark") return "sig"; if (sh === "classic") return "classic"; } catch (e) {}
         try { return localStorage.getItem(THEME_KEY) === "sig" ? "sig" : "classic"; } catch (e) { return "classic"; }
       }
       var theme = readTheme();
@@ -3067,7 +3161,7 @@
           var lbl = btn.querySelector(".th-lbl");
           if (lbl) lbl.textContent = lang === "en" ? (target === "sig" ? "Dark" : "Light") : (target === "sig" ? "다크" : "라이트");
         }
-        if (persist) setVal(THEME_KEY, theme);
+        if (persist) { setVal(THEME_KEY, theme); setVal("gh_theme", theme === "sig" ? "dark" : "classic"); }
       }
 
       // ---------------- v1.3.0 PC sidebar widgets ----------------
@@ -3075,9 +3169,13 @@
       function renderSideDday() {
         var el = document.getElementById("sideDdayList");
         if (!el) return;
+        var daEnded = ddOf(DEADLY.start, DEADLY.end, false).kind === "ended";
+        var daRow = daEnded
+          ? { t: t("위험한 강습전 3기", "Deadly Assault P3"), s: t("1/1 05:00 시작 · 종료일 미확인", "Started Jan 1 05:00 · end unconfirmed"), dd: { kind: "active", label: t("진행 중", "Live"), days: null } }
+          : { t: t("위험한 강습전 2기", "Deadly Assault P2"), s: koRange(DEADLY.start, DEADLY.end) + (lang === "en" ? " UTC+9" : ""), dd: ddOf(DEADLY.start, DEADLY.end, false) };
         var rows = [
           { t: t("시유 방어전 2기", "Shiyu Defense P2"), s: koRange(SHIYU.start, SHIYU.end) + (lang === "en" ? " UTC+9" : ""), dd: ddOf(SHIYU.start, SHIYU.end, false) },
-          { t: t("위험한 강습전 2기", "Deadly Assault P2"), s: koRange(DEADLY.start, DEADLY.end) + (lang === "en" ? " UTC+9" : ""), dd: ddOf(DEADLY.start, DEADLY.end, false) }
+          daRow
         ];
         el.innerHTML = rows.map(function (r) {
           var ended = r.dd.kind === "ended";
@@ -3087,14 +3185,19 @@
             '<span class="sb-dd-badge"><b>' + esc(ended ? t("종료", "END") : sideDdayLabel(r.dd)) + '</b><small>' + esc(ended ? t("끝", "done") : t("남음", "left")) + '</small></span>' +
             '</button>';
         }).join("") +
-        '<p class="sb-foot-note">' + esc(t("다음: 강습전 3기 1/1 05:00 · 시유 3기 1/8 05:00", "Next: Assault P3 Jan 1 05:00 · Shiyu P3 Jan 8 05:00")) + '</p>';
+        (function () {
+          var nx = [];
+          if (new Date(DEADLY.next.at).getTime() > Date.now()) nx.push(lang === "en" ? ("Assault P3 " + enPointShort(DEADLY.next.at)) : ("강습전 3기 " + koPointShort(DEADLY.next.at)));
+          if (new Date(SHIYU_P3.at).getTime() > Date.now()) nx.push(lang === "en" ? ("Shiyu P3 " + enPointShort(SHIYU_P3.at)) : ("시유 3기 " + koPointShort(SHIYU_P3.at)));
+          return nx.length ? '<p class="sb-foot-note">' + esc((lang === "en" ? "Next: " : "다음: ") + nx.join(" · ")) + '</p>' : '';
+        })();
       }
 
       function renderSideCodes() {
         var list = document.getElementById("sideCouponList");
         if (!list) return;
         var usedCount = 0;
-        var html = CODE_ACTIVE.map(function (c) {
+        var html = activeCodesNow().map(function (c) {
           var isUsed = getFlag("zzz_code_" + c.code);
           if (isUsed) usedCount++;
           var dd = c.end ? ddOf(null, c.end, false) : null;
@@ -3114,7 +3217,7 @@
         }).join("");
         list.innerHTML = html;
         var prog = document.getElementById("sideCodesProg");
-        if (prog) prog.textContent = usedCount + " / " + CODE_ACTIVE.length;
+        if (prog) prog.textContent = usedCount + " / " + activeCodesNow().length;
       }
 
       function renderSideChecks() {
@@ -3128,9 +3231,9 @@
           html += '<div class="sb-chk-group"><div class="sb-chk-ghead"><span>' + esc(L(g.label)) + '</span><span>' + gd + " / " + g.items.length + "</span></div>";
           g.items.forEach(function (it) {
             var on = getFlag("zzz_chk_" + it.id);
-            html += '<button class="sb-chk' + (on ? " done" : "") + '" type="button" data-side-chk="' + esc(it.id) + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + esc(t("체크: ", "Toggle: ") + L(it.t)) + '">' +
+            html += '<button class="sb-chk' + (on ? " done" : "") + '" type="button" data-side-chk="' + esc(it.id) + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + esc(t("체크: ", "Toggle: ") + chkTitle(it)) + '">' +
               '<span class="sb-chk-box" aria-hidden="true">' + (on ? "✓" : "") + '</span>' +
-              '<span class="sb-chk-txt"><span class="sb-chk-label">' + esc(L(it.t)) + '</span><span class="sb-chk-sub">' + esc(L(it.sub)) + '</span></span></button>';
+              '<span class="sb-chk-txt"><span class="sb-chk-label">' + esc(chkTitle(it)) + '</span><span class="sb-chk-sub">' + esc(chkSubText(it)) + '</span></span></button>';
           });
           html += "</div>";
         });
@@ -3187,7 +3290,7 @@
         if (agentModal) decorateQuotes(agentModal);
         var lbBox = document.getElementById("lightbox");
         if (lbBox) decorateQuotes(lbBox);
-        if (persist) setVal(LANG_KEY, lang);
+        if (persist) { setVal(LANG_KEY, lang); setVal("gh_lang", lang); }
       }
 
       // ---- lightbox ----
@@ -3386,23 +3489,35 @@
       } catch (e) {}
     })();
   </script>
-<!-- Web-only: one-click Copy / Copy All for sidebar redeem codes -->
+<!-- Web-only: one-click Copy / Copy All for redeem codes (PC sidebar + mobile code tab) -->
 <script>
 (function () {
   "use strict";
   var listEl = document.getElementById("sideCouponList");
   var allSlot = document.getElementById("sideCodesCopyAllSlot");
+  var codeListEl = document.getElementById("codeList") || document.getElementById("codesWrap");
+
   function isEn() { try { return document.documentElement.lang === "en"; } catch (e) { return false; } }
+  function lbl(ko, en) { return isEn() ? en : ko; }
+
+  function resetText(btn) {
+    if (!btn) return;
+    var kind = btn.getAttribute("data-mc-kind") || "row";
+    btn.textContent = (kind === "all") ? lbl("전체 복사", "Copy All") : lbl("복사", "Copy");
+    var code = btn.getAttribute("data-mc-code") || "";
+    if (kind === "row" && code) btn.setAttribute("aria-label", lbl("코드 복사: ", "Copy code: ") + code);
+    btn.removeAttribute("data-old-txt");
+  }
   function flash(btn, txt) {
     if (!btn) return;
-    if (!btn.getAttribute("data-old-txt")) btn.setAttribute("data-old-txt", btn.textContent);
     btn.textContent = txt;
     clearTimeout(btn.__copyT);
-    btn.__copyT = setTimeout(function () { btn.textContent = btn.getAttribute("data-old-txt") || btn.textContent; }, 1400);
+    btn.__copyT = setTimeout(function () { btn.__copyT = null; resetText(btn); }, 1400);
   }
   function writeClip(text, btn) {
-    var okTxt = isEn() ? "Copied" : "복사됨";
-    var failTxt = isEn() ? "Failed" : "복사 실패";
+    var okTxt = lbl("복사됨", "Copied");
+    var failTxt = lbl("복사 실패", "Failed");
+    if (!text) return;
     function done(ok) { flash(btn, ok ? okTxt : failTxt); }
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -3410,45 +3525,120 @@
       } else { done(false); }
     } catch (e) { done(false); }
   }
+  function makeBtn(kind, code, extraCls) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "sb-copy-btn " + extraCls;
+    b.setAttribute("data-mc-kind", kind);
+    if (code) b.setAttribute("data-mc-code", code);
+    resetText(b);
+    b.addEventListener("click", function (ev) { ev.stopPropagation(); writeClip(code || "", b); });
+    return b;
+  }
+
+  /* ---------- PC sidebar: per-code Copy + Copy All ---------- */
+  function sideCodes() {
+    var out = [];
+    if (!listEl) return out;
+    listEl.querySelectorAll(".sb-code-item").forEach(function (row) {
+      if (row.classList.contains("used")) return;
+      var c = row.querySelector(".sb-code-code");
+      if (c) out.push(c.textContent.trim());
+    });
+    return out;
+  }
   function fillSlots() {
     if (!listEl) return;
     listEl.querySelectorAll(".sb-copy-slot[data-sb-copy]").forEach(function (slot) {
       if (slot.querySelector(".sb-copy-btn")) return;
       var code = slot.getAttribute("data-sb-copy") || "";
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "sb-copy-btn";
-      b.textContent = isEn() ? "Copy" : "복사";
-      b.setAttribute("aria-label", (isEn() ? "Copy code: " : "코드 복사: ") + code);
-      b.addEventListener("click", function (ev) { ev.stopPropagation(); writeClip(code, b); });
-      slot.appendChild(b);
+      slot.appendChild(makeBtn("row", code, "sb-row-copy"));
     });
   }
   function fillAll() {
-    if (!allSlot || !listEl || allSlot.querySelector(".sb-copy-btn")) return;
-    var b = document.createElement("button");
-    b.type = "button";
+    if (!allSlot || !listEl) return;
+    var has = sideCodes().length > 0;
+    var cur = allSlot.querySelector("#sideCopyAll");
+    if (!has) { if (cur) cur.parentNode.removeChild(cur); return; }
+    if (cur) return;
+    var b = makeBtn("all", "", "sb-copy-all");
     b.id = "sideCopyAll";
-    b.className = "sb-copy-btn sb-copy-all";
-    b.textContent = isEn() ? "Copy All" : "전체 복사";
-    b.addEventListener("click", function () {
-      var codes = [];
-      listEl.querySelectorAll(".sb-code-item").forEach(function (row) {
-        if (row.classList.contains("used")) return;
-        var c = row.querySelector(".sb-code-code");
-        if (c) codes.push(c.textContent.trim());
-      });
-      writeClip(codes.join("\n"), b);
-    });
+    b.addEventListener("click", function () { var codes = sideCodes(); lastSideCodes = codes; writeClip(codes.join("\n"), b); });
     allSlot.appendChild(b);
   }
+
+  /* ---------- Mobile code tab: per-row Copy + Copy All ---------- */
+  var lastSideCodes = [];
+  function cardCodes() {
+    var out = [];
+    if (!codeListEl) return out;
+    codeListEl.querySelectorAll(".code-card[data-code-card]").forEach(function (card) {
+      if (card.classList.contains("used") || card.classList.contains("done")) return;
+      var el = card.querySelector(".code-btn, .code-text");
+      var v = el ? (el.textContent || "").trim() : "";
+      if (v) out.push(v);
+    });
+    return out;
+  }
+  function fillMobileRows() {
+    if (!codeListEl) return;
+    codeListEl.querySelectorAll(".code-card").forEach(function (card) {
+      var code = card.getAttribute("data-code-card") || "";
+      if (!code) return;
+      if (card.querySelector(".mc-copy-btn")) return;
+      var codeEl = card.querySelector(".code-btn, .code-text");
+      if (!codeEl || !codeEl.parentNode) return;
+      var b = makeBtn("row", code, "mc-copy-btn mc-btn");
+      codeEl.parentNode.insertBefore(b, codeEl.nextSibling);
+    });
+  }
+  function fillMobileAll() {
+    if (!codeListEl || !codeListEl.parentNode) return;
+    var bar = document.getElementById("mcAllBar");
+    var has = cardCodes().length > 0;
+    if (!has) { if (bar) bar.parentNode.removeChild(bar); return; }
+    if (bar) return;
+    bar = document.createElement("div");
+    bar.id = "mcAllBar";
+    bar.className = "mc-bar";
+    var b = makeBtn("all", "", "mc-copy-all mc-btn");
+    b.id = "mcCopyAll";
+    b.addEventListener("click", function () { writeClip(cardCodes().join("\n"), b); });
+    bar.appendChild(b);
+    codeListEl.parentNode.insertBefore(bar, codeListEl);
+  }
+  /* sidebar Copy All handler must rebuild codes at click time */
+  function bindSideAll() {
+    var b = document.getElementById("sideCopyAll");
+    if (!b || b.__mcBound) return;
+    b.__mcBound = true;
+    b.addEventListener("click", function () { writeClip(sideCodes().join("\n"), b); });
+  }
+
+  function syncLabels() {
+    document.querySelectorAll(".sb-copy-btn").forEach(function (b) {
+      if (b.__copyT) { clearTimeout(b.__copyT); b.__copyT = null; }
+      resetText(b);
+    });
+  }
+
   function boot() {
-    fillSlots(); fillAll();
+    fillSlots(); fillAll(); bindSideAll();
+    fillMobileRows(); fillMobileAll();
     if (listEl && window.MutationObserver) {
       var t = null;
-      new MutationObserver(function () { if (t) return; t = setTimeout(function () { t = null; fillSlots(); fillAll(); }, 30); })
+      new MutationObserver(function () { if (t) return; t = setTimeout(function () { t = null; fillSlots(); fillAll(); bindSideAll(); }, 30); })
         .observe(listEl, { childList: true, subtree: false });
-      new MutationObserver(function () { fillAll(); }).observe(allSlot, { childList: true });
+      new MutationObserver(function () { fillAll(); bindSideAll(); }).observe(allSlot, { childList: true });
+    }
+    if (codeListEl && window.MutationObserver) {
+      var t2 = null;
+      new MutationObserver(function () { if (t2) return; t2 = setTimeout(function () { t2 = null; fillMobileRows(); fillMobileAll(); }, 30); })
+        .observe(codeListEl, { childList: true, subtree: false });
+    }
+    if (window.MutationObserver) {
+      new MutationObserver(function () { syncLabels(); })
+        .observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
@@ -3462,6 +3652,13 @@
 }
 .sb-copy-btn:active { filter: brightness(.95); }
 .sb-copy-all { min-height: 28px; padding: 0 7px; }
+.mc-btn {
+  min-height: 44px; padding: 0 13px; border-radius: 10px;
+  font-size: 12px; font-weight: 800; flex: 0 0 auto; letter-spacing: -.01em;
+}
+.mc-copy-btn { margin-right: auto; }
+.mc-bar { display: flex; justify-content: flex-end; margin: 10px 0 8px; }
+.mc-copy-all { min-height: 44px; padding: 0 16px; }
 </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "93d4cddc1cda403ebe2d572773c865da"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

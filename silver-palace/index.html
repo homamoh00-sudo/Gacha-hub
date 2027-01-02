@@ -17,8 +17,15 @@
         }
       } catch (_) {}
       try {
-        document.documentElement.setAttribute("data-theme", localStorage.getItem("sp_theme") === "sig" ? "sig" : "classic");
+        var __ghq = (location.search.match(/[?&]theme=(dark|classic)/) || [])[1];
+        if (!__ghq) { try { __ghq = localStorage.getItem("gh_theme"); } catch (e) {} }
+        document.documentElement.setAttribute("data-theme", (__ghq || (localStorage.getItem("sp_theme") === "sig" ? "dark" : "classic")) === "dark" ? "sig" : "classic");
       } catch (_) { document.documentElement.setAttribute("data-theme", "classic"); }
+      try {
+        var __ghl = (location.search.match(/[?&]lang=(en|ko)/) || [])[1];
+        if (!__ghl) { try { __ghl = localStorage.getItem("gh_lang"); } catch (e) {} }
+        if (__ghl === "en") document.documentElement.lang = "en";
+      } catch (_) {}
     })();
   </script>
   <style>
@@ -375,6 +382,10 @@
     .hub-link { flex: 1 1 auto; width: 100%; display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 8px 10px; border-radius: 12px; text-decoration: none; font-size: 12px; font-weight: 800; text-align: center; line-height: 1.3; }
     .hub-link { flex: 1 1 auto; width: 100%; background: var(--solid); color: var(--solid-ink); border: 1px solid var(--ink-border); }
     .ver { margin-top: 8px; text-align: center; font-family: var(--font-cond); font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .05em; }
+    .ver-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; margin-top: 8px; }
+    .ver-row .ver { margin-top: 0; }
+    .ver-notice-btn { appearance: none; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink-2); font: inherit; font-size: 12px; font-weight: 800; letter-spacing: -.01em; cursor: pointer; white-space: nowrap; }
+    .ver-notice-btn:active { filter: brightness(.96); }
 
     /* ---------- Modals ---------- */
     .modal-backdrop { position: fixed; inset: 0; z-index: 80; display: none; align-items: flex-end; justify-content: center; background: rgba(14, 20, 28, .6); padding: 0; }
@@ -492,6 +503,7 @@
       justify-content: center;
       gap: 3px;
       height: 44px;
+      min-width: 44px;
       padding: 0 10px;
       border-radius: 999px;
       border: 1px solid var(--ink-border);
@@ -560,12 +572,12 @@
     .sb-dd-s { font-size: 10.5px; color: var(--muted); font-weight: 600; line-height: 1.3; }
     .sb-dd-badge { flex: 0 0 auto; min-width: 46px; padding: 4px 6px; border-radius: 8px; background: var(--solid); color: var(--solid-ink); display: flex; flex-direction: column; align-items: center; line-height: 1; }
     .sb-dd-badge b { font-family: var(--font-cond); font-size: 16px; font-weight: 800; color: var(--gold-bright); letter-spacing: .02em; }
-    .sb-dd-badge small { font-size: 9px; font-weight: 700; color: var(--solid-ink); margin-top: 2px; opacity: .85; }
+    .sb-dd-badge small { font-size: 9px; font-weight: 700; color: var(--solid-ink); margin-top: 2px; }
     .sb-dday-row.hot { border-color: var(--danger-line); }
     .sb-dday-row.hot .sb-dd-badge { background: var(--danger-soft); border: 1px solid var(--danger-line); }
     .sb-dday-row.hot .sb-dd-badge b { color: var(--danger); }
     .sb-dday-row.hot .sb-dd-badge small { color: var(--danger); }
-    .sb-dday-row.ended { opacity: .6; }
+    .sb-dday-row.ended { opacity: .8; }
     .sb-foot-note { margin: 6px 1px 0; font-size: 10.5px; color: var(--muted); line-height: 1.4; font-weight: 600; }
 
     /* Codes widget */
@@ -794,7 +806,10 @@
     <div class="foot-actions">
       <a class="hub-link" id="hubLink" href="../" data-i18n="hubLink">← 종합 허브</a>
     </div>
-    <div class="ver" id="verLine" data-i18n="verLine">v1.1.0 · 2026-12-31 05:45 KST 기준 · KR/GL</div>
+    <div class="ver-row">
+      <span class="ver" id="verLine" data-i18n="verLine">v1.1.0 · 2026-12-31 05:45 KST 기준 · KR/GL</span>
+      <button type="button" class="ver-notice-btn" id="footerNoticeBtn" data-open-notice data-i18n="verNoticeBtn">공지·출처 ↗</button>
+    </div>
   </footer>
 </div>
 
@@ -854,6 +869,8 @@
   var DAY = 86400000;
 
   function readLang() {
+    try { var q = (location.search.match(/[?&]lang=(en|ko)/) || [])[1]; if (q) return q; } catch (e) {}
+    try { var sh = localStorage.getItem("gh_lang"); if (sh === "en" || sh === "ko") return sh; } catch (e) {}
     try { var s = localStorage.getItem(LANG_KEY); if (s === "en" || s === "ko") return s; } catch (e) {}
     return "ko";
   }
@@ -1176,11 +1193,16 @@
     }
     return '<span class="date">' + esc(kstDate(ms, false, dateOnly)) + '</span>';
   }
+  function kstDayDiff(ms) {
+    return Math.floor((ms + 9 * 3600000) / DAY) - Math.floor((NOW + 9 * 3600000) / DAY);
+  }
   function ddayInfo(ms, startMode) {
     var diff = ms - NOW;
-    if (diff <= 0) return { label: t("종료", "ENDED"), cls: "ended", num: 0 };
-    var d = Math.ceil(diff / DAY);
-    return { label: "D-" + d + (startMode ? t(" 시작", " OPEN") : ""), cls: d <= 3 ? "hot" : "", num: d };
+    if (diff <= 0) return { label: t("종료", "ENDED"), cls: "ended", num: 0, ended: true };
+    var n = kstDayDiff(ms);
+    if (n < 0) n = 0;
+    var lab = n > 0 ? ("D-" + n) : "D-DAY";
+    return { label: lab + (startMode ? t(" 시작", " OPEN") : ""), cls: n <= 3 ? "hot" : "", num: n, ended: false };
   }
   function statusInfo(item) {
     if (item.start && NOW < item.start) {
@@ -1189,7 +1211,7 @@
     }
     if (item.end) {
       var ed = ddayInfo(item.end, false);
-      return { label: ed.label, cls: ed.num <= 3 ? "hot" : (ed.num ? "" : "ended") };
+      return { label: ed.label, cls: ed.ended ? "ended" : (ed.num <= 3 ? "hot" : "") };
     }
     return { label: t("상시", "ALWAYS"), cls: "permanent" };
   }
@@ -1674,6 +1696,7 @@
     noticeFoot: "Sources: official notices, official banners, and cross-checked trackers",
     closeBtn: "Close",
     verLine: "v1.1.0 · As of Dec 31, 2026 05:45 UTC+9 · KR/GL",
+    verNoticeBtn: "Notice · Sources ↗",
     lightboxAria: "View banner enlarged"
   };
   var I18N_KO = {
@@ -1705,6 +1728,7 @@
     noticeFoot: "출처: 공식 공지·공식 배너·추적 사이트 교차 확인",
     closeBtn: "닫기",
     verLine: "v1.1.0 · 2026-12-31 05:45 KST 기준 · KR/GL",
+    verNoticeBtn: "공지·출처 ↗",
     lightboxAria: "배너 크게 보기"
   };
   function applyStaticI18n() {
@@ -1721,8 +1745,9 @@
   // 4. Render: banners, upcoming, rules
   // ============================================================
   function ddayShort(ms, startMode) {
-    var x = ddayInfo(ms, startMode);
-    return x.num ? "D-" + x.num : t("종료", "END");
+    if (ms - NOW <= 0) return t("종료", "END");
+    var n = kstDayDiff(ms);
+    return n > 0 ? "D-" + n : "D-DAY";
   }
   function tagLabel(tag) {
     if (tag === "new") return t("신규", "NEW");
@@ -2340,6 +2365,8 @@
   // ---------------- Theme (Classic light | Victoria Midnight dark) ----------------
   var THEME_KEY = "sp_theme";
   function readTheme() {
+    try { var q = (location.search.match(/[?&]theme=(dark|classic)/) || [])[1]; if (q) return q === "dark" ? "sig" : "classic"; } catch (e) {}
+    try { var sh = localStorage.getItem("gh_theme"); if (sh === "dark") return "sig"; if (sh === "classic") return "classic"; } catch (e) {}
     try { return localStorage.getItem(THEME_KEY) === "sig" ? "sig" : "classic"; } catch (e) { return "classic"; }
   }
   var theme = readTheme();
@@ -2361,7 +2388,7 @@
       var lbl = btn.querySelector(".th-lbl");
       if (lbl) lbl.textContent = lang === "en" ? (target === "sig" ? "Dark" : "Light") : (target === "sig" ? "다크" : "라이트");
     }
-    if (persist) setVal(THEME_KEY, theme);
+    if (persist) { setVal(THEME_KEY, theme); setVal("gh_theme", theme === "sig" ? "dark" : "classic"); }
   }
 
   // ---------------- v1.1.0 PC sidebar widgets ----------------
@@ -2381,10 +2408,10 @@
     rows = rows.slice(0, 4);
     el.innerHTML = rows.map(function (r) {
       var dd = ddayInfo(r.at, r.start);
-      var cls = "sb-dday-row" + (dd.num ? (dd.num <= 3 ? " hot" : "") : " ended");
+      var cls = "sb-dday-row" + (dd.ended ? " ended" : (dd.num <= 3 ? " hot" : ""));
       return '<button class="' + cls + '" type="button" data-goto-tab="' + r.tab + '">' +
         '<span class="sb-dd-main"><span class="sb-dd-t">' + esc(r.title) + '</span><span class="sb-dd-s">' + esc(kstDate(r.at, false, false) + (lang === "en" ? " UTC+9" : "")) + '</span></span>' +
-        '<span class="sb-dd-badge"><b>' + esc(dd.num ? ("D-" + dd.num) : t("종료", "END")) + '</b><small>' + esc(dd.num ? (r.start ? t("시작", "open") : t("남음", "left")) : t("끝", "done")) + '</small></span>' +
+        '<span class="sb-dd-badge"><b>' + esc(dd.ended ? t("종료", "END") : (dd.num ? ("D-" + dd.num) : "D-DAY")) + '</b><small>' + esc(dd.ended ? t("끝", "done") : (r.start ? t("시작", "open") : t("남음", "left"))) + '</small></span>' +
         '</button>';
     }).join("") + '<p class="sb-foot-note">' + esc(t("탭하면 해당 탭으로 이동", "Tap to open the matching tab")) + '</p>';
   }
@@ -2479,7 +2506,7 @@
     decorate(document.querySelector(".app"));
     decorate(document.getElementById("noticeModal"));
     decorate(document.getElementById("infoModal"));
-    if (persist) setVal(LANG_KEY, lang);
+    if (persist) { setVal(LANG_KEY, lang); setVal("gh_lang", lang); }
     requestAnimationFrame(function () { decorate(document.querySelector(".app")); });
   }
 
@@ -2582,23 +2609,35 @@
 
 })();
 </script>
-<!-- Web-only: one-click Copy / Copy All for sidebar redeem codes -->
+<!-- Web-only: one-click Copy / Copy All for redeem codes (PC sidebar + mobile code tab) -->
 <script>
 (function () {
   "use strict";
   var listEl = document.getElementById("sideCouponList");
   var allSlot = document.getElementById("sideCodesCopyAllSlot");
+  var codeListEl = document.getElementById("codeList") || document.getElementById("codesWrap");
+
   function isEn() { try { return document.documentElement.lang === "en"; } catch (e) { return false; } }
+  function lbl(ko, en) { return isEn() ? en : ko; }
+
+  function resetText(btn) {
+    if (!btn) return;
+    var kind = btn.getAttribute("data-mc-kind") || "row";
+    btn.textContent = (kind === "all") ? lbl("전체 복사", "Copy All") : lbl("복사", "Copy");
+    var code = btn.getAttribute("data-mc-code") || "";
+    if (kind === "row" && code) btn.setAttribute("aria-label", lbl("코드 복사: ", "Copy code: ") + code);
+    btn.removeAttribute("data-old-txt");
+  }
   function flash(btn, txt) {
     if (!btn) return;
-    if (!btn.getAttribute("data-old-txt")) btn.setAttribute("data-old-txt", btn.textContent);
     btn.textContent = txt;
     clearTimeout(btn.__copyT);
-    btn.__copyT = setTimeout(function () { btn.textContent = btn.getAttribute("data-old-txt") || btn.textContent; }, 1400);
+    btn.__copyT = setTimeout(function () { btn.__copyT = null; resetText(btn); }, 1400);
   }
   function writeClip(text, btn) {
-    var okTxt = isEn() ? "Copied" : "복사됨";
-    var failTxt = isEn() ? "Failed" : "복사 실패";
+    var okTxt = lbl("복사됨", "Copied");
+    var failTxt = lbl("복사 실패", "Failed");
+    if (!text) return;
     function done(ok) { flash(btn, ok ? okTxt : failTxt); }
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2606,45 +2645,120 @@
       } else { done(false); }
     } catch (e) { done(false); }
   }
+  function makeBtn(kind, code, extraCls) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "sb-copy-btn " + extraCls;
+    b.setAttribute("data-mc-kind", kind);
+    if (code) b.setAttribute("data-mc-code", code);
+    resetText(b);
+    b.addEventListener("click", function (ev) { ev.stopPropagation(); writeClip(code || "", b); });
+    return b;
+  }
+
+  /* ---------- PC sidebar: per-code Copy + Copy All ---------- */
+  function sideCodes() {
+    var out = [];
+    if (!listEl) return out;
+    listEl.querySelectorAll(".sb-code-item").forEach(function (row) {
+      if (row.classList.contains("used")) return;
+      var c = row.querySelector(".sb-code-code");
+      if (c) out.push(c.textContent.trim());
+    });
+    return out;
+  }
   function fillSlots() {
     if (!listEl) return;
     listEl.querySelectorAll(".sb-copy-slot[data-sb-copy]").forEach(function (slot) {
       if (slot.querySelector(".sb-copy-btn")) return;
       var code = slot.getAttribute("data-sb-copy") || "";
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "sb-copy-btn";
-      b.textContent = isEn() ? "Copy" : "복사";
-      b.setAttribute("aria-label", (isEn() ? "Copy code: " : "코드 복사: ") + code);
-      b.addEventListener("click", function (ev) { ev.stopPropagation(); writeClip(code, b); });
-      slot.appendChild(b);
+      slot.appendChild(makeBtn("row", code, "sb-row-copy"));
     });
   }
   function fillAll() {
-    if (!allSlot || !listEl || allSlot.querySelector(".sb-copy-btn")) return;
-    var b = document.createElement("button");
-    b.type = "button";
+    if (!allSlot || !listEl) return;
+    var has = sideCodes().length > 0;
+    var cur = allSlot.querySelector("#sideCopyAll");
+    if (!has) { if (cur) cur.parentNode.removeChild(cur); return; }
+    if (cur) return;
+    var b = makeBtn("all", "", "sb-copy-all");
     b.id = "sideCopyAll";
-    b.className = "sb-copy-btn sb-copy-all";
-    b.textContent = isEn() ? "Copy All" : "전체 복사";
-    b.addEventListener("click", function () {
-      var codes = [];
-      listEl.querySelectorAll(".sb-code-item").forEach(function (row) {
-        if (row.classList.contains("used")) return;
-        var c = row.querySelector(".sb-code-code");
-        if (c) codes.push(c.textContent.trim());
-      });
-      writeClip(codes.join("\n"), b);
-    });
+    b.addEventListener("click", function () { var codes = sideCodes(); lastSideCodes = codes; writeClip(codes.join("\n"), b); });
     allSlot.appendChild(b);
   }
+
+  /* ---------- Mobile code tab: per-row Copy + Copy All ---------- */
+  var lastSideCodes = [];
+  function cardCodes() {
+    var out = [];
+    if (!codeListEl) return out;
+    codeListEl.querySelectorAll(".code-card[data-code-card]").forEach(function (card) {
+      if (card.classList.contains("used") || card.classList.contains("done")) return;
+      var el = card.querySelector(".code-btn, .code-text");
+      var v = el ? (el.textContent || "").trim() : "";
+      if (v) out.push(v);
+    });
+    return out;
+  }
+  function fillMobileRows() {
+    if (!codeListEl) return;
+    codeListEl.querySelectorAll(".code-card").forEach(function (card) {
+      var code = card.getAttribute("data-code-card") || "";
+      if (!code) return;
+      if (card.querySelector(".mc-copy-btn")) return;
+      var codeEl = card.querySelector(".code-btn, .code-text");
+      if (!codeEl || !codeEl.parentNode) return;
+      var b = makeBtn("row", code, "mc-copy-btn mc-btn");
+      codeEl.parentNode.insertBefore(b, codeEl.nextSibling);
+    });
+  }
+  function fillMobileAll() {
+    if (!codeListEl || !codeListEl.parentNode) return;
+    var bar = document.getElementById("mcAllBar");
+    var has = cardCodes().length > 0;
+    if (!has) { if (bar) bar.parentNode.removeChild(bar); return; }
+    if (bar) return;
+    bar = document.createElement("div");
+    bar.id = "mcAllBar";
+    bar.className = "mc-bar";
+    var b = makeBtn("all", "", "mc-copy-all mc-btn");
+    b.id = "mcCopyAll";
+    b.addEventListener("click", function () { writeClip(cardCodes().join("\n"), b); });
+    bar.appendChild(b);
+    codeListEl.parentNode.insertBefore(bar, codeListEl);
+  }
+  /* sidebar Copy All handler must rebuild codes at click time */
+  function bindSideAll() {
+    var b = document.getElementById("sideCopyAll");
+    if (!b || b.__mcBound) return;
+    b.__mcBound = true;
+    b.addEventListener("click", function () { writeClip(sideCodes().join("\n"), b); });
+  }
+
+  function syncLabels() {
+    document.querySelectorAll(".sb-copy-btn").forEach(function (b) {
+      if (b.__copyT) { clearTimeout(b.__copyT); b.__copyT = null; }
+      resetText(b);
+    });
+  }
+
   function boot() {
-    fillSlots(); fillAll();
+    fillSlots(); fillAll(); bindSideAll();
+    fillMobileRows(); fillMobileAll();
     if (listEl && window.MutationObserver) {
       var t = null;
-      new MutationObserver(function () { if (t) return; t = setTimeout(function () { t = null; fillSlots(); fillAll(); }, 30); })
+      new MutationObserver(function () { if (t) return; t = setTimeout(function () { t = null; fillSlots(); fillAll(); bindSideAll(); }, 30); })
         .observe(listEl, { childList: true, subtree: false });
-      new MutationObserver(function () { fillAll(); }).observe(allSlot, { childList: true });
+      new MutationObserver(function () { fillAll(); bindSideAll(); }).observe(allSlot, { childList: true });
+    }
+    if (codeListEl && window.MutationObserver) {
+      var t2 = null;
+      new MutationObserver(function () { if (t2) return; t2 = setTimeout(function () { t2 = null; fillMobileRows(); fillMobileAll(); }, 30); })
+        .observe(codeListEl, { childList: true, subtree: false });
+    }
+    if (window.MutationObserver) {
+      new MutationObserver(function () { syncLabels(); })
+        .observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
@@ -2658,6 +2772,13 @@
 }
 .sb-copy-btn:active { filter: brightness(.95); }
 .sb-copy-all { min-height: 28px; padding: 0 7px; }
+.mc-btn {
+  min-height: 44px; padding: 0 13px; border-radius: 10px;
+  font-size: 12px; font-weight: 800; flex: 0 0 auto; letter-spacing: -.01em;
+}
+.mc-copy-btn { margin-right: auto; }
+.mc-bar { display: flex; justify-content: flex-end; margin: 10px 0 8px; }
+.mc-copy-all { min-height: 44px; padding: 0 16px; }
 </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "93d4cddc1cda403ebe2d572773c865da"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

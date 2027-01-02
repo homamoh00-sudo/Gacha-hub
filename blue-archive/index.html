@@ -25,8 +25,15 @@
         }
       } catch (_) {}
       try {
-        document.documentElement.setAttribute("data-theme", localStorage.getItem("ba_theme") === "sig" ? "sig" : "classic");
+        var __ghq = (location.search.match(/[?&]theme=(dark|classic)/) || [])[1];
+        if (!__ghq) { try { __ghq = localStorage.getItem("gh_theme"); } catch (e) {} }
+        document.documentElement.setAttribute("data-theme", (__ghq || (localStorage.getItem("ba_theme") === "sig" ? "dark" : "classic")) === "dark" ? "sig" : "classic");
       } catch (_) { document.documentElement.setAttribute("data-theme", "classic"); }
+      try {
+        var __ghl = (location.search.match(/[?&]lang=(en|ko)/) || [])[1];
+        if (!__ghl) { try { __ghl = localStorage.getItem("gh_lang"); } catch (e) {} }
+        if (__ghl === "en") document.documentElement.lang = "en";
+      } catch (_) {}
     })();
   </script>
   <style>
@@ -482,7 +489,7 @@
     .timeline { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 2px 12px; box-shadow: var(--shadow); }
     .tl-row { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); align-items: start; }
     .tl-row:first-child { border-top: 0; }
-    .tl-row.past { opacity: .5; }
+    .tl-row.past { opacity: .82; }
     .tl-row.now { background: linear-gradient(90deg, var(--sky-soft), transparent); margin: 0 -12px; padding-left: 12px; padding-right: 12px; }
     .tl-date { font-family: var(--font-cond); font-weight: 800; font-size: 16px; color: var(--ink); line-height: 1.1; letter-spacing: .01em; }
     .tl-time { display: block; font-family: var(--font-cond); font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: .02em; margin-top: 2px; }
@@ -675,6 +682,8 @@
       justify-content: center;
       gap: 3px;
       height: 44px;
+      min-width: 44px;
+      flex: 0 0 auto;
       padding: 0 10px;
       border-radius: 999px;
       border: 1px solid var(--ink-border);
@@ -747,7 +756,7 @@
     .sb-dday-row.hot .sb-dd-badge { background: var(--danger); }
     .sb-dday-row.hot .sb-dd-badge b { color: var(--danger-ink); }
     .sb-dday-row.hot .sb-dd-badge small { color: var(--danger-ink); }
-    .sb-dday-row.ended { opacity: .6; }
+    .sb-dday-row.ended { opacity: .8; }
     .sb-foot-note { margin: 6px 1px 0; font-size: 10.5px; color: var(--muted); line-height: 1.4; font-weight: 600; }
 
     /* Redeem code widget (two-line rows: code + badge + actions / reward) */
@@ -1189,7 +1198,7 @@
           <div class="cmodal-note" data-i18n="nmIp">비공식 팬 페이지 · © 2021 NEXON Korea Corp. & NEXON Games Co., Ltd. / © Yostar (제휴 · 후원 관계 없음). 로고 · 캐릭터 이미지 · 공지 원문의 저작권은 원 권리자에게 있습니다.</div>
           <div class="cmodal-links">
             <a class="cmodal-link" href="https://bluearchive.wiki/" target="_blank" rel="noopener" data-i18n="nmLink4">bluearchive.wiki ↗</a>
-            <a class="cmodal-link" href="https://www.prydwen.gg/other-games/blue-archive/" target="_blank" rel="noopener" data-i18n="nmLink5">Prydwen Blue Archive ↗</a>
+            <a class="cmodal-link" href="https://www.prydwen.gg/other-games/blue-archive/banners" target="_blank" rel="noopener" data-i18n="nmLink5">Prydwen Blue Archive Banners ↗</a>
           </div>
         </div>
         <div>
@@ -1216,6 +1225,8 @@
       var PYRO_KEY = "ba_pyro";
 
       function readLang() {
+        try { var q = (location.search.match(/[?&]lang=(en|ko)/) || [])[1]; if (q) return q; } catch (e) {}
+        try { var sh = localStorage.getItem("gh_lang"); if (sh === "en" || sh === "ko") return sh; } catch (e) {}
         try { var s = localStorage.getItem(LANG_KEY); if (s === "en" || s === "ko") return s; } catch (e) {}
         try { if (String(navigator.language || "").toLowerCase().indexOf("en") === 0) return "en"; } catch (e) {}
         return "ko";
@@ -1223,10 +1234,14 @@
       var lang = readLang();
       function t(ko, en) { return lang === "en" ? en : ko; }
       function L(o) { if (!o) return ""; return (lang === "en" && o.en) ? o.en : o.ko; }
-      function esc(s) {
-        var out = String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      // attribute-safe plain escape (aria-label / data-* values must never contain HTML tags)
+      function escA(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
           return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
         });
+      }
+      function esc(s) {
+        var out = escA(s);
         // 「…」 : trim the wide side bearings so quotes sit naturally in a line
         return out.replace(/「[^「」]*」|「|」/g, function (m) { return '<span class="q-bracket">' + m + "</span>"; });
       }
@@ -1495,7 +1510,7 @@
         nmSrcV3: "KR official pickup banners (Nexon notice) · EN official lobby banners (bluearchive.wiki mirror) · JP official pickup banners (bluearchive.jp), edited to 1280×720 JPEG",
         nmIp: "Unofficial fan page · © 2021 NEXON Korea Corp. & NEXON Games Co., Ltd. / © Yostar (no affiliation or endorsement). Logos, character images and notice text belong to their respective rights holders.",
         nmLink4: "bluearchive.wiki ↗",
-        nmLink5: "Prydwen Blue Archive ↗",
+        nmLink5: "Prydwen Blue Archive Banners ↗",
         nmSecApp: "About this app",
         nmAppNote: "This page also works offline. Checks, calculator input and coupon marks live only in this browser's localStorage."
       };
@@ -2533,7 +2548,7 @@
         { cat: "track", label: { ko: "bluearchive.wiki", en: "bluearchive.wiki" }, url: "https://bluearchive.wiki/", desc: { ko: "글로벌 배너 목록 · 이벤트", en: "Global banner list · events" } },
         { cat: "track", label: { ko: "몰루로그", en: "mollulog" }, url: "https://mollulog.net/", desc: { ko: "학생 통계 · 총력전 편성 · 미래시", en: "Student stats · raid comps · foresight" } },
         { cat: "track", label: { ko: "SchaleDB", en: "SchaleDB" }, url: "https://schaledb.com/", desc: { ko: "학생 스탯 · 스킬 DB", en: "Student stats · skill DB" } },
-        { cat: "track", label: { ko: "Prydwen Blue Archive", en: "Prydwen Blue Archive" }, url: "https://www.prydwen.gg/other-games/blue-archive/", desc: { ko: "배너 · 티어 · 가이드", en: "Banners · tier list · guides" } },
+        { cat: "track", label: { ko: "Prydwen Blue Archive Banners", en: "Prydwen Blue Archive Banners" }, url: "https://www.prydwen.gg/other-games/blue-archive/banners", desc: { ko: "픽업 배너 일정 · 예정 배너", en: "Current, next and upcoming banners" } },
         { cat: "track", label: { ko: "gachafeed 쿠폰 코드", en: "gachafeed codes" }, url: "https://gachafeed.moe/ja/bluearchive/codes/", desc: { ko: "활성 쿠폰 추적", en: "Active code tracker" } },
         { cat: "track", label: { ko: "게임에이트 JP", en: "Game8 JP" }, url: "https://game8.jp/blue-archive", desc: { ko: "JP 공략 · 가챠 예상", en: "JP guides · banner forecasts" } },
         { cat: "wiki", label: { ko: "신게이 JP", en: "Kamigame JP" }, url: "https://kamigame.jp/bluearchive/", desc: { ko: "JP 공략 · 생방송 정리", en: "JP guides · stream summaries" } },
@@ -2702,7 +2717,7 @@
         var media;
         if (img || b.img) {
           var cap = st ? L(st.name) : L(b.title);
-          media = '<button class="bcard-media" type="button" data-zoom="' + esc(img) + '" data-cap="' + esc(cap) + '" aria-label="' + esc(t("크게 보기: ", "View larger: ") + cap) + '">' +
+          media = '<button class="bcard-media" type="button" data-zoom="' + esc(img) + '" data-cap="' + escA(cap) + '" aria-label="' + escA(t("크게 보기: ", "View larger: ") + cap) + '">' +
             '<img src="' + esc(img) + '" alt="' + esc(cap + (st ? " " + t("픽업 배너", "pickup banner") : "")) + '" loading="lazy" />' + bdgs + srcTag + "</button>";
         } else {
           var ph = b.ph || { big: "BA", k: "PICK-UP", n: b.title };
@@ -2743,7 +2758,7 @@
         var media;
         if (rImg) {
           var rCap = L(st.name) + " · " + L(b.title);
-          media = '<button class="bcard-media" type="button" data-zoom="' + esc(rImg) + '" data-cap="' + esc(rCap) + '" aria-label="' + esc(t("크게 보기: ", "View larger: ") + rCap) + '">' +
+          media = '<button class="bcard-media" type="button" data-zoom="' + esc(rImg) + '" data-cap="' + escA(rCap) + '" aria-label="' + escA(t("크게 보기: ", "View larger: ") + rCap) + '">' +
             '<img src="' + esc(rImg) + '" alt="' + esc(rCap) + '" loading="lazy" />' + bdgs + '<span class="src-tag">' + esc(L(SRC[b.src])) + "</span></button>";
         } else {
           media = '<div class="bcard-ph">' + PH_EMBLEM + '<span class="ph-big" aria-hidden="true">7</span>' + bdgs + '<span class="src-tag">' + esc(L(SRC[b.src])) + "</span>" +
@@ -3300,6 +3315,8 @@
       // ---------------- Theme (Classic light | Kivotos Night dark) ----------------
       var THEME_KEY = "ba_theme";
       function readTheme() {
+        try { var q = (location.search.match(/[?&]theme=(dark|classic)/) || [])[1]; if (q) return q === "dark" ? "sig" : "classic"; } catch (e) {}
+        try { var sh = localStorage.getItem("gh_theme"); if (sh === "dark") return "sig"; if (sh === "classic") return "classic"; } catch (e) {}
         try { return localStorage.getItem(THEME_KEY) === "sig" ? "sig" : "classic"; } catch (e) { return "classic"; }
       }
       var theme = readTheme();
@@ -3321,7 +3338,7 @@
           var lbl = btn.querySelector(".th-lbl");
           if (lbl) lbl.textContent = lang === "en" ? (target === "sig" ? "Dark" : "Light") : (target === "sig" ? "다크" : "라이트");
         }
-        if (persist) setVal(THEME_KEY, theme);
+        if (persist) { setVal(THEME_KEY, theme); setVal("gh_theme", theme === "sig" ? "dark" : "classic"); }
       }
 
       // ---------------- v1.3.0 PC sidebar widgets (follow the selected server) ----------------
@@ -3416,7 +3433,7 @@
           html += '<div class="sb-chk-group"><div class="sb-chk-ghead"><span>' + esc(L(g.label)) + '</span><span>' + gd + " / " + g.items.length + "</span></div>";
           g.items.forEach(function (it) {
             var on = getFlag("ba_chk_" + it.id);
-            html += '<button class="sb-chk' + (on ? " done" : "") + '" type="button" data-side-chk="' + esc(it.id) + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + esc(t("체크: ", "Toggle: ") + L(it.t)) + '">' +
+            html += '<button class="sb-chk' + (on ? " done" : "") + '" type="button" data-side-chk="' + esc(it.id) + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + escA(t("체크: ", "Toggle: ") + L(it.t)) + '">' +
               '<span class="sb-chk-box" aria-hidden="true">' + (on ? "✓" : "") + '</span>' +
               '<span class="sb-chk-txt"><span class="sb-chk-label">' + esc(L(it.t)) + '</span><span class="sb-chk-sub">' + esc(L(it.sub)) + '</span></span></button>';
           });
@@ -3469,7 +3486,7 @@
         selectTab(activeTab, false);
         applyServer(server, false);
         applyView(view, false);
-        if (persist) setVal(LANG_KEY, lang);
+        if (persist) { setVal(LANG_KEY, lang); setVal("gh_lang", lang); }
       }
 
       // ---- lightbox ----
@@ -3640,23 +3657,35 @@
       observeParens();
     })();
   </script>
-<!-- Web-only: one-click Copy / Copy All for sidebar redeem codes -->
+<!-- Web-only: one-click Copy / Copy All for redeem codes (PC sidebar + mobile code tab) -->
 <script>
 (function () {
   "use strict";
   var listEl = document.getElementById("sideCouponList");
   var allSlot = document.getElementById("sideCodesCopyAllSlot");
+  var codeListEl = document.getElementById("codeList") || document.getElementById("codesWrap");
+
   function isEn() { try { return document.documentElement.lang === "en"; } catch (e) { return false; } }
+  function lbl(ko, en) { return isEn() ? en : ko; }
+
+  function resetText(btn) {
+    if (!btn) return;
+    var kind = btn.getAttribute("data-mc-kind") || "row";
+    btn.textContent = (kind === "all") ? lbl("전체 복사", "Copy All") : lbl("복사", "Copy");
+    var code = btn.getAttribute("data-mc-code") || "";
+    if (kind === "row" && code) btn.setAttribute("aria-label", lbl("코드 복사: ", "Copy code: ") + code);
+    btn.removeAttribute("data-old-txt");
+  }
   function flash(btn, txt) {
     if (!btn) return;
-    if (!btn.getAttribute("data-old-txt")) btn.setAttribute("data-old-txt", btn.textContent);
     btn.textContent = txt;
     clearTimeout(btn.__copyT);
-    btn.__copyT = setTimeout(function () { btn.textContent = btn.getAttribute("data-old-txt") || btn.textContent; }, 1400);
+    btn.__copyT = setTimeout(function () { btn.__copyT = null; resetText(btn); }, 1400);
   }
   function writeClip(text, btn) {
-    var okTxt = isEn() ? "Copied" : "복사됨";
-    var failTxt = isEn() ? "Failed" : "복사 실패";
+    var okTxt = lbl("복사됨", "Copied");
+    var failTxt = lbl("복사 실패", "Failed");
+    if (!text) return;
     function done(ok) { flash(btn, ok ? okTxt : failTxt); }
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -3664,45 +3693,120 @@
       } else { done(false); }
     } catch (e) { done(false); }
   }
+  function makeBtn(kind, code, extraCls) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "sb-copy-btn " + extraCls;
+    b.setAttribute("data-mc-kind", kind);
+    if (code) b.setAttribute("data-mc-code", code);
+    resetText(b);
+    b.addEventListener("click", function (ev) { ev.stopPropagation(); writeClip(code || "", b); });
+    return b;
+  }
+
+  /* ---------- PC sidebar: per-code Copy + Copy All ---------- */
+  function sideCodes() {
+    var out = [];
+    if (!listEl) return out;
+    listEl.querySelectorAll(".sb-code-item").forEach(function (row) {
+      if (row.classList.contains("used")) return;
+      var c = row.querySelector(".sb-code-code");
+      if (c) out.push(c.textContent.trim());
+    });
+    return out;
+  }
   function fillSlots() {
     if (!listEl) return;
     listEl.querySelectorAll(".sb-copy-slot[data-sb-copy]").forEach(function (slot) {
       if (slot.querySelector(".sb-copy-btn")) return;
       var code = slot.getAttribute("data-sb-copy") || "";
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "sb-copy-btn";
-      b.textContent = isEn() ? "Copy" : "복사";
-      b.setAttribute("aria-label", (isEn() ? "Copy code: " : "코드 복사: ") + code);
-      b.addEventListener("click", function (ev) { ev.stopPropagation(); writeClip(code, b); });
-      slot.appendChild(b);
+      slot.appendChild(makeBtn("row", code, "sb-row-copy"));
     });
   }
   function fillAll() {
-    if (!allSlot || !listEl || allSlot.querySelector(".sb-copy-btn")) return;
-    var b = document.createElement("button");
-    b.type = "button";
+    if (!allSlot || !listEl) return;
+    var has = sideCodes().length > 0;
+    var cur = allSlot.querySelector("#sideCopyAll");
+    if (!has) { if (cur) cur.parentNode.removeChild(cur); return; }
+    if (cur) return;
+    var b = makeBtn("all", "", "sb-copy-all");
     b.id = "sideCopyAll";
-    b.className = "sb-copy-btn sb-copy-all";
-    b.textContent = isEn() ? "Copy All" : "전체 복사";
-    b.addEventListener("click", function () {
-      var codes = [];
-      listEl.querySelectorAll(".sb-code-item").forEach(function (row) {
-        if (row.classList.contains("used")) return;
-        var c = row.querySelector(".sb-code-code");
-        if (c) codes.push(c.textContent.trim());
-      });
-      writeClip(codes.join("\n"), b);
-    });
+    b.addEventListener("click", function () { var codes = sideCodes(); lastSideCodes = codes; writeClip(codes.join("\n"), b); });
     allSlot.appendChild(b);
   }
+
+  /* ---------- Mobile code tab: per-row Copy + Copy All ---------- */
+  var lastSideCodes = [];
+  function cardCodes() {
+    var out = [];
+    if (!codeListEl) return out;
+    codeListEl.querySelectorAll(".code-card[data-code-card]").forEach(function (card) {
+      if (card.classList.contains("used") || card.classList.contains("done")) return;
+      var el = card.querySelector(".code-btn, .code-text");
+      var v = el ? (el.textContent || "").trim() : "";
+      if (v) out.push(v);
+    });
+    return out;
+  }
+  function fillMobileRows() {
+    if (!codeListEl) return;
+    codeListEl.querySelectorAll(".code-card").forEach(function (card) {
+      var code = card.getAttribute("data-code-card") || "";
+      if (!code) return;
+      if (card.querySelector(".mc-copy-btn")) return;
+      var codeEl = card.querySelector(".code-btn, .code-text");
+      if (!codeEl || !codeEl.parentNode) return;
+      var b = makeBtn("row", code, "mc-copy-btn mc-btn");
+      codeEl.parentNode.insertBefore(b, codeEl.nextSibling);
+    });
+  }
+  function fillMobileAll() {
+    if (!codeListEl || !codeListEl.parentNode) return;
+    var bar = document.getElementById("mcAllBar");
+    var has = cardCodes().length > 0;
+    if (!has) { if (bar) bar.parentNode.removeChild(bar); return; }
+    if (bar) return;
+    bar = document.createElement("div");
+    bar.id = "mcAllBar";
+    bar.className = "mc-bar";
+    var b = makeBtn("all", "", "mc-copy-all mc-btn");
+    b.id = "mcCopyAll";
+    b.addEventListener("click", function () { writeClip(cardCodes().join("\n"), b); });
+    bar.appendChild(b);
+    codeListEl.parentNode.insertBefore(bar, codeListEl);
+  }
+  /* sidebar Copy All handler must rebuild codes at click time */
+  function bindSideAll() {
+    var b = document.getElementById("sideCopyAll");
+    if (!b || b.__mcBound) return;
+    b.__mcBound = true;
+    b.addEventListener("click", function () { writeClip(sideCodes().join("\n"), b); });
+  }
+
+  function syncLabels() {
+    document.querySelectorAll(".sb-copy-btn").forEach(function (b) {
+      if (b.__copyT) { clearTimeout(b.__copyT); b.__copyT = null; }
+      resetText(b);
+    });
+  }
+
   function boot() {
-    fillSlots(); fillAll();
+    fillSlots(); fillAll(); bindSideAll();
+    fillMobileRows(); fillMobileAll();
     if (listEl && window.MutationObserver) {
       var t = null;
-      new MutationObserver(function () { if (t) return; t = setTimeout(function () { t = null; fillSlots(); fillAll(); }, 30); })
+      new MutationObserver(function () { if (t) return; t = setTimeout(function () { t = null; fillSlots(); fillAll(); bindSideAll(); }, 30); })
         .observe(listEl, { childList: true, subtree: false });
-      new MutationObserver(function () { fillAll(); }).observe(allSlot, { childList: true });
+      new MutationObserver(function () { fillAll(); bindSideAll(); }).observe(allSlot, { childList: true });
+    }
+    if (codeListEl && window.MutationObserver) {
+      var t2 = null;
+      new MutationObserver(function () { if (t2) return; t2 = setTimeout(function () { t2 = null; fillMobileRows(); fillMobileAll(); }, 30); })
+        .observe(codeListEl, { childList: true, subtree: false });
+    }
+    if (window.MutationObserver) {
+      new MutationObserver(function () { syncLabels(); })
+        .observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
@@ -3716,6 +3820,13 @@
 }
 .sb-copy-btn:active { filter: brightness(.95); }
 .sb-copy-all { min-height: 28px; padding: 0 7px; }
+.mc-btn {
+  min-height: 44px; padding: 0 13px; border-radius: 10px;
+  font-size: 12px; font-weight: 800; flex: 0 0 auto; letter-spacing: -.01em;
+}
+.mc-copy-btn { margin-right: auto; }
+.mc-bar { display: flex; justify-content: flex-end; margin: 10px 0 8px; }
+.mc-copy-all { min-height: 44px; padding: 0 16px; }
 </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "93d4cddc1cda403ebe2d572773c865da"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

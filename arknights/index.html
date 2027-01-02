@@ -22,8 +22,15 @@
         }
       } catch (_) {}
       try {
-        document.documentElement.setAttribute("data-theme", localStorage.getItem("ak_theme") === "sig" ? "sig" : "classic");
+        var __ghq = (location.search.match(/[?&]theme=(dark|classic)/) || [])[1];
+        if (!__ghq) { try { __ghq = localStorage.getItem("gh_theme"); } catch (e) {} }
+        document.documentElement.setAttribute("data-theme", (__ghq || (localStorage.getItem("ak_theme") === "sig" ? "dark" : "classic")) === "dark" ? "sig" : "classic");
       } catch (_) { document.documentElement.setAttribute("data-theme", "classic"); }
+      try {
+        var __ghl = (location.search.match(/[?&]lang=(en|ko)/) || [])[1];
+        if (!__ghl) { try { __ghl = localStorage.getItem("gh_lang"); } catch (e) {} }
+        if (__ghl === "en") document.documentElement.lang = "en";
+      } catch (_) {}
     })();
   </script>
   <style>
@@ -162,7 +169,8 @@
     .dd-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; min-height: 28px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 11px; font-weight: 700; color: var(--ink-2); }
     .dd-chip b { font-family: var(--font-cond); font-size: 13.5px; color: var(--amber-ink); letter-spacing: .02em; }
     .dd-chip.hot { border-color: var(--amber); background: var(--amber-soft); }
-    .dd-chip.ended { opacity: .5; }
+    .dd-chip.ended { opacity: 1; border-style: dashed; }
+    .dd-chip.ended b { color: var(--muted); }
 
     /* ---------- Tabs (underline) ---------- */
     .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--line); margin: 10px 0 12px; position: sticky; top: 0; z-index: 40; background: var(--tabbar-bg); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: var(--tabbar-shadow); }
@@ -443,7 +451,7 @@
     .timeline { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 2px 12px; box-shadow: var(--shadow); }
     .tl-row { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); align-items: start; }
     .tl-row:first-child { border-top: 0; }
-    .tl-row.past { opacity: .5; }
+    .tl-row.past { opacity: .82; }
     .tl-date { font-family: var(--font-cond); font-weight: 800; font-size: 16px; color: var(--amber-ink); line-height: 1.1; letter-spacing: .01em; }
     .tl-time { display: block; font-family: var(--font-cond); font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: .02em; margin-top: 2px; }
     .tl-title { font-size: 13px; font-weight: 700; line-height: 1.35; color: var(--ink); }
@@ -609,6 +617,8 @@
       justify-content: center;
       gap: 3px;
       height: 44px;
+      min-width: 44px;
+      flex: 0 0 auto;
       padding: 0 10px;
       border-radius: 999px;
       border: 1px solid var(--line-2);
@@ -681,7 +691,7 @@
     .sb-dday-row.hot .sb-dd-badge { background: var(--amber); }
     .sb-dday-row.hot .sb-dd-badge b { color: var(--on-amber); }
     .sb-dday-row.hot .sb-dd-badge small { color: var(--on-amber); }
-    .sb-dday-row.ended { opacity: .6; }
+    .sb-dday-row.ended { opacity: .8; }
     .sb-foot-note { margin: 6px 1px 0; font-size: 10.5px; color: var(--muted); line-height: 1.4; font-weight: 600; }
 
     /* Farming & recruit widget */
@@ -804,8 +814,8 @@
 
     <button class="notice-banner" type="button" id="noticeBanner" aria-label="공지·출처 안내 열기">
       <span class="notice-dot" aria-hidden="true"></span>
-      <span class="notice-badge" data-i18n="nbBadge">오늘</span>
-      <span class="notice-txt" data-i18n="nbText">04:00 일반 헤드헌팅 교체 — 티티 · 리드 더 플레임 섀도우</span>
+      <span class="notice-badge" id="noticeBadge">어제</span>
+      <span class="notice-txt" id="noticeTxt">1/1 04:00 일반 헤드헌팅 교체 — 티티 · 리드 더 플레임 섀도우</span>
       <span class="notice-chev" data-i18n="nbChev">공지 ↗</span>
     </button>
 
@@ -1000,7 +1010,7 @@
         <span class="footer-src" data-i18n="footerSrc">출처: 공식 카페 · 공식 X · Global 공식 뉴스 · Terra Wiki 외</span>
         <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerVerBtn">v1.4.1 · 공지·출처 ↗</button>
       </div>
-      <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2027-01-01 · 한섭 · 글로벌(KR/GL) 기준</div>
+      <div class="footer-meta" data-i18n="footerMeta">최종 반영: 2027-01-02 · 한섭 · 글로벌(KR/GL) 기준</div>
       <div class="footer-ip" data-i18n="footerIp">비공식 팬 페이지 · 원작: © HYPERGRYPH © Yostar (제휴 · 후원 관계 없음)</div>
     </footer>
   </div>
@@ -1027,9 +1037,9 @@
           <div class="nmodal-sec-title" data-i18n="nmSecNotice">최신 공지 요약</div>
           <div class="nmodal-list">
             <div class="nmodal-row"><span class="nmodal-k" data-i18n="nmRow1K">최근</span><span class="nmodal-v" data-i18n="nmRow1V">1/1 04:00 일반 헤드헌팅 교체 — 티티 · 리드 더 플레임 섀도우</span></div>
-            <div class="nmodal-row"><span class="nmodal-k">D-1</span><span class="nmodal-v" data-i18n="nmRow2V">1/2 03:59 「영롱한 소원」 로그인 보상 종료</span></div>
-            <div class="nmodal-row"><span class="nmodal-k">D-4</span><span class="nmodal-v" data-i18n="nmRow3V">1/5 03:59 「붉게 물든 벨벳」 스테이지 · 임무 종료</span></div>
-            <div class="nmodal-row"><span class="nmodal-k">D-14</span><span class="nmodal-v" data-i18n="nmRow4V">1/15 03:59 일반 헤드헌팅(티티 · 리드 더 플레임 섀도우) 종료</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-dd="2027-01-02T03:59:00+09:00">D-1</span><span class="nmodal-v" data-i18n="nmRow2V">1/2 03:59 「영롱한 소원」 로그인 보상 종료</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-dd="2027-01-05T03:59:00+09:00">D-4</span><span class="nmodal-v" data-i18n="nmRow3V">1/5 03:59 「붉게 물든 벨벳」 스테이지 · 임무 종료</span></div>
+            <div class="nmodal-row"><span class="nmodal-k" data-dd="2027-01-15T03:59:00+09:00">D-14</span><span class="nmodal-v" data-i18n="nmRow4V">1/15 03:59 일반 헤드헌팅(티티 · 리드 더 플레임 섀도우) 종료</span></div>
           </div>
           <div class="cmodal-links">
             <a class="cmodal-link primary" href="https://ark-us-static-online.yo-star.com/announce/Android/announcement/1675.html" target="_blank" rel="noopener" data-i18n="nmLinkAk">공식 인게임 공지 1675 (일반 헤드헌팅) ↗</a>
@@ -1099,6 +1109,8 @@
       var VIEW_KEY = "ak_view";
 
       function readLang() {
+        try { var q = (location.search.match(/[?&]lang=(en|ko)/) || [])[1]; if (q) return q; } catch (e) {}
+        try { var sh = localStorage.getItem("gh_lang"); if (sh === "en" || sh === "ko") return sh; } catch (e) {}
         try { var s = localStorage.getItem(LANG_KEY); if (s === "en" || s === "ko") return s; } catch (e) {}
         try { if (String(navigator.language || "").toLowerCase().indexOf("en") === 0) return "en"; } catch (e) {}
         return "ko";
@@ -1319,7 +1331,7 @@
         sideChkReset: "Reset daily",
         footerSrc: "Sources: official cafe · official X · Global news · Terra Wiki, etc.",
         footerVerBtn: "v1.4.1 · Notice & sources ↗",
-        footerMeta: "Last updated: 2027-01-01 · KR / Global basis",
+        footerMeta: "Last updated: 2027-01-02 · KR / Global basis",
         footerIp: "Unofficial fan page · Original work: © HYPERGRYPH © Yostar (no affiliation or endorsement)",
         closeBtn: "Close",
         lbAria: "View image in HD",
@@ -1376,6 +1388,26 @@
           var val = (lang === "en" && Object.prototype.hasOwnProperty.call(I18N_EN, key)) ? I18N_EN[key] : el.dataset.i18nKoAria;
           el.setAttribute("aria-label", val);
         });
+        applyNmodalDd();
+        renderNoticeBanner();
+      }
+      // 공지·출처 모달의 D-xx 칩: ddOf() 기준으로 매 렌더 계산 (지난 항목은 "지남")
+      function applyNmodalDd() {
+        document.querySelectorAll(".nmodal-k[data-dd]").forEach(function (el) {
+          var dd = ddOf(null, el.getAttribute("data-dd"), false);
+          el.textContent = dd.kind === "ended" ? t("지남", "Passed") : dd.label;
+        });
+      }
+      // 상단 공지 배지: 마지막 로테이션(2027-01-01 04:00) 이후 경과일로 계산
+      var ROTATION_AT = "2027-01-01T04:00:00+09:00";
+      function renderNoticeBanner() {
+        var badge = document.getElementById("noticeBadge");
+        var txt = document.getElementById("noticeTxt");
+        if (!badge || !txt) return;
+        var n = dayDiff(kstDayKey(new Date(ROTATION_AT)), kstDayKey(new Date()));
+        badge.textContent = n === 0 ? t("오늘", "TODAY") : (n === 1 ? t("어제", "YESTERDAY") : (n > 1 ? t(n + "일 전", n + "D AGO") : (lang === "en" ? enPointShort(ROTATION_AT).split(" ")[0] : koPointShort(ROTATION_AT).split(" ")[0])));
+        var when = lang === "en" ? enPointShort(ROTATION_AT) : koPointShort(ROTATION_AT);
+        txt.textContent = when + t(" 일반 헤드헌팅 교체 — 티티 · 리드 더 플레임 섀도우", " Standard headhunting rotation — Titi · Reed the Flame Shadow");
       }
 
       // ============================================================
@@ -1847,7 +1879,7 @@
           items: [
             { id: "d_base", t: { ko: "기반시설 생산물 · 드론 수령", en: "Collect base production & drones" }, sub: { ko: "기반시설 / 드론", en: "Base / drones" } },
             { id: "d_recruit", t: { ko: "공개모집 태그 확인 · 갱신", en: "Check & refresh recruitment tags" }, sub: { ko: "HR 오피스 갱신은 12시간마다", en: "HR Office refresh every 12h" } },
-            { id: "d_wish", t: { ko: "「영롱한 소원」 로그인 보상 받기", en: "Claim “A Wish of Delicate Grace” login rewards" }, sub: { ko: "~1/2 03:59", en: "Until Jan 2 03:59" } }
+            { id: "d_wish", end: "2027-01-02T03:59:00+09:00", t: { ko: "「영롱한 소원」 로그인 보상 받기", en: "Claim “A Wish of Delicate Grace” login rewards" }, sub: { ko: "~1/2 03:59", en: "Until Jan 2 03:59" } }
           ]
         },
         {
@@ -1868,6 +1900,10 @@
           ]
         }
       ];
+      // 기한이 지난 체크 항목은 자동으로 내림 (예: 「영롱한 소원」 로그인 보상 1/2 03:59 마감)
+      CHECK_GROUPS.forEach(function (g) {
+        g.items = g.items.filter(function (it) { return !(it.end && new Date(it.end).getTime() < Date.now()); });
+      });
 
       var TIMELINE = [
         { at: "2026-12-30", kind: "start", unc: true, title: { ko: "임시 리소스 업데이트 + 콜라보 재개방 SideStory", en: "Temporary resource update + collab rerun SideStory" }, note: { ko: "달위키 예고 · 공식 공지 미확인", en: "dal.wiki preview · official notice unconfirmed" } },
@@ -2562,6 +2598,8 @@
       // ---------------- Theme (Classic light | Rhodes Terminal dark) ----------------
       var THEME_KEY = "ak_theme";
       function readTheme() {
+        try { var q = (location.search.match(/[?&]theme=(dark|classic)/) || [])[1]; if (q) return q === "dark" ? "sig" : "classic"; } catch (e) {}
+        try { var sh = localStorage.getItem("gh_theme"); if (sh === "dark") return "sig"; if (sh === "classic") return "classic"; } catch (e) {}
         try { return localStorage.getItem(THEME_KEY) === "sig" ? "sig" : "classic"; } catch (e) { return "classic"; }
       }
       var theme = readTheme();
@@ -2583,7 +2621,7 @@
           var lbl = btn.querySelector(".th-lbl");
           if (lbl) lbl.textContent = lang === "en" ? (target === "sig" ? "Dark" : "Light") : (target === "sig" ? "다크" : "라이트");
         }
-        if (persist) setVal(THEME_KEY, theme);
+        if (persist) { setVal(THEME_KEY, theme); setVal("gh_theme", theme === "sig" ? "dark" : "classic"); }
       }
 
       // ---------------- v1.4.0 PC sidebar widgets ----------------
@@ -2696,7 +2734,7 @@
         renderSideDday();
         renderSideFarm();
         renderSideChecks();
-        if (persist) setVal(LANG_KEY, lang);
+        if (persist) { setVal(LANG_KEY, lang); setVal("gh_lang", lang); }
       }
 
       // ---- operator info modal ----
